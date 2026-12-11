@@ -8,19 +8,53 @@
   const embByEntity = Object.fromEntries(bundle.embeddings.entities.map(e => [e.entity_id, e]));
   const conceptAxes = bundle.embeddings.concept_axes;
 
+  // Everything in the bundle comes from contributed changesets, so it is text, never markup.
+  // html`...` escapes every interpolated value unless that value is itself html`...` output,
+  // and setHtml() only accepts html`...` output, so an unescaped string can't slip through.
+  const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  class SafeHtml {
+    constructor(s) { this.s = s; }
+  }
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, ch => ESCAPES[ch]);
+  }
+  function interp(v) {
+    if (v instanceof SafeHtml) return v.s;
+    if (Array.isArray(v)) return v.map(interp).join("");
+    return esc(v);
+  }
+  function html(strings, ...vals) {
+    let out = strings[0];
+    vals.forEach((v, i) => { out += interp(v) + strings[i + 1]; });
+    return new SafeHtml(out);
+  }
+  function setHtml(el, fragment) {
+    if (!(fragment instanceof SafeHtml)) throw new TypeError("setHtml expects html`...` output");
+    el.innerHTML = fragment.s;
+  }
+  // Only http(s) links are rendered; javascript:, data: or malformed URLs get no link.
+  function safeUrl(u) {
+    try {
+      const url = new URL(String(u));
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
   const summary = bundle.reconciled.summary;
-  document.getElementById("stats-bar").innerHTML = `
+  setHtml(document.getElementById("stats-bar"), html`
     <div class="stat-pill">Reconciled Cells: <strong>${summary.total_reconciled_cells}</strong></div>
     <div class="stat-pill">Direct: <strong>${summary.direct_cells}</strong></div>
     <div class="stat-pill">Inferred: <strong>${summary.inferred_cells}</strong></div>
     <div class="stat-pill">Conflicts: <strong>${summary.conflicts_detected}</strong></div>
-  `;
+  `);
 
   if (bundle.conflicts.length > 0) {
     const cb = document.getElementById("conflicts-banner");
     cb.classList.remove("hidden");
-    cb.innerHTML = `<strong>Active Reconciliation Conflicts (${bundle.conflicts.length}):</strong> ` +
-      bundle.conflicts.map(c => c.summary).join(" | ");
+    setHtml(cb, html`<strong>Active Reconciliation Conflicts (${bundle.conflicts.length}):</strong> ${
+      bundle.conflicts.map(c => c.summary).join(" | ")}`);
   }
 
   // Populate dropdowns
@@ -49,12 +83,12 @@
   });
 
   // Render top frontier tasks
-  document.getElementById("frontier-list").innerHTML = bundle.frontier.tasks.slice(0, 6).map(t => `
+  setHtml(document.getElementById("frontier-list"), html`${bundle.frontier.tasks.slice(0, 6).map(t => html`
     <div class="frontier-item">
       <div><strong>P${t.phase} · ${t.task_type}</strong> (${t.priority_score})</div>
       <div class="muted">${t.reason}</div>
     </div>
-  `).join("");
+  `)}`);
 
   // Client-side 128-dim query embedding matching countdb/embed.py
   function fnv1a(str) {
@@ -160,8 +194,9 @@
     const bStr = Object.keys(cell.breakdown).length
       ? JSON.stringify(cell.breakdown)
       : "Total (all units)";
+    const link = src ? safeUrl(src.url) : null;
 
-    document.getElementById("inspector").innerHTML = `
+    setHtml(document.getElementById("inspector"), html`
       <h2>Provenance &amp; Lineage</h2>
       <div class="kv"><strong>Region:</strong> ${cell.region_name} (${cell.region_id})</div>
       <div class="kv"><strong>Entity:</strong> ${cell.entity_name} (${cell.entity_id})</div>
@@ -175,24 +210,24 @@
       <div class="kv"><strong>Discovered:</strong> ${b.clocks.discovered_at}</div>
       <h3>How (${b.methodology.type})</h3>
       <p class="muted">${b.methodology.how_summary}</p>
-      ${b.lineage ? `
+      ${b.lineage ? html`
         <h3>Inference Lineage</h3>
         <div class="kv"><strong>Operation:</strong> ${b.lineage.operation}</div>
         <blockquote>${b.lineage.formula}</blockquote>
       ` : ""}
-      ${src ? `
+      ${src ? html`
         <h3>Primary / Cited Source</h3>
         <div class="kv"><strong>Publisher:</strong> ${src.publisher}</div>
         <div class="kv"><strong>Tier:</strong> ${src.authority_tier} (${src.is_primary ? "Primary" : "Secondary"})</div>
         <div class="kv"><strong>Locator:</strong> ${b.citation.locator}</div>
         <blockquote>"${b.citation.verbatim_excerpt}"</blockquote>
-        <div class="kv"><a href="${src.url}" target="_blank" rel="noopener" style="color:var(--accent)">Open Source URL ↗</a></div>
+        ${link ? html`<div class="kv"><a href="${link}" target="_blank" rel="noopener" style="color:var(--accent)">Open Source URL ↗</a></div>` : ""}
       ` : ""}
       <h3>5-Factor Score (${sc.effective_score} / 100)</h3>
       <div class="kv">Authority: ${sc.authority_pts}/30 · Rigor: ${sc.methodology_pts}/30 · Verifiability: ${sc.verifiability_pts}/15</div>
       <div class="kv">Precision: ${sc.precision_pts}/10 · Corroboration: ${sc.corroboration_pts}/15 (${sc.corroboration_status})</div>
       <div class="kv">Intrinsic: ${sc.intrinsic_score} · Freshness: ×${sc.freshness_factor} (${sc.age_days}d old)</div>
-    `;
+    `);
   }
 
   function render() {
@@ -240,26 +275,26 @@
       `Showing ${rows.length} of ${bundle.reconciled.cells.length} reconciled cells (as of ${bundle.reconciled.as_of})`;
 
     const tbody = document.getElementById("counts-body");
-    tbody.innerHTML = "";
+    tbody.replaceChildren();
     rows.forEach(c => {
       const b = c.best;
       const bEntries = Object.entries(c.breakdown);
       const bLabel = bEntries.length ? bEntries.map(([k, v]) => `${k}=${v}`).join(", ") : "total";
       const tr = document.createElement("tr");
-      tr.innerHTML = `
+      setHtml(tr, html`
         <td><strong>${c.region_name}</strong><div class="muted">${c.region_id}</div></td>
         <td><strong>${c.entity_name}</strong><div class="muted">${c.entity_id} · ${bLabel}</div></td>
         <td class="num"><strong>${b.value.toLocaleString()}</strong><div class="muted">${c.unit}</div></td>
         <td>
           <span class="badge ${b.is_inferred ? "inferred" : "direct"}">${b.methodology.type}</span>
-          ${c.has_conflict ? '<span class="badge conflict">conflict</span>' : ""}
+          ${c.has_conflict ? html`<span class="badge conflict">conflict</span>` : ""}
         </td>
         <td>
           <div>C: ${b.clocks.counted_at_end}</div>
           <div class="muted">R: ${b.clocks.reported_at} · D: ${b.clocks.discovered_at}</div>
         </td>
         <td class="num"><strong>${b.score.effective_score.toFixed(1)}</strong></td>
-      `;
+      `);
       tr.addEventListener("click", () => inspectCell(c));
       tbody.appendChild(tr);
     });
