@@ -15,6 +15,7 @@ def query_cells(
     reconciled: dict[str, Any] | None = None,
     embedding_index: dict[str, Any] | None = None,
     *,
+    as_of: str | None = None,
     region_id: str | None = None,
     include_descendants: bool = False,
     level: str | None = None,
@@ -41,7 +42,9 @@ def query_cells(
     max_age_days: int | None = None,
     exclude_stale: bool = False,
 ) -> list[dict[str, Any]]:
-    rec = reconciled or reconcile_repository(state, write_disk=False)
+    # as_of only applies when reconciliation runs here; a passed-in `reconciled`
+    # result already carries the as_of date it was scored against.
+    rec = reconciled or reconcile_repository(state, as_of=as_of, write_disk=False)
     allowed_regions: set[str] | None = None
     if region_id:
         if include_descendants:

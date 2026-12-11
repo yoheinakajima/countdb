@@ -133,7 +133,16 @@ def reconcile_repository(
         if rec["score"]["corroboration_status"] == "conflicted":
             return
         if rec["score"]["corroboration_status"] != "corroborated":
-            rec["score"] = score_observation(state, rec, as_of=as_of_date, corroboration_state="corroborated")
+            to_score = rec
+            if rec["is_inferred"]:
+                # Inferred records have no citation; carry their inherited authority and
+                # verifiability points forward instead of falling back to policy defaults.
+                to_score = {
+                    **rec,
+                    "_inherited_authority_pts": rec["score"]["authority_pts"],
+                    "_inherited_verifiability_pts": rec["score"]["verifiability_pts"],
+                }
+            rec["score"] = score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated")
             if not rec["is_inferred"] and rec["id"] in scored_raw_by_id:
                 scored_raw_by_id[rec["id"]]["score"] = rec["score"]
 

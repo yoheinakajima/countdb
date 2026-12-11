@@ -88,7 +88,8 @@
         if (tokenSet.has(kw)) hits += 1;
         else {
           for (const t of tokenSet) {
-            if (kw.length >= 4 && (t.startsWith(kw) || kw.startsWith(t))) { hits += 0.5; break; }
+            // MIN_PREFIX_LEN = 4 on both sides, as in countdb/embed.py
+            if (kw.length >= 4 && t.length >= 4 && (t.startsWith(kw) || kw.startsWith(t))) { hits += 0.5; break; }
           }
         }
       }
@@ -110,7 +111,31 @@
       vec[slot] += sign * w;
     });
     const norm = Math.sqrt(vec.reduce((acc, v) => acc + v * v, 0));
-    return norm > 1e-12 ? vec.map(v => v / norm) : vec;
+    return norm > 1e-12 ? vec.map(v => Math.round((v / norm) * 1e6) / 1e6) : vec;
+  }
+
+  // Hybrid match score per entity, mirroring search_entities() in countdb/embed.py
+  // and the 0.22 cut-off used by `countdb query --search`.
+  function semanticScores(q, minScore = 0.22) {
+    const qVec = embedQuery(q);
+    const qTokens = new Set(normalizeTokens(q));
+    const qLow = q.trim().toLowerCase();
+    const out = {};
+    for (const rec of bundle.embeddings.entities) {
+      const sim = qVec.reduce((acc, v, i) => acc + v * rec.vector[i], 0);
+      const docTokens = new Set(normalizeTokens(
+        `${rec.entity_id} ${rec.name} ${rec.aliases.join(" ")} ${rec.breakdowns.join(" ")}`
+      ));
+      let shared = 0;
+      for (const t of qTokens) if (docTokens.has(t)) shared += 1;
+      const overlap = shared / Math.max(1, qTokens.size);
+      const exactBonus =
+        qLow === rec.entity_id.toLowerCase() || rec.aliases.some(a => a.toLowerCase() === qLow) ? 0.2 : 0;
+      const hybrid = Math.min(1, Math.max(0, 0.72 * sim + 0.28 * overlap + exactBonus));
+      const rounded = Math.round(hybrid * 1e4) / 1e4;
+      if (rounded >= minScore) out[rec.entity_id] = rounded;
+    }
+    return out;
   }
 
   function descendantsOf(rootId) {
@@ -187,15 +212,7 @@
       ? (incDesc ? descendantsOf(regionVal) : new Set([regionVal]))
       : null;
 
-    let semMap = null;
-    if (q) {
-      const qVec = embedQuery(q);
-      semMap = {};
-      for (const rec of bundle.embeddings.entities) {
-        const sim = qVec.reduce((acc, v, i) => acc + v * rec.vector[i], 0);
-        if (sim >= 0.22) semMap[rec.entity_id] = sim;
-      }
-    }
+    const semMap = q ? semanticScores(q) : null;
 
     const rows = bundle.reconciled.cells.filter(c => {
       const b = c.best;
@@ -210,10 +227,11 @@
       return true;
     });
 
+    // Same order as `countdb query --search`: match score, then effective score.
     rows.sort((a, b) => {
       if (semMap) {
         const diff = (semMap[b.entity_id] || 0) - (semMap[a.entity_id] || 0);
-        if (Math.abs(diff) > 0.02) return diff;
+        if (diff !== 0) return diff;
       }
       return b.best.score.effective_score - a.best.score.effective_score;
     });

@@ -11,6 +11,7 @@ from countdb.loader import RepositoryState
 
 EMBED_DIM = 128
 CONCEPT_DIM = 32
+MIN_PREFIX_LEN = 4  # keep in step with site/app.js embedQuery()
 
 CONCEPT_AXES: list[tuple[str, list[str]]] = [
     ("human_people", ["human", "people", "person", "population", "resident", "inhabitant", "citizen", "demographic", "man", "woman", "child", "adult"]),
@@ -84,7 +85,13 @@ def embed_text(text: str) -> list[float]:
                 hits += 1.0
             else:
                 for t in token_set:
-                    if len(kw) >= 4 and (t.startswith(kw) or kw.startswith(t)):
+                    # Both sides need MIN_PREFIX_LEN chars, or short words such as
+                    # "a" or "in" prefix-match unrelated keywords ("animal", "income").
+                    if (
+                        len(kw) >= MIN_PREFIX_LEN
+                        and len(t) >= MIN_PREFIX_LEN
+                        and (t.startswith(kw) or kw.startswith(t))
+                    ):
                         hits += 0.5
                         break
         if hits > 0:
@@ -159,7 +166,7 @@ def build_entity_embeddings(state: RepositoryState, write_disk: bool = True) -> 
         })
 
     payload = {
-        "model": "countdb-hybrid-concept-ngram-128d-v1",
+        "model": "countdb-hybrid-concept-ngram-128d-v2",
         "dimensions": EMBED_DIM,
         "concept_axes": [
             {"index": i, "name": name, "keywords": kws}

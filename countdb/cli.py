@@ -118,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
 
         rows = query_cells(
             state,
+            as_of=args.as_of,
             region_id=args.region,
             include_descendants=args.descendants,
             level=args.level,

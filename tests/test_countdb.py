@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
+import json
 import unittest
 from pathlib import Path
 
 from countdb.build_site import build_site_bundle
-from countdb.embed import build_entity_embeddings, search_entities
+from countdb.cli import main as cli_main
+from countdb.embed import CONCEPT_DIM, build_entity_embeddings, embed_text, search_entities
 from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.query import query_cells
@@ -162,6 +166,57 @@ class TestCountDB(unittest.TestCase):
 
         self.assertGreater(self.plan["summary"]["total_tasks"], 10)
         self.assertEqual(self.plan["tasks"][0]["phase"], 0)
+
+    def test_09_corroboration_keeps_inherited_points_on_inferred_records(self) -> None:
+        # An exhaustive living_arrangement breakdown for the PNW group rolls up into an
+        # inferred total, which the WA + OR + ID partition sum then corroborates.
+        mod_state = copy.deepcopy(self.state)
+        tmpl = next(
+            o for o in mod_state.observations.values()
+            if o["region_id"] == "iso:US-WA" and o["entity_id"] == "human" and not o.get("breakdown")
+        )
+        for bucket, val in (("household_population", 13_400_000), ("group_quarters", 381_643)):
+            obs = copy.deepcopy(tmpl)
+            obs["id"] = f"obs_test_pnw_{bucket}"
+            obs["region_id"] = "grp:us-pnw"
+            obs["breakdown"] = {"living_arrangement": bucket}
+            obs["value"] = val
+            obs["uncertainty"] = {"low": val, "high": val, "precision": "exact"}
+            mod_state.observations[obs["id"]] = obs
+
+        rec2 = reconcile_repository(mod_state, write_disk=False)
+        best = next(c for c in rec2["cells"] if c["cell_id"] == "grp:us-pnw::human::total")["best"]
+        self.assertTrue(best["is_inferred"])
+        self.assertEqual(best["score"]["corroboration_status"], "corroborated")
+
+        # Corroboration must keep the points inherited from the inputs, not reset them
+        # to the policy defaults (22.5 authority / 11.25 verifiability).
+        scored = {o["id"]: o for o in rec2["scored_observations"]}
+        inputs = [scored[i] for i in best["lineage"]["input_ids"]]
+        for field in ("authority_pts", "verifiability_pts"):
+            expected = round(sum(i["score"][field] for i in inputs) / len(inputs), 2)
+            self.assertEqual(best["score"][field], expected, field)
+
+    def test_10_query_honours_as_of(self) -> None:
+        self.assertGreater(len(query_cells(self.state, exclude_stale=True)), 0)
+        self.assertEqual(query_cells(self.state, as_of="2040-01-01", exclude_stale=True), [])
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cli_main([
+                "--root", str(REPO_ROOT), "--as-of", "2040-01-01",
+                "query", "--exclude-stale", "--json",
+            ])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(buf.getvalue()), [])
+
+    def test_11_short_words_do_not_activate_concept_axes(self) -> None:
+        for word in ("a", "in", "of", "to", "the"):
+            vec = embed_text(word)
+            self.assertTrue(all(v == 0.0 for v in vec[:CONCEPT_DIM]), f"'{word}' lit a concept axis")
+
+        hits = search_entities(self.state, "dogs in a city", top_k=1, embedding_index=self.emb)
+        self.assertIn(hits[0]["entity_id"], {"animal.dog", "animal.dog.pet"})
 
 
 if __name__ == "__main__":
