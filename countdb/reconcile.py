@@ -1,0 +1,737 @@
+"""Upward & downward reconciliation, algebraic/proxy inference, and conflict engine."""
+
+from __future__ import annotations
+
+import copy
+import json
+from datetime import date
+from typing import Any
+
+from countdb.loader import RepositoryState, canonical_breakdown_key, parse_breakdown_key
+from countdb.scoring import score_observation
+
+
+def _days_between(d1: str, d2: str) -> int:
+    return abs((date.fromisoformat(d1) - date.fromisoformat(d2)).days)
+
+
+def _intervals_overlap(low1: float, high1: float, low2: float, high2: float) -> bool:
+    return max(low1, low2) <= min(high1, high2)
+
+
+def _inherited_pts(inputs: list[dict[str, Any]], field: str, default: float) -> float:
+    vals = [float(inp["score"][field]) for inp in inputs if "score" in inp]
+    return round(sum(vals) / len(vals), 2) if vals else default
+
+
+def reconcile_repository(
+    state: RepositoryState,
+    as_of: str | None = None,
+    write_disk: bool = True,
+) -> dict[str, Any]:
+    policy = state.policy
+    as_of_date = as_of or policy.get("as_of_default", "2026-12-11")
+    tol = float(policy["reconciliation"]["conflict_relative_tolerance"])
+    max_spread = int(policy["reconciliation"]["rollup_max_clock_spread_days"])
+    proxy_margin = float(policy["reconciliation"]["proxy_uncertainty_margin"])
+
+    conflicts: list[dict[str, Any]] = []
+    seen_conflict_keys: set[str] = set()
+
+    def add_conflict(c_type: str, key_id: str, payload: dict[str, Any]) -> None:
+        ck = f"{c_type}:{key_id}"
+        if ck in seen_conflict_keys:
+            return
+        seen_conflict_keys.add(ck)
+        rec = {"conflict_id": f"conf_{len(conflicts)+1:04d}", "type": c_type, **payload}
+        conflicts.append(rec)
+
+    active_obs = state.active_observations()
+    cell_raw: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for obs in active_obs:
+        bkey = canonical_breakdown_key(obs.get("breakdown"))
+        cell = (obs["region_id"], obs["entity_id"], bkey)
+        cell_raw.setdefault(cell, []).append(copy.deepcopy(obs))
+
+    obs_corr_status: dict[str, str] = {}
+    cell_has_conflict: set[tuple[str, str, str]] = set()
+
+    for cell, items in cell_raw.items():
+        if len(items) > 1:
+            for i in range(len(items)):
+                for j in range(i + 1, len(items)):
+                    o1, o2 = items[i], items[j]
+                    gap = _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"])
+                    if gap <= 545:
+                        u1, u2 = o1["uncertainty"], o2["uncertainty"]
+                        v1, v2 = float(o1["value"]), float(o2["value"])
+                        rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+                        overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
+                        if not overlap and rel_diff > tol:
+                            obs_corr_status[o1["id"]] = "conflicted"
+                            obs_corr_status[o2["id"]] = "conflicted"
+                            cell_has_conflict.add(cell)
+                            add_conflict(
+                                "cross_source_divergence",
+                                f"{o1['id']}_vs_{o2['id']}",
+                                {
+                                    "region_id": cell[0],
+                                    "entity_id": cell[1],
+                                    "breakdown": parse_breakdown_key(cell[2]),
+                                    "relative_divergence": round(rel_diff, 4),
+                                    "observation_ids": [o1["id"], o2["id"]],
+                                    "values": [v1, v2],
+                                    "summary": (
+                                        f"Contemporaneous counts for {cell[0]} / {cell[1]} "
+                                        f"({cell[2] or 'total'}) diverge by {rel_diff*100:.1f}%: "
+                                        f"{o1['id']}={v1:,.0f} vs {o2['id']}={v2:,.0f}."
+                                    ),
+                                },
+                            )
+                        elif o1["citation"]["source_id"] != o2["citation"]["source_id"]:
+                            if obs_corr_status.get(o1["id"]) != "conflicted":
+                                obs_corr_status[o1["id"]] = "corroborated"
+                            if obs_corr_status.get(o2["id"]) != "conflicted":
+                                obs_corr_status[o2["id"]] = "corroborated"
+
+    scored_raw_by_id: dict[str, dict[str, Any]] = {}
+    best_cells: dict[tuple[str, str, str], dict[str, Any]] = {}
+    cell_history: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+
+    for cell, items in cell_raw.items():
+        enriched_list: list[dict[str, Any]] = []
+        for obs in items:
+            c_state = obs_corr_status.get(obs["id"], "neutral")
+            sc = score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state)
+            rec = {
+                **obs,
+                "is_inferred": False,
+                "origin": "direct_observation",
+                "lineage": None,
+                "score": sc,
+            }
+            scored_raw_by_id[obs["id"]] = rec
+            enriched_list.append(rec)
+
+        enriched_list.sort(
+            key=lambda r: (r["clocks"]["counted_at_end"], r["score"]["effective_score"]),
+            reverse=True,
+        )
+        cell_history[cell] = enriched_list
+
+        newest_date = enriched_list[0]["clocks"]["counted_at_end"]
+        candidates = [
+            r for r in enriched_list
+            if _days_between(r["clocks"]["counted_at_end"], newest_date) <= 365
+        ]
+        candidates.sort(key=lambda r: (r["score"]["effective_score"], r["clocks"]["counted_at_end"]), reverse=True)
+        best_cells[cell] = copy.deepcopy(candidates[0])
+
+    inferred_records: list[dict[str, Any]] = []
+
+    def mark_corroborated(rec: dict[str, Any]) -> None:
+        if rec["score"]["corroboration_status"] == "conflicted":
+            return
+        if rec["score"]["corroboration_status"] != "corroborated":
+            rec["score"] = score_observation(state, rec, as_of=as_of_date, corroboration_state="corroborated")
+            if not rec["is_inferred"] and rec["id"] in scored_raw_by_id:
+                scored_raw_by_id[rec["id"]]["score"] = rec["score"]
+
+    def make_inferred_record(
+        inf_id: str,
+        region_id: str,
+        entity_id: str,
+        breakdown: dict[str, str],
+        value: float,
+        low: float,
+        high: float,
+        mtype: str,
+        how_summary: str,
+        inputs: list[dict[str, Any]],
+        lineage: dict[str, Any],
+    ) -> dict[str, Any]:
+        c_starts = [inp["clocks"]["counted_at_start"] for inp in inputs]
+        c_ends = [inp["clocks"]["counted_at_end"] for inp in inputs]
+        r_ats = [inp["clocks"]["reported_at"] for inp in inputs]
+        d_ats = [inp["clocks"]["discovered_at"] for inp in inputs]
+        exact_all = all(inp["uncertainty"]["precision"] == "exact" for inp in inputs) and mtype != "inferred_proxy_disaggregation"
+        obs_like: dict[str, Any] = {
+            "id": inf_id,
+            "region_id": region_id,
+            "entity_id": entity_id,
+            "breakdown": breakdown,
+            "value": round(value) if exact_all or value >= 10 else round(value, 2),
+            "uncertainty": {
+                "low": round(max(0.0, low)),
+                "high": round(max(value, high)),
+                "precision": "exact" if exact_all else "range_estimate",
+            },
+            "clocks": {
+                "counted_at_start": min(c_starts),
+                "counted_at_end": max(c_ends),
+                "reported_at": max(r_ats),
+                "discovered_at": max(d_ats),
+            },
+            "methodology": {
+                "type": mtype,
+                "how_summary": how_summary,
+            },
+            "citation": None,
+            "_inherited_authority_pts": _inherited_pts(inputs, "authority_pts", 22.0),
+            "_inherited_verifiability_pts": _inherited_pts(inputs, "verifiability_pts", 11.0),
+            "is_inferred": True,
+            "origin": mtype,
+            "lineage": lineage,
+        }
+        obs_like["score"] = score_observation(state, obs_like, as_of=as_of_date, corroboration_state="neutral")
+        obs_like.pop("_inherited_authority_pts", None)
+        obs_like.pop("_inherited_verifiability_pts", None)
+        return obs_like
+
+    for _round in range(6):
+        changed = False
+
+        for rid in sorted(state.regions):
+            for eid, ent in sorted(state.entities.items()):
+                dims = ent.get("breakdown_dimensions", {})
+                total_cell = (rid, eid, "")
+                total_rec = best_cells.get(total_cell)
+
+                for dim_key, dim_cfg in sorted(dims.items()):
+                    if not (dim_cfg.get("mutually_exclusive") and dim_cfg.get("exhaustive")):
+                        continue
+                    buckets = dim_cfg["buckets"]
+                    present: dict[str, dict[str, Any]] = {}
+                    missing: list[str] = []
+                    for b in buckets:
+                        bc = (rid, eid, canonical_breakdown_key({dim_key: b}))
+                        if bc in best_cells:
+                            present[b] = best_cells[bc]
+                        else:
+                            missing.append(b)
+
+                    if len(missing) == 0 and len(present) == len(buckets):
+                        inputs = [present[b] for b in buckets]
+                        derived_from_total = any(
+                            (inp.get("lineage") or {}).get("operation") == "inferred_breakdown_residual"
+                            and (inp.get("lineage") or {}).get("dimension") == dim_key
+                            for inp in inputs
+                        )
+                        ends = [inp["clocks"]["counted_at_end"] for inp in inputs]
+                        if _days_between(min(ends), max(ends)) <= max_spread and not derived_from_total:
+                            v_sum = sum(float(inp["value"]) for inp in inputs)
+                            l_sum = sum(float(inp["uncertainty"]["low"]) for inp in inputs)
+                            h_sum = sum(float(inp["uncertainty"]["high"]) for inp in inputs)
+                            need_rollup = (
+                                total_rec is None
+                                or (
+                                    date.fromisoformat(min(ends))
+                                    - date.fromisoformat(total_rec["clocks"]["counted_at_end"])
+                                ).days > 365
+                            )
+                            if need_rollup:
+                                inf_id = f"inf_brollup_{rid}_{eid}_{dim_key}".replace(":", "_").replace(".", "_")
+                                rec = make_inferred_record(
+                                    inf_id=inf_id,
+                                    region_id=rid,
+                                    entity_id=eid,
+                                    breakdown={},
+                                    value=v_sum,
+                                    low=l_sum,
+                                    high=h_sum,
+                                    mtype="inferred_breakdown_rollup",
+                                    how_summary=f"Summed exhaustive '{dim_key}' buckets ({', '.join(buckets)}) for {rid}.",
+                                    inputs=inputs,
+                                    lineage={
+                                        "operation": "inferred_breakdown_rollup",
+                                        "dimension": dim_key,
+                                        "input_ids": [inp["id"] for inp in inputs],
+                                        "formula": " + ".join(f"{b}({inp['value']:,.0f})" for b, inp in zip(buckets, inputs)),
+                                    },
+                                )
+                                best_cells[total_cell] = rec
+                                total_rec = rec
+                                inferred_records.append(rec)
+                                changed = True
+                            elif total_rec and (total_rec.get("lineage") or {}).get("dimension") != dim_key:
+                                gap = _days_between(max(ends), total_rec["clocks"]["counted_at_end"])
+                                if gap <= max_spread:
+                                    t_val = float(total_rec["value"])
+                                    rel_diff = abs(v_sum - t_val) / max(1.0, t_val)
+                                    overlap = _intervals_overlap(
+                                        l_sum, h_sum,
+                                        total_rec["uncertainty"]["low"], total_rec["uncertainty"]["high"]
+                                    )
+                                    if rel_diff <= tol or overlap:
+                                        mark_corroborated(total_rec)
+                                        for inp in inputs:
+                                            mark_corroborated(inp)
+                                    else:
+                                        cell_has_conflict.add(total_cell)
+                                        add_conflict(
+                                            "breakdown_sum_mismatch",
+                                            f"{rid}_{eid}_{dim_key}",
+                                            {
+                                                "region_id": rid,
+                                                "entity_id": eid,
+                                                "dimension": dim_key,
+                                                "parent_value": t_val,
+                                                "children_sum": v_sum,
+                                                "relative_divergence": round(rel_diff, 4),
+                                                "observation_ids": [total_rec["id"]] + [inp["id"] for inp in inputs],
+                                                "summary": (
+                                                    f"Sum of '{dim_key}' buckets ({v_sum:,.0f}) diverges from "
+                                                    f"{rid} {eid} total ({t_val:,.0f}) by {rel_diff*100:.1f}%."
+                                                ),
+                                            },
+                                        )
+
+                    elif len(missing) == 1 and total_rec is not None:
+                        if (total_rec.get("lineage") or {}).get("dimension") == dim_key:
+                            continue
+                        miss_b = missing[0]
+                        known_inputs = [present[b] for b in buckets if b in present]
+                        all_dates = [total_rec["clocks"]["counted_at_end"]] + [
+                            inp["clocks"]["counted_at_end"] for inp in known_inputs
+                        ]
+                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                            known_sum = sum(float(inp["value"]) for inp in known_inputs)
+                            res_val = float(total_rec["value"]) - known_sum
+                            if res_val < 0:
+                                cell_has_conflict.add(total_cell)
+                                add_conflict(
+                                    "negative_breakdown_residual",
+                                    f"{rid}_{eid}_{dim_key}_{miss_b}",
+                                    {
+                                        "region_id": rid,
+                                        "entity_id": eid,
+                                        "dimension": dim_key,
+                                        "missing_bucket": miss_b,
+                                        "parent_value": total_rec["value"],
+                                        "known_buckets_sum": known_sum,
+                                        "summary": (
+                                            f"Known '{dim_key}' buckets ({known_sum:,.0f}) exceed "
+                                            f"{rid} {eid} total ({total_rec['value']:,.0f})."
+                                        ),
+                                    },
+                                )
+                            else:
+                                res_low = max(
+                                    0.0,
+                                    float(total_rec["uncertainty"]["low"])
+                                    - sum(float(inp["uncertainty"]["high"]) for inp in known_inputs),
+                                )
+                                res_high = max(
+                                    res_val,
+                                    float(total_rec["uncertainty"]["high"])
+                                    - sum(float(inp["uncertainty"]["low"]) for inp in known_inputs),
+                                )
+                                target_bdown = {dim_key: miss_b}
+                                target_cell = (rid, eid, canonical_breakdown_key(target_bdown))
+                                inf_id = f"inf_bres_{rid}_{eid}_{dim_key}_{miss_b}".replace(":", "_").replace(".", "_")
+                                rec = make_inferred_record(
+                                    inf_id=inf_id,
+                                    region_id=rid,
+                                    entity_id=eid,
+                                    breakdown=target_bdown,
+                                    value=res_val,
+                                    low=res_low,
+                                    high=res_high,
+                                    mtype="inferred_breakdown_residual",
+                                    how_summary=(
+                                        f"Subtracted known '{dim_key}' buckets from {rid} {eid} total "
+                                        f"to infer '{miss_b}'."
+                                    ),
+                                    inputs=[total_rec] + known_inputs,
+                                    lineage={
+                                        "operation": "inferred_breakdown_residual",
+                                        "dimension": dim_key,
+                                        "inferred_bucket": miss_b,
+                                        "input_ids": [total_rec["id"]] + [inp["id"] for inp in known_inputs],
+                                        "formula": (
+                                            f"total({total_rec['value']:,.0f}) - ("
+                                            + " + ".join(f"{inp['value']:,.0f}" for inp in known_inputs)
+                                            + ")"
+                                        ),
+                                    },
+                                )
+                                best_cells[target_cell] = rec
+                                inferred_records.append(rec)
+                                changed = True
+
+        for parent_id, r in sorted(state.regions.items()):
+            for cp in r.get("complete_partitions", []):
+                grp = cp["group"]
+                expected_n = int(cp["expected_count"])
+                members = state.partition_members(parent_id, grp)
+                if len(members) != expected_n:
+                    continue
+
+                candidate_slices: set[tuple[str, str]] = set()
+                for (c_rid, c_eid, c_bkey), c_rec in best_cells.items():
+                    if c_rec["origin"] == "inferred_proxy_disaggregation":
+                        continue
+                    if c_rid == parent_id or c_rid in members:
+                        candidate_slices.add((c_eid, c_bkey))
+
+                for eid, bkey in sorted(candidate_slices):
+                    parent_cell = (parent_id, eid, bkey)
+                    parent_rec = best_cells.get(parent_cell)
+                    present_m: dict[str, dict[str, Any]] = {}
+                    missing_m: list[str] = []
+                    for mid in members:
+                        mc = (mid, eid, bkey)
+                        if mc in best_cells and best_cells[mc]["origin"] != "inferred_proxy_disaggregation":
+                            present_m[mid] = best_cells[mc]
+                        else:
+                            missing_m.append(mid)
+
+                    if len(missing_m) == 0 and len(present_m) == expected_n:
+                        inputs = [present_m[mid] for mid in members]
+                        derived_from_parent = any(
+                            (inp.get("lineage") or {}).get("operation") == "inferred_geo_residual"
+                            and (inp.get("lineage") or {}).get("parent_region_id") == parent_id
+                            and (inp.get("lineage") or {}).get("partition_group") == grp
+                            for inp in inputs
+                        )
+                        ends = [inp["clocks"]["counted_at_end"] for inp in inputs]
+                        if _days_between(min(ends), max(ends)) <= max_spread and not derived_from_parent:
+                            v_sum = sum(float(inp["value"]) for inp in inputs)
+                            l_sum = sum(float(inp["uncertainty"]["low"]) for inp in inputs)
+                            h_sum = sum(float(inp["uncertainty"]["high"]) for inp in inputs)
+                            need_rollup = (
+                                parent_rec is None
+                                or (
+                                    date.fromisoformat(min(ends))
+                                    - date.fromisoformat(parent_rec["clocks"]["counted_at_end"])
+                                ).days > 365
+                            )
+                            if need_rollup:
+                                inf_id = f"inf_grollup_{parent_id}_{grp}_{eid}_{bkey or 'total'}".replace(":", "_").replace(".", "_").replace("&", "_").replace("=", "_")
+                                rec = make_inferred_record(
+                                    inf_id=inf_id,
+                                    region_id=parent_id,
+                                    entity_id=eid,
+                                    breakdown=parse_breakdown_key(bkey),
+                                    value=v_sum,
+                                    low=l_sum,
+                                    high=h_sum,
+                                    mtype="inferred_geo_rollup",
+                                    how_summary=(
+                                        f"Rolled up {expected_n} complete-partition children "
+                                        f"('{grp}') into {parent_id}."
+                                    ),
+                                    inputs=inputs,
+                                    lineage={
+                                        "operation": "inferred_geo_rollup",
+                                        "partition_group": grp,
+                                        "child_region_ids": members,
+                                        "input_ids": [inp["id"] for inp in inputs],
+                                        "formula": " + ".join(f"{mid}({present_m[mid]['value']:,.0f})" for mid in members),
+                                    },
+                                )
+                                best_cells[parent_cell] = rec
+                                parent_rec = rec
+                                inferred_records.append(rec)
+                                changed = True
+                            elif parent_rec and (parent_rec.get("lineage") or {}).get("partition_group") != grp:
+                                gap = _days_between(max(ends), parent_rec["clocks"]["counted_at_end"])
+                                if gap <= max_spread:
+                                    p_val = float(parent_rec["value"])
+                                    rel_diff = abs(v_sum - p_val) / max(1.0, p_val)
+                                    overlap = _intervals_overlap(
+                                        l_sum, h_sum,
+                                        parent_rec["uncertainty"]["low"], parent_rec["uncertainty"]["high"]
+                                    )
+                                    if rel_diff <= tol or overlap:
+                                        mark_corroborated(parent_rec)
+                                        for inp in inputs:
+                                            mark_corroborated(inp)
+                                    else:
+                                        cell_has_conflict.add(parent_cell)
+                                        add_conflict(
+                                            "geo_partition_mismatch",
+                                            f"{parent_id}_{grp}_{eid}_{bkey}",
+                                            {
+                                                "region_id": parent_id,
+                                                "partition_group": grp,
+                                                "entity_id": eid,
+                                                "breakdown": parse_breakdown_key(bkey),
+                                                "parent_value": p_val,
+                                                "children_sum": v_sum,
+                                                "relative_divergence": round(rel_diff, 4),
+                                                "observation_ids": [parent_rec["id"]] + [inp["id"] for inp in inputs],
+                                                "summary": (
+                                                    f"Partition '{grp}' sum ({v_sum:,.0f}) diverges from "
+                                                    f"{parent_id} {eid} ({p_val:,.0f}) by {rel_diff*100:.1f}%."
+                                                ),
+                                            },
+                                        )
+
+                    elif len(missing_m) == 1 and parent_rec is not None:
+                        if (parent_rec.get("lineage") or {}).get("partition_group") == grp:
+                            continue
+                        miss_mid = missing_m[0]
+                        known_inputs = [present_m[mid] for mid in members if mid in present_m]
+                        all_dates = [parent_rec["clocks"]["counted_at_end"]] + [
+                            inp["clocks"]["counted_at_end"] for inp in known_inputs
+                        ]
+                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                            known_sum = sum(float(inp["value"]) for inp in known_inputs)
+                            res_val = float(parent_rec["value"]) - known_sum
+                            if res_val < 0:
+                                cell_has_conflict.add(parent_cell)
+                                add_conflict(
+                                    "negative_geo_residual",
+                                    f"{parent_id}_{grp}_{miss_mid}_{eid}_{bkey}",
+                                    {
+                                        "region_id": parent_id,
+                                        "missing_child_id": miss_mid,
+                                        "entity_id": eid,
+                                        "parent_value": parent_rec["value"],
+                                        "known_children_sum": known_sum,
+                                        "summary": (
+                                            f"Known children in '{grp}' ({known_sum:,.0f}) exceed "
+                                            f"parent {parent_id} ({parent_rec['value']:,.0f})."
+                                        ),
+                                    },
+                                )
+                            else:
+                                res_low = max(
+                                    0.0,
+                                    float(parent_rec["uncertainty"]["low"])
+                                    - sum(float(inp["uncertainty"]["high"]) for inp in known_inputs),
+                                )
+                                res_high = max(
+                                    res_val,
+                                    float(parent_rec["uncertainty"]["high"])
+                                    - sum(float(inp["uncertainty"]["low"]) for inp in known_inputs),
+                                )
+                                target_cell = (miss_mid, eid, bkey)
+                                inf_id = f"inf_gres_{miss_mid}_{grp}_{eid}_{bkey or 'total'}".replace(":", "_").replace(".", "_").replace("&", "_").replace("=", "_")
+                                rec = make_inferred_record(
+                                    inf_id=inf_id,
+                                    region_id=miss_mid,
+                                    entity_id=eid,
+                                    breakdown=parse_breakdown_key(bkey),
+                                    value=res_val,
+                                    low=res_low,
+                                    high=res_high,
+                                    mtype="inferred_geo_residual",
+                                    how_summary=(
+                                        f"Subtracted {expected_n - 1} sibling region(s) in '{grp}' from "
+                                        f"{parent_id} to infer {miss_mid}."
+                                    ),
+                                    inputs=[parent_rec] + known_inputs,
+                                    lineage={
+                                        "operation": "inferred_geo_residual",
+                                        "parent_region_id": parent_id,
+                                        "partition_group": grp,
+                                        "inferred_region_id": miss_mid,
+                                        "input_ids": [parent_rec["id"]] + [inp["id"] for inp in known_inputs],
+                                        "formula": (
+                                            f"{parent_id}({parent_rec['value']:,.0f}) - ("
+                                            + " + ".join(f"{inp['region_id']}({inp['value']:,.0f})" for inp in known_inputs)
+                                            + ")"
+                                        ),
+                                    },
+                                )
+                                best_cells[target_cell] = rec
+                                inferred_records.append(rec)
+                                changed = True
+
+        if not changed:
+            break
+
+    for parent_id, r in sorted(state.regions.items()):
+        for cp in r.get("complete_partitions", []):
+            grp = cp["group"]
+            members = state.partition_members(parent_id, grp)
+            if not members or len(members) == int(cp["expected_count"]):
+                continue
+            for eid in sorted(state.entities):
+                p_rec = best_cells.get((parent_id, eid, ""))
+                if not p_rec:
+                    continue
+                m_recs = [
+                    best_cells[(mid, eid, "")]
+                    for mid in members
+                    if (mid, eid, "") in best_cells
+                    and _days_between(best_cells[(mid, eid, "")]["clocks"]["counted_at_end"], p_rec["clocks"]["counted_at_end"]) <= max_spread
+                ]
+                if m_recs:
+                    low_sum = sum(float(mr["uncertainty"]["low"]) for mr in m_recs)
+                    if low_sum > float(p_rec["uncertainty"]["high"]) * (1.0 + tol):
+                        add_conflict(
+                            "partial_partition_exceeds_parent",
+                            f"{parent_id}_{grp}_{eid}",
+                            {
+                                "region_id": parent_id,
+                                "partition_group": grp,
+                                "entity_id": eid,
+                                "parent_value": p_rec["value"],
+                                "partial_children_sum": sum(float(mr["value"]) for mr in m_recs),
+                                "summary": (
+                                    f"Partial children in '{grp}' exceed parent {parent_id} for {eid}."
+                                ),
+                            },
+                        )
+
+    topo_regions = state.descendants_of("earth", include_self=True)
+    for rid in topo_regions:
+        r_level = state.regions[rid]["level"]
+        ancestors = state.ancestors_of(rid)
+        if not ancestors:
+            continue
+
+        for eid, ent in sorted(state.entities.items()):
+            target_levels = ent.get("target_levels", [])
+            if target_levels and r_level not in target_levels:
+                continue
+            cell = (rid, eid, "")
+            if cell in best_cells:
+                continue
+
+            proxy_chain: list[str] = []
+            curr_p = ent.get("proxy_entity_id")
+            while curr_p and curr_p not in proxy_chain:
+                proxy_chain.append(curr_p)
+                curr_p = state.entities.get(curr_p, {}).get("proxy_entity_id")
+            if not proxy_chain:
+                continue
+
+            chosen_anc: dict[str, Any] | None = None
+            chosen_proxy_eid: str | None = None
+            child_proxy_rec: dict[str, Any] | None = None
+            anc_proxy_rec: dict[str, Any] | None = None
+
+            for anc_id in ancestors:
+                anc_cell_rec = best_cells.get((anc_id, eid, ""))
+                if not anc_cell_rec or anc_cell_rec["origin"] == "inferred_proxy_disaggregation":
+                    continue
+                for p_eid in proxy_chain:
+                    cp_rec = best_cells.get((rid, p_eid, ""))
+                    ap_rec = best_cells.get((anc_id, p_eid, ""))
+                    if (
+                        cp_rec and ap_rec
+                        and cp_rec["origin"] != "inferred_proxy_disaggregation"
+                        and ap_rec["origin"] != "inferred_proxy_disaggregation"
+                        and float(ap_rec["value"]) > 0
+                    ):
+                        share_test = float(cp_rec["value"]) / float(ap_rec["value"])
+                        if 0.0 < share_test <= 1.0:
+                            chosen_anc = anc_cell_rec
+                            chosen_proxy_eid = p_eid
+                            child_proxy_rec = cp_rec
+                            anc_proxy_rec = ap_rec
+                            break
+                if chosen_anc:
+                    break
+
+            if chosen_anc and chosen_proxy_eid and child_proxy_rec and anc_proxy_rec:
+                share = float(child_proxy_rec["value"]) / float(anc_proxy_rec["value"])
+                est_val = round(float(chosen_anc["value"]) * share)
+                est_low = max(0.0, round(float(chosen_anc["uncertainty"]["low"]) * share * (1.0 - proxy_margin)))
+                est_high = max(float(est_val), round(float(chosen_anc["uncertainty"]["high"]) * share * (1.0 + proxy_margin)))
+                inf_id = f"inf_proxy_{rid}_{eid}_via_{chosen_proxy_eid}".replace(":", "_").replace(".", "_")
+                rec = make_inferred_record(
+                    inf_id=inf_id,
+                    region_id=rid,
+                    entity_id=eid,
+                    breakdown={},
+                    value=est_val,
+                    low=est_low,
+                    high=est_high,
+                    mtype="inferred_proxy_disaggregation",
+                    how_summary=(
+                        f"Disaggregated {chosen_anc['region_id']} {eid} ({chosen_anc['value']:,.0f}) "
+                        f"to {rid} proportionally via '{chosen_proxy_eid}' share ({share*100:.3f}%)."
+                    ),
+                    inputs=[chosen_anc, child_proxy_rec, anc_proxy_rec],
+                    lineage={
+                        "operation": "inferred_proxy_disaggregation",
+                        "ancestor_region_id": chosen_anc["region_id"],
+                        "proxy_entity_id": chosen_proxy_eid,
+                        "share_ratio": round(share, 8),
+                        "input_ids": [chosen_anc["id"], child_proxy_rec["id"], anc_proxy_rec["id"]],
+                        "formula": (
+                            f"{chosen_anc['region_id']}.{eid}({chosen_anc['value']:,.0f}) * "
+                            f"[{rid}.{chosen_proxy_eid}({child_proxy_rec['value']:,.0f}) / "
+                            f"{chosen_anc['region_id']}.{chosen_proxy_eid}({anc_proxy_rec['value']:,.0f})]"
+                        ),
+                    },
+                )
+                best_cells[cell] = rec
+                inferred_records.append(rec)
+
+    reconciled_cells: list[dict[str, Any]] = []
+    for cell_key in sorted(best_cells):
+        rid, eid, bkey = cell_key
+        best = best_cells[cell_key]
+        hist = [scored_raw_by_id[r["id"]] for r in cell_history.get(cell_key, [])]
+        reconciled_cells.append({
+            "cell_id": f"{rid}::{eid}::{bkey or 'total'}",
+            "region_id": rid,
+            "region_name": state.regions[rid]["name"],
+            "region_level": state.regions[rid]["level"],
+            "entity_id": eid,
+            "entity_name": state.entities[eid]["name"],
+            "unit": state.entities[eid]["unit"],
+            "breakdown": parse_breakdown_key(bkey),
+            "breakdown_key": bkey,
+            "has_conflict": cell_key in cell_has_conflict,
+            "best": best,
+            "direct_observation_count": len(hist),
+            "history": hist,
+        })
+
+    result = {
+        "as_of": as_of_date,
+        "summary": {
+            "total_reconciled_cells": len(reconciled_cells),
+            "direct_cells": sum(1 for c in reconciled_cells if not c["best"]["is_inferred"]),
+            "inferred_cells": sum(1 for c in reconciled_cells if c["best"]["is_inferred"]),
+            "inferred_by_type": {
+                m: sum(1 for c in reconciled_cells if c["best"]["methodology"]["type"] == m)
+                for m in (
+                    "inferred_geo_rollup",
+                    "inferred_breakdown_rollup",
+                    "inferred_geo_residual",
+                    "inferred_breakdown_residual",
+                    "inferred_proxy_disaggregation",
+                )
+            },
+            "raw_observations_scored": len(scored_raw_by_id),
+            "conflicts_detected": len(conflicts),
+        },
+        "cells": reconciled_cells,
+        "inferred": inferred_records,
+        "conflicts": conflicts,
+        "scored_observations": list(scored_raw_by_id.values()),
+    }
+
+    if write_disk:
+        derived_dir = state.root / "derived"
+        derived_dir.mkdir(parents=True, exist_ok=True)
+        (derived_dir / "reconciled.json").write_text(
+            json.dumps(
+                {"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells},
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
+        (derived_dir / "inferred.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in inferred_records),
+            encoding="utf-8",
+        )
+        (derived_dir / "conflicts.jsonl").write_text(
+            "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in conflicts),
+            encoding="utf-8",
+        )
+        (derived_dir / "observations_scored.jsonl").write_text(
+            "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in scored_raw_by_id.values()),
+            encoding="utf-8",
+        )
+
+    return result

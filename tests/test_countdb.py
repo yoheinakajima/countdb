@@ -1,0 +1,168 @@
+"""End-to-end unit and integration tests for CountDB."""
+
+from __future__ import annotations
+
+import copy
+import unittest
+from pathlib import Path
+
+from countdb.build_site import build_site_bundle
+from countdb.embed import build_entity_embeddings, search_entities
+from countdb.loader import load_repository
+from countdb.planner import generate_frontier
+from countdb.query import query_cells
+from countdb.reconcile import reconcile_repository
+from countdb.scoring import score_observation
+from countdb.validate import validate_repository
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestCountDB(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.state = load_repository(REPO_ROOT)
+        cls.report = validate_repository(cls.state)
+        cls.emb = build_entity_embeddings(cls.state, write_disk=False)
+        cls.rec = reconcile_repository(cls.state, write_disk=False)
+        cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
+
+    def test_01_repository_validates_cleanly(self) -> None:
+        self.assertTrue(self.report.ok, f"Validation errors: {self.report.errors}")
+        self.assertGreaterEqual(len(self.state.regions), 20)
+        self.assertGreaterEqual(len(self.state.entities), 10)
+        self.assertGreaterEqual(len(self.state.observations), 30)
+
+    def test_02_three_clocks_and_empirical_guardrails(self) -> None:
+        bad_state = copy.deepcopy(self.state)
+        bad_obs = copy.deepcopy(bad_state.observations["obs_us_human_2020_census"])
+        bad_obs["id"] = "obs_bad_clock_test"
+        bad_obs["clocks"]["reported_at"] = "2019-01-01"  # Before counted_at_end!
+        bad_state.observations[bad_obs["id"]] = bad_obs
+        rep = validate_repository(bad_state)
+        self.assertFalse(rep.ok)
+        self.assertTrue(any("counted_at_end" in e for e in rep.errors))
+
+        bad_method_state = copy.deepcopy(self.state)
+        bad_m_obs = copy.deepcopy(bad_method_state.observations["obs_us_human_2020_census"])
+        bad_m_obs["id"] = "obs_bad_method_test"
+        bad_m_obs["methodology"]["type"] = "inferred_geo_rollup"
+        bad_method_state.observations[bad_m_obs["id"]] = bad_m_obs
+        rep2 = validate_repository(bad_method_state)
+        self.assertFalse(rep2.ok)
+        self.assertTrue(any("empirical method" in e for e in rep2.errors))
+
+    def test_03_semantic_entity_embeddings_and_search(self) -> None:
+        hits_dogs = search_entities(self.state, "puppies", top_k=2, embedding_index=self.emb)
+        self.assertIn(hits_dogs[0]["entity_id"], {"animal.dog", "animal.dog.pet"})
+
+        hits_bld = search_entities(self.state, "skyscrapers", top_k=1, embedding_index=self.emb)
+        self.assertEqual(hits_bld[0]["entity_id"], "building.footprint")
+
+        hits_ev = search_entities(self.state, "electric cars", top_k=1, embedding_index=self.emb)
+        self.assertEqual(hits_ev[0]["entity_id"], "vehicle.road")
+
+    def test_04_scoring_and_freshness_decay(self) -> None:
+        obs = self.state.observations["obs_us_human_2020_census"]
+        fresh_sc = score_observation(self.state, obs, as_of="2021-06-01")
+        stale_sc = score_observation(self.state, obs, as_of="2026-12-11")
+        self.assertFalse(fresh_sc["is_stale"])
+        self.assertEqual(fresh_sc["freshness_factor"], 1.0)
+        self.assertTrue(stale_sc["is_stale"])
+        self.assertLess(stale_sc["effective_score"], fresh_sc["effective_score"])
+
+    def test_05_algebraic_rollups_and_residuals(self) -> None:
+        cells = {(c["region_id"], c["entity_id"], c["breakdown_key"]): c for c in self.rec["cells"]}
+
+        # Geographic residual: US (331,449,281) - 50 States (330,759,736) = DC (689,545)
+        dc = cells[("iso:US-DC", "human", "")]
+        self.assertTrue(dc["best"]["is_inferred"])
+        self.assertEqual(dc["best"]["methodology"]["type"], "inferred_geo_residual")
+        self.assertEqual(dc["best"]["value"], 689545)
+
+        # Geographic rollup: WA + OR + ID = PNW (13,781,643)
+        pnw = cells[("grp:us-pnw", "human", "")]
+        self.assertTrue(pnw["best"]["is_inferred"])
+        self.assertEqual(pnw["best"]["methodology"]["type"], "inferred_geo_rollup")
+        self.assertEqual(pnw["best"]["value"], 7705281 + 4237256 + 1839106)
+
+        # Breakdown rollup: Bellevue 2026 single_family + multifamily + mobile = 68,736
+        bel_hu = cells[("place:us-wa-bellevue", "housing_unit", "")]
+        self.assertTrue(bel_hu["best"]["is_inferred"])
+        self.assertEqual(bel_hu["best"]["methodology"]["type"], "inferred_breakdown_rollup")
+        self.assertEqual(bel_hu["best"]["value"], 68736)
+
+        # Breakdown residual: WA total housing (3,202,241) - occupied (2,974,692) = vacant (227,549)
+        wa_vac = cells[("iso:US-WA", "housing_unit", "occupancy_status=vacant")]
+        self.assertTrue(wa_vac["best"]["is_inferred"])
+        self.assertEqual(wa_vac["best"]["methodology"]["type"], "inferred_breakdown_residual")
+        self.assertEqual(wa_vac["best"]["value"], 227549)
+
+        # Breakdown residual: WA human total (7,705,281) - household_pop (7,545,074) = group_quarters (160,207)
+        wa_gq = cells[("iso:US-WA", "human", "living_arrangement=group_quarters")]
+        self.assertEqual(wa_gq["best"]["value"], 160207)
+
+    def test_06_top_down_proxy_disaggregation_and_conflict_detection(self) -> None:
+        cells = {(c["region_id"], c["entity_id"], c["breakdown_key"]): c for c in self.rec["cells"]}
+
+        # Proxy disaggregation of US buildings to Washington State via housing_unit share
+        wa_bld = cells[("iso:US-WA", "building.footprint", "")]
+        self.assertTrue(wa_bld["best"]["is_inferred"])
+        self.assertEqual(wa_bld["best"]["methodology"]["type"], "inferred_proxy_disaggregation")
+        self.assertGreater(wa_bld["best"]["value"], 2500000)
+
+        # Conflict detection on US dog-owning households (AVMA 59.8M vs APPA 71.0M)
+        self.assertGreaterEqual(len(self.rec["conflicts"]), 1)
+        self.assertTrue(any(c["entity_id"] == "household" for c in self.rec["conflicts"]))
+
+    def test_07_supersede_correction_excludes_erroneous_observation(self) -> None:
+        mod_state = copy.deepcopy(self.state)
+        fix_obs = {
+            "id": "obs_shoreline_human_2020_corrected",
+            "region_id": "place:us-wa-shoreline",
+            "entity_id": "human",
+            "breakdown": {},
+            "value": 58610,
+            "uncertainty": {"low": 58610, "high": 58610, "precision": "exact"},
+            "clocks": {
+                "counted_at_start": "2020-04-01",
+                "counted_at_end": "2020-04-01",
+                "reported_at": "2021-08-12",
+                "discovered_at": "2026-12-11"
+            },
+            "methodology": {"type": "census_complete", "how_summary": "Corrected municipal count."},
+            "citation": {
+                "source_id": "src_wsdot_2020_census_places",
+                "locator": "King County Cities",
+                "verbatim_excerpt": "Shoreline corrected figure 58,610."
+            },
+            "supersedes_observation_id": "obs_shoreline_human_2020",
+            "correction_reason": "Test supersede workflow."
+        }
+        mod_state.observations[fix_obs["id"]] = fix_obs
+        mod_state.superseded_by["obs_shoreline_human_2020"] = fix_obs["id"]
+        self.assertTrue(validate_repository(mod_state).ok)
+        rec2 = reconcile_repository(mod_state, write_disk=False)
+        shoreline = [c for c in rec2["cells"] if c["region_id"] == "place:us-wa-shoreline" and c["entity_id"] == "human"][0]
+        self.assertEqual(shoreline["best"]["value"], 58610)
+        self.assertEqual(shoreline["direct_observation_count"], 1)
+
+    def test_08_multi_filter_query_and_planner(self) -> None:
+        wa_direct = query_cells(
+            self.state,
+            reconciled=self.rec,
+            embedding_index=self.emb,
+            region_id="iso:US-WA",
+            include_descendants=True,
+            direct_only=True,
+            totals_only=True,
+        )
+        self.assertTrue(all(not c["best"]["is_inferred"] for c in wa_direct))
+        self.assertTrue(all(c["breakdown"] == {} for c in wa_direct))
+
+        self.assertGreater(self.plan["summary"]["total_tasks"], 10)
+        self.assertEqual(self.plan["tasks"][0]["phase"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

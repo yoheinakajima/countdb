@@ -1,0 +1,21 @@
+name: Validate CountDB PR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install optional schema validator
+        run: pip install jsonschema pyyaml
+      - name: Validate repository schemas, DAG, and Three Clocks
+        run: python3 -m countdb validate
+      - name: Run unit and reconciliation test suite
+        run: python3 -m unittest discover -s tests -v

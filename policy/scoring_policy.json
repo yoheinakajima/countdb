@@ -1,0 +1,185 @@
+{
+  "version": "1.0.0",
+  "as_of_default": "2026-12-11",
+  "authority_tiers": {
+    "tier_1_official": {
+      "weight": 1.0,
+      "label": "Tier 1: Statutory / Official Statistical Agency",
+      "examples": [
+        "U.S. Census Bureau",
+        "Washington OFM",
+        "Statistics Canada"
+      ]
+    },
+    "tier_2_multilateral_peer_reviewed": {
+      "weight": 0.88,
+      "label": "Tier 2: Multilateral Body or Peer-Reviewed Journal",
+      "examples": [
+        "UN DESA Population Division",
+        "Nature",
+        "World Bank"
+      ]
+    },
+    "tier_3_institutional_research": {
+      "weight": 0.76,
+      "label": "Tier 3: Institutional Lab, University, or Accredited Society",
+      "examples": [
+        "Microsoft Maps Open Buildings",
+        "AVMA Sourcebook"
+      ]
+    },
+    "tier_4_industry_news": {
+      "weight": 0.55,
+      "label": "Tier 4: Trade Association, Reputable Press, or Secondary Compendium",
+      "examples": [
+        "APPA Summary",
+        "Our World in Data",
+        "Associated Press"
+      ]
+    },
+    "tier_5_unverified": {
+      "weight": 0.3,
+      "label": "Tier 5: Unverified / Informal Web Source",
+      "examples": [
+        "Personal blogs",
+        "Unsourced tables"
+      ]
+    }
+  },
+  "methodology_types": {
+    "census_complete": {
+      "rigor": 1.0,
+      "empirical": true,
+      "label": "Complete Enumeration Census",
+      "description": "Direct unit-by-unit enumeration of the full target universe."
+    },
+    "administrative_registry": {
+      "rigor": 0.92,
+      "empirical": true,
+      "label": "Administrative / Statutory Registry",
+      "description": "Official live or periodic register (tax rolls, DMV, vital records, housing permits)."
+    },
+    "remote_sensing_cv": {
+      "rigor": 0.86,
+      "empirical": true,
+      "label": "Remote Sensing & Computer Vision",
+      "description": "Satellite, aerial, or LiDAR imagery segmented with CV models and accuracy benchmarks."
+    },
+    "statistical_sample": {
+      "rigor": 0.82,
+      "empirical": true,
+      "label": "Probability Statistical Sample",
+      "description": "Representative survey or field transect extrapolated with a defined sampling frame."
+    },
+    "sensor_telemetry": {
+      "rigor": 0.78,
+      "empirical": true,
+      "label": "Automated Sensor / Telemetry",
+      "description": "Automated physical or digital counters (traffic loops, smart meters, camera traps)."
+    },
+    "hybrid_synthesis": {
+      "rigor": 0.75,
+      "empirical": true,
+      "label": "Multi-Source Scientific Synthesis",
+      "description": "Peer-reviewed model combining ground plots/registries with remote sensing covariates."
+    },
+    "model_projection": {
+      "rigor": 0.66,
+      "empirical": true,
+      "label": "Demographic / Statistical Projection",
+      "description": "Cohort-component or time-series estimate modeled forward from an earlier baseline."
+    },
+    "crowdsourced_audit": {
+      "rigor": 0.55,
+      "empirical": true,
+      "label": "Crowdsourced / Citizen-Science Audit",
+      "description": "Open community mapping or volunteer count without probability-sampling guarantees."
+    },
+    "expert_estimate": {
+      "rigor": 0.4,
+      "empirical": true,
+      "label": "Expert / Trade Estimate",
+      "description": "Domain-expert or industry estimate lacking published microdata or sampling design."
+    },
+    "inferred_geo_rollup": {
+      "rigor": 0.95,
+      "empirical": false,
+      "label": "Inferred: Bottom-Up Geographic Roll-Up",
+      "description": "System-computed sum across all children of a complete regional partition."
+    },
+    "inferred_breakdown_rollup": {
+      "rigor": 0.95,
+      "empirical": false,
+      "label": "Inferred: Bottom-Up Breakdown Roll-Up",
+      "description": "System-computed sum across all buckets of an exhaustive, mutually exclusive breakdown."
+    },
+    "inferred_geo_residual": {
+      "rigor": 0.9,
+      "empirical": false,
+      "label": "Inferred: Geographic Residual Subtraction",
+      "description": "System-computed missing child = Parent minus (N-1) sibling counts in a complete partition."
+    },
+    "inferred_breakdown_residual": {
+      "rigor": 0.9,
+      "empirical": false,
+      "label": "Inferred: Breakdown Residual Subtraction",
+      "description": "System-computed missing bucket = Entity total minus (K-1) buckets of an exhaustive breakdown."
+    },
+    "inferred_proxy_disaggregation": {
+      "rigor": 0.48,
+      "empirical": false,
+      "label": "Inferred: Top-Down Proxy Disaggregation",
+      "description": "System-computed proportional allocation of a parent count using a baseline proxy entity share."
+    }
+  },
+  "score_weights": {
+    "authority_max": 30.0,
+    "methodology_max": 30.0,
+    "verifiability_max": 15.0,
+    "precision_max": 10.0,
+    "corroboration_max": 15.0
+  },
+  "reconciliation": {
+    "conflict_relative_tolerance": 0.05,
+    "rollup_max_clock_spread_days": 1095,
+    "proxy_uncertainty_margin": 0.25,
+    "proxy_score_discount": 0.62
+  },
+  "region_level_weights": {
+    "global": 1.0,
+    "continent": 0.92,
+    "country": 0.88,
+    "macro_group": 0.78,
+    "admin1": 0.76,
+    "admin2": 0.64,
+    "locality": 0.58,
+    "custom": 0.45
+  },
+  "fill_phases": [
+    {
+      "phase": 0,
+      "name": "Geographic Skeleton & Partitions",
+      "description": "Complete regional DAG partitions so bottom-up rollups and residual inference unlock."
+    },
+    {
+      "phase": 1,
+      "name": "Denominator Baselines",
+      "description": "Populate human, housing_unit, and household totals across global, country, state, and city nodes."
+    },
+    {
+      "phase": 2,
+      "name": "Core Physical & Biological Breadth",
+      "description": "Populate primary non-human counts (buildings, vehicles, companion animals, trees, businesses)."
+    },
+    {
+      "phase": 3,
+      "name": "Subcategories & Demographic Breakdowns",
+      "description": "Fill structured breakdown dimensions (living_arrangement, occupancy_status, structure_type, age_bracket)."
+    },
+    {
+      "phase": 4,
+      "name": "Conflict Resolution, Primary Upgrades & Freshness",
+      "description": "Resolve discrepancies, replace proxy inferences with direct measurements, and refresh stale cells."
+    }
+  ]
+}

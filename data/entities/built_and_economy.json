@@ -1,0 +1,159 @@
+[
+  {
+    "id": "housing_unit",
+    "name": "Housing Units",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Individual residential living quarters (houses, apartments, mobile homes), both occupied and vacant.",
+    "aliases": [
+      "dwellings",
+      "residential units",
+      "homes",
+      "apartments and houses"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 1,
+    "priority_weight": 1.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "occupancy_status": {
+        "label": "Occupancy Status",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "occupied",
+          "vacant"
+        ],
+        "description": "Occupied (= households) vs vacant residential housing units."
+      },
+      "structure_type": {
+        "label": "Residential Structure Type",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "single_family",
+          "multifamily",
+          "mobile_or_special"
+        ],
+        "description": "Detached/attached single-unit homes, multi-unit apartment buildings (2+ units), and mobile homes/RVs."
+      }
+    }
+  },
+  {
+    "id": "building.footprint",
+    "name": "Buildings (Physical Footprints)",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "structures",
+    "description": "Distinct roofed physical building structures detectable via parcel cadastre or aerial/satellite footprint.",
+    "aliases": [
+      "buildings",
+      "structures",
+      "edifices",
+      "rooftops",
+      "building polygons",
+      "skyscrapers and houses"
+    ],
+    "proxy_entity_id": "housing_unit",
+    "fill_phase": 2,
+    "priority_weight": 1.6,
+    "refresh_cadence_days": 1095,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1",
+      "admin2",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "primary_use": {
+        "label": "Primary Building Use",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "residential",
+          "commercial",
+          "industrial",
+          "civic_institutional",
+          "other"
+        ],
+        "description": "Dominant occupancy or zoning use of the physical structure."
+      }
+    }
+  },
+  {
+    "id": "vehicle.road",
+    "name": "Registered Road Motor Vehicles",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "vehicles",
+    "description": "Active registered on-road motor vehicles including passenger cars, light trucks/SUVs, motorcycles, buses, and commercial trucks.",
+    "aliases": [
+      "cars",
+      "automobiles",
+      "trucks",
+      "motor vehicles",
+      "fleet",
+      "EVs and gas cars"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1",
+      "admin2"
+    ],
+    "breakdown_dimensions": {
+      "powertrain": {
+        "label": "Powertrain / Fuel Type",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "ice",
+          "bev",
+          "phev",
+          "hev",
+          "other"
+        ],
+        "description": "Internal combustion, battery electric, plug-in hybrid, hybrid electric, and fuel-cell/other."
+      }
+    }
+  },
+  {
+    "id": "economy.business_establishment",
+    "name": "Employer Business Establishments",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "establishments",
+    "description": "Single physical locations at which business is conducted or services/industrial operations are performed with paid employees.",
+    "aliases": [
+      "businesses",
+      "companies",
+      "firms",
+      "stores",
+      "workplaces",
+      "commercial establishments"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.3,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2",
+      "locality"
+    ]
+  }
+]

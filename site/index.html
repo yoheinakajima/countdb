@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CountDB — Hierarchically Reconciled Global Count Ledger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>CountDB</h1>
+      <p class="subtitle">Sourced, Three-Clock, Hierarchically Reconciled Counts of Anything</p>
+    </div>
+    <div id="stats-bar" class="stats-bar"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="filters">
+      <h2>Search &amp; Filter</h2>
+
+      <label>Semantic Entity Search
+        <input id="f-search" type="search" placeholder="e.g., puppies, skyscrapers, citizens..." />
+      </label>
+
+      <label>Region
+        <select id="f-region">
+          <option value="">All Regions</option>
+        </select>
+      </label>
+
+      <label class="checkbox">
+        <input id="f-descendants" type="checkbox" checked />
+        Include sub-regions (drill-down)
+      </label>
+
+      <label>Entity
+        <select id="f-entity">
+          <option value="">All Entities</option>
+        </select>
+      </label>
+
+      <label>Methodology ("How")
+        <select id="f-method">
+          <option value="">All Methodologies</option>
+        </select>
+      </label>
+
+      <label>Minimum Score: <span id="f-score-val">0</span>
+        <input id="f-score" type="range" min="0" max="100" value="0" />
+      </label>
+
+      <label class="checkbox">
+        <input id="f-inferred" type="checkbox" checked />
+        Include system-inferred counts
+      </label>
+
+      <label class="checkbox">
+        <input id="f-totals" type="checkbox" />
+        Totals only (hide breakdowns)
+      </label>
+
+      <label class="checkbox">
+        <input id="f-conflicts" type="checkbox" />
+        Conflicts only
+      </label>
+
+      <section class="panel-mini">
+        <h3>Agent Frontier Queue</h3>
+        <div id="frontier-list"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="conflicts-banner" class="conflicts-banner hidden"></div>
+      <div id="results-meta" class="results-meta"></div>
+      <div class="table-wrap">
+        <table id="counts-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Entity &amp; Breakdown</th>
+              <th class="num">Count</th>
+              <th>How (Methodology)</th>
+              <th>Three Clocks</th>
+              <th class="num">Score</th>
+            </tr>
+          </thead>
+          <tbody id="counts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside id="inspector" class="inspector">
+      <h2>Provenance &amp; Lineage</h2>
+      <p class="muted">Click any row to inspect verbatim excerpts, Three Clocks, score breakdown, and up/down inference formulas.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

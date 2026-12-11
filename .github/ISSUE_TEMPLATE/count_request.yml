@@ -1,0 +1,23 @@
+name: Count Request
+description: Request a new countable entity, region partition, or count slice in CountDB
+title: "[Count Request]: "
+labels: ["count-request"]
+body:
+  - type: input
+    id: region
+    attributes:
+      label: Region ID or Name
+      placeholder: "e.g., iso:JP, iso:US-CA, place:us-wa-seattle"
+    validations:
+      required: true
+  - type: input
+    id: entity
+    attributes:
+      label: Countable Entity & Breakdown
+      placeholder: "e.g., vehicle.road (powertrain=bev) or building.footprint"
+    validations:
+      required: true
+  - type: textarea
+    id: source_hint
+    attributes:
+      label: Known Primary Source URLs (optional)

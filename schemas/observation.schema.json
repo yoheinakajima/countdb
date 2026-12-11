@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countdb.org/schemas/observation.schema.json",
+  "title": "CountDB Raw Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "region_id",
+    "entity_id",
+    "breakdown",
+    "value",
+    "uncertainty",
+    "clocks",
+    "methodology",
+    "citation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^obs_[a-z0-9_-]+$"
+    },
+    "region_id": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "breakdown": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "low",
+        "high",
+        "precision"
+      ],
+      "properties": {
+        "low": {
+          "type": "number",
+          "minimum": 0
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "rounded_hundreds",
+            "rounded_thousands",
+            "rounded_millions",
+            "confidence_interval_95",
+            "range_estimate"
+          ]
+        },
+        "confidence_level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "clocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counted_at_start",
+        "counted_at_end",
+        "reported_at",
+        "discovered_at"
+      ],
+      "properties": {
+        "counted_at_start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "counted_at_end": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "reported_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "discovered_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "last_verified_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "is_forward_projection": {
+          "type": "boolean"
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "how_summary"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "census_complete",
+            "administrative_registry",
+            "remote_sensing_cv",
+            "statistical_sample",
+            "sensor_telemetry",
+            "hybrid_synthesis",
+            "model_projection",
+            "crowdsourced_audit",
+            "expert_estimate"
+          ]
+        },
+        "how_summary": {
+          "type": "string",
+          "minLength": 10
+        },
+        "sample_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "coverage_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "locator",
+        "verbatim_excerpt"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^src_[a-z0-9_]+$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 2
+        },
+        "verbatim_excerpt": {
+          "type": "string",
+          "minLength": 10
+        },
+        "direct_url": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        }
+      }
+    },
+    "supersedes_observation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^obs_[a-z0-9_-]+$"
+    },
+    "correction_reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

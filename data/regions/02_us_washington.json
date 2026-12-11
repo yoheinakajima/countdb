@@ -1,0 +1,170 @@
+[
+  {
+    "id": "iso:US-DC",
+    "name": "District of Columbia",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-DC",
+    "wikidata_qid": "Q61",
+    "aliases": [
+      "Washington, D.C.",
+      "DC"
+    ],
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_apportionment_split"
+      },
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      }
+    ]
+  },
+  {
+    "id": "iso:US-WA",
+    "name": "Washington",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-WA",
+    "wikidata_qid": "Q1223",
+    "aliases": [
+      "Washington State",
+      "WA"
+    ],
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      },
+      {
+        "parent_id": "grp:us-pnw",
+        "group": "pnw_states"
+      }
+    ],
+    "complete_partitions": [
+      {
+        "group": "wa_counties",
+        "expected_count": 39,
+        "description": "All 39 counties of Washington State."
+      }
+    ]
+  },
+  {
+    "id": "iso:US-OR",
+    "name": "Oregon",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-OR",
+    "wikidata_qid": "Q824",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      },
+      {
+        "parent_id": "grp:us-pnw",
+        "group": "pnw_states"
+      }
+    ]
+  },
+  {
+    "id": "iso:US-ID",
+    "name": "Idaho",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-ID",
+    "wikidata_qid": "Q1221",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      },
+      {
+        "parent_id": "grp:us-pnw",
+        "group": "pnw_states"
+      }
+    ]
+  },
+  {
+    "id": "iso:US-TX",
+    "name": "Texas",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-TX",
+    "wikidata_qid": "Q1439",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      }
+    ]
+  },
+  {
+    "id": "iso:US-FL",
+    "name": "Florida",
+    "level": "admin1",
+    "parent_id": "iso:US",
+    "iso_code": "US-FL",
+    "wikidata_qid": "Q812",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_states_dc"
+      }
+    ]
+  },
+  {
+    "id": "fips:53033",
+    "name": "King County, WA",
+    "level": "admin2",
+    "parent_id": "iso:US-WA",
+    "wikidata_qid": "Q108861",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US-WA",
+        "group": "wa_counties"
+      }
+    ]
+  },
+  {
+    "id": "place:us-wa-seattle",
+    "name": "Seattle, WA",
+    "level": "locality",
+    "parent_id": "fips:53033",
+    "wikidata_qid": "Q5083",
+    "aliases": [
+      "City of Seattle"
+    ]
+  },
+  {
+    "id": "place:us-wa-bellevue",
+    "name": "Bellevue, WA",
+    "level": "locality",
+    "parent_id": "fips:53033",
+    "wikidata_qid": "Q213205",
+    "aliases": [
+      "City of Bellevue"
+    ]
+  },
+  {
+    "id": "place:us-wa-shoreline",
+    "name": "Shoreline, WA",
+    "level": "locality",
+    "parent_id": "fips:53033",
+    "wikidata_qid": "Q750132",
+    "aliases": [
+      "City of Shoreline"
+    ]
+  },
+  {
+    "id": "place:us-wa-black-diamond",
+    "name": "Black Diamond, WA",
+    "level": "locality",
+    "parent_id": "fips:53033",
+    "wikidata_qid": "Q942188",
+    "aliases": [
+      "City of Black Diamond"
+    ]
+  }
+]

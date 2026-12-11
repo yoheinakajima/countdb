@@ -1,0 +1,18 @@
+name: Conflict Review
+description: Report or resolve a discrepancy in derived/conflicts.jsonl
+title: "[Conflict]: "
+labels: ["conflict"]
+body:
+  - type: input
+    id: conflict_id
+    attributes:
+      label: Conflict ID
+      placeholder: "e.g., conf_0001"
+    validations:
+      required: true
+  - type: textarea
+    id: analysis
+    attributes:
+      label: Root Cause Analysis (Universe, Clock, or Unit Mismatch)
+    validations:
+      required: true

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "iso:US",
+    "name": "United States",
+    "level": "country",
+    "parent_id": "cont:north_america",
+    "iso_code": "US",
+    "wikidata_qid": "Q30",
+    "aliases": [
+      "USA",
+      "United States of America"
+    ],
+    "complete_partitions": [
+      {
+        "group": "us_apportionment_split",
+        "expected_count": 2,
+        "description": "50 States aggregate plus District of Columbia."
+      },
+      {
+        "group": "us_states_dc",
+        "expected_count": 51,
+        "description": "All 50 US states plus the District of Columbia."
+      }
+    ]
+  },
+  {
+    "id": "iso:CA",
+    "name": "Canada",
+    "level": "country",
+    "parent_id": "cont:north_america",
+    "iso_code": "CA",
+    "wikidata_qid": "Q16"
+  },
+  {
+    "id": "iso:MX",
+    "name": "Mexico",
+    "level": "country",
+    "parent_id": "cont:north_america",
+    "iso_code": "MX",
+    "wikidata_qid": "Q96"
+  },
+  {
+    "id": "grp:us-50-states",
+    "name": "United States (50 States Aggregate)",
+    "level": "macro_group",
+    "parent_id": "iso:US",
+    "partition_memberships": [
+      {
+        "parent_id": "iso:US",
+        "group": "us_apportionment_split"
+      }
+    ],
+    "notes": "Constitutional apportionment state universe excluding DC."
+  },
+  {
+    "id": "grp:us-pnw",
+    "name": "Pacific Northwest (WA, OR, ID)",
+    "level": "macro_group",
+    "parent_id": "iso:US",
+    "aliases": [
+      "PNW",
+      "Pacific Northwest"
+    ],
+    "complete_partitions": [
+      {
+        "group": "pnw_states",
+        "expected_count": 3,
+        "description": "Washington, Oregon, and Idaho."
+      }
+    ]
+  }
+]

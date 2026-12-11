@@ -1,0 +1,465 @@
+{
+  "changeset_id": "cs_2026_12_10_003_washington_hierarchy",
+  "created_at": "2026-12-10",
+  "contributor": {
+    "actor_id": "agent:bootstrap-v1",
+    "actor_type": "agent",
+    "task_id": "bootstrap-phase-1-3-wa"
+  },
+  "summary": "Washington State, King County, Seattle, and Bellevue resident counts, breakdowns, and housing units (2020 & 2026).",
+  "observations": [
+    {
+      "id": "obs_wa_human_hhpop_2020",
+      "region_id": "iso:US-WA",
+      "entity_id": "human",
+      "breakdown": {
+        "living_arrangement": "household_population"
+      },
+      "value": 7545074,
+      "uncertainty": {
+        "low": 7545074,
+        "high": 7545074,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census household population for Washington State."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "State Housing & Population Summary Table",
+        "verbatim_excerpt": "3,202,241 [Total Housing] 2,974,692 [Occupied] 7,545,074 [Household Pop] 160,207 [Group Quarters]"
+      }
+    },
+    {
+      "id": "obs_wa_housing_total_2020",
+      "region_id": "iso:US-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3202241,
+      "uncertainty": {
+        "low": 3202241,
+        "high": 3202241,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census housing unit enumeration for Washington State."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "State Summary Table",
+        "verbatim_excerpt": "3,202,241 [Total Housing Units] 2,974,692 [Occupied Housing Units]"
+      }
+    },
+    {
+      "id": "obs_wa_housing_occupied_2020",
+      "region_id": "iso:US-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2974692,
+      "uncertainty": {
+        "low": 2974692,
+        "high": 2974692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census occupied housing units in Washington State."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "State Summary Table",
+        "verbatim_excerpt": "3,202,241 [Total] 2,974,692 [Occupied]"
+      }
+    },
+    {
+      "id": "obs_wa_household_2020",
+      "region_id": "iso:US-WA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2974692,
+      "uncertainty": {
+        "low": 2974692,
+        "high": 2974692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census households (= occupied housing units) in Washington State."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "State Summary Table",
+        "verbatim_excerpt": "2,974,692 occupied housing units (households) in Washington State."
+      }
+    },
+    {
+      "id": "obs_king_human_2020",
+      "region_id": "fips:53033",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2269675,
+      "uncertainty": {
+        "low": 2269675,
+        "high": 2269675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census PL 94-171 county resident enumeration for King County, WA."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "County Totals, King County",
+        "verbatim_excerpt": "King. 2,166,072. 0. 28,832. 74,771. 2,269,675."
+      }
+    },
+    {
+      "id": "obs_king_human_urbanized_2020",
+      "region_id": "fips:53033",
+      "entity_id": "human",
+      "breakdown": {
+        "settlement_type": "urbanized_area"
+      },
+      "value": 2166072,
+      "uncertainty": {
+        "low": 2166072,
+        "high": 2166072,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census King County population inside Urbanized Areas."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Urban/Rural row",
+        "verbatim_excerpt": "King. 2,166,072. 0. 28,832. 74,771. 2,269,675."
+      }
+    },
+    {
+      "id": "obs_king_human_cluster_2020",
+      "region_id": "fips:53033",
+      "entity_id": "human",
+      "breakdown": {
+        "settlement_type": "urban_cluster"
+      },
+      "value": 28832,
+      "uncertainty": {
+        "low": 28832,
+        "high": 28832,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census King County population inside Urban Clusters."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Urban/Rural row",
+        "verbatim_excerpt": "King. 2,166,072. 0. 28,832. 74,771. 2,269,675."
+      }
+    },
+    {
+      "id": "obs_king_human_rural_2020",
+      "region_id": "fips:53033",
+      "entity_id": "human",
+      "breakdown": {
+        "settlement_type": "rural"
+      },
+      "value": 74771,
+      "uncertainty": {
+        "low": 74771,
+        "high": 74771,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census King County population in Rural territory."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Urban/Rural row",
+        "verbatim_excerpt": "King. 2,166,072. 0. 28,832. 74,771. 2,269,675."
+      }
+    },
+    {
+      "id": "obs_seattle_human_2020",
+      "region_id": "place:us-wa-seattle",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 737015,
+      "uncertainty": {
+        "low": 737015,
+        "high": 737015,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census municipal resident population for City of Seattle."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Cities: Seattle",
+        "verbatim_excerpt": "737,015. 737,015. King. Seattle."
+      }
+    },
+    {
+      "id": "obs_bellevue_human_2020",
+      "region_id": "place:us-wa-bellevue",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 151854,
+      "uncertainty": {
+        "low": 151854,
+        "high": 151854,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census municipal resident population for City of Bellevue."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Cities: Bellevue",
+        "verbatim_excerpt": "151,854. 151,854. King. Bellevue."
+      }
+    },
+    {
+      "id": "obs_shoreline_human_2020",
+      "region_id": "place:us-wa-shoreline",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 58608,
+      "uncertainty": {
+        "low": 58608,
+        "high": 58608,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census municipal resident population for City of Shoreline."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Cities: Shoreline",
+        "verbatim_excerpt": "King. Shoreline. Seattle, WA Urbanized Area. 58,608. 58,608."
+      }
+    },
+    {
+      "id": "obs_black_diamond_human_2020",
+      "region_id": "place:us-wa-black-diamond",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4697,
+      "uncertainty": {
+        "low": 4697,
+        "high": 4697,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-08-12",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census municipal resident population for City of Black Diamond."
+      },
+      "citation": {
+        "source_id": "src_wsdot_2020_census_places",
+        "locator": "King County Cities: Black Diamond",
+        "verbatim_excerpt": "King. Black Diamond. Seattle, WA Urbanized Area. 4,697. 4,697."
+      }
+    },
+    {
+      "id": "obs_bellevue_housing_2020",
+      "region_id": "place:us-wa-bellevue",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 64688,
+      "uncertainty": {
+        "low": 64688,
+        "high": 64688,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census total housing units in Bellevue, WA."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "King County Cities Housing Table: Bellevue 2020",
+        "verbatim_excerpt": "Bellevue 2020 Housing Units: 64,688 [Total] 32,823 [Single-Family] 31,860 [Multi-Family] 5 [Mobile/Special]."
+      }
+    },
+    {
+      "id": "obs_bellevue_housing_2026_sf",
+      "region_id": "place:us-wa-bellevue",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 32991,
+      "uncertainty": {
+        "low": 32991,
+        "high": 32991,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-04-01",
+        "counted_at_end": "2026-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "WA OFM April 1, 2026 housing inventory tracking municipal building permits, annexations, and demolitions."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "King County Cities Housing Table: Bellevue 2026",
+        "verbatim_excerpt": "68,736 [2026 Total] 32,991 [1-Unit] 35,740 [2+ Units] 5 [Mobile/Special]."
+      }
+    },
+    {
+      "id": "obs_bellevue_housing_2026_mf",
+      "region_id": "place:us-wa-bellevue",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "multifamily"
+      },
+      "value": 35740,
+      "uncertainty": {
+        "low": 35740,
+        "high": 35740,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-04-01",
+        "counted_at_end": "2026-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "WA OFM April 1, 2026 multifamily (2+ unit) housing stock from municipal permit registries."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "King County Cities Housing Table: Bellevue 2026",
+        "verbatim_excerpt": "68,736 [2026 Total] 32,991 [1-Unit] 35,740 [2+ Units] 5 [Mobile/Special]."
+      }
+    },
+    {
+      "id": "obs_bellevue_housing_2026_mob",
+      "region_id": "place:us-wa-bellevue",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "mobile_or_special"
+      },
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-04-01",
+        "counted_at_end": "2026-04-01",
+        "reported_at": "2026-04-01",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "WA OFM April 1, 2026 manufactured/mobile/special housing unit count for Bellevue."
+      },
+      "citation": {
+        "source_id": "src_wa_ofm_2026_poptrends",
+        "locator": "King County Cities Housing Table: Bellevue 2026",
+        "verbatim_excerpt": "68,736 [2026 Total] 32,991 [1-Unit] 35,740 [2+ Units] 5 [Mobile/Special]."
+      }
+    }
+  ]
+}

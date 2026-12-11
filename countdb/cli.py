@@ -1,0 +1,157 @@
+"""Command-line interface for CountDB validation, embeddings, reconciliation, planning, and queries."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from countdb.build_site import build_site_bundle
+from countdb.embed import build_entity_embeddings, search_entities
+from countdb.loader import load_repository
+from countdb.planner import generate_frontier
+from countdb.query import query_cells
+from countdb.reconcile import reconcile_repository
+from countdb.validate import validate_repository
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="countdb", description="CountDB CLI")
+    p.add_argument("--root", default=".", help="Path to CountDB repository root")
+    p.add_argument("--as-of", default=None, help="Reference ISO date (YYYY-MM-DD) for staleness scoring")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("validate", help="Validate schemas, region DAG, breakdowns, and Three Clocks")
+    sub.add_parser("embed", help="Build 128-dim entity embedding index in derived/embeddings/entities.json")
+    sub.add_parser("reconcile", help="Run scoring, rollups, residuals, proxy inference, and conflict checks")
+    sub.add_parser("plan", help="Generate ranked agent fill queue in queue/frontier.jsonl")
+    sub.add_parser("build-site", help="Run full pipeline and emit site/data/bundle.json")
+
+    sp_search = sub.add_parser("search", help="Semantic + lexical search across countable entities")
+    sp_search.add_argument("query", help="Natural-language query (e.g., 'puppies', 'skyscrapers')")
+    sp_search.add_argument("--top-k", type=int, default=5)
+
+    sp_q = sub.add_parser("query", help="Filter reconciled counts across region, entity, score, and clocks")
+    sp_q.add_argument("--region", default=None)
+    sp_q.add_argument("--descendants", action="store_true")
+    sp_q.add_argument("--level", default=None)
+    sp_q.add_argument("--entity", default=None)
+    sp_q.add_argument("--search", default=None)
+    sp_q.add_argument("--category", default=None)
+    sp_q.add_argument("--breakdown", action="append", default=[], help="Filter dim=bucket (repeatable)")
+    sp_q.add_argument("--totals-only", action="store_true")
+    sp_q.add_argument("--min-score", type=float, default=0.0)
+    sp_q.add_argument("--score-mode", choices=["effective", "intrinsic"], default="effective")
+    sp_q.add_argument("--authority-tier", action="append", default=[])
+    sp_q.add_argument("--methodology", action="append", default=[])
+    sp_q.add_argument("--primary-only", action="store_true")
+    sp_q.add_argument("--direct-only", action="store_true")
+    sp_q.add_argument("--no-inferred", action="store_true")
+    sp_q.add_argument("--conflicts-only", action="store_true")
+    sp_q.add_argument("--exclude-conflicts", action="store_true")
+    sp_q.add_argument("--counted-after", default=None)
+    sp_q.add_argument("--counted-before", default=None)
+    sp_q.add_argument("--reported-after", default=None)
+    sp_q.add_argument("--max-age-days", type=int, default=None)
+    sp_q.add_argument("--exclude-stale", action="store_true")
+    sp_q.add_argument("--json", action="store_true", dest="as_json")
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    state = load_repository(Path(args.root))
+
+    if args.cmd == "validate":
+        report = validate_repository(state)
+        for w in report.warnings:
+            print(f"[WARN] {w}")
+        for e in report.errors:
+            print(f"[ERROR] {e}", file=sys.stderr)
+        print(
+            f"Validation {'PASSED' if report.ok else 'FAILED'}: "
+            f"{len(state.regions)} regions, {len(state.entities)} entities, "
+            f"{len(state.sources)} sources, {len(state.observations)} observations, "
+            f"{len(report.errors)} errors, {len(report.warnings)} warnings."
+        )
+        return 0 if report.ok else 1
+
+    if args.cmd == "embed":
+        idx = build_entity_embeddings(state, write_disk=True)
+        print(f"Embedded {len(idx['entities'])} entities ({idx['dimensions']} dims) -> derived/embeddings/entities.json")
+        return 0
+
+    if args.cmd == "reconcile":
+        res = reconcile_repository(state, as_of=args.as_of, write_disk=True)
+        print(json.dumps(res["summary"], indent=2))
+        return 0
+
+    if args.cmd == "plan":
+        res = generate_frontier(state, as_of=args.as_of, write_disk=True)
+        print(json.dumps(res["summary"], indent=2))
+        return 0
+
+    if args.cmd == "build-site":
+        bundle = build_site_bundle(state, as_of=args.as_of)
+        print(
+            f"Built site bundle: {bundle['reconciled']['summary']['total_reconciled_cells']} cells, "
+            f"{bundle['frontier']['summary']['total_tasks']} frontier tasks -> site/data/bundle.json"
+        )
+        return 0
+
+    if args.cmd == "search":
+        hits = search_entities(state, args.query, top_k=args.top_k)
+        print(json.dumps(hits, indent=2))
+        return 0
+
+    if args.cmd == "query":
+        b_filter: dict[str, str] = {}
+        for item in args.breakdown:
+            if "=" not in item:
+                print(f"Invalid --breakdown '{item}', expected dim=bucket", file=sys.stderr)
+                return 2
+            k, v = item.split("=", 1)
+            b_filter[k] = v
+
+        rows = query_cells(
+            state,
+            region_id=args.region,
+            include_descendants=args.descendants,
+            level=args.level,
+            entity_id=args.entity,
+            search_query=args.search,
+            category=args.category,
+            breakdown_filter=b_filter or None,
+            totals_only=args.totals_only,
+            min_score=args.min_score,
+            score_mode=args.score_mode,
+            authority_tiers=args.authority_tier or None,
+            methodologies=args.methodology or None,
+            primary_only=args.primary_only,
+            direct_only=args.direct_only,
+            include_inferred=not args.no_inferred,
+            conflicts_only=args.conflicts_only,
+            exclude_conflicts=args.exclude_conflicts,
+            counted_after=args.counted_after,
+            counted_before=args.counted_before,
+            reported_after=args.reported_after,
+            max_age_days=args.max_age_days,
+            exclude_stale=args.exclude_stale,
+        )
+        if args.as_json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for c in rows:
+                b = c["best"]
+                sc = b["score"]
+                b_str = f" {c['breakdown']}" if c["breakdown"] else ""
+                print(
+                    f"{c['region_id']} | {c['entity_id']}{b_str} = {b['value']:,} {c['unit']} "
+                    f"[{b['methodology']['type']} | score={sc['effective_score']} | counted={b['clocks']['counted_at_end']}]"
+                )
+        return 0
+
+    return 1

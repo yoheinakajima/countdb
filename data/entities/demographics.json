@@ -1,0 +1,136 @@
+[
+  {
+    "id": "human",
+    "name": "Human Population (Residents)",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "persons",
+    "description": "Total resident human beings living within the geographic boundary as their usual place of residence.",
+    "inclusion_criteria": "Usual residents (de jure or official census resident definition), including household and group-quarters residents.",
+    "aliases": [
+      "people",
+      "population",
+      "inhabitants",
+      "residents",
+      "citizens",
+      "humans",
+      "persons"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 1,
+    "priority_weight": 2.0,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "macro_group",
+      "admin1",
+      "admin2",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "living_arrangement": {
+        "label": "Living Arrangement",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "household_population",
+          "group_quarters"
+        ],
+        "description": "Splits total resident population into private-household residents vs group quarters."
+      },
+      "settlement_type": {
+        "label": "Urban / Rural Settlement Classification",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urbanized_area",
+          "urban_cluster",
+          "rural"
+        ],
+        "description": "Census urban-rural territory classification."
+      },
+      "age_bracket": {
+        "label": "Broad Age Bracket",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_0_17",
+          "age_18_64",
+          "age_65_plus"
+        ],
+        "description": "Youth, working-age adult, and senior demographic split."
+      },
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "female",
+          "male"
+        ],
+        "description": "Demographic sex breakdown as reported in official statistical tables."
+      }
+    }
+  },
+  {
+    "id": "human.overseas_assigned",
+    "name": "Overseas Assigned Personnel & Dependents",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "persons",
+    "description": "Military and federal civilian employees stationed outside the country and their dependents living with them.",
+    "aliases": [
+      "overseas population",
+      "expatriate federal personnel",
+      "military stationed abroad"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 3,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "country",
+      "macro_group",
+      "admin1"
+    ]
+  },
+  {
+    "id": "household",
+    "name": "Households",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "households",
+    "description": "Occupied housing units; groups of one or more people occupying a single housing unit.",
+    "aliases": [
+      "occupied homes",
+      "domestic households",
+      "families and single-person households"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 1,
+    "priority_weight": 1.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1",
+      "admin2",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "pet_ownership": {
+        "label": "Pet-Owning Households (Non-Exclusive)",
+        "mutually_exclusive": false,
+        "exhaustive": false,
+        "buckets": [
+          "dog_owning",
+          "cat_owning",
+          "any_pet_owning"
+        ],
+        "description": "Households owning specific companion animals; a household may own both dogs and cats."
+      }
+    }
+  }
+]

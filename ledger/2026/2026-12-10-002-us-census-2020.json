@@ -1,0 +1,236 @@
+{
+  "changeset_id": "cs_2026_12_10_002_us_census_2020",
+  "created_at": "2026-12-10",
+  "contributor": {
+    "actor_id": "agent:bootstrap-v1",
+    "actor_type": "agent",
+    "task_id": "bootstrap-phase-1-us"
+  },
+  "summary": "Add 2020 US Decennial Census resident and overseas counts for US, 50-state aggregate, WA, OR, ID, TX, and FL.",
+  "observations": [
+    {
+      "id": "obs_us_human_2020_census",
+      "region_id": "iso:US",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 331449281,
+      "uncertainty": {
+        "low": 331449281,
+        "high": 331449281,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Constitutional Decennial Census full resident enumeration across 50 states and DC."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "America Counts Release, Section: 2020 Census Resident Population",
+        "verbatim_excerpt": "The 2020 Census resident population of 331,449,281 includes all people living in the 50 states and the District of Columbia as of April 1, 2020."
+      }
+    },
+    {
+      "id": "obs_us50_human_2020_census",
+      "region_id": "grp:us-50-states",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 330759736,
+      "uncertainty": {
+        "low": 330759736,
+        "high": 330759736,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sum of resident populations across the 50 states as of April 1, 2020 (excluding DC)."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Section: 2020 Census Apportionment Results",
+        "verbatim_excerpt": "The apportionment population is the sum of the resident population for the 50 states (330,759,736) and the overseas population for the 50 states (348,698)."
+      }
+    },
+    {
+      "id": "obs_us_overseas_2020_census",
+      "region_id": "iso:US",
+      "entity_id": "human.overseas_assigned",
+      "breakdown": {},
+      "value": 350686,
+      "uncertainty": {
+        "low": 350686,
+        "high": 350686,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Federal agency administrative personnel records of military and civilian employees and dependents stationed outside the US."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Section: 2020 Census Overseas Population",
+        "verbatim_excerpt": "The 2020 Census overseas population for the United States, including the 50 states and the District of Columbia, was 350,686."
+      }
+    },
+    {
+      "id": "obs_us_wa_human_2020_census",
+      "region_id": "iso:US-WA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 7705281,
+      "uncertainty": {
+        "low": 7705281,
+        "high": 7705281,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Washington State."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2: Resident Population",
+        "verbatim_excerpt": "Washington resident population (April 1, 2020): 7,705,281."
+      }
+    },
+    {
+      "id": "obs_us_or_human_2020_census",
+      "region_id": "iso:US-OR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4237256,
+      "uncertainty": {
+        "low": 4237256,
+        "high": 4237256,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Oregon."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2: Resident Population",
+        "verbatim_excerpt": "Oregon, 4237256."
+      }
+    },
+    {
+      "id": "obs_us_id_human_2020_census",
+      "region_id": "iso:US-ID",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1839106,
+      "uncertainty": {
+        "low": 1839106,
+        "high": 1839106,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Idaho."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2: Resident Population",
+        "verbatim_excerpt": "Idaho, 1839106."
+      }
+    },
+    {
+      "id": "obs_us_tx_human_2020_census",
+      "region_id": "iso:US-TX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 29145505,
+      "uncertainty": {
+        "low": 29145505,
+        "high": 29145505,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Texas."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2: Resident Population",
+        "verbatim_excerpt": "Texas 2020 resident population: 29,145,505."
+      }
+    },
+    {
+      "id": "obs_us_fl_human_2020_census",
+      "region_id": "iso:US-FL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 21538187,
+      "uncertainty": {
+        "low": 21538187,
+        "high": 21538187,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Florida."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2: Resident Population",
+        "verbatim_excerpt": "Florida 2020 resident population: 21,538,187."
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countdb.org/schemas/region.schema.json",
+  "title": "CountDB Region",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "level",
+    "parent_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(earth|[a-z0-9_]+:[A-Za-z0-9._-]+)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "global",
+        "continent",
+        "country",
+        "macro_group",
+        "admin1",
+        "admin2",
+        "locality",
+        "custom"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "wikidata_qid": {
+      "type": "string",
+      "pattern": "^Q[0-9]+$"
+    },
+    "iso_code": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "partition_memberships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parent_id",
+          "group"
+        ],
+        "properties": {
+          "parent_id": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        }
+      }
+    },
+    "complete_partitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group",
+          "expected_count"
+        ],
+        "properties": {
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "expected_count": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

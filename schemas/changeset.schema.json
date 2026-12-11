@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countdb.org/schemas/changeset.schema.json",
+  "title": "CountDB Ledger Changeset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "changeset_id",
+    "created_at",
+    "contributor",
+    "summary",
+    "observations"
+  ],
+  "properties": {
+    "changeset_id": {
+      "type": "string",
+      "pattern": "^cs_[0-9]{4}_[0-9]{2}_[0-9]{2}_[a-z0-9_]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "actor_type"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "actor_type": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "human",
+            "hybrid"
+          ]
+        },
+        "task_id": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://countdb.org/schemas/region.schema.json",
+        "title": "CountDB Region",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "level",
+          "parent_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(earth|[a-z0-9_]+:[A-Za-z0-9._-]+)$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "global",
+              "continent",
+              "country",
+              "macro_group",
+              "admin1",
+              "admin2",
+              "locality",
+              "custom"
+            ]
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wikidata_qid": {
+            "type": "string",
+            "pattern": "^Q[0-9]+$"
+          },
+          "iso_code": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "partition_memberships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "parent_id",
+                "group"
+              ],
+              "properties": {
+                "parent_id": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                }
+              }
+            }
+          },
+          "complete_partitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "expected_count"
+              ],
+              "properties": {
+                "group": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "expected_count": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://countdb.org/schemas/entity.schema.json",
+        "title": "CountDB Countable Entity",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "unit",
+          "description",
+          "fill_phase",
+          "priority_weight",
+          "refresh_cadence_days"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "demographics",
+              "housing_built_env",
+              "animals_biosphere",
+              "transport_infrastructure",
+              "economy_institutions"
+            ]
+          },
+          "parent_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10
+          },
+          "inclusion_criteria": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proxy_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fill_phase": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "priority_weight": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2.0
+          },
+          "refresh_cadence_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "target_levels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "global",
+                "continent",
+                "country",
+                "macro_group",
+                "admin1",
+                "admin2",
+                "locality",
+                "custom"
+              ]
+            }
+          },
+          "breakdown_dimensions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "mutually_exclusive",
+                "exhaustive",
+                "buckets"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "mutually_exclusive": {
+                  "type": "boolean"
+                },
+                "exhaustive": {
+                  "type": "boolean"
+                },
+                "buckets": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://countdb.org/schemas/source.schema.json",
+        "title": "CountDB Source",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "url",
+          "authority_tier",
+          "is_primary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^src_[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://.+"
+          },
+          "archive_url": {
+            "type": "string",
+            "pattern": "^https?://.+"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "authority_tier": {
+            "type": "string",
+            "enum": [
+              "tier_1_official",
+              "tier_2_multilateral_peer_reviewed",
+              "tier_3_institutional_research",
+              "tier_4_industry_news",
+              "tier_5_unverified"
+            ]
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "cites_source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^src_[a-z0-9_]+$"
+          },
+          "published_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "license": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://countdb.org/schemas/observation.schema.json",
+        "title": "CountDB Raw Observation",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "region_id",
+          "entity_id",
+          "breakdown",
+          "value",
+          "uncertainty",
+          "clocks",
+          "methodology",
+          "citation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^obs_[a-z0-9_-]+$"
+          },
+          "region_id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "breakdown": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "low",
+              "high",
+              "precision"
+            ],
+            "properties": {
+              "low": {
+                "type": "number",
+                "minimum": 0
+              },
+              "high": {
+                "type": "number",
+                "minimum": 0
+              },
+              "precision": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "rounded_hundreds",
+                  "rounded_thousands",
+                  "rounded_millions",
+                  "confidence_interval_95",
+                  "range_estimate"
+                ]
+              },
+              "confidence_level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "clocks": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "counted_at_start",
+              "counted_at_end",
+              "reported_at",
+              "discovered_at"
+            ],
+            "properties": {
+              "counted_at_start": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "counted_at_end": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "reported_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "discovered_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "last_verified_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "is_forward_projection": {
+                "type": "boolean"
+              }
+            }
+          },
+          "methodology": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "how_summary"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "census_complete",
+                  "administrative_registry",
+                  "remote_sensing_cv",
+                  "statistical_sample",
+                  "sensor_telemetry",
+                  "hybrid_synthesis",
+                  "model_projection",
+                  "crowdsourced_audit",
+                  "expert_estimate"
+                ]
+              },
+              "how_summary": {
+                "type": "string",
+                "minLength": 10
+              },
+              "sample_size": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "coverage_notes": {
+                "type": "string"
+              }
+            }
+          },
+          "citation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "locator",
+              "verbatim_excerpt"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "pattern": "^src_[a-z0-9_]+$"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 2
+              },
+              "verbatim_excerpt": {
+                "type": "string",
+                "minLength": 10
+              },
+              "direct_url": {
+                "type": "string",
+                "pattern": "^https?://.+"
+              }
+            }
+          },
+          "supersedes_observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^obs_[a-z0-9_-]+$"
+          },
+          "correction_reason": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+## CountDB Changeset Summary
+- **Changeset ID:** `cs_YYYY_MM_DD_...`
+- **Frontier Task ID (if applicable):** `task_...`
+- **Region(s) & Entity(ies):**
+
+## Verification Checklist
+- [ ] `python3 -m countdb validate` passes with 0 errors
+- [ ] `counted_at_start <= counted_at_end <= reported_at <= discovered_at` verified
+- [ ] Every observation includes a verbatim excerpt and table/page locator
+- [ ] `derived/` and `queue/frontier.jsonl` were not hand-edited

@@ -1,0 +1,71 @@
+{
+  "changeset_id": "cs_2026_12_10_001_global_baselines",
+  "created_at": "2026-12-10",
+  "contributor": {
+    "actor_id": "agent:bootstrap-v1",
+    "actor_type": "agent",
+    "task_id": "bootstrap-phase-1"
+  },
+  "summary": "Seed global human population (UN WPP 2024) and global tree count (Crowther et al. 2015).",
+  "observations": [
+    {
+      "id": "obs_earth_human_2024_unwpp",
+      "region_id": "earth",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 8200000000,
+      "uncertainty": {
+        "low": 8120000000,
+        "high": 8280000000,
+        "precision": "rounded_millions",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN DESA cohort-component demographic synthesis of national censuses, vital registration, and surveys."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "Key Messages, p. 1",
+        "verbatim_excerpt": "reaching a peak of around 10.3 billion people in the mid-2080s, up from 8.2 billion in 2024."
+      }
+    },
+    {
+      "id": "obs_earth_tree_2015_crowther",
+      "region_id": "earth",
+      "entity_id": "biosphere.tree",
+      "breakdown": {},
+      "value": 3040000000000,
+      "uncertainty": {
+        "low": 2940000000000,
+        "high": 3140000000000,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2013-01-01",
+        "counted_at_end": "2015-06-01",
+        "reported_at": "2015-09-02",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "429,775 ground-truth forest inventory plots extrapolated across biome-specific remote-sensing and climate models.",
+        "sample_size": 429775
+      },
+      "citation": {
+        "source_id": "src_crowther_2015_nature_trees",
+        "locator": "Abstract, Nature 525:201-205",
+        "verbatim_excerpt": "This map reveals that the global number of trees is approximately 3.04 trillion, an order of magnitude higher than the previous estimate."
+      }
+    }
+  ]
+}

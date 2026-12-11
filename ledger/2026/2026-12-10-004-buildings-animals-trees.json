@@ -1,0 +1,207 @@
+{
+  "changeset_id": "cs_2026_12_10_004_buildings_and_animals",
+  "created_at": "2026-12-10",
+  "contributor": {
+    "actor_id": "agent:bootstrap-v1",
+    "actor_type": "agent",
+    "task_id": "bootstrap-phase-2-us"
+  },
+  "summary": "Add US building footprints (Microsoft CV), US households baseline, US pet dogs and cats (AVMA), and competing AVMA vs APPA dog-owning household counts.",
+  "observations": [
+    {
+      "id": "obs_us_buildings_2020_msft",
+      "region_id": "iso:US",
+      "entity_id": "building.footprint",
+      "breakdown": {},
+      "value": 129591852,
+      "uncertainty": {
+        "low": 127000000,
+        "high": 132000000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2020-06-01",
+        "reported_at": "2020-06-29",
+        "discovered_at": "2026-12-10",
+        "last_verified_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "remote_sensing_cv",
+        "how_summary": "EfficientNet semantic segmentation and polygonization over Bing aerial/satellite imagery across 50 states and DC (<1% false positive rate, 98.5% recall).",
+        "coverage_notes": "73,250,745 footprints from 2019-2020 imagery; remainder from circa-2012 composite imagery."
+      },
+      "citation": {
+        "source_id": "src_msft_us_buildings",
+        "locator": "README.md, Introduction & Data Vintage",
+        "verbatim_excerpt": "This dataset contains 129,591,852 computer generated building footprints derived using our computer vision algorithms on satellite imagery."
+      }
+    },
+    {
+      "id": "obs_us_households_2024_derived_avma",
+      "region_id": "iso:US",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 131400000,
+      "uncertainty": {
+        "low": 130000000,
+        "high": 132800000,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-10-13",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "US household denominator implied by AVMA 2024 national demographic survey frame (59.8M / 45.5%)."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "AVMA 2024 Table Summary",
+        "verbatim_excerpt": "The AVMA's survey estimates 45.5% of households (59.8 million) in 2024."
+      }
+    },
+    {
+      "id": "obs_us_pet_dogs_2024_avma",
+      "region_id": "iso:US",
+      "entity_id": "animal.dog.pet",
+      "breakdown": {},
+      "value": 89700000,
+      "uncertainty": {
+        "low": 86500000,
+        "high": 92900000,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2024-11-15",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Nationally representative household pet-ownership survey extrapolated to total US households."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "Historical Pet Ownership (citing AVMA 2024 Sourcebook)",
+        "verbatim_excerpt": "It peaked at 89.7 million in 2024 (AVMA)."
+      }
+    },
+    {
+      "id": "obs_us_pet_dogs_2025_avma",
+      "region_id": "iso:US",
+      "entity_id": "animal.dog.pet",
+      "breakdown": {},
+      "value": 87300000,
+      "uncertainty": {
+        "low": 84500000,
+        "high": 90100000,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-09-30",
+        "reported_at": "2026-10-13",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "2025 AVMA Pet Ownership and Demographics Sourcebook survey estimate."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "How many dogs are in the U.S.?",
+        "verbatim_excerpt": "About 87.3 million pet dogs in 2025, according to the 2025 AVMA Pet Ownership and Demographics Sourcebook (AVMA, October 2025)."
+      }
+    },
+    {
+      "id": "obs_us_pet_cats_2025_avma",
+      "region_id": "iso:US",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 76300000,
+      "uncertainty": {
+        "low": 73500000,
+        "high": 79100000,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-09-30",
+        "reported_at": "2026-10-13",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "2025 AVMA Pet Ownership and Demographics Sourcebook survey estimate of owned domestic cats."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "How many pet cats are in the U.S.?",
+        "verbatim_excerpt": "About 76.3 million in 2025 (AVMA)."
+      }
+    },
+    {
+      "id": "obs_us_hh_dog_owning_avma_2024",
+      "region_id": "iso:US",
+      "entity_id": "household",
+      "breakdown": {
+        "pet_ownership": "dog_owning"
+      },
+      "value": 59800000,
+      "uncertainty": {
+        "low": 58000000,
+        "high": 61600000,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-10-13",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "AVMA probability-weighted household survey estimating 45.5% of US households own dogs."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "AVMA vs APPA Comparison Table",
+        "verbatim_excerpt": "Households with a dog: 71 million (53%) [APPA] | 59.8 million (45.5%), 2024 [AVMA]."
+      }
+    },
+    {
+      "id": "obs_us_hh_dog_owning_appa_2025",
+      "region_id": "iso:US",
+      "entity_id": "household",
+      "breakdown": {
+        "pet_ownership": "dog_owning"
+      },
+      "value": 71000000,
+      "uncertainty": {
+        "low": 68500000,
+        "high": 73500000,
+        "precision": "rounded_millions"
+      },
+      "clocks": {
+        "counted_at_start": "2024-06-01",
+        "counted_at_end": "2025-03-01",
+        "reported_at": "2026-10-13",
+        "discovered_at": "2026-12-10"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "APPA National Pet Owners Survey opt-in online panel estimating 53% of US households own dogs."
+      },
+      "citation": {
+        "source_id": "src_spots_2026_pet_compendium",
+        "locator": "U.S. Pet Ownership Statistics",
+        "verbatim_excerpt": "71 million households (53%) owned a dog in 2025, up from 51% in 2024 (APPA)."
+      }
+    }
+  ]
+}

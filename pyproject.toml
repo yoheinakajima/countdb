@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "countdb"
+version = "0.1.0"
+description = "Event-sourced, hierarchically reconciled global database of countable things."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["jsonschema>=4.20", "pyyaml>=6.0", "pytest>=8.0"]
+
+[project.scripts]
+countdb = "countdb.cli:main"
