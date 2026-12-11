@@ -1,0 +1,1478 @@
+{
+  "changeset_id": "cs_2026_12_11_112_us_bridges_by_state_2026_fhwa_nbi",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-7-us-infrastructure"
+  },
+  "summary": "Define the infrastructure.bridge entity and add 2026 National Bridge Inventory bridge counts for all 50 states and the District of Columbia.",
+  "entities": [
+    {
+      "id": "infrastructure.bridge",
+      "name": "Road Bridges",
+      "category": "transport_infrastructure",
+      "parent_entity_id": null,
+      "unit": "bridges",
+      "description": "Highway bridges on public roads carrying vehicular traffic, such as those recorded in a national bridge inventory.",
+      "inclusion_criteria": "In the US, structures of more than 20 feet (6.1 m) length on public roads as defined for the National Bridge Inventory.",
+      "aliases": [
+        "highway bridges",
+        "road bridges",
+        "NBI bridges",
+        "public road bridges"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 1.0,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+      "title": "Bridge Condition by Highway System 2026 (National Bridge Inventory)",
+      "publisher": "U.S. Department of Transportation, Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/bridge/nbi/no10/condition26.cfm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-08-04",
+      "license": "US Public Domain",
+      "notes": "Page dated 8/4/2026. 'All Bridges' table, column 'Bridge Counts - All'. The TOTALS row (624,939) includes Puerto Rico and the U.S. Virgin Islands, so no national observation is recorded."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_al_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-AL",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 16181,
+      "uncertainty": {
+        "low": 16181,
+        "high": 16181,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Alabama recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "ALABAMA 16,181"
+      }
+    },
+    {
+      "id": "obs_us_ak_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-AK",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 1664,
+      "uncertainty": {
+        "low": 1664,
+        "high": 1664,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Alaska recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "ALASKA 1,664"
+      }
+    },
+    {
+      "id": "obs_us_az_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-AZ",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 8590,
+      "uncertainty": {
+        "low": 8590,
+        "high": 8590,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Arizona recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "ARIZONA 8,590"
+      }
+    },
+    {
+      "id": "obs_us_ar_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-AR",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 12999,
+      "uncertainty": {
+        "low": 12999,
+        "high": 12999,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Arkansas recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "ARKANSAS 12,999"
+      }
+    },
+    {
+      "id": "obs_us_ca_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-CA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 26014,
+      "uncertainty": {
+        "low": 26014,
+        "high": 26014,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in California recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "CALIFORNIA 26,014"
+      }
+    },
+    {
+      "id": "obs_us_co_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-CO",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 9018,
+      "uncertainty": {
+        "low": 9018,
+        "high": 9018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Colorado recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "COLORADO 9,018"
+      }
+    },
+    {
+      "id": "obs_us_ct_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-CT",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 4355,
+      "uncertainty": {
+        "low": 4355,
+        "high": 4355,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Connecticut recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "CONNECTICUT 4,355"
+      }
+    },
+    {
+      "id": "obs_us_de_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-DE",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 888,
+      "uncertainty": {
+        "low": 888,
+        "high": 888,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Delaware recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "DELAWARE 888"
+      }
+    },
+    {
+      "id": "obs_us_dc_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-DC",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 261,
+      "uncertainty": {
+        "low": 261,
+        "high": 261,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in District of Columbia recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "DISTRICT OF COLUMBIA 261"
+      }
+    },
+    {
+      "id": "obs_us_fl_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-FL",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 13162,
+      "uncertainty": {
+        "low": 13162,
+        "high": 13162,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Florida recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "FLORIDA 13,162"
+      }
+    },
+    {
+      "id": "obs_us_ga_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-GA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 15124,
+      "uncertainty": {
+        "low": 15124,
+        "high": 15124,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Georgia recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "GEORGIA 15,124"
+      }
+    },
+    {
+      "id": "obs_us_hi_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-HI",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 1175,
+      "uncertainty": {
+        "low": 1175,
+        "high": 1175,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Hawaii recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "HAWAII 1,175"
+      }
+    },
+    {
+      "id": "obs_us_id_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-ID",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 4645,
+      "uncertainty": {
+        "low": 4645,
+        "high": 4645,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Idaho recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "IDAHO 4,645"
+      }
+    },
+    {
+      "id": "obs_us_il_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-IL",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 26946,
+      "uncertainty": {
+        "low": 26946,
+        "high": 26946,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Illinois recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "ILLINOIS 26,946"
+      }
+    },
+    {
+      "id": "obs_us_in_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-IN",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 19575,
+      "uncertainty": {
+        "low": 19575,
+        "high": 19575,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Indiana recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "INDIANA 19,575"
+      }
+    },
+    {
+      "id": "obs_us_ia_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-IA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 23398,
+      "uncertainty": {
+        "low": 23398,
+        "high": 23398,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Iowa recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "IOWA 23,398"
+      }
+    },
+    {
+      "id": "obs_us_ks_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-KS",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 24945,
+      "uncertainty": {
+        "low": 24945,
+        "high": 24945,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Kansas recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "KANSAS 24,945"
+      }
+    },
+    {
+      "id": "obs_us_ky_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-KY",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 14611,
+      "uncertainty": {
+        "low": 14611,
+        "high": 14611,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Kentucky recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "KENTUCKY 14,611"
+      }
+    },
+    {
+      "id": "obs_us_la_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-LA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 12647,
+      "uncertainty": {
+        "low": 12647,
+        "high": 12647,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Louisiana recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "LOUISIANA 12,647"
+      }
+    },
+    {
+      "id": "obs_us_me_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-ME",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 2538,
+      "uncertainty": {
+        "low": 2538,
+        "high": 2538,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Maine recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MAINE 2,538"
+      }
+    },
+    {
+      "id": "obs_us_md_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MD",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 5508,
+      "uncertainty": {
+        "low": 5508,
+        "high": 5508,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Maryland recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MARYLAND 5,508"
+      }
+    },
+    {
+      "id": "obs_us_ma_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 5333,
+      "uncertainty": {
+        "low": 5333,
+        "high": 5333,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Massachusetts recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MASSACHUSETTS 5,333"
+      }
+    },
+    {
+      "id": "obs_us_mi_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MI",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 11429,
+      "uncertainty": {
+        "low": 11429,
+        "high": 11429,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Michigan recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MICHIGAN 11,429"
+      }
+    },
+    {
+      "id": "obs_us_mn_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MN",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 13580,
+      "uncertainty": {
+        "low": 13580,
+        "high": 13580,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Minnesota recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MINNESOTA 13,580"
+      }
+    },
+    {
+      "id": "obs_us_ms_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MS",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 16672,
+      "uncertainty": {
+        "low": 16672,
+        "high": 16672,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Mississippi recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MISSISSIPPI 16,672"
+      }
+    },
+    {
+      "id": "obs_us_mo_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MO",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 24696,
+      "uncertainty": {
+        "low": 24696,
+        "high": 24696,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Missouri recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MISSOURI 24,696"
+      }
+    },
+    {
+      "id": "obs_us_mt_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-MT",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 5253,
+      "uncertainty": {
+        "low": 5253,
+        "high": 5253,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Montana recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "MONTANA 5,253"
+      }
+    },
+    {
+      "id": "obs_us_ne_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NE",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 15421,
+      "uncertainty": {
+        "low": 15421,
+        "high": 15421,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Nebraska recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEBRASKA 15,421"
+      }
+    },
+    {
+      "id": "obs_us_nv_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NV",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 2136,
+      "uncertainty": {
+        "low": 2136,
+        "high": 2136,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Nevada recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEVADA 2,136"
+      }
+    },
+    {
+      "id": "obs_us_nh_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NH",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 2554,
+      "uncertainty": {
+        "low": 2554,
+        "high": 2554,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in New Hampshire recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEW HAMPSHIRE 2,554"
+      }
+    },
+    {
+      "id": "obs_us_nj_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NJ",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 6811,
+      "uncertainty": {
+        "low": 6811,
+        "high": 6811,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in New Jersey recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEW JERSEY 6,811"
+      }
+    },
+    {
+      "id": "obs_us_nm_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NM",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 4053,
+      "uncertainty": {
+        "low": 4053,
+        "high": 4053,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in New Mexico recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEW MEXICO 4,053"
+      }
+    },
+    {
+      "id": "obs_us_ny_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NY",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 17613,
+      "uncertainty": {
+        "low": 17613,
+        "high": 17613,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in New York recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NEW YORK 17,613"
+      }
+    },
+    {
+      "id": "obs_us_nc_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-NC",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 19331,
+      "uncertainty": {
+        "low": 19331,
+        "high": 19331,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in North Carolina recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NORTH CAROLINA 19,331"
+      }
+    },
+    {
+      "id": "obs_us_nd_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-ND",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 4242,
+      "uncertainty": {
+        "low": 4242,
+        "high": 4242,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in North Dakota recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "NORTH DAKOTA 4,242"
+      }
+    },
+    {
+      "id": "obs_us_oh_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-OH",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 26786,
+      "uncertainty": {
+        "low": 26786,
+        "high": 26786,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Ohio recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "OHIO 26,786"
+      }
+    },
+    {
+      "id": "obs_us_ok_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-OK",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 22929,
+      "uncertainty": {
+        "low": 22929,
+        "high": 22929,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Oklahoma recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "OKLAHOMA 22,929"
+      }
+    },
+    {
+      "id": "obs_us_or_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-OR",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 8325,
+      "uncertainty": {
+        "low": 8325,
+        "high": 8325,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Oregon recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "OREGON 8,325"
+      }
+    },
+    {
+      "id": "obs_us_pa_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-PA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 23333,
+      "uncertainty": {
+        "low": 23333,
+        "high": 23333,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Pennsylvania recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "PENNSYLVANIA 23,333"
+      }
+    },
+    {
+      "id": "obs_us_ri_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-RI",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 780,
+      "uncertainty": {
+        "low": 780,
+        "high": 780,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Rhode Island recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "RHODE ISLAND 780"
+      }
+    },
+    {
+      "id": "obs_us_sc_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-SC",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 9504,
+      "uncertainty": {
+        "low": 9504,
+        "high": 9504,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in South Carolina recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "SOUTH CAROLINA 9,504"
+      }
+    },
+    {
+      "id": "obs_us_sd_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-SD",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 5891,
+      "uncertainty": {
+        "low": 5891,
+        "high": 5891,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in South Dakota recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "SOUTH DAKOTA 5,891"
+      }
+    },
+    {
+      "id": "obs_us_tn_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-TN",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 20326,
+      "uncertainty": {
+        "low": 20326,
+        "high": 20326,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Tennessee recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "TENNESSEE 20,326"
+      }
+    },
+    {
+      "id": "obs_us_tx_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-TX",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 57571,
+      "uncertainty": {
+        "low": 57571,
+        "high": 57571,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Texas recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "TEXAS 57,571"
+      }
+    },
+    {
+      "id": "obs_us_ut_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-UT",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 3157,
+      "uncertainty": {
+        "low": 3157,
+        "high": 3157,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Utah recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "UTAH 3,157"
+      }
+    },
+    {
+      "id": "obs_us_vt_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-VT",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 2875,
+      "uncertainty": {
+        "low": 2875,
+        "high": 2875,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Vermont recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "VERMONT 2,875"
+      }
+    },
+    {
+      "id": "obs_us_va_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-VA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 14119,
+      "uncertainty": {
+        "low": 14119,
+        "high": 14119,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Virginia recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "VIRGINIA 14,119"
+      }
+    },
+    {
+      "id": "obs_us_wa_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-WA",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 8619,
+      "uncertainty": {
+        "low": 8619,
+        "high": 8619,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Washington recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "WASHINGTON 8,619"
+      }
+    },
+    {
+      "id": "obs_us_wv_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-WV",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 7305,
+      "uncertainty": {
+        "low": 7305,
+        "high": 7305,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in West Virginia recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "WEST VIRGINIA 7,305"
+      }
+    },
+    {
+      "id": "obs_us_wi_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-WI",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 14428,
+      "uncertainty": {
+        "low": 14428,
+        "high": 14428,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Wisconsin recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "WISCONSIN 14,428"
+      }
+    },
+    {
+      "id": "obs_us_wy_bridge_2026_fhwa_nbi",
+      "region_id": "iso:US-WY",
+      "entity_id": "infrastructure.bridge",
+      "breakdown": {},
+      "value": 3150,
+      "uncertainty": {
+        "low": 3150,
+        "high": 3150,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-08-04",
+        "counted_at_end": "2026-08-04",
+        "reported_at": "2026-08-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of highway bridges in Wyoming recorded in the FHWA National Bridge Inventory, from state DOT and federal agency inspection submissions.",
+        "coverage_notes": "NBI bridges: structures over 20 ft on public roads. The NBI data snapshot date is not printed on the page, so the counted date is the page date (8/4/2026)."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2026_nbi_bridge_condition_by_highway_system",
+        "locator": "All Bridges table, column \"Bridge Counts: All\"",
+        "verbatim_excerpt": "WYOMING 3,150"
+      }
+    }
+  ]
+}

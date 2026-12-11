@@ -1,0 +1,373 @@
+{
+  "changeset_id": "cs_2026_12_11_124_african_elephants_2015_iucn_aesr",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-10-wildlife"
+  },
+  "summary": "Define animal.elephant.african, register Botswana, Zimbabwe, Namibia, Zambia and Mozambique, and add IUCN AESR 2016 elephant estimates (with 95% CL) for Africa and the eight largest national populations.",
+  "regions": [
+    {
+      "id": "iso:BW",
+      "name": "Botswana",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "BW",
+      "aliases": [
+        "Republic of Botswana"
+      ]
+    },
+    {
+      "id": "iso:ZW",
+      "name": "Zimbabwe",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "ZW",
+      "aliases": [
+        "Republic of Zimbabwe"
+      ]
+    },
+    {
+      "id": "iso:NA",
+      "name": "Namibia",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "NA",
+      "aliases": [
+        "Republic of Namibia"
+      ]
+    },
+    {
+      "id": "iso:ZM",
+      "name": "Zambia",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "ZM",
+      "aliases": [
+        "Republic of Zambia"
+      ]
+    },
+    {
+      "id": "iso:MZ",
+      "name": "Mozambique",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "MZ",
+      "aliases": [
+        "Republic of Mozambique",
+        "Moçambique"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "animal.elephant.african",
+      "name": "African Elephants (Wild)",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "animals",
+      "description": "Free-ranging African savanna and forest elephants (Loxodonta africana and L. cyclotis) living in the wild.",
+      "inclusion_criteria": "Wild populations only, as estimated by systematic surveys; excludes captive animals and the informed guesses for unsurveyed areas.",
+      "aliases": [
+        "African elephants",
+        "wild African elephants",
+        "Loxodonta",
+        "savanna and forest elephants"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 3,
+      "priority_weight": 0.6,
+      "refresh_cadence_days": 1825,
+      "target_levels": [
+        "continent",
+        "country"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_iucn_2016_african_elephant_status_report",
+      "title": "African Elephant Status Report 2016: an update from the African Elephant Database (Occasional Paper of the IUCN SSC No. 60)",
+      "publisher": "IUCN SSC African Elephant Specialist Group",
+      "url": "https://portals.iucn.org/library/node/46878",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2016-09-23",
+      "license": "IUCN (non-commercial reproduction permitted)",
+      "notes": "Thouless et al. (2016). Parts A (continental), C (Eastern Africa) and D (Southern Africa) PDFs. 'Totals 2015' rows give ESTIMATE, +/- 95% CL, and the range of informed guesses (not included in these counts). Release date from the IUCN press release of 2016-09-23."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_africa_elephant_2015_iucn_aesr",
+      "region_id": "cont:africa",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 415428,
+      "uncertainty": {
+        "low": 395317,
+        "high": 435539,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Africa (continental): sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part A, continental summary table, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 415,428 20,111 117,127 135,384",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_A.pdf"
+      }
+    },
+    {
+      "id": "obs_bw_elephant_2015_iucn_aesr",
+      "region_id": "iso:BW",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 131626,
+      "uncertainty": {
+        "low": 119118,
+        "high": 144134,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Botswana: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, Botswana chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 131,626 12,508 0 0",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    },
+    {
+      "id": "obs_zw_elephant_2015_iucn_aesr",
+      "region_id": "iso:ZW",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 82630,
+      "uncertainty": {
+        "low": 74041,
+        "high": 91219,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Zimbabwe: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, Zimbabwe chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 82,630 8,589 1,635 1,805",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    },
+    {
+      "id": "obs_tz_elephant_2015_iucn_aesr",
+      "region_id": "iso:TZ",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 50433,
+      "uncertainty": {
+        "low": 41931,
+        "high": 58935,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Tanzania: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part C, Tanzania chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 50,433 8,502 1,930 1,930",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_C.pdf"
+      }
+    },
+    {
+      "id": "obs_ke_elephant_2015_iucn_aesr",
+      "region_id": "iso:KE",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 22809,
+      "uncertainty": {
+        "low": 22809,
+        "high": 22809,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Kenya: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part C, Kenya chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 22,809 0 8,023 8,090",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_C.pdf"
+      }
+    },
+    {
+      "id": "obs_na_elephant_2015_iucn_aesr",
+      "region_id": "iso:NA",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 22754,
+      "uncertainty": {
+        "low": 18449,
+        "high": 27059,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Namibia: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, Namibia chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 22,754 4,305 90 90",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    },
+    {
+      "id": "obs_zm_elephant_2015_iucn_aesr",
+      "region_id": "iso:ZM",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 21967,
+      "uncertainty": {
+        "low": 17264,
+        "high": 26670,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Zambia: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, Zambia chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 21,967 4,703 214 314",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    },
+    {
+      "id": "obs_za_elephant_2015_iucn_aesr",
+      "region_id": "iso:ZA",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 18841,
+      "uncertainty": {
+        "low": 18841,
+        "high": 18841,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for South Africa: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, South Africa chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 18,841 0 8,425 8,435",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    },
+    {
+      "id": "obs_mz_elephant_2015_iucn_aesr",
+      "region_id": "iso:MZ",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 10884,
+      "uncertainty": {
+        "low": 8656,
+        "high": 13112,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate for Mozambique: sum of the latest survey estimates (aerial and ground counts, dung counts) for areas surveyed in the ten years to 2015, with a 95% confidence interval.",
+        "coverage_notes": "Estimates for surveyed areas only, at the time of each area's last survey; the separately printed range of informed guesses for unsurveyed areas is excluded."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "Part D, Mozambique chapter, summary table row \"Totals 2015\" (ESTIMATE, +/-95% CL, guess range FROM, TO)",
+        "verbatim_excerpt": "Totals 2015 10,884 2,228 4,299 5,519",
+        "direct_url": "https://portals.iucn.org/library/sites/library/files/documents/SSC-OP-060_D.pdf"
+      }
+    }
+  ]
+}

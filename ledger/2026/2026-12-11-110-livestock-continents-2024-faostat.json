@@ -1,0 +1,882 @@
+{
+  "changeset_id": "cs_2026_12_11_110_livestock_continents_2024_faostat",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-6-livestock"
+  },
+  "summary": "Add FAOSTAT 2024 live-animal stocks for Africa, Asia, Europe, Oceania and South America (FAO M49 regional aggregates) for cattle, pigs, sheep, goats, chickens and horses.",
+  "observations": [
+    {
+      "id": "obs_africa_cattle_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 398736998,
+      "uncertainty": {
+        "low": 398736998,
+        "high": 398736998,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"398736998.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_cattle_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 484364339,
+      "uncertainty": {
+        "low": 484364339,
+        "high": 484364339,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"484364339.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_cattle_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 108982227,
+      "uncertainty": {
+        "low": 108982227,
+        "high": 108982227,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"108982227.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_cattle_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 40319264,
+      "uncertainty": {
+        "low": 40319264,
+        "high": 40319264,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"40319264.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_cattle_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 386263037,
+      "uncertainty": {
+        "low": 386263037,
+        "high": 386263037,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"386263037.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_africa_pig_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 55769969,
+      "uncertainty": {
+        "low": 55769969,
+        "high": 55769969,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"55769969.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_pig_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 531982337,
+      "uncertainty": {
+        "low": 531982337,
+        "high": 531982337,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"531982337.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_pig_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 177774802,
+      "uncertainty": {
+        "low": 177774802,
+        "high": 177774802,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"177774802.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_pig_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 5388368,
+      "uncertainty": {
+        "low": 5388368,
+        "high": 5388368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"5388368.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_pig_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 75211998,
+      "uncertainty": {
+        "low": 75211998,
+        "high": 75211998,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"75211998.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_africa_sheep_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 438674829,
+      "uncertainty": {
+        "low": 438674829,
+        "high": 438674829,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"438674829.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_sheep_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 624926513,
+      "uncertainty": {
+        "low": 624926513,
+        "high": 624926513,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"624926513.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_sheep_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 114882046,
+      "uncertainty": {
+        "low": 114882046,
+        "high": 114882046,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"114882046.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_sheep_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 102963312,
+      "uncertainty": {
+        "low": 102963312,
+        "high": 102963312,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"102963312.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_sheep_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 63734591,
+      "uncertainty": {
+        "low": 63734591,
+        "high": 63734591,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"63734591.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_africa_goat_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 533691640,
+      "uncertainty": {
+        "low": 533691640,
+        "high": 533691640,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"533691640.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_goat_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 594687289,
+      "uncertainty": {
+        "low": 594687289,
+        "high": 594687289,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"594687289.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_goat_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 13768119,
+      "uncertainty": {
+        "low": 13768119,
+        "high": 13768119,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"13768119.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_goat_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 5826698,
+      "uncertainty": {
+        "low": 5826698,
+        "high": 5826698,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"5826698.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_goat_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 24554640,
+      "uncertainty": {
+        "low": 24554640,
+        "high": 24554640,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"24554640.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_africa_chicken_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2502031000,
+      "uncertainty": {
+        "low": 2502030500,
+        "high": 2502031500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 2,502,031 x 1,000. Flag E (FAO estimated value). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"2502031.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_chicken_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 16804414000,
+      "uncertainty": {
+        "low": 16804413500,
+        "high": 16804414500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 16,804,414 x 1,000. Flag E (FAO estimated value). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"16804414.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_chicken_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2552482000,
+      "uncertainty": {
+        "low": 2552481500,
+        "high": 2552482500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 2,552,482 x 1,000. Flag E (FAO estimated value). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"2552482.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_chicken_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 147175000,
+      "uncertainty": {
+        "low": 147174500,
+        "high": 147175500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 147,175 x 1,000. Flag E (FAO estimated value). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"147175.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_chicken_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2820854000,
+      "uncertainty": {
+        "low": 2820853500,
+        "high": 2820854500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 2,820,854 x 1,000. Flag A (official figure). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"2820854.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_africa_horse_2024_faostat",
+      "region_id": "cont:africa",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 7741667,
+      "uncertainty": {
+        "low": 7741667,
+        "high": 7741667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Africa, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Africa\" (code 5100), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5100\",\"'002\",\"Africa\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"7741667.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_asia_horse_2024_faostat",
+      "region_id": "cont:asia",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 15483004,
+      "uncertainty": {
+        "low": 15483004,
+        "high": 15483004,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Asia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Asia\" (code 5300), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5300\",\"'142\",\"Asia\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"15483004.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_europe_horse_2024_faostat",
+      "region_id": "cont:europe",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 5114802,
+      "uncertainty": {
+        "low": 5114802,
+        "high": 5114802,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Europe, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Europe\" (code 5400), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5400\",\"'150\",\"Europe\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"5114802.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_oceania_horse_2024_faostat",
+      "region_id": "cont:oceania",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 338775,
+      "uncertainty": {
+        "low": 338775,
+        "high": 338775,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Oceania, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Oceania\" (code 5500), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5500\",\"'009\",\"Oceania\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"338775.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_south_america_horse_2024_faostat",
+      "region_id": "cont:south_america",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 12132422,
+      "uncertainty": {
+        "low": 12132422,
+        "high": 12132422,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for South America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO regional aggregate (UN M49 region), which matches this database's continent definition."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"South America\" (code 5207), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5207\",\"'005\",\"South America\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"12132422.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    }
+  ]
+}

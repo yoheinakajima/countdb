@@ -1,0 +1,1533 @@
+{
+  "changeset_id": "cs_2026_12_11_107_us_business_establishments_2023_cbp",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-4-us-farms-establishments"
+  },
+  "summary": "Add 2023 County Business Patterns employer establishment counts for the United States, 50 states and the District of Columbia.",
+  "sources": [
+    {
+      "id": "src_census_2023_county_business_patterns",
+      "title": "County Business Patterns: 2023 (State and U.S. files)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-06-26",
+      "license": "US Public Domain",
+      "notes": "Comma-delimited files cbp23st.txt (in cbp23st.zip) and cbp23us.txt (in cbp23us.zip). Excerpts quote the first ten fields of the all-sectors (naics \"------\"), all-legal-forms (lfo \"-\") record; the tenth field is est (number of establishments). 2024 CBP was not yet posted on the Census FTP site when checked."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_estab_2023_census_cbp",
+      "region_id": "iso:US",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 8361342,
+      "uncertainty": {
+        "low": 8361342,
+        "high": 8361342,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in United States extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23us.txt, record uscode=\"98\" (United States), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"98\",\"------\",\"-\",\"G\",139831742,\"G\",2476225992,\"G\",9556351319,8361342",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23us.zip"
+      }
+    },
+    {
+      "id": "obs_us_al_estab_2023_census_cbp",
+      "region_id": "iso:US-AL",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 105720,
+      "uncertainty": {
+        "low": 105720,
+        "high": 105720,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Alabama extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"01\" (Alabama), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"01\",\"------\",\"-\",\"G\",1822666,\"G\",25386563,\"G\",101040212,105720",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ak_estab_2023_census_cbp",
+      "region_id": "iso:US-AK",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 22178,
+      "uncertainty": {
+        "low": 22178,
+        "high": 22178,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Alaska extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"02\" (Alaska), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"02\",\"------\",\"-\",\"G\",263691,\"G\",4588779,\"G\",19246702,22178",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_az_estab_2023_census_cbp",
+      "region_id": "iso:US-AZ",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 162845,
+      "uncertainty": {
+        "low": 162845,
+        "high": 162845,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Arizona extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"04\" (Arizona), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"04\",\"------\",\"-\",\"G\",2890429,\"G\",46071599,\"G\",178802263,162845",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ar_estab_2023_census_cbp",
+      "region_id": "iso:US-AR",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 70452,
+      "uncertainty": {
+        "low": 70452,
+        "high": 70452,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Arkansas extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"05\" (Arkansas), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"05\",\"------\",\"-\",\"G\",1120356,\"G\",16404425,\"G\",60913674,70452",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ca_estab_2023_census_cbp",
+      "region_id": "iso:US-CA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 1029689,
+      "uncertainty": {
+        "low": 1029689,
+        "high": 1029689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in California extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"06\" (California), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"06\",\"------\",\"-\",\"G\",16405436,\"G\",359843348,\"G\",1429217482,1029689",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_co_estab_2023_census_cbp",
+      "region_id": "iso:US-CO",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 182486,
+      "uncertainty": {
+        "low": 182486,
+        "high": 182486,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Colorado extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"08\" (Colorado), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"08\",\"------\",\"-\",\"G\",2566040,\"G\",46450679,\"G\",181369969,182486",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ct_estab_2023_census_cbp",
+      "region_id": "iso:US-CT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 89234,
+      "uncertainty": {
+        "low": 89234,
+        "high": 89234,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Connecticut extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"09\" (Connecticut), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"09\",\"------\",\"-\",\"G\",1536698,\"G\",33264619,\"G\",117565549,89234",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_de_estab_2023_census_cbp",
+      "region_id": "iso:US-DE",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 29706,
+      "uncertainty": {
+        "low": 29706,
+        "high": 29706,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Delaware extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"10\" (Delaware), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"10\",\"------\",\"-\",\"G\",457635,\"G\",8996650,\"G\",33198008,29706",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_dc_estab_2023_census_cbp",
+      "region_id": "iso:US-DC",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 23801,
+      "uncertainty": {
+        "low": 23801,
+        "high": 23801,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in District of Columbia extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"11\" (District of Columbia), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"11\",\"------\",\"-\",\"G\",558653,\"G\",14932630,\"G\",56777982,23801",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_fl_estab_2023_census_cbp",
+      "region_id": "iso:US-FL",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 645575,
+      "uncertainty": {
+        "low": 645575,
+        "high": 645575,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Florida extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"12\" (Florida), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"12\",\"------\",\"-\",\"G\",9988508,\"G\",152898118,\"G\",599437122,645575",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ga_estab_2023_census_cbp",
+      "region_id": "iso:US-GA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 261320,
+      "uncertainty": {
+        "low": 261320,
+        "high": 261320,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Georgia extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"13\" (Georgia), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"13\",\"------\",\"-\",\"G\",4405730,\"G\",73400193,\"G\",280396900,261320",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_hi_estab_2023_census_cbp",
+      "region_id": "iso:US-HI",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 32911,
+      "uncertainty": {
+        "low": 32911,
+        "high": 32911,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Hawaii extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"15\" (Hawaii), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"15\",\"------\",\"-\",\"G\",520043,\"G\",7457991,\"G\",30265776,32911",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_id_estab_2023_census_cbp",
+      "region_id": "iso:US-ID",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 58100,
+      "uncertainty": {
+        "low": 58100,
+        "high": 58100,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Idaho extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"16\" (Idaho), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"16\",\"------\",\"-\",\"G\",709721,\"G\",9446586,\"G\",39215210,58100",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_il_estab_2023_census_cbp",
+      "region_id": "iso:US-IL",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 322415,
+      "uncertainty": {
+        "low": 322415,
+        "high": 322415,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Illinois extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"17\" (Illinois), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"17\",\"------\",\"-\",\"G\",5661761,\"G\",109870612,\"G\",409899088,322415",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_in_estab_2023_census_cbp",
+      "region_id": "iso:US-IN",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 155692,
+      "uncertainty": {
+        "low": 155692,
+        "high": 155692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Indiana extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"18\" (Indiana), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"18\",\"------\",\"-\",\"G\",2924989,\"G\",43250713,\"G\",168179017,155692",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ia_estab_2023_census_cbp",
+      "region_id": "iso:US-IA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 83321,
+      "uncertainty": {
+        "low": 83321,
+        "high": 83321,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Iowa extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"19\" (Iowa), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"19\",\"------\",\"-\",\"G\",1415652,\"G\",20340844,\"G\",79763986,83321",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ks_estab_2023_census_cbp",
+      "region_id": "iso:US-KS",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 76139,
+      "uncertainty": {
+        "low": 76139,
+        "high": 76139,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Kansas extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"20\" (Kansas), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"20\",\"------\",\"-\",\"G\",1248825,\"G\",17988170,\"G\",71120760,76139",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ky_estab_2023_census_cbp",
+      "region_id": "iso:US-KY",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 94402,
+      "uncertainty": {
+        "low": 94402,
+        "high": 94402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Kentucky extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"21\" (Kentucky), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"21\",\"------\",\"-\",\"G\",1708602,\"G\",23792493,\"G\",93640066,94402",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_la_estab_2023_census_cbp",
+      "region_id": "iso:US-LA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 108561,
+      "uncertainty": {
+        "low": 108561,
+        "high": 108561,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Louisiana extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"22\" (Louisiana), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"22\",\"------\",\"-\",\"G\",1697330,\"G\",24649972,\"G\",96639390,108561",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_me_estab_2023_census_cbp",
+      "region_id": "iso:US-ME",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 43345,
+      "uncertainty": {
+        "low": 43345,
+        "high": 43345,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Maine extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"23\" (Maine), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"23\",\"------\",\"-\",\"G\",548469,\"G\",7791849,\"G\",32086254,43345",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_md_estab_2023_census_cbp",
+      "region_id": "iso:US-MD",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 142967,
+      "uncertainty": {
+        "low": 142967,
+        "high": 142967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Maryland extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"24\" (Maryland), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"24\",\"------\",\"-\",\"G\",2468367,\"G\",42620743,\"G\",168088859,142967",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ma_estab_2023_census_cbp",
+      "region_id": "iso:US-MA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 183767,
+      "uncertainty": {
+        "low": 183767,
+        "high": 183767,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Massachusetts extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"25\" (Massachusetts), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"25\",\"------\",\"-\",\"G\",3487228,\"G\",80581295,\"G\",301819559,183767",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_mi_estab_2023_census_cbp",
+      "region_id": "iso:US-MI",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 229564,
+      "uncertainty": {
+        "low": 229564,
+        "high": 229564,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Michigan extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"26\" (Michigan), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"26\",\"------\",\"-\",\"G\",4041074,\"G\",63189542,\"G\",247288841,229564",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_mn_estab_2023_census_cbp",
+      "region_id": "iso:US-MN",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 154455,
+      "uncertainty": {
+        "low": 154455,
+        "high": 154455,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Minnesota extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"27\" (Minnesota), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"27\",\"------\",\"-\",\"G\",2803410,\"G\",49132527,\"G\",191531933,154455",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ms_estab_2023_census_cbp",
+      "region_id": "iso:US-MS",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 60465,
+      "uncertainty": {
+        "low": 60465,
+        "high": 60465,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Mississippi extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"28\" (Mississippi), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"28\",\"------\",\"-\",\"G\",956079,\"G\",11406988,\"G\",45461378,60465",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_mo_estab_2023_census_cbp",
+      "region_id": "iso:US-MO",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 151475,
+      "uncertainty": {
+        "low": 151475,
+        "high": 151475,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Missouri extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"29\" (Missouri), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"29\",\"------\",\"-\",\"G\",2631543,\"G\",40990304,\"G\",160652668,151475",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_mt_estab_2023_census_cbp",
+      "region_id": "iso:US-MT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 42566,
+      "uncertainty": {
+        "low": 42566,
+        "high": 42566,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Montana extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"30\" (Montana), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"30\",\"------\",\"-\",\"G\",409312,\"G\",5206079,\"G\",21721474,42566",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ne_estab_2023_census_cbp",
+      "region_id": "iso:US-NE",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 56503,
+      "uncertainty": {
+        "low": 56503,
+        "high": 56503,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Nebraska extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"31\" (Nebraska), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"31\",\"------\",\"-\",\"G\",923066,\"G\",13496007,\"G\",53092996,56503",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nv_estab_2023_census_cbp",
+      "region_id": "iso:US-NV",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 77297,
+      "uncertainty": {
+        "low": 77297,
+        "high": 77297,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Nevada extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"32\" (Nevada), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"32\",\"------\",\"-\",\"G\",1345222,\"G\",19300999,\"G\",77040780,77297",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nh_estab_2023_census_cbp",
+      "region_id": "iso:US-NH",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 39298,
+      "uncertainty": {
+        "low": 39298,
+        "high": 39298,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in New Hampshire extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"33\" (New Hampshire), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"33\",\"------\",\"-\",\"G\",628166,\"G\",10246430,\"G\",41281464,39298",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nj_estab_2023_census_cbp",
+      "region_id": "iso:US-NJ",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 237968,
+      "uncertainty": {
+        "low": 237968,
+        "high": 237968,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in New Jersey extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"34\" (New Jersey), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"34\",\"------\",\"-\",\"G\",3945019,\"G\",78633439,\"G\",292109933,237968",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nm_estab_2023_census_cbp",
+      "region_id": "iso:US-NM",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 44861,
+      "uncertainty": {
+        "low": 44861,
+        "high": 44861,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in New Mexico extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"35\" (New Mexico), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"35\",\"------\",\"-\",\"G\",658702,\"G\",8567496,\"G\",34953817,44861",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ny_estab_2023_census_cbp",
+      "region_id": "iso:US-NY",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 541313,
+      "uncertainty": {
+        "low": 541313,
+        "high": 541313,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in New York extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"36\" (New York), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"36\",\"------\",\"-\",\"G\",8767091,\"G\",214029144,\"G\",751604647,541313",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nc_estab_2023_census_cbp",
+      "region_id": "iso:US-NC",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 258169,
+      "uncertainty": {
+        "low": 258169,
+        "high": 258169,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in North Carolina extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"37\" (North Carolina), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"37\",\"------\",\"-\",\"G\",4279425,\"G\",68178304,\"G\",259727478,258169",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_nd_estab_2023_census_cbp",
+      "region_id": "iso:US-ND",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 25402,
+      "uncertainty": {
+        "low": 25402,
+        "high": 25402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in North Dakota extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"38\" (North Dakota), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"38\",\"------\",\"-\",\"G\",352108,\"G\",5439250,\"G\",21904922,25402",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_oh_estab_2023_census_cbp",
+      "region_id": "iso:US-OH",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 255049,
+      "uncertainty": {
+        "low": 255049,
+        "high": 255049,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Ohio extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"39\" (Ohio), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"39\",\"------\",\"-\",\"G\",5081279,\"G\",77525946,\"G\",302533167,255049",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ok_estab_2023_census_cbp",
+      "region_id": "iso:US-OK",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 96402,
+      "uncertainty": {
+        "low": 96402,
+        "high": 96402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Oklahoma extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"40\" (Oklahoma), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"40\",\"------\",\"-\",\"G\",1431690,\"G\",20182162,\"G\",78579972,96402",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_or_estab_2023_census_cbp",
+      "region_id": "iso:US-OR",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 122451,
+      "uncertainty": {
+        "low": 122451,
+        "high": 122451,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Oregon extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"41\" (Oregon), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"41\",\"------\",\"-\",\"G\",1697911,\"G\",27336580,\"G\",109896353,122451",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_pa_estab_2023_census_cbp",
+      "region_id": "iso:US-PA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 307065,
+      "uncertainty": {
+        "low": 307065,
+        "high": 307065,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Pennsylvania extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"42\" (Pennsylvania), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"42\",\"------\",\"-\",\"G\",5713846,\"G\",94309868,\"G\",363913898,307065",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ri_estab_2023_census_cbp",
+      "region_id": "iso:US-RI",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 29510,
+      "uncertainty": {
+        "low": 29510,
+        "high": 29510,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Rhode Island extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"44\" (Rhode Island), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"44\",\"------\",\"-\",\"G\",444256,\"G\",6940841,\"G\",27540402,29510",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_sc_estab_2023_census_cbp",
+      "region_id": "iso:US-SC",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 122958,
+      "uncertainty": {
+        "low": 122958,
+        "high": 122958,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in South Carolina extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"45\" (South Carolina), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"45\",\"------\",\"-\",\"G\",2067143,\"G\",27860186,\"G\",109477485,122958",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_sd_estab_2023_census_cbp",
+      "region_id": "iso:US-SD",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 29106,
+      "uncertainty": {
+        "low": 29106,
+        "high": 29106,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in South Dakota extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"46\" (South Dakota), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"46\",\"------\",\"-\",\"G\",383805,\"G\",5057614,\"G\",20675653,29106",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_tn_estab_2023_census_cbp",
+      "region_id": "iso:US-TN",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 150129,
+      "uncertainty": {
+        "low": 150129,
+        "high": 150129,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Tennessee extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"47\" (Tennessee), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"47\",\"------\",\"-\",\"G\",2971417,\"G\",43660500,\"G\",175817792,150129",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_tx_estab_2023_census_cbp",
+      "region_id": "iso:US-TX",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 670878,
+      "uncertainty": {
+        "low": 670878,
+        "high": 670878,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Texas extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"48\" (Texas), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"48\",\"------\",\"-\",\"G\",12012629,\"G\",211683497,\"G\",805008752,670878",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_ut_estab_2023_census_cbp",
+      "region_id": "iso:US-UT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 95494,
+      "uncertainty": {
+        "low": 95494,
+        "high": 95494,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Utah extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"49\" (Utah), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"49\",\"------\",\"-\",\"G\",1579974,\"G\",24161580,\"G\",96402957,95494",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_vt_estab_2023_census_cbp",
+      "region_id": "iso:US-VT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 20841,
+      "uncertainty": {
+        "low": 20841,
+        "high": 20841,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Vermont extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"50\" (Vermont), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"50\",\"------\",\"-\",\"G\",256460,\"G\",3520153,\"G\",14356950,20841",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_va_estab_2023_census_cbp",
+      "region_id": "iso:US-VA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 210842,
+      "uncertainty": {
+        "low": 210842,
+        "high": 210842,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Virginia extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"51\" (Virginia), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"51\",\"------\",\"-\",\"G\",3581650,\"G\",63794646,\"G\",250962996,210842",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_wa_estab_2023_census_cbp",
+      "region_id": "iso:US-WA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 202177,
+      "uncertainty": {
+        "low": 202177,
+        "high": 202177,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Washington extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"53\" (Washington), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"53\",\"------\",\"-\",\"G\",3056235,\"G\",61408642,\"G\",251825935,202177",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_wv_estab_2023_census_cbp",
+      "region_id": "iso:US-WV",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 35839,
+      "uncertainty": {
+        "low": 35839,
+        "high": 35839,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in West Virginia extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"54\" (West Virginia), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"54\",\"------\",\"-\",\"G\",551240,\"G\",6992961,\"G\",28403943,35839",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_wi_estab_2023_census_cbp",
+      "region_id": "iso:US-WI",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 144774,
+      "uncertainty": {
+        "low": 144774,
+        "high": 144774,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Wisconsin extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"55\" (Wisconsin), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"55\",\"------\",\"-\",\"G\",2642958,\"G\",40942759,\"G\",161457823,144774",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    },
+    {
+      "id": "obs_us_wy_estab_2023_census_cbp",
+      "region_id": "iso:US-WY",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 23865,
+      "uncertainty": {
+        "low": 23865,
+        "high": 23865,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of employer establishments in Wyoming extracted from the Census Bureau's Business Register for County Business Patterns 2023.",
+        "coverage_notes": "Universe: establishments with paid employees in operation for at least some part of 2023, located in the 50 states, DC or associated offshore areas, and classified in one of the nineteen in-scope 2017 NAICS sectors; non-employer businesses are excluded."
+      },
+      "citation": {
+        "source_id": "src_census_2023_county_business_patterns",
+        "locator": "cbp23st.txt, record fipstate=\"56\" (Wyoming), naics=\"------\" (all sectors), lfo=\"-\" (all legal forms), field 10 \"est\"",
+        "verbatim_excerpt": "\"56\",\"------\",\"-\",\"G\",212203,\"G\",3002677,\"G\",12441082,23865",
+        "direct_url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1507 @@
+{
+  "changeset_id": "cs_2026_12_11_116_us_public_schools_by_state_2022_23_nces",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define the institution.school.public_k12 entity and add NCES CCD counts of public elementary and secondary schools (2022-23) for the United States, 50 states and DC.",
+  "entities": [
+    {
+      "id": "institution.school.public_k12",
+      "name": "Public K-12 Schools",
+      "category": "economy_institutions",
+      "parent_entity_id": null,
+      "unit": "schools",
+      "description": "Publicly funded elementary and secondary schools (prekindergarten through grade 12), including charter schools, as reported to a national school directory.",
+      "inclusion_criteria": "Operational public schools in the NCES Common Core of Data, all levels and types; excludes private schools.",
+      "aliases": [
+        "public schools",
+        "K-12 public schools",
+        "public elementary and secondary schools",
+        "state schools"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 2,
+      "priority_weight": 1.1,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1",
+        "admin2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_nces_2024_digest_table_216_70",
+      "title": "Digest of Education Statistics 2023, Table 216.70: Public elementary and secondary schools, by level, type, and state or jurisdiction",
+      "publisher": "U.S. Department of Education, National Center for Education Statistics",
+      "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.70.asp",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-02-01",
+      "license": "US Public Domain",
+      "notes": "Prepared February 2024 from the Common Core of Data (CCD) Public Elementary/Secondary School Universe Survey. Newest edition of this table: the Digest 2024 and 2025 versions returned 404."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_school_2023_nces_ccd",
+      "region_id": "iso:US",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 99388,
+      "uncertainty": {
+        "low": 99388,
+        "high": 99388,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in United States in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types). The U.S. row covers the 50 states and DC; Bureau of Indian Education and DoDEA schools are listed separately."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "United States 98,454 98,469 99,239 99,388"
+      }
+    },
+    {
+      "id": "obs_us_al_school_2023_nces_ccd",
+      "region_id": "iso:US-AL",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1516,
+      "uncertainty": {
+        "low": 1516,
+        "high": 1516,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Alabama in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Alabama 1,637 1,474 1,507 1,516"
+      }
+    },
+    {
+      "id": "obs_us_ak_school_2023_nces_ccd",
+      "region_id": "iso:US-AK",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 498,
+      "uncertainty": {
+        "low": 498,
+        "high": 498,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Alaska in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Alaska 509 509 500 498"
+      }
+    },
+    {
+      "id": "obs_us_az_school_2023_nces_ccd",
+      "region_id": "iso:US-AZ",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2429,
+      "uncertainty": {
+        "low": 2429,
+        "high": 2429,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Arizona in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Arizona 2,267 2,330 2,417 2,429"
+      }
+    },
+    {
+      "id": "obs_us_ar_school_2023_nces_ccd",
+      "region_id": "iso:US-AR",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1097,
+      "uncertainty": {
+        "low": 1097,
+        "high": 1097,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Arkansas in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Arkansas 1,102 1,086 1,084 1,097"
+      }
+    },
+    {
+      "id": "obs_us_ca_school_2023_nces_ccd",
+      "region_id": "iso:US-CA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 10325,
+      "uncertainty": {
+        "low": 10325,
+        "high": 10325,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in California in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "California 10,315 10,319 10,325 10,325"
+      }
+    },
+    {
+      "id": "obs_us_co_school_2023_nces_ccd",
+      "region_id": "iso:US-CO",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1932,
+      "uncertainty": {
+        "low": 1932,
+        "high": 1932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Colorado in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Colorado 1,825 1,900 1,941 1,932"
+      }
+    },
+    {
+      "id": "obs_us_ct_school_2023_nces_ccd",
+      "region_id": "iso:US-CT",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1013,
+      "uncertainty": {
+        "low": 1013,
+        "high": 1013,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Connecticut in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Connecticut 1,148 1,031 1,000 1,013"
+      }
+    },
+    {
+      "id": "obs_us_de_school_2023_nces_ccd",
+      "region_id": "iso:US-DE",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 229,
+      "uncertainty": {
+        "low": 229,
+        "high": 229,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Delaware in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Delaware 224 227 229 229"
+      }
+    },
+    {
+      "id": "obs_us_dc_school_2023_nces_ccd",
+      "region_id": "iso:US-DC",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 244,
+      "uncertainty": {
+        "low": 244,
+        "high": 244,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in District of Columbia in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "District of Columbia 230 224 240 244"
+      }
+    },
+    {
+      "id": "obs_us_fl_school_2023_nces_ccd",
+      "region_id": "iso:US-FL",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 4230,
+      "uncertainty": {
+        "low": 4230,
+        "high": 4230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Florida in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Florida 4,269 4,322 4,191 4,230"
+      }
+    },
+    {
+      "id": "obs_us_ga_school_2023_nces_ccd",
+      "region_id": "iso:US-GA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2316,
+      "uncertainty": {
+        "low": 2316,
+        "high": 2316,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Georgia in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Georgia 2,387 2,307 2,314 2,316"
+      }
+    },
+    {
+      "id": "obs_us_hi_school_2023_nces_ccd",
+      "region_id": "iso:US-HI",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 295,
+      "uncertainty": {
+        "low": 295,
+        "high": 295,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Hawaii in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Hawaii 286 292 294 295"
+      }
+    },
+    {
+      "id": "obs_us_id_school_2023_nces_ccd",
+      "region_id": "iso:US-ID",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 795,
+      "uncertainty": {
+        "low": 795,
+        "high": 795,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Idaho in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Idaho 719 741 784 795"
+      }
+    },
+    {
+      "id": "obs_us_il_school_2023_nces_ccd",
+      "region_id": "iso:US-IL",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 4408,
+      "uncertainty": {
+        "low": 4408,
+        "high": 4408,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Illinois in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Illinois 4,266 4,241 4,386 4,408"
+      }
+    },
+    {
+      "id": "obs_us_in_school_2023_nces_ccd",
+      "region_id": "iso:US-IN",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1921,
+      "uncertainty": {
+        "low": 1921,
+        "high": 1921,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Indiana in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Indiana 1,925 1,920 1,915 1,921"
+      }
+    },
+    {
+      "id": "obs_us_ia_school_2023_nces_ccd",
+      "region_id": "iso:US-IA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1327,
+      "uncertainty": {
+        "low": 1327,
+        "high": 1327,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Iowa in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Iowa 1,390 1,322 1,325 1,327"
+      }
+    },
+    {
+      "id": "obs_us_ks_school_2023_nces_ccd",
+      "region_id": "iso:US-KS",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1355,
+      "uncertainty": {
+        "low": 1355,
+        "high": 1355,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Kansas in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Kansas 1,351 1,319 1,355 1,355"
+      }
+    },
+    {
+      "id": "obs_us_ky_school_2023_nces_ccd",
+      "region_id": "iso:US-KY",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1542,
+      "uncertainty": {
+        "low": 1542,
+        "high": 1542,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Kentucky in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Kentucky 1,568 1,533 1,535 1,542"
+      }
+    },
+    {
+      "id": "obs_us_la_school_2023_nces_ccd",
+      "region_id": "iso:US-LA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1337,
+      "uncertainty": {
+        "low": 1337,
+        "high": 1337,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Louisiana in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Louisiana 1,407 1,390 1,367 1,337"
+      }
+    },
+    {
+      "id": "obs_us_me_school_2023_nces_ccd",
+      "region_id": "iso:US-ME",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 597,
+      "uncertainty": {
+        "low": 597,
+        "high": 597,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Maine in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Maine 617 599 598 597"
+      }
+    },
+    {
+      "id": "obs_us_md_school_2023_nces_ccd",
+      "region_id": "iso:US-MD",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1410,
+      "uncertainty": {
+        "low": 1410,
+        "high": 1410,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Maryland in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Maryland 1,449 1,420 1,417 1,410"
+      }
+    },
+    {
+      "id": "obs_us_ma_school_2023_nces_ccd",
+      "region_id": "iso:US-MA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1837,
+      "uncertainty": {
+        "low": 1837,
+        "high": 1837,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Massachusetts in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Massachusetts 1,854 1,854 1,847 1,837"
+      }
+    },
+    {
+      "id": "obs_us_mi_school_2023_nces_ccd",
+      "region_id": "iso:US-MI",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 3510,
+      "uncertainty": {
+        "low": 3510,
+        "high": 3510,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Michigan in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Michigan 3,550 3,730 3,536 3,510"
+      }
+    },
+    {
+      "id": "obs_us_mn_school_2023_nces_ccd",
+      "region_id": "iso:US-MN",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2690,
+      "uncertainty": {
+        "low": 2690,
+        "high": 2690,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Minnesota in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Minnesota 2,403 2,525 2,661 2,690"
+      }
+    },
+    {
+      "id": "obs_us_ms_school_2023_nces_ccd",
+      "region_id": "iso:US-MS",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1038,
+      "uncertainty": {
+        "low": 1038,
+        "high": 1038,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Mississippi in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Mississippi 1,063 1,060 1,040 1,038"
+      }
+    },
+    {
+      "id": "obs_us_mo_school_2023_nces_ccd",
+      "region_id": "iso:US-MO",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2473,
+      "uncertainty": {
+        "low": 2473,
+        "high": 2473,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Missouri in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Missouri 2,406 2,414 2,453 2,473"
+      }
+    },
+    {
+      "id": "obs_us_mt_school_2023_nces_ccd",
+      "region_id": "iso:US-MT",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 826,
+      "uncertainty": {
+        "low": 826,
+        "high": 826,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Montana in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Montana 824 820 827 826"
+      }
+    },
+    {
+      "id": "obs_us_ne_school_2023_nces_ccd",
+      "region_id": "iso:US-NE",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1092,
+      "uncertainty": {
+        "low": 1092,
+        "high": 1092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Nebraska in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Nebraska 1,090 1,095 1,083 1,092"
+      }
+    },
+    {
+      "id": "obs_us_nv_school_2023_nces_ccd",
+      "region_id": "iso:US-NV",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 734,
+      "uncertainty": {
+        "low": 734,
+        "high": 734,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Nevada in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Nevada 664 691 731 734"
+      }
+    },
+    {
+      "id": "obs_us_nh_school_2023_nces_ccd",
+      "region_id": "iso:US-NH",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 502,
+      "uncertainty": {
+        "low": 502,
+        "high": 502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in New Hampshire in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "New Hampshire 481 490 494 502"
+      }
+    },
+    {
+      "id": "obs_us_nj_school_2023_nces_ccd",
+      "region_id": "iso:US-NJ",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2562,
+      "uncertainty": {
+        "low": 2562,
+        "high": 2562,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in New Jersey in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "New Jersey 2,598 2,594 2,558 2,562"
+      }
+    },
+    {
+      "id": "obs_us_nm_school_2023_nces_ccd",
+      "region_id": "iso:US-NM",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 890,
+      "uncertainty": {
+        "low": 890,
+        "high": 890,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in New Mexico in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "New Mexico 877 881 890 890"
+      }
+    },
+    {
+      "id": "obs_us_ny_school_2023_nces_ccd",
+      "region_id": "iso:US-NY",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 4812,
+      "uncertainty": {
+        "low": 4812,
+        "high": 4812,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in New York in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "New York 4,822 4,795 4,802 4,812"
+      }
+    },
+    {
+      "id": "obs_us_nc_school_2023_nces_ccd",
+      "region_id": "iso:US-NC",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2716,
+      "uncertainty": {
+        "low": 2716,
+        "high": 2716,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in North Carolina in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "North Carolina 2,557 2,647 2,719 2,716"
+      }
+    },
+    {
+      "id": "obs_us_nd_school_2023_nces_ccd",
+      "region_id": "iso:US-ND",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 511,
+      "uncertainty": {
+        "low": 511,
+        "high": 511,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in North Dakota in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "North Dakota 517 516 505 511"
+      }
+    },
+    {
+      "id": "obs_us_oh_school_2023_nces_ccd",
+      "region_id": "iso:US-OH",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 3632,
+      "uncertainty": {
+        "low": 3632,
+        "high": 3632,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Ohio in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Ohio 3,685 3,604 3,659 3,632"
+      }
+    },
+    {
+      "id": "obs_us_ok_school_2023_nces_ccd",
+      "region_id": "iso:US-OK",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1781,
+      "uncertainty": {
+        "low": 1781,
+        "high": 1781,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Oklahoma in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Oklahoma 1,784 1,800 1,792 1,781"
+      }
+    },
+    {
+      "id": "obs_us_or_school_2023_nces_ccd",
+      "region_id": "iso:US-OR",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1286,
+      "uncertainty": {
+        "low": 1286,
+        "high": 1286,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Oregon in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Oregon 1,251 1,249 1,285 1,286"
+      }
+    },
+    {
+      "id": "obs_us_pa_school_2023_nces_ccd",
+      "region_id": "iso:US-PA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2936,
+      "uncertainty": {
+        "low": 2936,
+        "high": 2936,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Pennsylvania in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Pennsylvania 3,127 2,982 2,941 2,936"
+      }
+    },
+    {
+      "id": "obs_us_ri_school_2023_nces_ccd",
+      "region_id": "iso:US-RI",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 316,
+      "uncertainty": {
+        "low": 316,
+        "high": 316,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Rhode Island in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Rhode Island 304 317 315 316"
+      }
+    },
+    {
+      "id": "obs_us_sc_school_2023_nces_ccd",
+      "region_id": "iso:US-SC",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1264,
+      "uncertainty": {
+        "low": 1264,
+        "high": 1264,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in South Carolina in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "South Carolina 1,239 1,255 1,267 1,264"
+      }
+    },
+    {
+      "id": "obs_us_sd_school_2023_nces_ccd",
+      "region_id": "iso:US-SD",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 720,
+      "uncertainty": {
+        "low": 720,
+        "high": 720,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in South Dakota in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "South Dakota 697 697 721 720"
+      }
+    },
+    {
+      "id": "obs_us_tn_school_2023_nces_ccd",
+      "region_id": "iso:US-TN",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1900,
+      "uncertainty": {
+        "low": 1900,
+        "high": 1900,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Tennessee in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Tennessee 1,817 1,782 1,906 1,900"
+      }
+    },
+    {
+      "id": "obs_us_tx_school_2023_nces_ccd",
+      "region_id": "iso:US-TX",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 9176,
+      "uncertainty": {
+        "low": 9176,
+        "high": 9176,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Texas in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Texas 8,731 8,905 9,101 9,176"
+      }
+    },
+    {
+      "id": "obs_us_ut_school_2023_nces_ccd",
+      "region_id": "iso:US-UT",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 1102,
+      "uncertainty": {
+        "low": 1102,
+        "high": 1102,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Utah in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Utah 995 1,051 1,106 1,102"
+      }
+    },
+    {
+      "id": "obs_us_vt_school_2023_nces_ccd",
+      "region_id": "iso:US-VT",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 305,
+      "uncertainty": {
+        "low": 305,
+        "high": 305,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Vermont in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Vermont 318 311 305 305"
+      }
+    },
+    {
+      "id": "obs_us_va_school_2023_nces_ccd",
+      "region_id": "iso:US-VA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2132,
+      "uncertainty": {
+        "low": 2132,
+        "high": 2132,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Virginia in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Virginia 2,182 2,113 2,129 2,132"
+      }
+    },
+    {
+      "id": "obs_us_wa_school_2023_nces_ccd",
+      "region_id": "iso:US-WA",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2549,
+      "uncertainty": {
+        "low": 2549,
+        "high": 2549,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Washington in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Washington 2,370 2,425 2,546 2,549"
+      }
+    },
+    {
+      "id": "obs_us_wv_school_2023_nces_ccd",
+      "region_id": "iso:US-WV",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 684,
+      "uncertainty": {
+        "low": 684,
+        "high": 684,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in West Virginia in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "West Virginia 755 730 694 684"
+      }
+    },
+    {
+      "id": "obs_us_wi_school_2023_nces_ccd",
+      "region_id": "iso:US-WI",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 2235,
+      "uncertainty": {
+        "low": 2235,
+        "high": 2235,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Wisconsin in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Wisconsin 2,238 2,261 2,243 2,235"
+      }
+    },
+    {
+      "id": "obs_us_wy_school_2023_nces_ccd",
+      "region_id": "iso:US-WY",
+      "entity_id": "institution.school.public_k12",
+      "breakdown": {},
+      "value": 361,
+      "uncertainty": {
+        "low": 361,
+        "high": 361,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-07-01",
+        "counted_at_end": "2023-06-30",
+        "reported_at": "2024-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of operating public elementary and secondary schools in Wyoming in the NCES Common Core of Data school universe, school year 2022-23.",
+        "coverage_notes": "Total, all schools, 2022-23 (all levels and types)."
+      },
+      "citation": {
+        "source_id": "src_nces_2024_digest_table_216_70",
+        "locator": "Table 216.70, column \"Total, all schools, 2022-23\" (excerpt: row label followed by the 2012-13, 2017-18, 2021-22 and 2022-23 totals)",
+        "verbatim_excerpt": "Wyoming 364 369 359 361"
+      }
+    }
+  ]
+}

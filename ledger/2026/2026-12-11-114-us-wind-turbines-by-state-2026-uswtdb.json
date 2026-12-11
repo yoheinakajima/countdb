@@ -1,0 +1,1356 @@
+{
+  "changeset_id": "cs_2026_12_11_114_us_wind_turbines_by_state_2026_uswtdb",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-7-us-infrastructure"
+  },
+  "summary": "Define the built.wind_turbine entity and add US Wind Turbine Database turbine counts for the 45 states that have any.",
+  "entities": [
+    {
+      "id": "built.wind_turbine",
+      "name": "Wind Turbines (Utility-Scale)",
+      "category": "housing_built_env",
+      "parent_entity_id": null,
+      "unit": "turbines",
+      "description": "Utility-scale land-based and offshore wind turbines installed and recorded in a turbine database.",
+      "inclusion_criteria": "Utility-scale turbines (in the US, as compiled in the US Wind Turbine Database); excludes small distributed turbines.",
+      "aliases": [
+        "wind turbines",
+        "utility-scale wind turbines",
+        "windmills (power)",
+        "wind power turbines"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.9,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_usgs_2026_us_wind_turbine_database",
+      "title": "United States Wind Turbine Database (USWTDB), public API",
+      "publisher": "U.S. Geological Survey, Lawrence Berkeley National Laboratory and American Clean Power Association",
+      "url": "https://energy.usgs.gov/uswtdb/data/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11",
+      "license": "US Public Domain",
+      "notes": "Counts read on 2026-12-11 from the USWTDB PostgREST API with Prefer: count=exact (query t_state=eq.{ST}); excerpt is the response Content-Range header. No version number is printed on the landing page. National total (77,839) includes records outside the 50 states and is not recorded."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_ak_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-AK",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 144,
+      "uncertainty": {
+        "low": 144,
+        "high": 144,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Alaska in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AK&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/144",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AK&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_az_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-AZ",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 537,
+      "uncertainty": {
+        "low": 537,
+        "high": 537,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Arizona in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AZ&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/537",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AZ&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ar_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-AR",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 63,
+      "uncertainty": {
+        "low": 63,
+        "high": 63,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Arkansas in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AR&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/63",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.AR&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ca_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-CA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 4947,
+      "uncertainty": {
+        "low": 4947,
+        "high": 4947,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in California in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/4947",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_co_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-CO",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 3320,
+      "uncertainty": {
+        "low": 3320,
+        "high": 3320,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Colorado in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CO&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/3320",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CO&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ct_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-CT",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Connecticut in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CT&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/3",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.CT&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_de_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-DE",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Delaware in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.DE&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.DE&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_hi_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-HI",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 128,
+      "uncertainty": {
+        "low": 128,
+        "high": 128,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Hawaii in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.HI&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/128",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.HI&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_id_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-ID",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 588,
+      "uncertainty": {
+        "low": 588,
+        "high": 588,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Idaho in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ID&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/588",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ID&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_il_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-IL",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 3951,
+      "uncertainty": {
+        "low": 3951,
+        "high": 3951,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Illinois in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IL&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/3951",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IL&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_in_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-IN",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1762,
+      "uncertainty": {
+        "low": 1762,
+        "high": 1762,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Indiana in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IN&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1762",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IN&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ia_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-IA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 6514,
+      "uncertainty": {
+        "low": 6514,
+        "high": 6514,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Iowa in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/6514",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.IA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ks_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-KS",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 4415,
+      "uncertainty": {
+        "low": 4415,
+        "high": 4415,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Kansas in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KS&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/4415",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KS&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ky_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-KY",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Kentucky in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KY&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KY&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_me_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-ME",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 466,
+      "uncertainty": {
+        "low": 466,
+        "high": 466,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Maine in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ME&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/466",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ME&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_md_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MD",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 90,
+      "uncertainty": {
+        "low": 90,
+        "high": 90,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Maryland in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MD&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/90",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MD&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ma_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 91,
+      "uncertainty": {
+        "low": 91,
+        "high": 91,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Massachusetts in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/91",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_mi_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MI",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1713,
+      "uncertainty": {
+        "low": 1713,
+        "high": 1713,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Michigan in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MI&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1713",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MI&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_mn_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MN",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 2726,
+      "uncertainty": {
+        "low": 2726,
+        "high": 2726,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Minnesota in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MN&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/2726",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MN&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ms_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MS",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 41,
+      "uncertainty": {
+        "low": 41,
+        "high": 41,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Mississippi in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MS&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/41",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MS&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_mo_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MO",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1107,
+      "uncertainty": {
+        "low": 1107,
+        "high": 1107,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Missouri in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MO&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1107",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MO&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_mt_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-MT",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1031,
+      "uncertainty": {
+        "low": 1031,
+        "high": 1031,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Montana in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MT&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1031",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.MT&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ne_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NE",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1505,
+      "uncertainty": {
+        "low": 1505,
+        "high": 1505,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Nebraska in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NE&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1505",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NE&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nv_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NV",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 68,
+      "uncertainty": {
+        "low": 68,
+        "high": 68,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Nevada in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NV&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/68",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NV&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nh_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NH",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 84,
+      "uncertainty": {
+        "low": 84,
+        "high": 84,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in New Hampshire in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NH&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/84",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NH&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nj_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NJ",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in New Jersey in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NJ&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/6",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NJ&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nm_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NM",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 2866,
+      "uncertainty": {
+        "low": 2866,
+        "high": 2866,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in New Mexico in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NM&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/2866",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NM&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ny_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NY",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1461,
+      "uncertainty": {
+        "low": 1461,
+        "high": 1461,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in New York in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NY&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1461",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NY&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nc_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-NC",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 152,
+      "uncertainty": {
+        "low": 152,
+        "high": 152,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in North Carolina in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NC&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/152",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.NC&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_nd_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-ND",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 2334,
+      "uncertainty": {
+        "low": 2334,
+        "high": 2334,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in North Dakota in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ND&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/2334",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.ND&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_oh_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-OH",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 525,
+      "uncertainty": {
+        "low": 525,
+        "high": 525,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Ohio in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OH&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/525",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OH&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ok_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-OK",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 5849,
+      "uncertainty": {
+        "low": 5849,
+        "high": 5849,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Oklahoma in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OK&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/5849",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OK&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_or_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-OR",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 2187,
+      "uncertainty": {
+        "low": 2187,
+        "high": 2187,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Oregon in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OR&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/2187",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.OR&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_pa_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-PA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 814,
+      "uncertainty": {
+        "low": 814,
+        "high": 814,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Pennsylvania in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.PA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/814",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.PA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ri_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-RI",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 35,
+      "uncertainty": {
+        "low": 35,
+        "high": 35,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Rhode Island in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.RI&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/35",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.RI&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_sd_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-SD",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1502,
+      "uncertainty": {
+        "low": 1502,
+        "high": 1502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in South Dakota in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.SD&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1502",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.SD&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_tn_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-TN",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Tennessee in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TN&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/15",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TN&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_tx_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-TX",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 19943,
+      "uncertainty": {
+        "low": 19943,
+        "high": 19943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Texas in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/19943",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_ut_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-UT",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 208,
+      "uncertainty": {
+        "low": 208,
+        "high": 208,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Utah in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.UT&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/208",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.UT&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_vt_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-VT",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 73,
+      "uncertainty": {
+        "low": 73,
+        "high": 73,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Vermont in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.VT&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/73",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.VT&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_va_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-VA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Virginia in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.VA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/15",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.VA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_wa_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-WA",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1825,
+      "uncertainty": {
+        "low": 1825,
+        "high": 1825,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Washington in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WA&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1825",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WA&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_wv_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-WV",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 367,
+      "uncertainty": {
+        "low": 367,
+        "high": 367,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in West Virginia in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WV&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/367",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WV&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_wi_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-WI",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 480,
+      "uncertainty": {
+        "low": 480,
+        "high": 480,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Wisconsin in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WI&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/480",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WI&select=case_id&limit=1"
+      }
+    },
+    {
+      "id": "obs_us_wy_wind_turbine_2026_uswtdb",
+      "region_id": "iso:US-WY",
+      "entity_id": "built.wind_turbine",
+      "breakdown": {},
+      "value": 1698,
+      "uncertainty": {
+        "low": 1698,
+        "high": 1698,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of utility-scale wind turbine records located in Wyoming in the US Wind Turbine Database (USGS/LBNL/ACP), built from FAA obstruction data, imagery review and industry data.",
+        "coverage_notes": "Live database count on the access date; includes turbines in all project statuses carried in the database."
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_us_wind_turbine_database",
+        "locator": "API https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WY&select=case_id&limit=1 (Prefer: count=exact), response header Content-Range",
+        "verbatim_excerpt": "content-range: 0-0/1698",
+        "direct_url": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.WY&select=case_id&limit=1"
+      }
+    }
+  ]
+}

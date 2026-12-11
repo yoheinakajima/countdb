@@ -1,0 +1,1558 @@
+{
+  "changeset_id": "cs_2026_12_11_120_us_veterans_by_state_2024_acs",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define the human.veteran entity and add ACS 2024 1-year civilian veteran estimates (with 90% margins of error) for the United States, 50 states and DC.",
+  "entities": [
+    {
+      "id": "human.veteran",
+      "name": "Military Veterans",
+      "category": "demographics",
+      "parent_entity_id": "human",
+      "unit": "persons",
+      "description": "Civilian adults who have served on active duty in the armed forces (veterans), as counted by a census or survey.",
+      "inclusion_criteria": "Civilian population 18 years and over with veteran status (ACS definition); excludes current active-duty personnel.",
+      "aliases": [
+        "veterans",
+        "military veterans",
+        "armed forces veterans",
+        "former service members"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 3,
+      "priority_weight": 0.7,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_census_2025_acs_2024_1yr_b21001",
+      "title": "American Community Survey 2024 1-year estimates, Table B21001: Sex by Age by Veteran Status for the Civilian Population 18 Years and Over (table-based summary file)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b21001.dat",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-09-11",
+      "license": "US Public Domain",
+      "notes": "Pipe-delimited summary file acsdt1y2024-b21001.dat (server timestamp 2025-09-11). Field B21001_E002 = Veteran estimate, B21001_M002 = its 90% margin of error. Excerpts quote the first five fields of each record (GEO_ID|E001|M001|E002|M002)."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_veteran_2024_acs1",
+      "region_id": "iso:US",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 15701246,
+      "uncertainty": {
+        "low": 15625880,
+        "high": 15776612,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in United States; bounds are estimate +/- the published 90% margin of error (75,366).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0100000US, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0100000US|265909569|36676|15701246|75366"
+      }
+    },
+    {
+      "id": "obs_us_al_veteran_2024_acs1",
+      "region_id": "iso:US-AL",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 298792,
+      "uncertainty": {
+        "low": 289197,
+        "high": 308387,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Alabama; bounds are estimate +/- the published 90% margin of error (9,595).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US01, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US01|4010286|3407|298792|9595"
+      }
+    },
+    {
+      "id": "obs_us_ak_veteran_2024_acs1",
+      "region_id": "iso:US-AK",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 53386,
+      "uncertainty": {
+        "low": 50345,
+        "high": 56427,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Alaska; bounds are estimate +/- the published 90% margin of error (3,041).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US02, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US02|539053|2651|53386|3041"
+      }
+    },
+    {
+      "id": "obs_us_az_veteran_2024_acs1",
+      "region_id": "iso:US-AZ",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 442479,
+      "uncertainty": {
+        "low": 432486,
+        "high": 452472,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Arizona; bounds are estimate +/- the published 90% margin of error (9,993).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US04, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US04|5972777|3261|442479|9993"
+      }
+    },
+    {
+      "id": "obs_us_ar_veteran_2024_acs1",
+      "region_id": "iso:US-AR",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 165049,
+      "uncertainty": {
+        "low": 158784,
+        "high": 171314,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Arkansas; bounds are estimate +/- the published 90% margin of error (6,265).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US05, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US05|2383818|2674|165049|6265"
+      }
+    },
+    {
+      "id": "obs_us_ca_veteran_2024_acs1",
+      "region_id": "iso:US-CA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 1239625,
+      "uncertainty": {
+        "low": 1221659,
+        "high": 1257591,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in California; bounds are estimate +/- the published 90% margin of error (17,966).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US06, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US06|30870997|6996|1239625|17966"
+      }
+    },
+    {
+      "id": "obs_us_co_veteran_2024_acs1",
+      "region_id": "iso:US-CO",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 328370,
+      "uncertainty": {
+        "low": 319113,
+        "high": 337627,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Colorado; bounds are estimate +/- the published 90% margin of error (9,257).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US08, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US08|4706916|3973|328370|9257"
+      }
+    },
+    {
+      "id": "obs_us_ct_veteran_2024_acs1",
+      "region_id": "iso:US-CT",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 129563,
+      "uncertainty": {
+        "low": 124310,
+        "high": 134816,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Connecticut; bounds are estimate +/- the published 90% margin of error (5,253).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US09, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US09|2939300|1860|129563|5253"
+      }
+    },
+    {
+      "id": "obs_us_de_veteran_2024_acs1",
+      "region_id": "iso:US-DE",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 59853,
+      "uncertainty": {
+        "low": 56690,
+        "high": 63016,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Delaware; bounds are estimate +/- the published 90% margin of error (3,163).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US10, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US10|833342|1537|59853|3163"
+      }
+    },
+    {
+      "id": "obs_us_dc_veteran_2024_acs1",
+      "region_id": "iso:US-DC",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 17844,
+      "uncertainty": {
+        "low": 15624,
+        "high": 20064,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in District of Columbia; bounds are estimate +/- the published 90% margin of error (2,220).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US11, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US11|567764|1218|17844|2220"
+      }
+    },
+    {
+      "id": "obs_us_fl_veteran_2024_acs1",
+      "region_id": "iso:US-FL",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 1307724,
+      "uncertainty": {
+        "low": 1287187,
+        "high": 1328261,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Florida; bounds are estimate +/- the published 90% margin of error (20,537).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US12, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US12|18807978|7690|1307724|20537"
+      }
+    },
+    {
+      "id": "obs_us_ga_veteran_2024_acs1",
+      "region_id": "iso:US-GA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 604059,
+      "uncertainty": {
+        "low": 591506,
+        "high": 616612,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Georgia; bounds are estimate +/- the published 90% margin of error (12,553).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US13, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US13|8595261|4811|604059|12553"
+      }
+    },
+    {
+      "id": "obs_us_hi_veteran_2024_acs1",
+      "region_id": "iso:US-HI",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 83385,
+      "uncertainty": {
+        "low": 78906,
+        "high": 87864,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Hawaii; bounds are estimate +/- the published 90% margin of error (4,479).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US15, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US15|1103473|3261|83385|4479"
+      }
+    },
+    {
+      "id": "obs_us_id_veteran_2024_acs1",
+      "region_id": "iso:US-ID",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 113576,
+      "uncertainty": {
+        "low": 109206,
+        "high": 117946,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Idaho; bounds are estimate +/- the published 90% margin of error (4,370).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US16, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US16|1529161|1979|113576|4370"
+      }
+    },
+    {
+      "id": "obs_us_il_veteran_2024_acs1",
+      "region_id": "iso:US-IL",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 452391,
+      "uncertainty": {
+        "low": 441373,
+        "high": 463409,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Illinois; bounds are estimate +/- the published 90% margin of error (11,018).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US17, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US17|9995453|3699|452391|11018"
+      }
+    },
+    {
+      "id": "obs_us_in_veteran_2024_acs1",
+      "region_id": "iso:US-IN",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 316228,
+      "uncertainty": {
+        "low": 308486,
+        "high": 323970,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Indiana; bounds are estimate +/- the published 90% margin of error (7,742).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US18, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US18|5341432|3693|316228|7742"
+      }
+    },
+    {
+      "id": "obs_us_ia_veteran_2024_acs1",
+      "region_id": "iso:US-IA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 155483,
+      "uncertainty": {
+        "low": 150476,
+        "high": 160490,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Iowa; bounds are estimate +/- the published 90% margin of error (5,007).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US19, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US19|2511960|2493|155483|5007"
+      }
+    },
+    {
+      "id": "obs_us_ks_veteran_2024_acs1",
+      "region_id": "iso:US-KS",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 150374,
+      "uncertainty": {
+        "low": 144192,
+        "high": 156556,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Kansas; bounds are estimate +/- the published 90% margin of error (6,182).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US20, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US20|2261660|3462|150374|6182"
+      }
+    },
+    {
+      "id": "obs_us_ky_veteran_2024_acs1",
+      "region_id": "iso:US-KY",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 220537,
+      "uncertainty": {
+        "low": 213210,
+        "high": 227864,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Kentucky; bounds are estimate +/- the published 90% margin of error (7,327).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US21, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US21|3554159|3669|220537|7327"
+      }
+    },
+    {
+      "id": "obs_us_la_veteran_2024_acs1",
+      "region_id": "iso:US-LA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 211934,
+      "uncertainty": {
+        "low": 204685,
+        "high": 219183,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Louisiana; bounds are estimate +/- the published 90% margin of error (7,249).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US22, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US22|3520373|3564|211934|7249"
+      }
+    },
+    {
+      "id": "obs_us_me_veteran_2024_acs1",
+      "region_id": "iso:US-ME",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 87817,
+      "uncertainty": {
+        "low": 83702,
+        "high": 91932,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Maine; bounds are estimate +/- the published 90% margin of error (4,115).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US23, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US23|1157360|1261|87817|4115"
+      }
+    },
+    {
+      "id": "obs_us_md_veteran_2024_acs1",
+      "region_id": "iso:US-MD",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 331906,
+      "uncertainty": {
+        "low": 321085,
+        "high": 342727,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Maryland; bounds are estimate +/- the published 90% margin of error (10,821).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US24, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US24|4857831|3646|331906|10821"
+      }
+    },
+    {
+      "id": "obs_us_ma_veteran_2024_acs1",
+      "region_id": "iso:US-MA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 227919,
+      "uncertainty": {
+        "low": 220694,
+        "high": 235144,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Massachusetts; bounds are estimate +/- the published 90% margin of error (7,225).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US25, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US25|5775359|1912|227919|7225"
+      }
+    },
+    {
+      "id": "obs_us_mi_veteran_2024_acs1",
+      "region_id": "iso:US-MI",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 435461,
+      "uncertainty": {
+        "low": 426466,
+        "high": 444456,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Michigan; bounds are estimate +/- the published 90% margin of error (8,995).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US26, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US26|8030170|2857|435461|8995"
+      }
+    },
+    {
+      "id": "obs_us_mn_veteran_2024_acs1",
+      "region_id": "iso:US-MN",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 247009,
+      "uncertainty": {
+        "low": 240658,
+        "high": 253360,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Minnesota; bounds are estimate +/- the published 90% margin of error (6,351).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US27, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US27|4498712|2813|247009|6351"
+      }
+    },
+    {
+      "id": "obs_us_ms_veteran_2024_acs1",
+      "region_id": "iso:US-MS",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 141422,
+      "uncertainty": {
+        "low": 135167,
+        "high": 147677,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Mississippi; bounds are estimate +/- the published 90% margin of error (6,255).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US28, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US28|2257867|3568|141422|6255"
+      }
+    },
+    {
+      "id": "obs_us_mo_veteran_2024_acs1",
+      "region_id": "iso:US-MO",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 340990,
+      "uncertainty": {
+        "low": 331487,
+        "high": 350493,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Missouri; bounds are estimate +/- the published 90% margin of error (9,503).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US29, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US29|4857249|3845|340990|9503"
+      }
+    },
+    {
+      "id": "obs_us_mt_veteran_2024_acs1",
+      "region_id": "iso:US-MT",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 76266,
+      "uncertainty": {
+        "low": 71570,
+        "high": 80962,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Montana; bounds are estimate +/- the published 90% margin of error (4,696).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US30, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US30|904135|1631|76266|4696"
+      }
+    },
+    {
+      "id": "obs_us_ne_veteran_2024_acs1",
+      "region_id": "iso:US-NE",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 97319,
+      "uncertainty": {
+        "low": 92410,
+        "high": 102228,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Nebraska; bounds are estimate +/- the published 90% margin of error (4,909).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US31, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US31|1518671|1902|97319|4909"
+      }
+    },
+    {
+      "id": "obs_us_nv_veteran_2024_acs1",
+      "region_id": "iso:US-NV",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 184149,
+      "uncertainty": {
+        "low": 177019,
+        "high": 191279,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Nevada; bounds are estimate +/- the published 90% margin of error (7,130).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US32, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US32|2565245|2220|184149|7130"
+      }
+    },
+    {
+      "id": "obs_us_nh_veteran_2024_acs1",
+      "region_id": "iso:US-NH",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 81535,
+      "uncertainty": {
+        "low": 76920,
+        "high": 86150,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in New Hampshire; bounds are estimate +/- the published 90% margin of error (4,615).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US33, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US33|1159526|1439|81535|4615"
+      }
+    },
+    {
+      "id": "obs_us_nj_veteran_2024_acs1",
+      "region_id": "iso:US-NJ",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 249802,
+      "uncertainty": {
+        "low": 242154,
+        "high": 257450,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in New Jersey; bounds are estimate +/- the published 90% margin of error (7,648).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US34, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US34|7446399|2289|249802|7648"
+      }
+    },
+    {
+      "id": "obs_us_nm_veteran_2024_acs1",
+      "region_id": "iso:US-NM",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 124674,
+      "uncertainty": {
+        "low": 119248,
+        "high": 130100,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in New Mexico; bounds are estimate +/- the published 90% margin of error (5,426).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US35, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US35|1670370|3026|124674|5426"
+      }
+    },
+    {
+      "id": "obs_us_ny_veteran_2024_acs1",
+      "region_id": "iso:US-NY",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 550582,
+      "uncertainty": {
+        "low": 539290,
+        "high": 561874,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in New York; bounds are estimate +/- the published 90% margin of error (11,292).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US36, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US36|15872839|3191|550582|11292"
+      }
+    },
+    {
+      "id": "obs_us_nc_veteran_2024_acs1",
+      "region_id": "iso:US-NC",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 621063,
+      "uncertainty": {
+        "low": 608935,
+        "high": 633191,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in North Carolina; bounds are estimate +/- the published 90% margin of error (12,128).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US37, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US37|8592113|5853|621063|12128"
+      }
+    },
+    {
+      "id": "obs_us_nd_veteran_2024_acs1",
+      "region_id": "iso:US-ND",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 41869,
+      "uncertainty": {
+        "low": 38526,
+        "high": 45212,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in North Dakota; bounds are estimate +/- the published 90% margin of error (3,343).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US38, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US38|610006|2989|41869|3343"
+      }
+    },
+    {
+      "id": "obs_us_oh_veteran_2024_acs1",
+      "region_id": "iso:US-OH",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 572074,
+      "uncertainty": {
+        "low": 560709,
+        "high": 583439,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Ohio; bounds are estimate +/- the published 90% margin of error (11,365).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US39, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US39|9300129|3956|572074|11365"
+      }
+    },
+    {
+      "id": "obs_us_ok_veteran_2024_acs1",
+      "region_id": "iso:US-OK",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 234122,
+      "uncertainty": {
+        "low": 227490,
+        "high": 240754,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Oklahoma; bounds are estimate +/- the published 90% margin of error (6,632).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US40, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US40|3110685|2429|234122|6632"
+      }
+    },
+    {
+      "id": "obs_us_or_veteran_2024_acs1",
+      "region_id": "iso:US-OR",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 233276,
+      "uncertainty": {
+        "low": 226305,
+        "high": 240247,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Oregon; bounds are estimate +/- the published 90% margin of error (6,971).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US41, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US41|3444100|1974|233276|6971"
+      }
+    },
+    {
+      "id": "obs_us_pa_veteran_2024_acs1",
+      "region_id": "iso:US-PA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 601407,
+      "uncertainty": {
+        "low": 591043,
+        "high": 611771,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Pennsylvania; bounds are estimate +/- the published 90% margin of error (10,364).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US42, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US42|10445068|2391|601407|10364"
+      }
+    },
+    {
+      "id": "obs_us_ri_veteran_2024_acs1",
+      "region_id": "iso:US-RI",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 43418,
+      "uncertainty": {
+        "low": 39308,
+        "high": 47528,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Rhode Island; bounds are estimate +/- the published 90% margin of error (4,110).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US44, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US44|905097|1653|43418|4110"
+      }
+    },
+    {
+      "id": "obs_us_sc_veteran_2024_acs1",
+      "region_id": "iso:US-SC",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 345945,
+      "uncertainty": {
+        "low": 334014,
+        "high": 357876,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in South Carolina; bounds are estimate +/- the published 90% margin of error (11,931).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US45, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US45|4286005|5018|345945|11931"
+      }
+    },
+    {
+      "id": "obs_us_sd_veteran_2024_acs1",
+      "region_id": "iso:US-SD",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 52016,
+      "uncertainty": {
+        "low": 48136,
+        "high": 55896,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in South Dakota; bounds are estimate +/- the published 90% margin of error (3,880).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US46, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US46|703508|2059|52016|3880"
+      }
+    },
+    {
+      "id": "obs_us_tn_veteran_2024_acs1",
+      "region_id": "iso:US-TN",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 400477,
+      "uncertainty": {
+        "low": 389083,
+        "high": 411871,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Tennessee; bounds are estimate +/- the published 90% margin of error (11,394).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US47, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US47|5631300|3630|400477|11394"
+      }
+    },
+    {
+      "id": "obs_us_tx_veteran_2024_acs1",
+      "region_id": "iso:US-TX",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 1416215,
+      "uncertainty": {
+        "low": 1397143,
+        "high": 1435287,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Texas; bounds are estimate +/- the published 90% margin of error (19,072).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US48, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US48|23514430|9357|1416215|19072"
+      }
+    },
+    {
+      "id": "obs_us_ut_veteran_2024_acs1",
+      "region_id": "iso:US-UT",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 109467,
+      "uncertainty": {
+        "low": 104519,
+        "high": 114415,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Utah; bounds are estimate +/- the published 90% margin of error (4,948).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US49, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US49|2563677|1837|109467|4948"
+      }
+    },
+    {
+      "id": "obs_us_vt_veteran_2024_acs1",
+      "region_id": "iso:US-VT",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 30588,
+      "uncertainty": {
+        "low": 28420,
+        "high": 32756,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Vermont; bounds are estimate +/- the published 90% margin of error (2,168).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US50, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US50|535777|1066|30588|2168"
+      }
+    },
+    {
+      "id": "obs_us_va_veteran_2024_acs1",
+      "region_id": "iso:US-VA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 602994,
+      "uncertainty": {
+        "low": 591207,
+        "high": 614781,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Virginia; bounds are estimate +/- the published 90% margin of error (11,787).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US51, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US51|6804519|6248|602994|11787"
+      }
+    },
+    {
+      "id": "obs_us_wa_veteran_2024_acs1",
+      "region_id": "iso:US-WA",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 455376,
+      "uncertainty": {
+        "low": 445755,
+        "high": 464997,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Washington; bounds are estimate +/- the published 90% margin of error (9,621).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US53, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US53|6244354|4765|455376|9621"
+      }
+    },
+    {
+      "id": "obs_us_wv_veteran_2024_acs1",
+      "region_id": "iso:US-WV",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 103725,
+      "uncertainty": {
+        "low": 98707,
+        "high": 108743,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in West Virginia; bounds are estimate +/- the published 90% margin of error (5,018).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US54, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US54|1419740|2176|103725|5018"
+      }
+    },
+    {
+      "id": "obs_us_wi_veteran_2024_acs1",
+      "region_id": "iso:US-WI",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 272410,
+      "uncertainty": {
+        "low": 265691,
+        "high": 279129,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Wisconsin; bounds are estimate +/- the published 90% margin of error (6,719).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US55, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US55|4723735|2052|272410|6719"
+      }
+    },
+    {
+      "id": "obs_us_wy_veteran_2024_acs1",
+      "region_id": "iso:US-WY",
+      "entity_id": "human.veteran",
+      "breakdown": {},
+      "value": 37301,
+      "uncertainty": {
+        "low": 34347,
+        "high": 40255,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-09-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "ACS 2024 1-year survey estimate of civilian veterans aged 18+ in Wyoming; bounds are estimate +/- the published 90% margin of error (2,954).",
+        "coverage_notes": "Civilian population 18 years and over; household and group-quarters population; period estimate for calendar 2024."
+      },
+      "citation": {
+        "source_id": "src_census_2025_acs_2024_1yr_b21001",
+        "locator": "acsdt1y2024-b21001.dat, record GEO_ID 0400000US56, fields B21001_E002 (Veteran) and B21001_M002",
+        "verbatim_excerpt": "0400000US56|458430|1913|37301|2954"
+      }
+    }
+  ]
+}

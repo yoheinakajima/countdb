@@ -1,0 +1,1606 @@
+{
+  "changeset_id": "cs_2026_12_11_105_us_bev_registrations_2023_afdc",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-3-us-road-vehicles"
+  },
+  "summary": "Add 2023 light-duty battery-electric vehicle registrations (powertrain=bev) for 50 states and the District of Columbia from the DOE Alternative Fuels Data Center.",
+  "sources": [
+    {
+      "id": "src_doe_afdc_2024_ev_registrations_by_state",
+      "title": "Electric Vehicle Registrations by State (2023 data)",
+      "publisher": "U.S. Department of Energy, Alternative Fuels Data Center",
+      "url": "https://afdc.energy.gov/data/10962",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-09-06",
+      "license": "US Public Domain",
+      "notes": "Light-duty all-electric vehicles only (PHEVs excluded); counts derived by NREL (now National Laboratory of the Rockies) from Experian registration data, described by the source as approximate. Page says 'Last updated September 2024'; the day comes from the spreadsheet file name (9-06-24)."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_al_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-AL",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 13047,
+      "uncertainty": {
+        "low": 13047,
+        "high": 13047,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Alabama derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Alabama\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Alabama 13,047",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ak_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-AK",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 2697,
+      "uncertainty": {
+        "low": 2697,
+        "high": 2697,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Alaska derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Alaska\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Alaska 2,697",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_az_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-AZ",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 89798,
+      "uncertainty": {
+        "low": 89798,
+        "high": 89798,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Arizona derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Arizona\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Arizona 89,798",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ar_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-AR",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 7108,
+      "uncertainty": {
+        "low": 7108,
+        "high": 7108,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Arkansas derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Arkansas\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Arkansas 7,108",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ca_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-CA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 1256646,
+      "uncertainty": {
+        "low": 1256646,
+        "high": 1256646,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for California derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"California\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "California 1,256,646",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_co_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-CO",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 90083,
+      "uncertainty": {
+        "low": 90083,
+        "high": 90083,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Colorado derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Colorado\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Colorado 90,083",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ct_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-CT",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 31557,
+      "uncertainty": {
+        "low": 31557,
+        "high": 31557,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Connecticut derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Connecticut\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Connecticut 31,557",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_de_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-DE",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 8435,
+      "uncertainty": {
+        "low": 8435,
+        "high": 8435,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Delaware derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Delaware\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Delaware 8,435",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_dc_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-DC",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 8066,
+      "uncertainty": {
+        "low": 8066,
+        "high": 8066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for District of Columbia derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"District of Columbia\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "District of Columbia 8,066",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_fl_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-FL",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 254878,
+      "uncertainty": {
+        "low": 254878,
+        "high": 254878,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Florida derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Florida\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Florida 254,878",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ga_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-GA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 92368,
+      "uncertainty": {
+        "low": 92368,
+        "high": 92368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Georgia derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Georgia\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Georgia 92,368",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_hi_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-HI",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 25565,
+      "uncertainty": {
+        "low": 25565,
+        "high": 25565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Hawaii derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Hawaii\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Hawaii 25,565",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_id_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-ID",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 8501,
+      "uncertainty": {
+        "low": 8501,
+        "high": 8501,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Idaho derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Idaho\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Idaho 8,501",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_il_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-IL",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 99573,
+      "uncertainty": {
+        "low": 99573,
+        "high": 99573,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Illinois derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Illinois\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Illinois 99,573",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_in_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-IN",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 26101,
+      "uncertainty": {
+        "low": 26101,
+        "high": 26101,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Indiana derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Indiana\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Indiana 26,101",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ia_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-IA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 9031,
+      "uncertainty": {
+        "low": 9031,
+        "high": 9031,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Iowa derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Iowa\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Iowa 9,031",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ks_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-KS",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 11271,
+      "uncertainty": {
+        "low": 11271,
+        "high": 11271,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Kansas derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Kansas\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Kansas 11,271",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ky_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-KY",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 11617,
+      "uncertainty": {
+        "low": 11617,
+        "high": 11617,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Kentucky derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Kentucky\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Kentucky 11,617",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_la_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-LA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 8150,
+      "uncertainty": {
+        "low": 8150,
+        "high": 8150,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Louisiana derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Louisiana\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Louisiana 8,150",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_me_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-ME",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 7377,
+      "uncertainty": {
+        "low": 7377,
+        "high": 7377,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Maine derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Maine\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Maine 7,377",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_md_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MD",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 72139,
+      "uncertainty": {
+        "low": 72139,
+        "high": 72139,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Maryland derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Maryland\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Maryland 72,139",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ma_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 73768,
+      "uncertainty": {
+        "low": 73768,
+        "high": 73768,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Massachusetts derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Massachusetts\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Massachusetts 73,768",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_mi_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MI",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 50284,
+      "uncertainty": {
+        "low": 50284,
+        "high": 50284,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Michigan derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Michigan\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Michigan 50,284",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_mn_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MN",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 37050,
+      "uncertainty": {
+        "low": 37050,
+        "high": 37050,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Minnesota derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Minnesota\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Minnesota 37,050",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ms_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MS",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 3590,
+      "uncertainty": {
+        "low": 3590,
+        "high": 3590,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Mississippi derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Mississippi\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Mississippi 3,590",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_mo_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MO",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 26861,
+      "uncertainty": {
+        "low": 26861,
+        "high": 26861,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Missouri derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Missouri\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Missouri 26,861",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_mt_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-MT",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 4608,
+      "uncertainty": {
+        "low": 4608,
+        "high": 4608,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Montana derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Montana\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Montana 4,608",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ne_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NE",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 6920,
+      "uncertainty": {
+        "low": 6920,
+        "high": 6920,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Nebraska derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Nebraska\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Nebraska 6,920",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nv_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NV",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 47361,
+      "uncertainty": {
+        "low": 47361,
+        "high": 47361,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Nevada derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Nevada\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Nevada 47,361",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nh_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NH",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 9861,
+      "uncertainty": {
+        "low": 9861,
+        "high": 9861,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for New Hampshire derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"New Hampshire\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "New Hampshire 9,861",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nj_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NJ",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 134753,
+      "uncertainty": {
+        "low": 134753,
+        "high": 134753,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for New Jersey derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"New Jersey\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "New Jersey 134,753",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nm_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NM",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 10276,
+      "uncertainty": {
+        "low": 10276,
+        "high": 10276,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for New Mexico derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"New Mexico\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "New Mexico 10,276",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ny_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NY",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 131250,
+      "uncertainty": {
+        "low": 131250,
+        "high": 131250,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for New York derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"New York\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "New York 131,250",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nc_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-NC",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 70164,
+      "uncertainty": {
+        "low": 70164,
+        "high": 70164,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for North Carolina derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"North Carolina\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "North Carolina 70,164",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_nd_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-ND",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 959,
+      "uncertainty": {
+        "low": 959,
+        "high": 959,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for North Dakota derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"North Dakota\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "North Dakota 959",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_oh_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-OH",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 50393,
+      "uncertainty": {
+        "low": 50393,
+        "high": 50393,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Ohio derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Ohio\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Ohio 50,393",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ok_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-OK",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 22843,
+      "uncertainty": {
+        "low": 22843,
+        "high": 22843,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Oklahoma derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Oklahoma\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Oklahoma 22,843",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_or_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-OR",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 64361,
+      "uncertainty": {
+        "low": 64361,
+        "high": 64361,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Oregon derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Oregon\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Oregon 64,361",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_pa_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-PA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 70154,
+      "uncertainty": {
+        "low": 70154,
+        "high": 70154,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Pennsylvania derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Pennsylvania\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Pennsylvania 70,154",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ri_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-RI",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 6396,
+      "uncertainty": {
+        "low": 6396,
+        "high": 6396,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Rhode Island derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Rhode Island\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Rhode Island 6,396",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_sc_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-SC",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 20873,
+      "uncertainty": {
+        "low": 20873,
+        "high": 20873,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for South Carolina derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"South Carolina\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "South Carolina 20,873",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_sd_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-SD",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 1675,
+      "uncertainty": {
+        "low": 1675,
+        "high": 1675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for South Dakota derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"South Dakota\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "South Dakota 1,675",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_tn_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-TN",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 33221,
+      "uncertainty": {
+        "low": 33221,
+        "high": 33221,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Tennessee derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Tennessee\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Tennessee 33,221",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_tx_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-TX",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 230125,
+      "uncertainty": {
+        "low": 230125,
+        "high": 230125,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Texas derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Texas\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Texas 230,125",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_ut_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-UT",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 39998,
+      "uncertainty": {
+        "low": 39998,
+        "high": 39998,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Utah derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Utah\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Utah 39,998",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_vt_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-VT",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 7816,
+      "uncertainty": {
+        "low": 7816,
+        "high": 7816,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Vermont derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Vermont\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Vermont 7,816",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_va_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-VA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 84936,
+      "uncertainty": {
+        "low": 84936,
+        "high": 84936,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Virginia derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Virginia\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Virginia 84,936",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_wa_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-WA",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 152101,
+      "uncertainty": {
+        "low": 152101,
+        "high": 152101,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Washington derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Washington\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Washington 152,101",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_wv_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-WV",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 2758,
+      "uncertainty": {
+        "low": 2758,
+        "high": 2758,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for West Virginia derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"West Virginia\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "West Virginia 2,758",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_wi_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-WI",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 24943,
+      "uncertainty": {
+        "low": 24943,
+        "high": 24943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Wisconsin derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Wisconsin\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Wisconsin 24,943",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    },
+    {
+      "id": "obs_us_wy_vehicle_bev_2023_afdc",
+      "region_id": "iso:US-WY",
+      "entity_id": "vehicle.road",
+      "breakdown": {
+        "powertrain": "bev"
+      },
+      "value": 1139,
+      "uncertainty": {
+        "low": 1139,
+        "high": 1139,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-09-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Vehicle registration counts for Wyoming derived by NREL from Experian Information Solutions registration data, published by DOE AFDC.",
+        "coverage_notes": "Light-duty vehicles only: counts only light-duty all-electric (battery electric) vehicles in operation as of December 2023; plug-in hybrids and medium/heavy-duty vehicles are excluded. The source describes the counts as approximate."
+      },
+      "citation": {
+        "source_id": "src_doe_afdc_2024_ev_registrations_by_state",
+        "locator": "Spreadsheet sheet \"EV Registration Counts in 2023\", row \"Wyoming\", column \"Registration Count\" (cell format #,##0)",
+        "verbatim_excerpt": "Wyoming 1,139",
+        "direct_url": "https://afdc.energy.gov/files/u/data/data_source/10962/10962-ev-registration-counts-by-state_9-06-24.xlsx"
+      }
+    }
+  ]
+}

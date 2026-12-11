@@ -1,0 +1,1478 @@
+{
+  "changeset_id": "cs_2026_12_11_119_us_prisoners_by_state_2023_bjs",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define the human.incarcerated entity and add BJS yearend 2023 counts of prisoners under state or federal jurisdiction for the United States and all 50 states.",
+  "entities": [
+    {
+      "id": "human.incarcerated",
+      "name": "Prisoners (State and Federal)",
+      "category": "demographics",
+      "parent_entity_id": "human",
+      "unit": "persons",
+      "description": "Persons under the jurisdiction of state or federal prisons, regardless of where they are held; local jail inmates are excluded.",
+      "inclusion_criteria": "Prisoners under the jurisdiction (legal authority) of state or federal correctional authorities, any sentence status, as in BJS Prisoners reports; excludes local jails.",
+      "aliases": [
+        "prisoners",
+        "prison population",
+        "inmates under prison jurisdiction",
+        "incarcerated persons"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 3,
+      "priority_weight": 0.7,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+      "title": "Prisoners in 2023 - Statistical Tables (NCJ)",
+      "publisher": "U.S. Department of Justice, Bureau of Justice Statistics",
+      "url": "https://bjs.ojp.gov/document/p23st.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-09-01",
+      "license": "US Public Domain",
+      "notes": "Dated September 2025 (day not printed). Latest edition: Prisoners in 2024 Statistical Tables (p24st.pdf) returned 404 on 2026-12-11. Table 2, 2023 Total column."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_incarcerated_2023_bjs",
+      "region_id": "iso:US",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 1254224,
+      "uncertainty": {
+        "low": 1254224,
+        "high": 1254224,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of state and federal correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). U.S. total = federal (156,627) + state (1,097,597) prisoners; DC felons are under federal jurisdiction."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "U.S. total 1,254,224"
+      }
+    },
+    {
+      "id": "obs_us_al_incarcerated_2023_bjs",
+      "region_id": "iso:US-AL",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 27181,
+      "uncertainty": {
+        "low": 27181,
+        "high": 27181,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Alabama state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Alabama 27,181"
+      }
+    },
+    {
+      "id": "obs_us_ak_incarcerated_2023_bjs",
+      "region_id": "iso:US-AK",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 4478,
+      "uncertainty": {
+        "low": 4478,
+        "high": 4478,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Alaska state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Alaska 4,478"
+      }
+    },
+    {
+      "id": "obs_us_az_incarcerated_2023_bjs",
+      "region_id": "iso:US-AZ",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 34473,
+      "uncertainty": {
+        "low": 34473,
+        "high": 34473,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Arizona state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Arizona 34,473"
+      }
+    },
+    {
+      "id": "obs_us_ar_incarcerated_2023_bjs",
+      "region_id": "iso:US-AR",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 18503,
+      "uncertainty": {
+        "low": 18503,
+        "high": 18503,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Arkansas state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Arkansas 18,503"
+      }
+    },
+    {
+      "id": "obs_us_ca_incarcerated_2023_bjs",
+      "region_id": "iso:US-CA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 95962,
+      "uncertainty": {
+        "low": 95962,
+        "high": 95962,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of California state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "California 95,962"
+      }
+    },
+    {
+      "id": "obs_us_co_incarcerated_2023_bjs",
+      "region_id": "iso:US-CO",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 17459,
+      "uncertainty": {
+        "low": 17459,
+        "high": 17459,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Colorado state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Colorado 17,459"
+      }
+    },
+    {
+      "id": "obs_us_ct_incarcerated_2023_bjs",
+      "region_id": "iso:US-CT",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 11099,
+      "uncertainty": {
+        "low": 11099,
+        "high": 11099,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Connecticut state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Connecticut 11,099"
+      }
+    },
+    {
+      "id": "obs_us_de_incarcerated_2023_bjs",
+      "region_id": "iso:US-DE",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 4867,
+      "uncertainty": {
+        "low": 4867,
+        "high": 4867,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Delaware state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Delaware 4,867"
+      }
+    },
+    {
+      "id": "obs_us_fl_incarcerated_2023_bjs",
+      "region_id": "iso:US-FL",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 87207,
+      "uncertainty": {
+        "low": 87207,
+        "high": 87207,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Florida state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Florida 87,207"
+      }
+    },
+    {
+      "id": "obs_us_ga_incarcerated_2023_bjs",
+      "region_id": "iso:US-GA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 50425,
+      "uncertainty": {
+        "low": 50425,
+        "high": 50425,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Georgia state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Georgia 50,425"
+      }
+    },
+    {
+      "id": "obs_us_hi_incarcerated_2023_bjs",
+      "region_id": "iso:US-HI",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 3942,
+      "uncertainty": {
+        "low": 3942,
+        "high": 3942,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Hawaii state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Hawaii 3,942"
+      }
+    },
+    {
+      "id": "obs_us_id_incarcerated_2023_bjs",
+      "region_id": "iso:US-ID",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 9829,
+      "uncertainty": {
+        "low": 9829,
+        "high": 9829,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Idaho state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Idaho 9,829"
+      }
+    },
+    {
+      "id": "obs_us_il_incarcerated_2023_bjs",
+      "region_id": "iso:US-IL",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 29828,
+      "uncertainty": {
+        "low": 29828,
+        "high": 29828,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Illinois state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Illinois 29,828"
+      }
+    },
+    {
+      "id": "obs_us_in_incarcerated_2023_bjs",
+      "region_id": "iso:US-IN",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 25088,
+      "uncertainty": {
+        "low": 25088,
+        "high": 25088,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Indiana state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Indiana 25,088"
+      }
+    },
+    {
+      "id": "obs_us_ia_incarcerated_2023_bjs",
+      "region_id": "iso:US-IA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 8831,
+      "uncertainty": {
+        "low": 8831,
+        "high": 8831,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Iowa state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Iowa 8,831"
+      }
+    },
+    {
+      "id": "obs_us_ks_incarcerated_2023_bjs",
+      "region_id": "iso:US-KS",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 9125,
+      "uncertainty": {
+        "low": 9125,
+        "high": 9125,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Kansas state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Kansas 9,125"
+      }
+    },
+    {
+      "id": "obs_us_ky_incarcerated_2023_bjs",
+      "region_id": "iso:US-KY",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 19175,
+      "uncertainty": {
+        "low": 19175,
+        "high": 19175,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Kentucky state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Kentucky 19,175"
+      }
+    },
+    {
+      "id": "obs_us_la_incarcerated_2023_bjs",
+      "region_id": "iso:US-LA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 28186,
+      "uncertainty": {
+        "low": 28186,
+        "high": 28186,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Louisiana state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Louisiana 28,186"
+      }
+    },
+    {
+      "id": "obs_us_me_incarcerated_2023_bjs",
+      "region_id": "iso:US-ME",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 1873,
+      "uncertainty": {
+        "low": 1873,
+        "high": 1873,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Maine state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Maine 1,873"
+      }
+    },
+    {
+      "id": "obs_us_md_incarcerated_2023_bjs",
+      "region_id": "iso:US-MD",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 16236,
+      "uncertainty": {
+        "low": 16236,
+        "high": 16236,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Maryland state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote c: includes persons waiting in county jail to be moved to state prison. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Maryland 16,236"
+      }
+    },
+    {
+      "id": "obs_us_ma_incarcerated_2023_bjs",
+      "region_id": "iso:US-MA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 6002,
+      "uncertainty": {
+        "low": 6002,
+        "high": 6002,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Massachusetts state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Massachusetts 6,002"
+      }
+    },
+    {
+      "id": "obs_us_mi_incarcerated_2023_bjs",
+      "region_id": "iso:US-MI",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 32986,
+      "uncertainty": {
+        "low": 32986,
+        "high": 32986,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Michigan state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Michigan 32,986"
+      }
+    },
+    {
+      "id": "obs_us_mn_incarcerated_2023_bjs",
+      "region_id": "iso:US-MN",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 8725,
+      "uncertainty": {
+        "low": 8725,
+        "high": 8725,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Minnesota state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Minnesota 8,725"
+      }
+    },
+    {
+      "id": "obs_us_ms_incarcerated_2023_bjs",
+      "region_id": "iso:US-MS",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 19526,
+      "uncertainty": {
+        "low": 19526,
+        "high": 19526,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Mississippi state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Mississippi 19,526"
+      }
+    },
+    {
+      "id": "obs_us_mo_incarcerated_2023_bjs",
+      "region_id": "iso:US-MO",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 24223,
+      "uncertainty": {
+        "low": 24223,
+        "high": 24223,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Missouri state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote d: does not include persons held in federal or other state prisons in its jurisdiction. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Missouri 24,223"
+      }
+    },
+    {
+      "id": "obs_us_mt_incarcerated_2023_bjs",
+      "region_id": "iso:US-MT",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 4985,
+      "uncertainty": {
+        "low": 4985,
+        "high": 4985,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Montana state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Montana 4,985"
+      }
+    },
+    {
+      "id": "obs_us_ne_incarcerated_2023_bjs",
+      "region_id": "iso:US-NE",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 5931,
+      "uncertainty": {
+        "low": 5931,
+        "high": 5931,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Nebraska state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Nebraska 5,931"
+      }
+    },
+    {
+      "id": "obs_us_nv_incarcerated_2023_bjs",
+      "region_id": "iso:US-NV",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 10463,
+      "uncertainty": {
+        "low": 10463,
+        "high": 10463,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Nevada state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Nevada 10,463"
+      }
+    },
+    {
+      "id": "obs_us_nh_incarcerated_2023_bjs",
+      "region_id": "iso:US-NH",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 2115,
+      "uncertainty": {
+        "low": 2115,
+        "high": 2115,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of New Hampshire state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "New Hampshire 2,115"
+      }
+    },
+    {
+      "id": "obs_us_nj_incarcerated_2023_bjs",
+      "region_id": "iso:US-NJ",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 11675,
+      "uncertainty": {
+        "low": 11675,
+        "high": 11675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of New Jersey state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "New Jersey 11,675"
+      }
+    },
+    {
+      "id": "obs_us_nm_incarcerated_2023_bjs",
+      "region_id": "iso:US-NM",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 5586,
+      "uncertainty": {
+        "low": 5586,
+        "high": 5586,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of New Mexico state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "New Mexico 5,586"
+      }
+    },
+    {
+      "id": "obs_us_ny_incarcerated_2023_bjs",
+      "region_id": "iso:US-NY",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 32583,
+      "uncertainty": {
+        "low": 32583,
+        "high": 32583,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of New York state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "New York 32,583"
+      }
+    },
+    {
+      "id": "obs_us_nc_incarcerated_2023_bjs",
+      "region_id": "iso:US-NC",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 30685,
+      "uncertainty": {
+        "low": 30685,
+        "high": 30685,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of North Carolina state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "North Carolina 30,685"
+      }
+    },
+    {
+      "id": "obs_us_nd_incarcerated_2023_bjs",
+      "region_id": "iso:US-ND",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 1899,
+      "uncertainty": {
+        "low": 1899,
+        "high": 1899,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of North Dakota state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "North Dakota 1,899"
+      }
+    },
+    {
+      "id": "obs_us_oh_incarcerated_2023_bjs",
+      "region_id": "iso:US-OH",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 46530,
+      "uncertainty": {
+        "low": 46530,
+        "high": 46530,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Ohio state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Ohio 46,530"
+      }
+    },
+    {
+      "id": "obs_us_ok_incarcerated_2023_bjs",
+      "region_id": "iso:US-OK",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 22283,
+      "uncertainty": {
+        "low": 22283,
+        "high": 22283,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Oklahoma state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote c: includes persons waiting in county jail to be moved to state prison. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Oklahoma 22,283"
+      }
+    },
+    {
+      "id": "obs_us_or_incarcerated_2023_bjs",
+      "region_id": "iso:US-OR",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 12316,
+      "uncertainty": {
+        "low": 12316,
+        "high": 12316,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Oregon state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Oregon 12,316"
+      }
+    },
+    {
+      "id": "obs_us_pa_incarcerated_2023_bjs",
+      "region_id": "iso:US-PA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 38860,
+      "uncertainty": {
+        "low": 38860,
+        "high": 38860,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Pennsylvania state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Pennsylvania 38,860"
+      }
+    },
+    {
+      "id": "obs_us_ri_incarcerated_2023_bjs",
+      "region_id": "iso:US-RI",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 2519,
+      "uncertainty": {
+        "low": 2519,
+        "high": 2519,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Rhode Island state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Rhode Island 2,519"
+      }
+    },
+    {
+      "id": "obs_us_sc_incarcerated_2023_bjs",
+      "region_id": "iso:US-SC",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 16453,
+      "uncertainty": {
+        "low": 16453,
+        "high": 16453,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of South Carolina state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "South Carolina 16,453"
+      }
+    },
+    {
+      "id": "obs_us_sd_incarcerated_2023_bjs",
+      "region_id": "iso:US-SD",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 3764,
+      "uncertainty": {
+        "low": 3764,
+        "high": 3764,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of South Dakota state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "South Dakota 3,764"
+      }
+    },
+    {
+      "id": "obs_us_tn_incarcerated_2023_bjs",
+      "region_id": "iso:US-TN",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 24408,
+      "uncertainty": {
+        "low": 24408,
+        "high": 24408,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Tennessee state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Tennessee 24,408"
+      }
+    },
+    {
+      "id": "obs_us_tx_incarcerated_2023_bjs",
+      "region_id": "iso:US-TX",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 149264,
+      "uncertainty": {
+        "low": 149264,
+        "high": 149264,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Texas state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Texas 149,264"
+      }
+    },
+    {
+      "id": "obs_us_ut_incarcerated_2023_bjs",
+      "region_id": "iso:US-UT",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 6402,
+      "uncertainty": {
+        "low": 6402,
+        "high": 6402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Utah state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Utah 6,402"
+      }
+    },
+    {
+      "id": "obs_us_vt_incarcerated_2023_bjs",
+      "region_id": "iso:US-VT",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 1334,
+      "uncertainty": {
+        "low": 1334,
+        "high": 1334,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Vermont state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system). Footnote b: prisons and jails form one integrated system; data include total jail and prison populations. (The footnote letter printed after the state name is omitted from the excerpt.)"
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Vermont 1,334"
+      }
+    },
+    {
+      "id": "obs_us_va_incarcerated_2023_bjs",
+      "region_id": "iso:US-VA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 27442,
+      "uncertainty": {
+        "low": 27442,
+        "high": 27442,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Virginia state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Virginia 27,442"
+      }
+    },
+    {
+      "id": "obs_us_wa_incarcerated_2023_bjs",
+      "region_id": "iso:US-WA",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 14441,
+      "uncertainty": {
+        "low": 14441,
+        "high": 14441,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Washington state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Washington 14,441"
+      }
+    },
+    {
+      "id": "obs_us_wv_incarcerated_2023_bjs",
+      "region_id": "iso:US-WV",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 5800,
+      "uncertainty": {
+        "low": 5800,
+        "high": 5800,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of West Virginia state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "West Virginia 5,800"
+      }
+    },
+    {
+      "id": "obs_us_wi_incarcerated_2023_bjs",
+      "region_id": "iso:US-WI",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 22418,
+      "uncertainty": {
+        "low": 22418,
+        "high": 22418,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Wisconsin state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Wisconsin 22,418"
+      }
+    },
+    {
+      "id": "obs_us_wy_incarcerated_2023_bjs",
+      "region_id": "iso:US-WY",
+      "entity_id": "human.incarcerated",
+      "breakdown": {},
+      "value": 2212,
+      "uncertainty": {
+        "low": 2212,
+        "high": 2212,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "BJS National Prisoner Statistics: yearend count of prisoners under the jurisdiction of Wyoming state correctional authorities, reported by the department of corrections.",
+        "coverage_notes": "Jurisdiction count on December 31, 2023, any sentence status; excludes local jails (except where the state runs an integrated system)."
+      },
+      "citation": {
+        "source_id": "src_bjs_2025_prisoners_in_2023_statistical_tables",
+        "locator": "Table 2. Prisoners under the jurisdiction of state or federal correctional authorities, by sex and jurisdiction, 2022 and 2023, column \"2023 Total\"",
+        "verbatim_excerpt": "Wyoming 2,212"
+      }
+    }
+  ]
+}

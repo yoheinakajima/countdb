@@ -1,0 +1,1500 @@
+{
+  "changeset_id": "cs_2026_12_11_113_us_dams_by_state_2026_usace_nid",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-7-us-infrastructure"
+  },
+  "summary": "Define the built.dam entity and add National Inventory of Dams counts for all 50 states (DC has no NID summary).",
+  "entities": [
+    {
+      "id": "built.dam",
+      "name": "Dams",
+      "category": "housing_built_env",
+      "parent_entity_id": null,
+      "unit": "dams",
+      "description": "Dams and other water-impounding barriers recorded in a national dam inventory.",
+      "inclusion_criteria": "In the US, structures meeting National Inventory of Dams criteria (high or significant hazard potential, or low hazard exceeding size thresholds); counted as dam systems.",
+      "aliases": [
+        "dams",
+        "reservoir dams",
+        "NID dams",
+        "water barriers"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.8,
+      "refresh_cadence_days": 1825,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_usace_2026_national_inventory_of_dams",
+      "title": "National Inventory of Dams (NID), state context summaries",
+      "publisher": "U.S. Army Corps of Engineers",
+      "url": "https://nid.sec.usace.army.mil/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11",
+      "license": "US Public Domain",
+      "notes": "Live registry read via the public NID API (context-summaries/state/{ST}) on 2026-12-11; field totalNumberOfSystems. The District of Columbia returned no summary (HTTP 404). The national summary (92,707) includes territories and is not recorded."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_al_dam_2026_usace_nid",
+      "region_id": "iso:US-AL",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 2266,
+      "uncertainty": {
+        "low": 2266,
+        "high": 2266,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Alabama in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/AL, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"AL\",\"totalNumberOfSystems\":2266",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/AL"
+      }
+    },
+    {
+      "id": "obs_us_ak_dam_2026_usace_nid",
+      "region_id": "iso:US-AK",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 112,
+      "uncertainty": {
+        "low": 112,
+        "high": 112,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Alaska in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/AK, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"AK\",\"totalNumberOfSystems\":112",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/AK"
+      }
+    },
+    {
+      "id": "obs_us_az_dam_2026_usace_nid",
+      "region_id": "iso:US-AZ",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 393,
+      "uncertainty": {
+        "low": 393,
+        "high": 393,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Arizona in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/AZ, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"AZ\",\"totalNumberOfSystems\":393",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/AZ"
+      }
+    },
+    {
+      "id": "obs_us_ar_dam_2026_usace_nid",
+      "region_id": "iso:US-AR",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1268,
+      "uncertainty": {
+        "low": 1268,
+        "high": 1268,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Arkansas in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/AR, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"AR\",\"totalNumberOfSystems\":1268",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/AR"
+      }
+    },
+    {
+      "id": "obs_us_ca_dam_2026_usace_nid",
+      "region_id": "iso:US-CA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1528,
+      "uncertainty": {
+        "low": 1528,
+        "high": 1528,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in California in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/CA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"CA\",\"totalNumberOfSystems\":1528",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/CA"
+      }
+    },
+    {
+      "id": "obs_us_co_dam_2026_usace_nid",
+      "region_id": "iso:US-CO",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1984,
+      "uncertainty": {
+        "low": 1984,
+        "high": 1984,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Colorado in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/CO, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"CO\",\"totalNumberOfSystems\":1984",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/CO"
+      }
+    },
+    {
+      "id": "obs_us_ct_dam_2026_usace_nid",
+      "region_id": "iso:US-CT",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1310,
+      "uncertainty": {
+        "low": 1310,
+        "high": 1310,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Connecticut in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/CT, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"CT\",\"totalNumberOfSystems\":1310",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/CT"
+      }
+    },
+    {
+      "id": "obs_us_de_dam_2026_usace_nid",
+      "region_id": "iso:US-DE",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 83,
+      "uncertainty": {
+        "low": 83,
+        "high": 83,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Delaware in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/DE, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"DE\",\"totalNumberOfSystems\":83",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/DE"
+      }
+    },
+    {
+      "id": "obs_us_fl_dam_2026_usace_nid",
+      "region_id": "iso:US-FL",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1080,
+      "uncertainty": {
+        "low": 1080,
+        "high": 1080,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Florida in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/FL, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"FL\",\"totalNumberOfSystems\":1080",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/FL"
+      }
+    },
+    {
+      "id": "obs_us_ga_dam_2026_usace_nid",
+      "region_id": "iso:US-GA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 5412,
+      "uncertainty": {
+        "low": 5412,
+        "high": 5412,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Georgia in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/GA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"GA\",\"totalNumberOfSystems\":5412",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/GA"
+      }
+    },
+    {
+      "id": "obs_us_hi_dam_2026_usace_nid",
+      "region_id": "iso:US-HI",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 125,
+      "uncertainty": {
+        "low": 125,
+        "high": 125,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Hawaii in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/HI, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"HI\",\"totalNumberOfSystems\":125",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/HI"
+      }
+    },
+    {
+      "id": "obs_us_id_dam_2026_usace_nid",
+      "region_id": "iso:US-ID",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 406,
+      "uncertainty": {
+        "low": 406,
+        "high": 406,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Idaho in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/ID, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"ID\",\"totalNumberOfSystems\":406",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/ID"
+      }
+    },
+    {
+      "id": "obs_us_il_dam_2026_usace_nid",
+      "region_id": "iso:US-IL",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1627,
+      "uncertainty": {
+        "low": 1627,
+        "high": 1627,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Illinois in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/IL, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"IL\",\"totalNumberOfSystems\":1627",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/IL"
+      }
+    },
+    {
+      "id": "obs_us_in_dam_2026_usace_nid",
+      "region_id": "iso:US-IN",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1091,
+      "uncertainty": {
+        "low": 1091,
+        "high": 1091,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Indiana in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/IN, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"IN\",\"totalNumberOfSystems\":1091",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/IN"
+      }
+    },
+    {
+      "id": "obs_us_ia_dam_2026_usace_nid",
+      "region_id": "iso:US-IA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 4125,
+      "uncertainty": {
+        "low": 4125,
+        "high": 4125,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Iowa in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/IA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"IA\",\"totalNumberOfSystems\":4125",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/IA"
+      }
+    },
+    {
+      "id": "obs_us_ks_dam_2026_usace_nid",
+      "region_id": "iso:US-KS",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 6512,
+      "uncertainty": {
+        "low": 6512,
+        "high": 6512,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Kansas in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/KS, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"KS\",\"totalNumberOfSystems\":6512",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/KS"
+      }
+    },
+    {
+      "id": "obs_us_ky_dam_2026_usace_nid",
+      "region_id": "iso:US-KY",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1083,
+      "uncertainty": {
+        "low": 1083,
+        "high": 1083,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Kentucky in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/KY, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"KY\",\"totalNumberOfSystems\":1083",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/KY"
+      }
+    },
+    {
+      "id": "obs_us_la_dam_2026_usace_nid",
+      "region_id": "iso:US-LA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 748,
+      "uncertainty": {
+        "low": 748,
+        "high": 748,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Louisiana in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/LA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"LA\",\"totalNumberOfSystems\":748",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/LA"
+      }
+    },
+    {
+      "id": "obs_us_me_dam_2026_usace_nid",
+      "region_id": "iso:US-ME",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 587,
+      "uncertainty": {
+        "low": 587,
+        "high": 587,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Maine in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/ME, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"ME\",\"totalNumberOfSystems\":587",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/ME"
+      }
+    },
+    {
+      "id": "obs_us_md_dam_2026_usace_nid",
+      "region_id": "iso:US-MD",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 425,
+      "uncertainty": {
+        "low": 425,
+        "high": 425,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Maryland in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MD, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MD\",\"totalNumberOfSystems\":425",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MD"
+      }
+    },
+    {
+      "id": "obs_us_ma_dam_2026_usace_nid",
+      "region_id": "iso:US-MA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1349,
+      "uncertainty": {
+        "low": 1349,
+        "high": 1349,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Massachusetts in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MA\",\"totalNumberOfSystems\":1349",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MA"
+      }
+    },
+    {
+      "id": "obs_us_mi_dam_2026_usace_nid",
+      "region_id": "iso:US-MI",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1038,
+      "uncertainty": {
+        "low": 1038,
+        "high": 1038,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Michigan in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MI, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MI\",\"totalNumberOfSystems\":1038",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MI"
+      }
+    },
+    {
+      "id": "obs_us_mn_dam_2026_usace_nid",
+      "region_id": "iso:US-MN",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1155,
+      "uncertainty": {
+        "low": 1155,
+        "high": 1155,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Minnesota in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MN, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MN\",\"totalNumberOfSystems\":1155",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MN"
+      }
+    },
+    {
+      "id": "obs_us_ms_dam_2026_usace_nid",
+      "region_id": "iso:US-MS",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 6092,
+      "uncertainty": {
+        "low": 6092,
+        "high": 6092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Mississippi in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MS, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MS\",\"totalNumberOfSystems\":6092",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MS"
+      }
+    },
+    {
+      "id": "obs_us_mo_dam_2026_usace_nid",
+      "region_id": "iso:US-MO",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 5385,
+      "uncertainty": {
+        "low": 5385,
+        "high": 5385,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Missouri in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MO, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MO\",\"totalNumberOfSystems\":5385",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MO"
+      }
+    },
+    {
+      "id": "obs_us_mt_dam_2026_usace_nid",
+      "region_id": "iso:US-MT",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 3029,
+      "uncertainty": {
+        "low": 3029,
+        "high": 3029,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Montana in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/MT, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"MT\",\"totalNumberOfSystems\":3029",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/MT"
+      }
+    },
+    {
+      "id": "obs_us_ne_dam_2026_usace_nid",
+      "region_id": "iso:US-NE",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 2972,
+      "uncertainty": {
+        "low": 2972,
+        "high": 2972,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Nebraska in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NE, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NE\",\"totalNumberOfSystems\":2972",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NE"
+      }
+    },
+    {
+      "id": "obs_us_nv_dam_2026_usace_nid",
+      "region_id": "iso:US-NV",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 506,
+      "uncertainty": {
+        "low": 506,
+        "high": 506,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Nevada in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NV, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NV\",\"totalNumberOfSystems\":506",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NV"
+      }
+    },
+    {
+      "id": "obs_us_nh_dam_2026_usace_nid",
+      "region_id": "iso:US-NH",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 665,
+      "uncertainty": {
+        "low": 665,
+        "high": 665,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in New Hampshire in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NH, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NH\",\"totalNumberOfSystems\":665",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NH"
+      }
+    },
+    {
+      "id": "obs_us_nj_dam_2026_usace_nid",
+      "region_id": "iso:US-NJ",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 829,
+      "uncertainty": {
+        "low": 829,
+        "high": 829,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in New Jersey in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NJ, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NJ\",\"totalNumberOfSystems\":829",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NJ"
+      }
+    },
+    {
+      "id": "obs_us_nm_dam_2026_usace_nid",
+      "region_id": "iso:US-NM",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 419,
+      "uncertainty": {
+        "low": 419,
+        "high": 419,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in New Mexico in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NM, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NM\",\"totalNumberOfSystems\":419",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NM"
+      }
+    },
+    {
+      "id": "obs_us_ny_dam_2026_usace_nid",
+      "region_id": "iso:US-NY",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1932,
+      "uncertainty": {
+        "low": 1932,
+        "high": 1932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in New York in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NY, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NY\",\"totalNumberOfSystems\":1932",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NY"
+      }
+    },
+    {
+      "id": "obs_us_nc_dam_2026_usace_nid",
+      "region_id": "iso:US-NC",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 3680,
+      "uncertainty": {
+        "low": 3680,
+        "high": 3680,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in North Carolina in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/NC, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"NC\",\"totalNumberOfSystems\":3680",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/NC"
+      }
+    },
+    {
+      "id": "obs_us_nd_dam_2026_usace_nid",
+      "region_id": "iso:US-ND",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 950,
+      "uncertainty": {
+        "low": 950,
+        "high": 950,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in North Dakota in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/ND, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"ND\",\"totalNumberOfSystems\":950",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/ND"
+      }
+    },
+    {
+      "id": "obs_us_oh_dam_2026_usace_nid",
+      "region_id": "iso:US-OH",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1402,
+      "uncertainty": {
+        "low": 1402,
+        "high": 1402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Ohio in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/OH, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"OH\",\"totalNumberOfSystems\":1402",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/OH"
+      }
+    },
+    {
+      "id": "obs_us_ok_dam_2026_usace_nid",
+      "region_id": "iso:US-OK",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 5011,
+      "uncertainty": {
+        "low": 5011,
+        "high": 5011,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Oklahoma in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/OK, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"OK\",\"totalNumberOfSystems\":5011",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/OK"
+      }
+    },
+    {
+      "id": "obs_us_or_dam_2026_usace_nid",
+      "region_id": "iso:US-OR",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 884,
+      "uncertainty": {
+        "low": 884,
+        "high": 884,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Oregon in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/OR, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"OR\",\"totalNumberOfSystems\":884",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/OR"
+      }
+    },
+    {
+      "id": "obs_us_pa_dam_2026_usace_nid",
+      "region_id": "iso:US-PA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1492,
+      "uncertainty": {
+        "low": 1492,
+        "high": 1492,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Pennsylvania in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/PA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"PA\",\"totalNumberOfSystems\":1492",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/PA"
+      }
+    },
+    {
+      "id": "obs_us_ri_dam_2026_usace_nid",
+      "region_id": "iso:US-RI",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 233,
+      "uncertainty": {
+        "low": 233,
+        "high": 233,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Rhode Island in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/RI, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"RI\",\"totalNumberOfSystems\":233",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/RI"
+      }
+    },
+    {
+      "id": "obs_us_sc_dam_2026_usace_nid",
+      "region_id": "iso:US-SC",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 2440,
+      "uncertainty": {
+        "low": 2440,
+        "high": 2440,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in South Carolina in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/SC, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"SC\",\"totalNumberOfSystems\":2440",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/SC"
+      }
+    },
+    {
+      "id": "obs_us_sd_dam_2026_usace_nid",
+      "region_id": "iso:US-SD",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 2545,
+      "uncertainty": {
+        "low": 2545,
+        "high": 2545,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in South Dakota in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/SD, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"SD\",\"totalNumberOfSystems\":2545",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/SD"
+      }
+    },
+    {
+      "id": "obs_us_tn_dam_2026_usace_nid",
+      "region_id": "iso:US-TN",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1230,
+      "uncertainty": {
+        "low": 1230,
+        "high": 1230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Tennessee in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/TN, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"TN\",\"totalNumberOfSystems\":1230",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/TN"
+      }
+    },
+    {
+      "id": "obs_us_tx_dam_2026_usace_nid",
+      "region_id": "iso:US-TX",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 7407,
+      "uncertainty": {
+        "low": 7407,
+        "high": 7407,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Texas in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/TX, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"TX\",\"totalNumberOfSystems\":7407",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/TX"
+      }
+    },
+    {
+      "id": "obs_us_ut_dam_2026_usace_nid",
+      "region_id": "iso:US-UT",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 879,
+      "uncertainty": {
+        "low": 879,
+        "high": 879,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Utah in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/UT, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"UT\",\"totalNumberOfSystems\":879",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/UT"
+      }
+    },
+    {
+      "id": "obs_us_vt_dam_2026_usace_nid",
+      "region_id": "iso:US-VT",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 371,
+      "uncertainty": {
+        "low": 371,
+        "high": 371,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Vermont in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/VT, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"VT\",\"totalNumberOfSystems\":371",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/VT"
+      }
+    },
+    {
+      "id": "obs_us_va_dam_2026_usace_nid",
+      "region_id": "iso:US-VA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 2711,
+      "uncertainty": {
+        "low": 2711,
+        "high": 2711,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Virginia in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/VA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"VA\",\"totalNumberOfSystems\":2711",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/VA"
+      }
+    },
+    {
+      "id": "obs_us_wa_dam_2026_usace_nid",
+      "region_id": "iso:US-WA",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 842,
+      "uncertainty": {
+        "low": 842,
+        "high": 842,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Washington in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/WA, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"WA\",\"totalNumberOfSystems\":842",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/WA"
+      }
+    },
+    {
+      "id": "obs_us_wv_dam_2026_usace_nid",
+      "region_id": "iso:US-WV",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 563,
+      "uncertainty": {
+        "low": 563,
+        "high": 563,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in West Virginia in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/WV, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"WV\",\"totalNumberOfSystems\":563",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/WV"
+      }
+    },
+    {
+      "id": "obs_us_wi_dam_2026_usace_nid",
+      "region_id": "iso:US-WI",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 996,
+      "uncertainty": {
+        "low": 996,
+        "high": 996,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Wisconsin in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/WI, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"WI\",\"totalNumberOfSystems\":996",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/WI"
+      }
+    },
+    {
+      "id": "obs_us_wy_dam_2026_usace_nid",
+      "region_id": "iso:US-WY",
+      "entity_id": "built.dam",
+      "breakdown": {},
+      "value": 1498,
+      "uncertainty": {
+        "low": 1498,
+        "high": 1498,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Number of dams (dam systems) in Wyoming in the USACE National Inventory of Dams, compiled from state and federal dam safety agencies.",
+        "coverage_notes": "NID counts dam 'systems' (a multi-structure dam counts once). Live registry value on the access date."
+      },
+      "citation": {
+        "source_id": "src_usace_2026_national_inventory_of_dams",
+        "locator": "NID API context-summaries/state/WY, field totalNumberOfSystems",
+        "verbatim_excerpt": "\"contextKey\":\"WY\",\"totalNumberOfSystems\":1498",
+        "direct_url": "https://nid.sec.usace.army.mil/api/context-summaries/state/WY"
+      }
+    }
+  ]
+}

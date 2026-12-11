@@ -1,0 +1,1507 @@
+{
+  "changeset_id": "cs_2026_12_11_117_us_public_school_students_by_state_fall_2024_nces",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define the human.student.public_k12 entity and add NCES CCD fall 2024 public school enrollment for the United States, 50 states and DC.",
+  "entities": [
+    {
+      "id": "human.student.public_k12",
+      "name": "Public K-12 Students",
+      "category": "demographics",
+      "parent_entity_id": "human",
+      "unit": "persons",
+      "description": "Students enrolled (membership) in public elementary and secondary schools, prekindergarten through grade 12.",
+      "inclusion_criteria": "Fall membership count in public schools as reported to the NCES Common Core of Data; excludes private and home-schooled students.",
+      "aliases": [
+        "public school students",
+        "K-12 enrollment",
+        "public school enrollment",
+        "pupils in public schools"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 2,
+      "priority_weight": 1.0,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1",
+        "admin2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_nces_2026_digest_table_203_20",
+      "title": "Digest of Education Statistics 2025, Table 203.20: Enrollment in public elementary and secondary schools, by region, state, and jurisdiction",
+      "publisher": "U.S. Department of Education, National Center for Education Statistics",
+      "url": "https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-03-01",
+      "license": "US Public Domain",
+      "notes": "Prepared March 2026 from the Common Core of Data (CCD) State Nonfiscal Survey of Public Elementary/Secondary Education; Fall 2024 column."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_student_2024_nces_ccd",
+      "region_id": "iso:US",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 49387403,
+      "uncertainty": {
+        "low": 49387403,
+        "high": 49387403,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in United States reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12. The U.S. total covers the 50 states and DC; BIE and DoDEA rows are separate. Footnote 1: includes imputations for prekindergarten."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "United States 49,387,403"
+      }
+    },
+    {
+      "id": "obs_us_al_student_2024_nces_ccd",
+      "region_id": "iso:US-AL",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 751060,
+      "uncertainty": {
+        "low": 751060,
+        "high": 751060,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Alabama reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Alabama 751,060"
+      }
+    },
+    {
+      "id": "obs_us_ak_student_2024_nces_ccd",
+      "region_id": "iso:US-AK",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 129876,
+      "uncertainty": {
+        "low": 129876,
+        "high": 129876,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Alaska reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Alaska 129,876"
+      }
+    },
+    {
+      "id": "obs_us_az_student_2024_nces_ccd",
+      "region_id": "iso:US-AZ",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1103894,
+      "uncertainty": {
+        "low": 1103894,
+        "high": 1103894,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Arizona reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Arizona 1,103,894"
+      }
+    },
+    {
+      "id": "obs_us_ar_student_2024_nces_ccd",
+      "region_id": "iso:US-AR",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 491239,
+      "uncertainty": {
+        "low": 491239,
+        "high": 491239,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Arkansas reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Arkansas 491,239"
+      }
+    },
+    {
+      "id": "obs_us_ca_student_2024_nces_ccd",
+      "region_id": "iso:US-CA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 5897886,
+      "uncertainty": {
+        "low": 5897886,
+        "high": 5897886,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in California reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12. Footnote 1: includes imputations for nonreported prekindergarten counts."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "California 5,897,886"
+      }
+    },
+    {
+      "id": "obs_us_co_student_2024_nces_ccd",
+      "region_id": "iso:US-CO",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 865077,
+      "uncertainty": {
+        "low": 865077,
+        "high": 865077,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Colorado reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Colorado 865,077"
+      }
+    },
+    {
+      "id": "obs_us_ct_student_2024_nces_ccd",
+      "region_id": "iso:US-CT",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 508402,
+      "uncertainty": {
+        "low": 508402,
+        "high": 508402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Connecticut reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Connecticut 508,402"
+      }
+    },
+    {
+      "id": "obs_us_de_student_2024_nces_ccd",
+      "region_id": "iso:US-DE",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 142156,
+      "uncertainty": {
+        "low": 142156,
+        "high": 142156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Delaware reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Delaware 142,156"
+      }
+    },
+    {
+      "id": "obs_us_dc_student_2024_nces_ccd",
+      "region_id": "iso:US-DC",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 94211,
+      "uncertainty": {
+        "low": 94211,
+        "high": 94211,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in District of Columbia reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "District of Columbia 94,211"
+      }
+    },
+    {
+      "id": "obs_us_fl_student_2024_nces_ccd",
+      "region_id": "iso:US-FL",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 2859600,
+      "uncertainty": {
+        "low": 2859600,
+        "high": 2859600,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Florida reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Florida 2,859,600"
+      }
+    },
+    {
+      "id": "obs_us_ga_student_2024_nces_ccd",
+      "region_id": "iso:US-GA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1744662,
+      "uncertainty": {
+        "low": 1744662,
+        "high": 1744662,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Georgia reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Georgia 1,744,662"
+      }
+    },
+    {
+      "id": "obs_us_hi_student_2024_nces_ccd",
+      "region_id": "iso:US-HI",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 167071,
+      "uncertainty": {
+        "low": 167071,
+        "high": 167071,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Hawaii reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Hawaii 167,071"
+      }
+    },
+    {
+      "id": "obs_us_id_student_2024_nces_ccd",
+      "region_id": "iso:US-ID",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 315626,
+      "uncertainty": {
+        "low": 315626,
+        "high": 315626,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Idaho reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Idaho 315,626"
+      }
+    },
+    {
+      "id": "obs_us_il_student_2024_nces_ccd",
+      "region_id": "iso:US-IL",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1842881,
+      "uncertainty": {
+        "low": 1842881,
+        "high": 1842881,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Illinois reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Illinois 1,842,881"
+      }
+    },
+    {
+      "id": "obs_us_in_student_2024_nces_ccd",
+      "region_id": "iso:US-IN",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1040190,
+      "uncertainty": {
+        "low": 1040190,
+        "high": 1040190,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Indiana reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Indiana 1,040,190"
+      }
+    },
+    {
+      "id": "obs_us_ia_student_2024_nces_ccd",
+      "region_id": "iso:US-IA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 504292,
+      "uncertainty": {
+        "low": 504292,
+        "high": 504292,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Iowa reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Iowa 504,292"
+      }
+    },
+    {
+      "id": "obs_us_ks_student_2024_nces_ccd",
+      "region_id": "iso:US-KS",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 481626,
+      "uncertainty": {
+        "low": 481626,
+        "high": 481626,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Kansas reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Kansas 481,626"
+      }
+    },
+    {
+      "id": "obs_us_ky_student_2024_nces_ccd",
+      "region_id": "iso:US-KY",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 657263,
+      "uncertainty": {
+        "low": 657263,
+        "high": 657263,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Kentucky reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Kentucky 657,263"
+      }
+    },
+    {
+      "id": "obs_us_la_student_2024_nces_ccd",
+      "region_id": "iso:US-LA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 666840,
+      "uncertainty": {
+        "low": 666840,
+        "high": 666840,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Louisiana reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Louisiana 666,840"
+      }
+    },
+    {
+      "id": "obs_us_me_student_2024_nces_ccd",
+      "region_id": "iso:US-ME",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 167309,
+      "uncertainty": {
+        "low": 167309,
+        "high": 167309,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Maine reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Maine 167,309"
+      }
+    },
+    {
+      "id": "obs_us_md_student_2024_nces_ccd",
+      "region_id": "iso:US-MD",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 891525,
+      "uncertainty": {
+        "low": 891525,
+        "high": 891525,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Maryland reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Maryland 891,525"
+      }
+    },
+    {
+      "id": "obs_us_ma_student_2024_nces_ccd",
+      "region_id": "iso:US-MA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 915932,
+      "uncertainty": {
+        "low": 915932,
+        "high": 915932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Massachusetts reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Massachusetts 915,932"
+      }
+    },
+    {
+      "id": "obs_us_mi_student_2024_nces_ccd",
+      "region_id": "iso:US-MI",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1423933,
+      "uncertainty": {
+        "low": 1423933,
+        "high": 1423933,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Michigan reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Michigan 1,423,933"
+      }
+    },
+    {
+      "id": "obs_us_mn_student_2024_nces_ccd",
+      "region_id": "iso:US-MN",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 876182,
+      "uncertainty": {
+        "low": 876182,
+        "high": 876182,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Minnesota reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Minnesota 876,182"
+      }
+    },
+    {
+      "id": "obs_us_ms_student_2024_nces_ccd",
+      "region_id": "iso:US-MS",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 431864,
+      "uncertainty": {
+        "low": 431864,
+        "high": 431864,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Mississippi reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Mississippi 431,864"
+      }
+    },
+    {
+      "id": "obs_us_mo_student_2024_nces_ccd",
+      "region_id": "iso:US-MO",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 889059,
+      "uncertainty": {
+        "low": 889059,
+        "high": 889059,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Missouri reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Missouri 889,059"
+      }
+    },
+    {
+      "id": "obs_us_mt_student_2024_nces_ccd",
+      "region_id": "iso:US-MT",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 147208,
+      "uncertainty": {
+        "low": 147208,
+        "high": 147208,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Montana reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Montana 147,208"
+      }
+    },
+    {
+      "id": "obs_us_ne_student_2024_nces_ccd",
+      "region_id": "iso:US-NE",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 330622,
+      "uncertainty": {
+        "low": 330622,
+        "high": 330622,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Nebraska reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Nebraska 330,622"
+      }
+    },
+    {
+      "id": "obs_us_nv_student_2024_nces_ccd",
+      "region_id": "iso:US-NV",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 477563,
+      "uncertainty": {
+        "low": 477563,
+        "high": 477563,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Nevada reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Nevada 477,563"
+      }
+    },
+    {
+      "id": "obs_us_nh_student_2024_nces_ccd",
+      "region_id": "iso:US-NH",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 164153,
+      "uncertainty": {
+        "low": 164153,
+        "high": 164153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in New Hampshire reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "New Hampshire 164,153"
+      }
+    },
+    {
+      "id": "obs_us_nj_student_2024_nces_ccd",
+      "region_id": "iso:US-NJ",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1394971,
+      "uncertainty": {
+        "low": 1394971,
+        "high": 1394971,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in New Jersey reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "New Jersey 1,394,971"
+      }
+    },
+    {
+      "id": "obs_us_nm_student_2024_nces_ccd",
+      "region_id": "iso:US-NM",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 307110,
+      "uncertainty": {
+        "low": 307110,
+        "high": 307110,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in New Mexico reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "New Mexico 307,110"
+      }
+    },
+    {
+      "id": "obs_us_ny_student_2024_nces_ccd",
+      "region_id": "iso:US-NY",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 2527258,
+      "uncertainty": {
+        "low": 2527258,
+        "high": 2527258,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in New York reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "New York 2,527,258"
+      }
+    },
+    {
+      "id": "obs_us_nc_student_2024_nces_ccd",
+      "region_id": "iso:US-NC",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1555418,
+      "uncertainty": {
+        "low": 1555418,
+        "high": 1555418,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in North Carolina reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "North Carolina 1,555,418"
+      }
+    },
+    {
+      "id": "obs_us_nd_student_2024_nces_ccd",
+      "region_id": "iso:US-ND",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 119792,
+      "uncertainty": {
+        "low": 119792,
+        "high": 119792,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in North Dakota reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "North Dakota 119,792"
+      }
+    },
+    {
+      "id": "obs_us_oh_student_2024_nces_ccd",
+      "region_id": "iso:US-OH",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1665566,
+      "uncertainty": {
+        "low": 1665566,
+        "high": 1665566,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Ohio reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Ohio 1,665,566"
+      }
+    },
+    {
+      "id": "obs_us_ok_student_2024_nces_ccd",
+      "region_id": "iso:US-OK",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 697358,
+      "uncertainty": {
+        "low": 697358,
+        "high": 697358,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Oklahoma reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Oklahoma 697,358"
+      }
+    },
+    {
+      "id": "obs_us_or_student_2024_nces_ccd",
+      "region_id": "iso:US-OR",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 570233,
+      "uncertainty": {
+        "low": 570233,
+        "high": 570233,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Oregon reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Oregon 570,233"
+      }
+    },
+    {
+      "id": "obs_us_pa_student_2024_nces_ccd",
+      "region_id": "iso:US-PA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1691456,
+      "uncertainty": {
+        "low": 1691456,
+        "high": 1691456,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Pennsylvania reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Pennsylvania 1,691,456"
+      }
+    },
+    {
+      "id": "obs_us_ri_student_2024_nces_ccd",
+      "region_id": "iso:US-RI",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 135978,
+      "uncertainty": {
+        "low": 135978,
+        "high": 135978,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Rhode Island reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Rhode Island 135,978"
+      }
+    },
+    {
+      "id": "obs_us_sc_student_2024_nces_ccd",
+      "region_id": "iso:US-SC",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 796780,
+      "uncertainty": {
+        "low": 796780,
+        "high": 796780,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in South Carolina reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "South Carolina 796,780"
+      }
+    },
+    {
+      "id": "obs_us_sd_student_2024_nces_ccd",
+      "region_id": "iso:US-SD",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 141065,
+      "uncertainty": {
+        "low": 141065,
+        "high": 141065,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in South Dakota reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "South Dakota 141,065"
+      }
+    },
+    {
+      "id": "obs_us_tn_student_2024_nces_ccd",
+      "region_id": "iso:US-TN",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1003622,
+      "uncertainty": {
+        "low": 1003622,
+        "high": 1003622,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Tennessee reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Tennessee 1,003,622"
+      }
+    },
+    {
+      "id": "obs_us_tx_student_2024_nces_ccd",
+      "region_id": "iso:US-TX",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 5545640,
+      "uncertainty": {
+        "low": 5545640,
+        "high": 5545640,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Texas reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Texas 5,545,640"
+      }
+    },
+    {
+      "id": "obs_us_ut_student_2024_nces_ccd",
+      "region_id": "iso:US-UT",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 684604,
+      "uncertainty": {
+        "low": 684604,
+        "high": 684604,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Utah reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Utah 684,604"
+      }
+    },
+    {
+      "id": "obs_us_vt_student_2024_nces_ccd",
+      "region_id": "iso:US-VT",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 81398,
+      "uncertainty": {
+        "low": 81398,
+        "high": 81398,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Vermont reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Vermont 81,398"
+      }
+    },
+    {
+      "id": "obs_us_va_student_2024_nces_ccd",
+      "region_id": "iso:US-VA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1257315,
+      "uncertainty": {
+        "low": 1257315,
+        "high": 1257315,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Virginia reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Virginia 1,257,315"
+      }
+    },
+    {
+      "id": "obs_us_wa_student_2024_nces_ccd",
+      "region_id": "iso:US-WA",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 1094502,
+      "uncertainty": {
+        "low": 1094502,
+        "high": 1094502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Washington reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Washington 1,094,502"
+      }
+    },
+    {
+      "id": "obs_us_wv_student_2024_nces_ccd",
+      "region_id": "iso:US-WV",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 242155,
+      "uncertainty": {
+        "low": 242155,
+        "high": 242155,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in West Virginia reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "West Virginia 242,155"
+      }
+    },
+    {
+      "id": "obs_us_wi_student_2024_nces_ccd",
+      "region_id": "iso:US-WI",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 806065,
+      "uncertainty": {
+        "low": 806065,
+        "high": 806065,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Wisconsin reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Wisconsin 806,065"
+      }
+    },
+    {
+      "id": "obs_us_wy_student_2024_nces_ccd",
+      "region_id": "iso:US-WY",
+      "entity_id": "human.student.public_k12",
+      "breakdown": {},
+      "value": 89915,
+      "uncertainty": {
+        "low": 89915,
+        "high": 89915,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-01",
+        "reported_at": "2026-03-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Public school fall membership in Wyoming reported by the state education agency to the NCES Common Core of Data.",
+        "coverage_notes": "Fall 2024 membership (CCD reference date about October 1, 2024), prekindergarten through grade 12."
+      },
+      "citation": {
+        "source_id": "src_nces_2026_digest_table_203_20",
+        "locator": "Table 203.20, column \"Fall 2024\"",
+        "verbatim_excerpt": "Wyoming 89,915"
+      }
+    }
+  ]
+}

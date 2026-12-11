@@ -1,0 +1,1504 @@
+{
+  "changeset_id": "cs_2026_12_11_123_mexico_states_population_2020_censo",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-9-canada-mexico"
+  },
+  "summary": "Register Mexico's 32 federal entities (31 states and Mexico City) as members of the mx_states partition of iso:MX and add INEGI 2020 Census populations for Mexico and all 32.",
+  "regions": [
+    {
+      "id": "iso:MX-AGU",
+      "name": "Aguascalientes",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-AGU",
+      "aliases": [
+        "MX-AGU"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-BCN",
+      "name": "Baja California",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-BCN",
+      "aliases": [
+        "MX-BCN"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-BCS",
+      "name": "Baja California Sur",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-BCS",
+      "aliases": [
+        "MX-BCS"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-CAM",
+      "name": "Campeche",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-CAM",
+      "aliases": [
+        "MX-CAM"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-COA",
+      "name": "Coahuila",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-COA",
+      "aliases": [
+        "MX-COA",
+        "Coahuila de Zaragoza"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-COL",
+      "name": "Colima",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-COL",
+      "aliases": [
+        "MX-COL"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-CHP",
+      "name": "Chiapas",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-CHP",
+      "aliases": [
+        "MX-CHP"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-CHH",
+      "name": "Chihuahua",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-CHH",
+      "aliases": [
+        "MX-CHH"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-CMX",
+      "name": "Ciudad de México",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-CMX",
+      "aliases": [
+        "MX-CMX",
+        "Mexico City",
+        "CDMX"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-DUR",
+      "name": "Durango",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-DUR",
+      "aliases": [
+        "MX-DUR"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-GUA",
+      "name": "Guanajuato",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-GUA",
+      "aliases": [
+        "MX-GUA"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-GRO",
+      "name": "Guerrero",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-GRO",
+      "aliases": [
+        "MX-GRO"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-HID",
+      "name": "Hidalgo",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-HID",
+      "aliases": [
+        "MX-HID"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-JAL",
+      "name": "Jalisco",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-JAL",
+      "aliases": [
+        "MX-JAL"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-MEX",
+      "name": "México",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-MEX",
+      "aliases": [
+        "MX-MEX",
+        "State of Mexico",
+        "Estado de México",
+        "Edomex"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-MIC",
+      "name": "Michoacán",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-MIC",
+      "aliases": [
+        "MX-MIC",
+        "Michoacán de Ocampo"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-MOR",
+      "name": "Morelos",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-MOR",
+      "aliases": [
+        "MX-MOR"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-NAY",
+      "name": "Nayarit",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-NAY",
+      "aliases": [
+        "MX-NAY"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-NLE",
+      "name": "Nuevo León",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-NLE",
+      "aliases": [
+        "MX-NLE"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-OAX",
+      "name": "Oaxaca",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-OAX",
+      "aliases": [
+        "MX-OAX"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-PUE",
+      "name": "Puebla",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-PUE",
+      "aliases": [
+        "MX-PUE"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-QUE",
+      "name": "Querétaro",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-QUE",
+      "aliases": [
+        "MX-QUE"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-ROO",
+      "name": "Quintana Roo",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-ROO",
+      "aliases": [
+        "MX-ROO"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-SLP",
+      "name": "San Luis Potosí",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-SLP",
+      "aliases": [
+        "MX-SLP"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-SIN",
+      "name": "Sinaloa",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-SIN",
+      "aliases": [
+        "MX-SIN"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-SON",
+      "name": "Sonora",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-SON",
+      "aliases": [
+        "MX-SON"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-TAB",
+      "name": "Tabasco",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-TAB",
+      "aliases": [
+        "MX-TAB"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-TAM",
+      "name": "Tamaulipas",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-TAM",
+      "aliases": [
+        "MX-TAM"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-TLA",
+      "name": "Tlaxcala",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-TLA",
+      "aliases": [
+        "MX-TLA"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-VER",
+      "name": "Veracruz",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-VER",
+      "aliases": [
+        "MX-VER",
+        "Veracruz de Ignacio de la Llave"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-YUC",
+      "name": "Yucatán",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-YUC",
+      "aliases": [
+        "MX-YUC"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    },
+    {
+      "id": "iso:MX-ZAC",
+      "name": "Zacatecas",
+      "level": "admin1",
+      "parent_id": "iso:MX",
+      "iso_code": "MX-ZAC",
+      "aliases": [
+        "MX-ZAC"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:MX",
+          "group": "mx_states"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+      "title": "Censo de Población y Vivienda 2020, Tabulados del Cuestionario Básico: Población (tabulado 01, Localidades y población total por entidad federativa)",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-01-25",
+      "license": "INEGI Términos de libre uso de la información",
+      "notes": "Workbook cpv2020_b_eum_01_poblacion.xlsx, sheet 01, 'Fecha de elaboración: 25/01/2021'. Column 'Total de localidades y población' on the 'Población' rows; cell format ### ### ### ##0 (space thousands separator). Footnote 1: totals include an estimated 6 337 751 persons in 1 588 422 dwellings without occupant information, plus omitted minors."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_mx_human_2020_censo",
+      "region_id": "iso:MX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 126014024,
+      "uncertainty": {
+        "low": 126014024,
+        "high": 126014024,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Mexico (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"Estados Unidos Mexicanos\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "Estados Unidos Mexicanos Población 126 014 024",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_agu_human_2020_censo",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1425607,
+      "uncertainty": {
+        "low": 1425607,
+        "high": 1425607,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Aguascalientes (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"01 Aguascalientes\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "01 Aguascalientes Población 1 425 607",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_bcn_human_2020_censo",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3769020,
+      "uncertainty": {
+        "low": 3769020,
+        "high": 3769020,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Baja California (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"02 Baja California\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "02 Baja California Población 3 769 020",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_bcs_human_2020_censo",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 798447,
+      "uncertainty": {
+        "low": 798447,
+        "high": 798447,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Baja California Sur (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"03 Baja California Sur\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "03 Baja California Sur Población 798 447",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_cam_human_2020_censo",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 928363,
+      "uncertainty": {
+        "low": 928363,
+        "high": 928363,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Campeche (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"04 Campeche\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "04 Campeche Población 928 363",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_coa_human_2020_censo",
+      "region_id": "iso:MX-COA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3146771,
+      "uncertainty": {
+        "low": 3146771,
+        "high": 3146771,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Coahuila (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"05 Coahuila de Zaragoza\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "05 Coahuila de Zaragoza Población 3 146 771",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_col_human_2020_censo",
+      "region_id": "iso:MX-COL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 731391,
+      "uncertainty": {
+        "low": 731391,
+        "high": 731391,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Colima (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"06 Colima\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "06 Colima Población 731 391",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_chp_human_2020_censo",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5543828,
+      "uncertainty": {
+        "low": 5543828,
+        "high": 5543828,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Chiapas (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"07 Chiapas\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "07 Chiapas Población 5 543 828",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_chh_human_2020_censo",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3741869,
+      "uncertainty": {
+        "low": 3741869,
+        "high": 3741869,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Chihuahua (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"08 Chihuahua\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "08 Chihuahua Población 3 741 869",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_cmx_human_2020_censo",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 9209944,
+      "uncertainty": {
+        "low": 9209944,
+        "high": 9209944,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Ciudad de México (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"09 Ciudad de México\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "09 Ciudad de México Población 9 209 944",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_dur_human_2020_censo",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1832650,
+      "uncertainty": {
+        "low": 1832650,
+        "high": 1832650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Durango (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"10 Durango\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "10 Durango Población 1 832 650",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_gua_human_2020_censo",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 6166934,
+      "uncertainty": {
+        "low": 6166934,
+        "high": 6166934,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Guanajuato (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"11 Guanajuato\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "11 Guanajuato Población 6 166 934",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_gro_human_2020_censo",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3540685,
+      "uncertainty": {
+        "low": 3540685,
+        "high": 3540685,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Guerrero (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"12 Guerrero\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "12 Guerrero Población 3 540 685",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_hid_human_2020_censo",
+      "region_id": "iso:MX-HID",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3082841,
+      "uncertainty": {
+        "low": 3082841,
+        "high": 3082841,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Hidalgo (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"13 Hidalgo\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "13 Hidalgo Población 3 082 841",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_jal_human_2020_censo",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 8348151,
+      "uncertainty": {
+        "low": 8348151,
+        "high": 8348151,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Jalisco (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"14 Jalisco\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "14 Jalisco Población 8 348 151",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_mex_human_2020_censo",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 16992418,
+      "uncertainty": {
+        "low": 16992418,
+        "high": 16992418,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of México (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"15 México\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "15 México Población 16 992 418",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_mic_human_2020_censo",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4748846,
+      "uncertainty": {
+        "low": 4748846,
+        "high": 4748846,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Michoacán (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"16 Michoacán de Ocampo\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "16 Michoacán de Ocampo Población 4 748 846",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_mor_human_2020_censo",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1971520,
+      "uncertainty": {
+        "low": 1971520,
+        "high": 1971520,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Morelos (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"17 Morelos\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "17 Morelos Población 1 971 520",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_nay_human_2020_censo",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1235456,
+      "uncertainty": {
+        "low": 1235456,
+        "high": 1235456,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Nayarit (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"18 Nayarit\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "18 Nayarit Población 1 235 456",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_nle_human_2020_censo",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5784442,
+      "uncertainty": {
+        "low": 5784442,
+        "high": 5784442,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Nuevo León (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"19 Nuevo León\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "19 Nuevo León Población 5 784 442",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_oax_human_2020_censo",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4132148,
+      "uncertainty": {
+        "low": 4132148,
+        "high": 4132148,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Oaxaca (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"20 Oaxaca\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "20 Oaxaca Población 4 132 148",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_pue_human_2020_censo",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 6583278,
+      "uncertainty": {
+        "low": 6583278,
+        "high": 6583278,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Puebla (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"21 Puebla\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "21 Puebla Población 6 583 278",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_que_human_2020_censo",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2368467,
+      "uncertainty": {
+        "low": 2368467,
+        "high": 2368467,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Querétaro (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"22 Querétaro\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "22 Querétaro Población 2 368 467",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_roo_human_2020_censo",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1857985,
+      "uncertainty": {
+        "low": 1857985,
+        "high": 1857985,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Quintana Roo (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"23 Quintana Roo\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "23 Quintana Roo Población 1 857 985",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_slp_human_2020_censo",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2822255,
+      "uncertainty": {
+        "low": 2822255,
+        "high": 2822255,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of San Luis Potosí (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"24 San Luis Potosí\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "24 San Luis Potosí Población 2 822 255",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_sin_human_2020_censo",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3026943,
+      "uncertainty": {
+        "low": 3026943,
+        "high": 3026943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Sinaloa (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"25 Sinaloa\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "25 Sinaloa Población 3 026 943",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_son_human_2020_censo",
+      "region_id": "iso:MX-SON",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2944840,
+      "uncertainty": {
+        "low": 2944840,
+        "high": 2944840,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Sonora (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"26 Sonora\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "26 Sonora Población 2 944 840",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_tab_human_2020_censo",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2402598,
+      "uncertainty": {
+        "low": 2402598,
+        "high": 2402598,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Tabasco (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"27 Tabasco\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "27 Tabasco Población 2 402 598",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_tam_human_2020_censo",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3527735,
+      "uncertainty": {
+        "low": 3527735,
+        "high": 3527735,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Tamaulipas (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"28 Tamaulipas\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "28 Tamaulipas Población 3 527 735",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_tla_human_2020_censo",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1342977,
+      "uncertainty": {
+        "low": 1342977,
+        "high": 1342977,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Tlaxcala (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"29 Tlaxcala\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "29 Tlaxcala Población 1 342 977",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_ver_human_2020_censo",
+      "region_id": "iso:MX-VER",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 8062579,
+      "uncertainty": {
+        "low": 8062579,
+        "high": 8062579,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Veracruz (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"30 Veracruz de Ignacio de la Llave\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "30 Veracruz de Ignacio de la Llave Población 8 062 579",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_yuc_human_2020_censo",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2320898,
+      "uncertainty": {
+        "low": 2320898,
+        "high": 2320898,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Yucatán (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"31 Yucatán\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "31 Yucatán Población 2 320 898",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    },
+    {
+      "id": "obs_mx_zac_human_2020_censo",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1622138,
+      "uncertainty": {
+        "low": 1622138,
+        "high": 1622138,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2021-01-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI Censo de Población y Vivienda 2020 enumeration of the population of Zacatecas (reference date March 15, 2020).",
+        "coverage_notes": "Includes INEGI's estimate for dwellings without occupant information and omitted minors (footnote 1 of the tabulado)."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_tabulados_basico_poblacion",
+        "locator": "Sheet 01, row \"32 Zacatecas\" / \"Población\", column \"Total de localidades y población\"",
+        "verbatim_excerpt": "32 Zacatecas Población 1 622 138",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/tabulados/cpv2020_b_eum_01_poblacion.xlsx"
+      }
+    }
+  ]
+}

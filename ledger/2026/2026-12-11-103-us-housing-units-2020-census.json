@@ -1,0 +1,1453 @@
+{
+  "changeset_id": "cs_2026_12_11_103_us_housing_units_2020_census",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-2-us-housing-units"
+  },
+  "summary": "Add 2020 Census total housing units for the United States, 49 states and the District of Columbia (Washington omitted as a protected cell), from Census Brief C2020BR-09 Table 2.",
+  "sources": [
+    {
+      "id": "src_census_2020_housing_characteristics_brief",
+      "title": "Housing Characteristics: 2020 (2020 Census Briefs, C2020BR-09)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/library/publications/decennial/2020/census-briefs/c2020br-09.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-09-01",
+      "license": "US Public Domain",
+      "notes": "Table 2 reports 2020 Census housing-unit counts by state from the 2020 Census Demographic and Housing Characteristics File (DHC). The brief is dated September 2023; the exact day is not printed, so published_at uses the first of the month."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_housing_2020_census_dhc",
+      "region_id": "iso:US",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 140498736,
+      "uncertainty": {
+        "low": 140498736,
+        "high": 140498736,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in United States, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "United States 140,498,736"
+      }
+    },
+    {
+      "id": "obs_us_al_housing_2020_census_dhc",
+      "region_id": "iso:US-AL",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2288330,
+      "uncertainty": {
+        "low": 2288330,
+        "high": 2288330,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Alabama, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Alabama 2,288,330"
+      }
+    },
+    {
+      "id": "obs_us_ak_housing_2020_census_dhc",
+      "region_id": "iso:US-AK",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 326200,
+      "uncertainty": {
+        "low": 326200,
+        "high": 326200,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Alaska, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Alaska 326,200"
+      }
+    },
+    {
+      "id": "obs_us_az_housing_2020_census_dhc",
+      "region_id": "iso:US-AZ",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3082000,
+      "uncertainty": {
+        "low": 3082000,
+        "high": 3082000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Arizona, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Arizona 3,082,000"
+      }
+    },
+    {
+      "id": "obs_us_ar_housing_2020_census_dhc",
+      "region_id": "iso:US-AR",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1365265,
+      "uncertainty": {
+        "low": 1365265,
+        "high": 1365265,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Arkansas, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Arkansas 1,365,265"
+      }
+    },
+    {
+      "id": "obs_us_ca_housing_2020_census_dhc",
+      "region_id": "iso:US-CA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 14392140,
+      "uncertainty": {
+        "low": 14392140,
+        "high": 14392140,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in California, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "California 14,392,140"
+      }
+    },
+    {
+      "id": "obs_us_co_housing_2020_census_dhc",
+      "region_id": "iso:US-CO",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2491404,
+      "uncertainty": {
+        "low": 2491404,
+        "high": 2491404,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Colorado, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Colorado 2,491,404"
+      }
+    },
+    {
+      "id": "obs_us_ct_housing_2020_census_dhc",
+      "region_id": "iso:US-CT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1530197,
+      "uncertainty": {
+        "low": 1530197,
+        "high": 1530197,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Connecticut, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Connecticut 1,530,197"
+      }
+    },
+    {
+      "id": "obs_us_de_housing_2020_census_dhc",
+      "region_id": "iso:US-DE",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 448735,
+      "uncertainty": {
+        "low": 448735,
+        "high": 448735,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Delaware, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Delaware 448,735"
+      }
+    },
+    {
+      "id": "obs_us_dc_housing_2020_census_dhc",
+      "region_id": "iso:US-DC",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 350364,
+      "uncertainty": {
+        "low": 350364,
+        "high": 350364,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in District of Columbia, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "District of Columbia 350,364"
+      }
+    },
+    {
+      "id": "obs_us_fl_housing_2020_census_dhc",
+      "region_id": "iso:US-FL",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 9865350,
+      "uncertainty": {
+        "low": 9865350,
+        "high": 9865350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Florida, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Florida 9,865,350"
+      }
+    },
+    {
+      "id": "obs_us_ga_housing_2020_census_dhc",
+      "region_id": "iso:US-GA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 4410956,
+      "uncertainty": {
+        "low": 4410956,
+        "high": 4410956,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Georgia, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Georgia 4,410,956"
+      }
+    },
+    {
+      "id": "obs_us_hi_housing_2020_census_dhc",
+      "region_id": "iso:US-HI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 561066,
+      "uncertainty": {
+        "low": 561066,
+        "high": 561066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Hawaii, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Hawaii 561,066"
+      }
+    },
+    {
+      "id": "obs_us_id_housing_2020_census_dhc",
+      "region_id": "iso:US-ID",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 751859,
+      "uncertainty": {
+        "low": 751859,
+        "high": 751859,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Idaho, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Idaho 751,859"
+      }
+    },
+    {
+      "id": "obs_us_il_housing_2020_census_dhc",
+      "region_id": "iso:US-IL",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 5426429,
+      "uncertainty": {
+        "low": 5426429,
+        "high": 5426429,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Illinois, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Illinois 5,426,429"
+      }
+    },
+    {
+      "id": "obs_us_in_housing_2020_census_dhc",
+      "region_id": "iso:US-IN",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2923175,
+      "uncertainty": {
+        "low": 2923175,
+        "high": 2923175,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Indiana, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Indiana 2,923,175"
+      }
+    },
+    {
+      "id": "obs_us_ia_housing_2020_census_dhc",
+      "region_id": "iso:US-IA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1412789,
+      "uncertainty": {
+        "low": 1412789,
+        "high": 1412789,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Iowa, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Iowa 1,412,789"
+      }
+    },
+    {
+      "id": "obs_us_ks_housing_2020_census_dhc",
+      "region_id": "iso:US-KS",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1275689,
+      "uncertainty": {
+        "low": 1275689,
+        "high": 1275689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Kansas, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Kansas 1,275,689"
+      }
+    },
+    {
+      "id": "obs_us_ky_housing_2020_census_dhc",
+      "region_id": "iso:US-KY",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1994323,
+      "uncertainty": {
+        "low": 1994323,
+        "high": 1994323,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Kentucky, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Kentucky 1,994,323"
+      }
+    },
+    {
+      "id": "obs_us_la_housing_2020_census_dhc",
+      "region_id": "iso:US-LA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2073200,
+      "uncertainty": {
+        "low": 2073200,
+        "high": 2073200,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Louisiana, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Louisiana 2,073,200"
+      }
+    },
+    {
+      "id": "obs_us_me_housing_2020_census_dhc",
+      "region_id": "iso:US-ME",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 739072,
+      "uncertainty": {
+        "low": 739072,
+        "high": 739072,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Maine, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Maine 739,072"
+      }
+    },
+    {
+      "id": "obs_us_md_housing_2020_census_dhc",
+      "region_id": "iso:US-MD",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2530844,
+      "uncertainty": {
+        "low": 2530844,
+        "high": 2530844,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Maryland, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Maryland 2,530,844"
+      }
+    },
+    {
+      "id": "obs_us_ma_housing_2020_census_dhc",
+      "region_id": "iso:US-MA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2998537,
+      "uncertainty": {
+        "low": 2998537,
+        "high": 2998537,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Massachusetts, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Massachusetts 2,998,537"
+      }
+    },
+    {
+      "id": "obs_us_mi_housing_2020_census_dhc",
+      "region_id": "iso:US-MI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 4570173,
+      "uncertainty": {
+        "low": 4570173,
+        "high": 4570173,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Michigan, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Michigan 4,570,173"
+      }
+    },
+    {
+      "id": "obs_us_mn_housing_2020_census_dhc",
+      "region_id": "iso:US-MN",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2485558,
+      "uncertainty": {
+        "low": 2485558,
+        "high": 2485558,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Minnesota, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Minnesota 2,485,558"
+      }
+    },
+    {
+      "id": "obs_us_ms_housing_2020_census_dhc",
+      "region_id": "iso:US-MS",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1319945,
+      "uncertainty": {
+        "low": 1319945,
+        "high": 1319945,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Mississippi, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Mississippi 1,319,945"
+      }
+    },
+    {
+      "id": "obs_us_mo_housing_2020_census_dhc",
+      "region_id": "iso:US-MO",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2786621,
+      "uncertainty": {
+        "low": 2786621,
+        "high": 2786621,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Missouri, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Missouri 2,786,621"
+      }
+    },
+    {
+      "id": "obs_us_mt_housing_2020_census_dhc",
+      "region_id": "iso:US-MT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 514803,
+      "uncertainty": {
+        "low": 514803,
+        "high": 514803,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Montana, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Montana 514,803"
+      }
+    },
+    {
+      "id": "obs_us_ne_housing_2020_census_dhc",
+      "region_id": "iso:US-NE",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 844278,
+      "uncertainty": {
+        "low": 844278,
+        "high": 844278,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Nebraska, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Nebraska 844,278"
+      }
+    },
+    {
+      "id": "obs_us_nv_housing_2020_census_dhc",
+      "region_id": "iso:US-NV",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1281018,
+      "uncertainty": {
+        "low": 1281018,
+        "high": 1281018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Nevada, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Nevada 1,281,018"
+      }
+    },
+    {
+      "id": "obs_us_nh_housing_2020_census_dhc",
+      "region_id": "iso:US-NH",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 638795,
+      "uncertainty": {
+        "low": 638795,
+        "high": 638795,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in New Hampshire, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "New Hampshire 638,795"
+      }
+    },
+    {
+      "id": "obs_us_nj_housing_2020_census_dhc",
+      "region_id": "iso:US-NJ",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3761229,
+      "uncertainty": {
+        "low": 3761229,
+        "high": 3761229,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in New Jersey, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "New Jersey 3,761,229"
+      }
+    },
+    {
+      "id": "obs_us_nm_housing_2020_census_dhc",
+      "region_id": "iso:US-NM",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 940859,
+      "uncertainty": {
+        "low": 940859,
+        "high": 940859,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in New Mexico, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "New Mexico 940,859"
+      }
+    },
+    {
+      "id": "obs_us_ny_housing_2020_census_dhc",
+      "region_id": "iso:US-NY",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 8488066,
+      "uncertainty": {
+        "low": 8488066,
+        "high": 8488066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in New York, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "New York 8,488,066"
+      }
+    },
+    {
+      "id": "obs_us_nc_housing_2020_census_dhc",
+      "region_id": "iso:US-NC",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 4708710,
+      "uncertainty": {
+        "low": 4708710,
+        "high": 4708710,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in North Carolina, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "North Carolina 4,708,710"
+      }
+    },
+    {
+      "id": "obs_us_nd_housing_2020_census_dhc",
+      "region_id": "iso:US-ND",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 370642,
+      "uncertainty": {
+        "low": 370642,
+        "high": 370642,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in North Dakota, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "North Dakota 370,642"
+      }
+    },
+    {
+      "id": "obs_us_oh_housing_2020_census_dhc",
+      "region_id": "iso:US-OH",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 5242524,
+      "uncertainty": {
+        "low": 5242524,
+        "high": 5242524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Ohio, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Ohio 5,242,524"
+      }
+    },
+    {
+      "id": "obs_us_ok_housing_2020_census_dhc",
+      "region_id": "iso:US-OK",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1746807,
+      "uncertainty": {
+        "low": 1746807,
+        "high": 1746807,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Oklahoma, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Oklahoma 1,746,807"
+      }
+    },
+    {
+      "id": "obs_us_or_housing_2020_census_dhc",
+      "region_id": "iso:US-OR",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1813747,
+      "uncertainty": {
+        "low": 1813747,
+        "high": 1813747,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Oregon, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Oregon 1,813,747"
+      }
+    },
+    {
+      "id": "obs_us_pa_housing_2020_census_dhc",
+      "region_id": "iso:US-PA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 5742828,
+      "uncertainty": {
+        "low": 5742828,
+        "high": 5742828,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Pennsylvania, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Pennsylvania 5,742,828"
+      }
+    },
+    {
+      "id": "obs_us_ri_housing_2020_census_dhc",
+      "region_id": "iso:US-RI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 483474,
+      "uncertainty": {
+        "low": 483474,
+        "high": 483474,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Rhode Island, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Rhode Island 483,474"
+      }
+    },
+    {
+      "id": "obs_us_sc_housing_2020_census_dhc",
+      "region_id": "iso:US-SC",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2344963,
+      "uncertainty": {
+        "low": 2344963,
+        "high": 2344963,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in South Carolina, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "South Carolina 2,344,963"
+      }
+    },
+    {
+      "id": "obs_us_sd_housing_2020_census_dhc",
+      "region_id": "iso:US-SD",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 393375,
+      "uncertainty": {
+        "low": 393375,
+        "high": 393375,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in South Dakota, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "South Dakota 393,375"
+      }
+    },
+    {
+      "id": "obs_us_tn_housing_2020_census_dhc",
+      "region_id": "iso:US-TN",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3031605,
+      "uncertainty": {
+        "low": 3031605,
+        "high": 3031605,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Tennessee, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Tennessee 3,031,605"
+      }
+    },
+    {
+      "id": "obs_us_tx_housing_2020_census_dhc",
+      "region_id": "iso:US-TX",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 11589324,
+      "uncertainty": {
+        "low": 11589324,
+        "high": 11589324,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Texas, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Texas 11,589,324"
+      }
+    },
+    {
+      "id": "obs_us_ut_housing_2020_census_dhc",
+      "region_id": "iso:US-UT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1151414,
+      "uncertainty": {
+        "low": 1151414,
+        "high": 1151414,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Utah, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Utah 1,151,414"
+      }
+    },
+    {
+      "id": "obs_us_vt_housing_2020_census_dhc",
+      "region_id": "iso:US-VT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 334318,
+      "uncertainty": {
+        "low": 334318,
+        "high": 334318,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Vermont, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Vermont 334,318"
+      }
+    },
+    {
+      "id": "obs_us_va_housing_2020_census_dhc",
+      "region_id": "iso:US-VA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3618247,
+      "uncertainty": {
+        "low": 3618247,
+        "high": 3618247,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Virginia, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Virginia 3,618,247"
+      }
+    },
+    {
+      "id": "obs_us_wv_housing_2020_census_dhc",
+      "region_id": "iso:US-WV",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 855635,
+      "uncertainty": {
+        "low": 855635,
+        "high": 855635,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in West Virginia, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "West Virginia 855,635"
+      }
+    },
+    {
+      "id": "obs_us_wi_housing_2020_census_dhc",
+      "region_id": "iso:US-WI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2727726,
+      "uncertainty": {
+        "low": 2727726,
+        "high": 2727726,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Wisconsin, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Wisconsin 2,727,726"
+      }
+    },
+    {
+      "id": "obs_us_wy_housing_2020_census_dhc",
+      "region_id": "iso:US-WY",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 271887,
+      "uncertainty": {
+        "low": 271887,
+        "high": 271887,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2023-09-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Census count of all housing units (occupied and vacant) in Wyoming, tabulated in the Demographic and Housing Characteristics File.",
+        "coverage_notes": "Total housing units as of Census Day, April 1, 2020; includes occupied and vacant units."
+      },
+      "citation": {
+        "source_id": "src_census_2020_housing_characteristics_brief",
+        "locator": "p. 2, Table 2. General Housing Characteristics for the Nation, States, and Puerto Rico: 2010 and 2020, column \"Housing units in 2020: Total\"",
+        "verbatim_excerpt": "Wyoming 271,887"
+      }
+    }
+  ]
+}

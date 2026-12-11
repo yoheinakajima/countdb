@@ -1,0 +1,1094 @@
+{
+  "changeset_id": "cs_2026_12_11_101_us_states_population_a_m",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-1-us-states-population"
+  },
+  "summary": "Register 24 U.S. states (Alabama through Montana, excluding existing Florida and Idaho) and add each state's 2020 Census resident population from Census Table 2.",
+  "regions": [
+    {
+      "id": "iso:US-AL",
+      "name": "Alabama",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-AL",
+      "aliases": [
+        "AL",
+        "State of Alabama"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-AK",
+      "name": "Alaska",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-AK",
+      "aliases": [
+        "AK",
+        "State of Alaska"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-AZ",
+      "name": "Arizona",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-AZ",
+      "aliases": [
+        "AZ",
+        "State of Arizona"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-AR",
+      "name": "Arkansas",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-AR",
+      "aliases": [
+        "AR",
+        "State of Arkansas"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-CA",
+      "name": "California",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-CA",
+      "aliases": [
+        "CA",
+        "State of California"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-CO",
+      "name": "Colorado",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-CO",
+      "aliases": [
+        "CO",
+        "State of Colorado"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-CT",
+      "name": "Connecticut",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-CT",
+      "aliases": [
+        "CT",
+        "State of Connecticut"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-DE",
+      "name": "Delaware",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-DE",
+      "aliases": [
+        "DE",
+        "State of Delaware"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-GA",
+      "name": "Georgia",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-GA",
+      "aliases": [
+        "GA",
+        "State of Georgia"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-HI",
+      "name": "Hawaii",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-HI",
+      "aliases": [
+        "HI",
+        "State of Hawaii"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-IL",
+      "name": "Illinois",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-IL",
+      "aliases": [
+        "IL",
+        "State of Illinois"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-IN",
+      "name": "Indiana",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-IN",
+      "aliases": [
+        "IN",
+        "State of Indiana"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-IA",
+      "name": "Iowa",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-IA",
+      "aliases": [
+        "IA",
+        "State of Iowa"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-KS",
+      "name": "Kansas",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-KS",
+      "aliases": [
+        "KS",
+        "State of Kansas"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-KY",
+      "name": "Kentucky",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-KY",
+      "aliases": [
+        "KY",
+        "Commonwealth of Kentucky"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-LA",
+      "name": "Louisiana",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-LA",
+      "aliases": [
+        "LA",
+        "State of Louisiana"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-ME",
+      "name": "Maine",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-ME",
+      "aliases": [
+        "ME",
+        "State of Maine"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MD",
+      "name": "Maryland",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MD",
+      "aliases": [
+        "MD",
+        "State of Maryland"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MA",
+      "name": "Massachusetts",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MA",
+      "aliases": [
+        "MA",
+        "Commonwealth of Massachusetts"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MI",
+      "name": "Michigan",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MI",
+      "aliases": [
+        "MI",
+        "State of Michigan"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MN",
+      "name": "Minnesota",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MN",
+      "aliases": [
+        "MN",
+        "State of Minnesota"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MS",
+      "name": "Mississippi",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MS",
+      "aliases": [
+        "MS",
+        "State of Mississippi"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MO",
+      "name": "Missouri",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MO",
+      "aliases": [
+        "MO",
+        "State of Missouri"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    },
+    {
+      "id": "iso:US-MT",
+      "name": "Montana",
+      "level": "admin1",
+      "parent_id": "iso:US",
+      "iso_code": "US-MT",
+      "aliases": [
+        "MT",
+        "State of Montana"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:US",
+          "group": "us_states_dc"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_al_human_2020_census",
+      "region_id": "iso:US-AL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5024279,
+      "uncertainty": {
+        "low": 5024279,
+        "high": 5024279,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Alabama."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Alabama 5,024,279",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ak_human_2020_census",
+      "region_id": "iso:US-AK",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 733391,
+      "uncertainty": {
+        "low": 733391,
+        "high": 733391,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Alaska."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Alaska 733,391",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_az_human_2020_census",
+      "region_id": "iso:US-AZ",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 7151502,
+      "uncertainty": {
+        "low": 7151502,
+        "high": 7151502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Arizona."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Arizona 7,151,502",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ar_human_2020_census",
+      "region_id": "iso:US-AR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3011524,
+      "uncertainty": {
+        "low": 3011524,
+        "high": 3011524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Arkansas."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Arkansas 3,011,524",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ca_human_2020_census",
+      "region_id": "iso:US-CA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 39538223,
+      "uncertainty": {
+        "low": 39538223,
+        "high": 39538223,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for California."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "California 39,538,223",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_co_human_2020_census",
+      "region_id": "iso:US-CO",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5773714,
+      "uncertainty": {
+        "low": 5773714,
+        "high": 5773714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Colorado."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Colorado 5,773,714",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ct_human_2020_census",
+      "region_id": "iso:US-CT",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3605944,
+      "uncertainty": {
+        "low": 3605944,
+        "high": 3605944,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Connecticut."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Connecticut 3,605,944",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_de_human_2020_census",
+      "region_id": "iso:US-DE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 989948,
+      "uncertainty": {
+        "low": 989948,
+        "high": 989948,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Delaware."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Delaware 989,948",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ga_human_2020_census",
+      "region_id": "iso:US-GA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 10711908,
+      "uncertainty": {
+        "low": 10711908,
+        "high": 10711908,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Georgia."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Georgia 10,711,908",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_hi_human_2020_census",
+      "region_id": "iso:US-HI",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1455271,
+      "uncertainty": {
+        "low": 1455271,
+        "high": 1455271,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Hawaii."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Hawaii 1,455,271",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_il_human_2020_census",
+      "region_id": "iso:US-IL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 12812508,
+      "uncertainty": {
+        "low": 12812508,
+        "high": 12812508,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Illinois."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Illinois 12,812,508",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_in_human_2020_census",
+      "region_id": "iso:US-IN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 6785528,
+      "uncertainty": {
+        "low": 6785528,
+        "high": 6785528,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Indiana."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Indiana 6,785,528",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ia_human_2020_census",
+      "region_id": "iso:US-IA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3190369,
+      "uncertainty": {
+        "low": 3190369,
+        "high": 3190369,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Iowa."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Iowa 3,190,369",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ks_human_2020_census",
+      "region_id": "iso:US-KS",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2937880,
+      "uncertainty": {
+        "low": 2937880,
+        "high": 2937880,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Kansas."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Kansas 2,937,880",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ky_human_2020_census",
+      "region_id": "iso:US-KY",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4505836,
+      "uncertainty": {
+        "low": 4505836,
+        "high": 4505836,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Kentucky."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Kentucky 4,505,836",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_la_human_2020_census",
+      "region_id": "iso:US-LA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4657757,
+      "uncertainty": {
+        "low": 4657757,
+        "high": 4657757,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Louisiana."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Louisiana 4,657,757",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_me_human_2020_census",
+      "region_id": "iso:US-ME",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1362359,
+      "uncertainty": {
+        "low": 1362359,
+        "high": 1362359,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Maine."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Maine 1,362,359",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_md_human_2020_census",
+      "region_id": "iso:US-MD",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 6177224,
+      "uncertainty": {
+        "low": 6177224,
+        "high": 6177224,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Maryland."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Maryland 6,177,224",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ma_human_2020_census",
+      "region_id": "iso:US-MA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 7029917,
+      "uncertainty": {
+        "low": 7029917,
+        "high": 7029917,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Massachusetts."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Massachusetts 7,029,917",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mi_human_2020_census",
+      "region_id": "iso:US-MI",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 10077331,
+      "uncertainty": {
+        "low": 10077331,
+        "high": 10077331,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Michigan."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Michigan 10,077,331",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mn_human_2020_census",
+      "region_id": "iso:US-MN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5706494,
+      "uncertainty": {
+        "low": 5706494,
+        "high": 5706494,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Minnesota."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Minnesota 5,706,494",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ms_human_2020_census",
+      "region_id": "iso:US-MS",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2961279,
+      "uncertainty": {
+        "low": 2961279,
+        "high": 2961279,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Mississippi."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Mississippi 2,961,279",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mo_human_2020_census",
+      "region_id": "iso:US-MO",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 6154913,
+      "uncertainty": {
+        "low": 6154913,
+        "high": 6154913,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Missouri."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Missouri 6,154,913",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mt_human_2020_census",
+      "region_id": "iso:US-MT",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1084225,
+      "uncertainty": {
+        "low": 1084225,
+        "high": 1084225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-04-01",
+        "counted_at_end": "2020-04-01",
+        "reported_at": "2021-04-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2020 Decennial Census resident enumeration for Montana."
+      },
+      "citation": {
+        "source_id": "src_us_census_2020_apportionment",
+        "locator": "Table 2. Resident Population for the 50 States, the District of Columbia, and Puerto Rico: 2020 Census, column \"Resident Population (April 1, 2020)\"",
+        "verbatim_excerpt": "Montana 1,084,225",
+        "direct_url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+      }
+    }
+  ]
+}

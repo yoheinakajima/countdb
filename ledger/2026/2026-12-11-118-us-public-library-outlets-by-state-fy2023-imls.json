@@ -1,0 +1,1558 @@
+{
+  "changeset_id": "cs_2026_12_11_118_us_public_library_outlets_by_state_fy2023_imls",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define the institution.public_library entity and add IMLS Public Libraries Survey FY 2023 stationary outlet counts for the United States, 50 states and DC.",
+  "entities": [
+    {
+      "id": "institution.public_library",
+      "name": "Public Library Outlets",
+      "category": "economy_institutions",
+      "parent_entity_id": null,
+      "unit": "outlets",
+      "description": "Public library service outlets: central (main) libraries and branch libraries open to the public.",
+      "inclusion_criteria": "Stationary outlets (central libraries plus branches) as defined by the IMLS Public Libraries Survey; bookmobiles and books-by-mail outlets are excluded.",
+      "aliases": [
+        "public libraries",
+        "library branches",
+        "public library branches",
+        "library outlets"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 3,
+      "priority_weight": 0.7,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_imls_2025_pls_fy2023_supplementary_tables",
+      "title": "Public Libraries Survey FY 2023 Supplementary (Benchmarking) Tables, Table 3",
+      "publisher": "Institute of Museum and Library Services",
+      "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-08-01",
+      "license": "US Public Domain",
+      "notes": "File '1_FY2023 PLS_Tables_1_thru_6A.xlsx' in fy23_pls_benchmarking_tables.zip (posted August 2025), sheet T03 'Number of public libraries with branches and bookmobiles, and number of service outlets, by type of outlet and state: Fiscal year 2023'. Column 'Stationary outlets: Total' = central libraries + branches."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_public_library_2023_imls_pls",
+      "region_id": "iso:US",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 16567,
+      "uncertainty": {
+        "low": 16567,
+        "high": 16567,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in United States, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded. Footnote 3: total includes the 50 states and DC, excludes outlying areas and closed or temporarily closed libraries."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Total 9,045 1,544 597 16,567",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_al_public_library_2023_imls_pls",
+      "region_id": "iso:US-AL",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 289,
+      "uncertainty": {
+        "low": 289,
+        "high": 289,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Alabama, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Alabama 220 19 12 289",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ak_public_library_2023_imls_pls",
+      "region_id": "iso:US-AK",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 72,
+      "uncertainty": {
+        "low": 72,
+        "high": 72,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Alaska, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Alaska 57 5 1 72",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_az_public_library_2023_imls_pls",
+      "region_id": "iso:US-AZ",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 222,
+      "uncertainty": {
+        "low": 222,
+        "high": 222,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Arizona, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Arizona 89 24 7 222",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ar_public_library_2023_imls_pls",
+      "region_id": "iso:US-AR",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 226,
+      "uncertainty": {
+        "low": 226,
+        "high": 226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Arkansas, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Arkansas 59 35 7 226",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ca_public_library_2023_imls_pls",
+      "region_id": "iso:US-CA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1127,
+      "uncertainty": {
+        "low": 1127,
+        "high": 1127,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in California, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "California 186 118 42 1,127",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_co_public_library_2023_imls_pls",
+      "region_id": "iso:US-CO",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 269,
+      "uncertainty": {
+        "low": 269,
+        "high": 269,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Colorado, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Colorado 112 37 11 269",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ct_public_library_2023_imls_pls",
+      "region_id": "iso:US-CT",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 227,
+      "uncertainty": {
+        "low": 227,
+        "high": 227,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Connecticut, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Connecticut 182 28 4 227",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_de_public_library_2023_imls_pls",
+      "region_id": "iso:US-DE",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 33,
+      "uncertainty": {
+        "low": 33,
+        "high": 33,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Delaware, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Delaware 21 3 2 33",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_dc_public_library_2023_imls_pls",
+      "region_id": "iso:US-DC",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 26,
+      "uncertainty": {
+        "low": 26,
+        "high": 26,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in District of Columbia, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "District of Columbia 1 1 0 26",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_fl_public_library_2023_imls_pls",
+      "region_id": "iso:US-FL",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 540,
+      "uncertainty": {
+        "low": 540,
+        "high": 540,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Florida, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Florida 79 50 18 540",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ga_public_library_2023_imls_pls",
+      "region_id": "iso:US-GA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 395,
+      "uncertainty": {
+        "low": 395,
+        "high": 395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Georgia, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Georgia 60 54 10 395",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_hi_public_library_2023_imls_pls",
+      "region_id": "iso:US-HI",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 50,
+      "uncertainty": {
+        "low": 50,
+        "high": 50,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Hawaii, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Hawaii 1 1 1 50",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_id_public_library_2023_imls_pls",
+      "region_id": "iso:US-ID",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 153,
+      "uncertainty": {
+        "low": 153,
+        "high": 153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Idaho, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Idaho 105 18 15 153",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_il_public_library_2023_imls_pls",
+      "region_id": "iso:US-IL",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 773,
+      "uncertainty": {
+        "low": 773,
+        "high": 773,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Illinois, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Illinois 623 42 19 773",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_in_public_library_2023_imls_pls",
+      "region_id": "iso:US-IN",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 426,
+      "uncertainty": {
+        "low": 426,
+        "high": 426,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Indiana, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Indiana 236 72 23 426",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ia_public_library_2023_imls_pls",
+      "region_id": "iso:US-IA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 560,
+      "uncertainty": {
+        "low": 560,
+        "high": 560,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Iowa, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Iowa 534 11 4 560",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ks_public_library_2023_imls_pls",
+      "region_id": "iso:US-KS",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 362,
+      "uncertainty": {
+        "low": 362,
+        "high": 362,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Kansas, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Kansas 318 11 7 362",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ky_public_library_2023_imls_pls",
+      "region_id": "iso:US-KY",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 204,
+      "uncertainty": {
+        "low": 204,
+        "high": 204,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Kentucky, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Kentucky 120 36 66 204",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_la_public_library_2023_imls_pls",
+      "region_id": "iso:US-LA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 335,
+      "uncertainty": {
+        "low": 335,
+        "high": 335,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Louisiana, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Louisiana 68 52 23 335",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_me_public_library_2023_imls_pls",
+      "region_id": "iso:US-ME",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 240,
+      "uncertainty": {
+        "low": 240,
+        "high": 240,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Maine, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Maine 235 3 2 240",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_md_public_library_2023_imls_pls",
+      "region_id": "iso:US-MD",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 193,
+      "uncertainty": {
+        "low": 193,
+        "high": 193,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Maryland, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Maryland 25 24 13 193",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ma_public_library_2023_imls_pls",
+      "region_id": "iso:US-MA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 450,
+      "uncertainty": {
+        "low": 450,
+        "high": 450,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Massachusetts, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Massachusetts 363 35 5 450",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_mi_public_library_2023_imls_pls",
+      "region_id": "iso:US-MI",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 648,
+      "uncertainty": {
+        "low": 648,
+        "high": 648,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Michigan, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Michigan 396 60 17 648",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_mn_public_library_2023_imls_pls",
+      "region_id": "iso:US-MN",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 357,
+      "uncertainty": {
+        "low": 357,
+        "high": 357,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Minnesota, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Minnesota 141 23 8 357",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ms_public_library_2023_imls_pls",
+      "region_id": "iso:US-MS",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 230,
+      "uncertainty": {
+        "low": 230,
+        "high": 230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Mississippi, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Mississippi 53 39 4 230",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_mo_public_library_2023_imls_pls",
+      "region_id": "iso:US-MO",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 367,
+      "uncertainty": {
+        "low": 367,
+        "high": 367,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Missouri, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Missouri 148 48 11 367",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_mt_public_library_2023_imls_pls",
+      "region_id": "iso:US-MT",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 115,
+      "uncertainty": {
+        "low": 115,
+        "high": 115,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Montana, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Montana 82 17 5 115",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ne_public_library_2023_imls_pls",
+      "region_id": "iso:US-NE",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 257,
+      "uncertainty": {
+        "low": 257,
+        "high": 257,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Nebraska, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Nebraska 235 4 6 257",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nv_public_library_2023_imls_pls",
+      "region_id": "iso:US-NV",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 82,
+      "uncertainty": {
+        "low": 82,
+        "high": 82,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Nevada, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Nevada 21 12 5 82",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nh_public_library_2023_imls_pls",
+      "region_id": "iso:US-NH",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 222,
+      "uncertainty": {
+        "low": 222,
+        "high": 222,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in New Hampshire, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "New Hampshire 216 5 0 222",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nj_public_library_2023_imls_pls",
+      "region_id": "iso:US-NJ",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 442,
+      "uncertainty": {
+        "low": 442,
+        "high": 442,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in New Jersey, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "New Jersey 295 37 10 442",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nm_public_library_2023_imls_pls",
+      "region_id": "iso:US-NM",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 117,
+      "uncertainty": {
+        "low": 117,
+        "high": 117,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in New Mexico, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "New Mexico 88 10 1 117",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ny_public_library_2023_imls_pls",
+      "region_id": "iso:US-NY",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1065,
+      "uncertainty": {
+        "low": 1065,
+        "high": 1065,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in New York, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "New York 755 48 9 1,065",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nc_public_library_2023_imls_pls",
+      "region_id": "iso:US-NC",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 392,
+      "uncertainty": {
+        "low": 392,
+        "high": 392,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in North Carolina, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "North Carolina 84 67 24 392",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_nd_public_library_2023_imls_pls",
+      "region_id": "iso:US-ND",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 82,
+      "uncertainty": {
+        "low": 82,
+        "high": 82,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in North Dakota, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "North Dakota 73 7 11 82",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_oh_public_library_2023_imls_pls",
+      "region_id": "iso:US-OH",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 721,
+      "uncertainty": {
+        "low": 721,
+        "high": 721,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Ohio, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Ohio 251 101 48 721",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ok_public_library_2023_imls_pls",
+      "region_id": "iso:US-OK",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 218,
+      "uncertainty": {
+        "low": 218,
+        "high": 218,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Oklahoma, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Oklahoma 121 10 3 218",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_or_public_library_2023_imls_pls",
+      "region_id": "iso:US-OR",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 216,
+      "uncertainty": {
+        "low": 216,
+        "high": 216,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Oregon, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Oregon 136 19 7 216",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_pa_public_library_2023_imls_pls",
+      "region_id": "iso:US-PA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 616,
+      "uncertainty": {
+        "low": 616,
+        "high": 616,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Pennsylvania, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Pennsylvania 443 51 13 616",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ri_public_library_2023_imls_pls",
+      "region_id": "iso:US-RI",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 71,
+      "uncertainty": {
+        "low": 71,
+        "high": 71,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Rhode Island, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Rhode Island 48 8 2 71",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_sc_public_library_2023_imls_pls",
+      "region_id": "iso:US-SC",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 201,
+      "uncertainty": {
+        "low": 201,
+        "high": 201,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in South Carolina, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "South Carolina 42 35 26 201",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_sd_public_library_2023_imls_pls",
+      "region_id": "iso:US-SD",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 124,
+      "uncertainty": {
+        "low": 124,
+        "high": 124,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in South Dakota, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "South Dakota 106 5 5 124",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_tn_public_library_2023_imls_pls",
+      "region_id": "iso:US-TN",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 286,
+      "uncertainty": {
+        "low": 286,
+        "high": 286,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Tennessee, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Tennessee 185 28 5 286",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_tx_public_library_2023_imls_pls",
+      "region_id": "iso:US-TX",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 866,
+      "uncertainty": {
+        "low": 866,
+        "high": 866,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Texas, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Texas 542 66 17 866",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_ut_public_library_2023_imls_pls",
+      "region_id": "iso:US-UT",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 122,
+      "uncertainty": {
+        "low": 122,
+        "high": 122,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Utah, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Utah 71 11 12 122",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_vt_public_library_2023_imls_pls",
+      "region_id": "iso:US-VT",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 169,
+      "uncertainty": {
+        "low": 169,
+        "high": 169,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Vermont, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Vermont 166 4 4 169",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_va_public_library_2023_imls_pls",
+      "region_id": "iso:US-VA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 364,
+      "uncertainty": {
+        "low": 364,
+        "high": 364,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Virginia, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Virginia 94 61 20 364",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_wa_public_library_2023_imls_pls",
+      "region_id": "iso:US-WA",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 343,
+      "uncertainty": {
+        "low": 343,
+        "high": 343,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Washington, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Washington 59 22 13 343",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_wv_public_library_2023_imls_pls",
+      "region_id": "iso:US-WV",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 170,
+      "uncertainty": {
+        "low": 170,
+        "high": 170,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in West Virginia, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "West Virginia 96 27 8 170",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_wi_public_library_2023_imls_pls",
+      "region_id": "iso:US-WI",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 458,
+      "uncertainty": {
+        "low": 458,
+        "high": 458,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Wisconsin, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Wisconsin 381 20 8 458",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    },
+    {
+      "id": "obs_us_wy_public_library_2023_imls_pls",
+      "region_id": "iso:US-WY",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 74,
+      "uncertainty": {
+        "low": 74,
+        "high": 74,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-10-01",
+        "counted_at_end": "2023-09-30",
+        "reported_at": "2025-08-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IMLS Public Libraries Survey census of public library systems in Wyoming, reported through the state library administrative agency; outlets counted by type.",
+        "coverage_notes": "FY 2023 (library fiscal years vary by state; counted dates approximate the federal FY); stationary outlets only (central + branch libraries); bookmobiles excluded."
+      },
+      "citation": {
+        "source_id": "src_imls_2025_pls_fy2023_supplementary_tables",
+        "locator": "Table 3 (sheet T03), column \"Number of outlets: Stationary outlets, Total\" (excerpt: row label, number of public libraries, libraries with branches, libraries with bookmobiles, stationary outlets total)",
+        "verbatim_excerpt": "Wyoming 23 20 3 74",
+        "direct_url": "https://www.imls.gov/sites/default/files/2025-08/fy23_pls_benchmarking_tables.zip"
+      }
+    }
+  ]
+}

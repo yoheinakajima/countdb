@@ -1,0 +1,1859 @@
+{
+  "changeset_id": "cs_2026_12_11_108_countries_and_continents_population",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-5-countries-population"
+  },
+  "summary": "Register 39 countries (the 40 most populous per WPP 2024 not already in CountDB, plus G20 members Saudi Arabia and Australia) and add their 1 July 2024 populations from UN WPP 2024, continent totals for Asia, Africa, Europe and Oceania, and five national statistics office figures (Australia, UK, China, Japan, Germany).",
+  "regions": [
+    {
+      "id": "iso:IN",
+      "name": "India",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "IN",
+      "aliases": [
+        "Republic of India",
+        "Bharat"
+      ]
+    },
+    {
+      "id": "iso:CN",
+      "name": "China",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "CN",
+      "aliases": [
+        "People's Republic of China",
+        "PRC",
+        "Mainland China"
+      ]
+    },
+    {
+      "id": "iso:ID",
+      "name": "Indonesia",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "ID",
+      "aliases": [
+        "Republic of Indonesia"
+      ]
+    },
+    {
+      "id": "iso:PK",
+      "name": "Pakistan",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "PK",
+      "aliases": [
+        "Islamic Republic of Pakistan"
+      ]
+    },
+    {
+      "id": "iso:NG",
+      "name": "Nigeria",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "NG",
+      "aliases": [
+        "Federal Republic of Nigeria"
+      ]
+    },
+    {
+      "id": "iso:BR",
+      "name": "Brazil",
+      "level": "country",
+      "parent_id": "cont:south_america",
+      "iso_code": "BR",
+      "aliases": [
+        "Federative Republic of Brazil",
+        "Brasil"
+      ]
+    },
+    {
+      "id": "iso:BD",
+      "name": "Bangladesh",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "BD",
+      "aliases": [
+        "People's Republic of Bangladesh"
+      ]
+    },
+    {
+      "id": "iso:RU",
+      "name": "Russia",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "RU",
+      "aliases": [
+        "Russian Federation"
+      ]
+    },
+    {
+      "id": "iso:ET",
+      "name": "Ethiopia",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "ET",
+      "aliases": [
+        "Federal Democratic Republic of Ethiopia"
+      ]
+    },
+    {
+      "id": "iso:JP",
+      "name": "Japan",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "JP",
+      "aliases": [
+        "Nippon",
+        "Nihon"
+      ]
+    },
+    {
+      "id": "iso:EG",
+      "name": "Egypt",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "EG",
+      "aliases": [
+        "Arab Republic of Egypt"
+      ]
+    },
+    {
+      "id": "iso:PH",
+      "name": "Philippines",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "PH",
+      "aliases": [
+        "Republic of the Philippines"
+      ]
+    },
+    {
+      "id": "iso:CD",
+      "name": "Democratic Republic of the Congo",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "CD",
+      "aliases": [
+        "DR Congo",
+        "DRC",
+        "Congo-Kinshasa"
+      ]
+    },
+    {
+      "id": "iso:VN",
+      "name": "Vietnam",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "VN",
+      "aliases": [
+        "Viet Nam",
+        "Socialist Republic of Viet Nam"
+      ]
+    },
+    {
+      "id": "iso:IR",
+      "name": "Iran",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "IR",
+      "aliases": [
+        "Islamic Republic of Iran",
+        "Iran (Islamic Republic of)"
+      ]
+    },
+    {
+      "id": "iso:TR",
+      "name": "Turkey",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "TR",
+      "aliases": [
+        "Türkiye",
+        "Republic of Türkiye"
+      ]
+    },
+    {
+      "id": "iso:DE",
+      "name": "Germany",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "DE",
+      "aliases": [
+        "Federal Republic of Germany",
+        "Deutschland"
+      ]
+    },
+    {
+      "id": "iso:TH",
+      "name": "Thailand",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "TH",
+      "aliases": [
+        "Kingdom of Thailand"
+      ]
+    },
+    {
+      "id": "iso:GB",
+      "name": "United Kingdom",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "GB",
+      "aliases": [
+        "UK",
+        "United Kingdom of Great Britain and Northern Ireland",
+        "Britain"
+      ]
+    },
+    {
+      "id": "iso:TZ",
+      "name": "Tanzania",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "TZ",
+      "aliases": [
+        "United Republic of Tanzania"
+      ]
+    },
+    {
+      "id": "iso:FR",
+      "name": "France",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "FR",
+      "aliases": [
+        "French Republic"
+      ]
+    },
+    {
+      "id": "iso:ZA",
+      "name": "South Africa",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "ZA",
+      "aliases": [
+        "Republic of South Africa"
+      ]
+    },
+    {
+      "id": "iso:IT",
+      "name": "Italy",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "IT",
+      "aliases": [
+        "Italian Republic",
+        "Italia"
+      ]
+    },
+    {
+      "id": "iso:KE",
+      "name": "Kenya",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "KE",
+      "aliases": [
+        "Republic of Kenya"
+      ]
+    },
+    {
+      "id": "iso:MM",
+      "name": "Myanmar",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "MM",
+      "aliases": [
+        "Burma",
+        "Republic of the Union of Myanmar"
+      ]
+    },
+    {
+      "id": "iso:CO",
+      "name": "Colombia",
+      "level": "country",
+      "parent_id": "cont:south_america",
+      "iso_code": "CO",
+      "aliases": [
+        "Republic of Colombia"
+      ]
+    },
+    {
+      "id": "iso:KR",
+      "name": "South Korea",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "KR",
+      "aliases": [
+        "Republic of Korea",
+        "Korea"
+      ]
+    },
+    {
+      "id": "iso:SD",
+      "name": "Sudan",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "SD",
+      "aliases": [
+        "Republic of the Sudan"
+      ]
+    },
+    {
+      "id": "iso:UG",
+      "name": "Uganda",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "UG",
+      "aliases": [
+        "Republic of Uganda"
+      ]
+    },
+    {
+      "id": "iso:ES",
+      "name": "Spain",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "ES",
+      "aliases": [
+        "Kingdom of Spain",
+        "España"
+      ]
+    },
+    {
+      "id": "iso:DZ",
+      "name": "Algeria",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "DZ",
+      "aliases": [
+        "People's Democratic Republic of Algeria"
+      ]
+    },
+    {
+      "id": "iso:IQ",
+      "name": "Iraq",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "IQ",
+      "aliases": [
+        "Republic of Iraq"
+      ]
+    },
+    {
+      "id": "iso:AR",
+      "name": "Argentina",
+      "level": "country",
+      "parent_id": "cont:south_america",
+      "iso_code": "AR",
+      "aliases": [
+        "Argentine Republic"
+      ]
+    },
+    {
+      "id": "iso:AF",
+      "name": "Afghanistan",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "AF"
+    },
+    {
+      "id": "iso:YE",
+      "name": "Yemen",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "YE",
+      "aliases": [
+        "Republic of Yemen"
+      ]
+    },
+    {
+      "id": "iso:PL",
+      "name": "Poland",
+      "level": "country",
+      "parent_id": "cont:europe",
+      "iso_code": "PL",
+      "aliases": [
+        "Republic of Poland",
+        "Polska"
+      ]
+    },
+    {
+      "id": "iso:MA",
+      "name": "Morocco",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "MA",
+      "aliases": [
+        "Kingdom of Morocco"
+      ]
+    },
+    {
+      "id": "iso:SA",
+      "name": "Saudi Arabia",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "SA",
+      "aliases": [
+        "Kingdom of Saudi Arabia",
+        "KSA"
+      ]
+    },
+    {
+      "id": "iso:AU",
+      "name": "Australia",
+      "level": "country",
+      "parent_id": "cont:oceania",
+      "iso_code": "AU",
+      "aliases": [
+        "Commonwealth of Australia"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_abs_2026_national_state_territory_population_mar2026",
+      "title": "National, state and territory population, March 2026",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-09-17",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_ons_2026_mid2025_population_estimates",
+      "title": "Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2025",
+      "publisher": "Office for National Statistics (UK)",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-10-01",
+      "license": "Open Government Licence v3.0"
+    },
+    {
+      "id": "src_nbs_china_2026_statistical_communique_2025",
+      "title": "Statistical Communiqué of the People's Republic of China on the 2025 National Economic and Social Development",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-02-28",
+      "notes": "Figures are preliminary; national population covers the 31 mainland provinces, autonomous regions and municipalities plus servicemen, excluding Hong Kong, Macao, Taiwan and foreigners."
+    },
+    {
+      "id": "src_stat_japan_2026_population_estimates_nov2026",
+      "title": "Population Estimates, Monthly Report (November 2026 release): preliminary counts as of November 1, 2026",
+      "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications",
+      "url": "https://www.stat.go.jp/english/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-20",
+      "notes": "Figure taken from the 'Latest indicators' panel of the Statistics Bureau English home page; release date from the Statistics Bureau monthly report release schedule (November 2026 report released November 20, 2026)."
+    },
+    {
+      "id": "src_destatis_2026_press_release_203_population_2025",
+      "title": "Pressemitteilung Nr. 203 vom 16. Juni 2026: Bevölkerung Deutschlands sinkt im Jahr 2025 um 0,1 %",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_203_124.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-06-16",
+      "license": "Data licence Germany - attribution - version 2.0"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_in_human_2024_unwpp",
+      "region_id": "iso:IN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1450936000,
+      "uncertainty": {
+        "low": 1450935500,
+        "high": 1450936500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of India on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "India 1 450 936",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_cn_human_2024_unwpp",
+      "region_id": "iso:CN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1419321000,
+      "uncertainty": {
+        "low": 1419320500,
+        "high": 1419321500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of China on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "China 1 419 321",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_id_human_2024_unwpp",
+      "region_id": "iso:ID",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 283488000,
+      "uncertainty": {
+        "low": 283487500,
+        "high": 283488500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Indonesia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Indonesia 283 488",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_pk_human_2024_unwpp",
+      "region_id": "iso:PK",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 251269000,
+      "uncertainty": {
+        "low": 251268500,
+        "high": 251269500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Pakistan on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Pakistan 251 269",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ng_human_2024_unwpp",
+      "region_id": "iso:NG",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 232679000,
+      "uncertainty": {
+        "low": 232678500,
+        "high": 232679500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Nigeria on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Nigeria 232 679",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_br_human_2024_unwpp",
+      "region_id": "iso:BR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 211999000,
+      "uncertainty": {
+        "low": 211998500,
+        "high": 211999500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Brazil on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Brazil 211 999",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_bd_human_2024_unwpp",
+      "region_id": "iso:BD",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 173562000,
+      "uncertainty": {
+        "low": 173561500,
+        "high": 173562500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Bangladesh on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Bangladesh 173 562",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ru_human_2024_unwpp",
+      "region_id": "iso:RU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 144820000,
+      "uncertainty": {
+        "low": 144819500,
+        "high": 144820500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Russia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Russian Federation 144 820",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_et_human_2024_unwpp",
+      "region_id": "iso:ET",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 132060000,
+      "uncertainty": {
+        "low": 132059500,
+        "high": 132060500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Ethiopia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Ethiopia 132 060",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_jp_human_2024_unwpp",
+      "region_id": "iso:JP",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 123753000,
+      "uncertainty": {
+        "low": 123752500,
+        "high": 123753500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Japan on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Japan 123 753",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_eg_human_2024_unwpp",
+      "region_id": "iso:EG",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 116538000,
+      "uncertainty": {
+        "low": 116537500,
+        "high": 116538500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Egypt on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Egypt 116 538",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ph_human_2024_unwpp",
+      "region_id": "iso:PH",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 115844000,
+      "uncertainty": {
+        "low": 115843500,
+        "high": 115844500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Philippines on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Philippines 115 844",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_cd_human_2024_unwpp",
+      "region_id": "iso:CD",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 109276000,
+      "uncertainty": {
+        "low": 109275500,
+        "high": 109276500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Democratic Republic of the Congo on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Democratic Republic of the Congo 109 276",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_vn_human_2024_unwpp",
+      "region_id": "iso:VN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 100988000,
+      "uncertainty": {
+        "low": 100987500,
+        "high": 100988500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Vietnam on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Viet Nam 100 988",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ir_human_2024_unwpp",
+      "region_id": "iso:IR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 91568000,
+      "uncertainty": {
+        "low": 91567500,
+        "high": 91568500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Iran on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Iran (Islamic Republic of) 91 568",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_tr_human_2024_unwpp",
+      "region_id": "iso:TR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 87474000,
+      "uncertainty": {
+        "low": 87473500,
+        "high": 87474500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Turkey on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Türkiye 87 474",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_de_human_2024_unwpp",
+      "region_id": "iso:DE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 84552000,
+      "uncertainty": {
+        "low": 84551500,
+        "high": 84552500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Germany on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Germany 84 552",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_th_human_2024_unwpp",
+      "region_id": "iso:TH",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 71668000,
+      "uncertainty": {
+        "low": 71667500,
+        "high": 71668500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Thailand on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Thailand 71 668",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_gb_human_2024_unwpp",
+      "region_id": "iso:GB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 69138000,
+      "uncertainty": {
+        "low": 69137500,
+        "high": 69138500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of United Kingdom on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "United Kingdom 69 138",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_tz_human_2024_unwpp",
+      "region_id": "iso:TZ",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 68560000,
+      "uncertainty": {
+        "low": 68559500,
+        "high": 68560500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Tanzania on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "United Republic of Tanzania 68 560",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_fr_human_2024_unwpp",
+      "region_id": "iso:FR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 66549000,
+      "uncertainty": {
+        "low": 66548500,
+        "high": 66549500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of France on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "France 66 549",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_za_human_2024_unwpp",
+      "region_id": "iso:ZA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 64007000,
+      "uncertainty": {
+        "low": 64006500,
+        "high": 64007500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of South Africa on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "South Africa 64 007",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_it_human_2024_unwpp",
+      "region_id": "iso:IT",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 59343000,
+      "uncertainty": {
+        "low": 59342500,
+        "high": 59343500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Italy on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Italy 59 343",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ke_human_2024_unwpp",
+      "region_id": "iso:KE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 56433000,
+      "uncertainty": {
+        "low": 56432500,
+        "high": 56433500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Kenya on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Kenya 56 433",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_mm_human_2024_unwpp",
+      "region_id": "iso:MM",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 54500000,
+      "uncertainty": {
+        "low": 54499500,
+        "high": 54500500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Myanmar on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Myanmar 54 500",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_co_human_2024_unwpp",
+      "region_id": "iso:CO",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 52886000,
+      "uncertainty": {
+        "low": 52885500,
+        "high": 52886500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Colombia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Colombia 52 886",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_kr_human_2024_unwpp",
+      "region_id": "iso:KR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 51718000,
+      "uncertainty": {
+        "low": 51717500,
+        "high": 51718500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of South Korea on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Republic of Korea 51 718",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_sd_human_2024_unwpp",
+      "region_id": "iso:SD",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 50449000,
+      "uncertainty": {
+        "low": 50448500,
+        "high": 50449500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Sudan on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Sudan 50 449",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ug_human_2024_unwpp",
+      "region_id": "iso:UG",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 50015000,
+      "uncertainty": {
+        "low": 50014500,
+        "high": 50015500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Uganda on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Uganda 50 015",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_es_human_2024_unwpp",
+      "region_id": "iso:ES",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 47911000,
+      "uncertainty": {
+        "low": 47910500,
+        "high": 47911500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Spain on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Spain 47 911",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_dz_human_2024_unwpp",
+      "region_id": "iso:DZ",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 46814000,
+      "uncertainty": {
+        "low": 46813500,
+        "high": 46814500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Algeria on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Algeria 46 814",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_iq_human_2024_unwpp",
+      "region_id": "iso:IQ",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 46042000,
+      "uncertainty": {
+        "low": 46041500,
+        "high": 46042500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Iraq on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Iraq 46 042",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ar_human_2024_unwpp",
+      "region_id": "iso:AR",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 45696000,
+      "uncertainty": {
+        "low": 45695500,
+        "high": 45696500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Argentina on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Argentina 45 696",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_af_human_2024_unwpp",
+      "region_id": "iso:AF",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 42647000,
+      "uncertainty": {
+        "low": 42646500,
+        "high": 42647500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Afghanistan on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Afghanistan 42 647",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ye_human_2024_unwpp",
+      "region_id": "iso:YE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 40583000,
+      "uncertainty": {
+        "low": 40582500,
+        "high": 40583500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Yemen on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Yemen 40 583",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_pl_human_2024_unwpp",
+      "region_id": "iso:PL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 38539000,
+      "uncertainty": {
+        "low": 38538500,
+        "high": 38539500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Poland on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Poland 38 539",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_ma_human_2024_unwpp",
+      "region_id": "iso:MA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 38081000,
+      "uncertainty": {
+        "low": 38080500,
+        "high": 38081500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Morocco on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Morocco 38 081",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_sa_human_2024_unwpp",
+      "region_id": "iso:SA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 33963000,
+      "uncertainty": {
+        "low": 33962500,
+        "high": 33963500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Saudi Arabia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Saudi Arabia 33 963",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_au_human_2024_unwpp",
+      "region_id": "iso:AU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 26713000,
+      "uncertainty": {
+        "low": 26712500,
+        "high": 26713500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Australia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Australia 26 713",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_asia_human_2024_unwpp",
+      "region_id": "cont:asia",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4806898000,
+      "uncertainty": {
+        "low": 4806897500,
+        "high": 4806898500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Asia on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Asia 4 806 898",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_africa_human_2024_unwpp",
+      "region_id": "cont:africa",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1515141000,
+      "uncertainty": {
+        "low": 1515140500,
+        "high": 1515141500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Africa on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Africa 1 515 141",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_europe_human_2024_unwpp",
+      "region_id": "cont:europe",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 745084000,
+      "uncertainty": {
+        "low": 745083500,
+        "high": 745084500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Europe on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Europe 745 084",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_oceania_human_2024_unwpp",
+      "region_id": "cont:oceania",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 46089000,
+      "uncertainty": {
+        "low": 46088500,
+        "high": 46089500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division estimate of the de facto population of Oceania on 1 July 2024 (WPP 2024 medium variant), modelled from censuses, surveys and vital registration.",
+        "coverage_notes": "Published in thousands; value = printed thousands x 1,000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx, sheet \"Medium variant\", Year 2024, column \"Total Population, as of 1 July (thousands)\" (cell format # ### ### ##0)",
+        "verbatim_excerpt": "Oceania 46 089",
+        "direct_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx"
+      }
+    },
+    {
+      "id": "obs_au_human_2026q1_abs",
+      "region_id": "iso:AU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 27921150,
+      "uncertainty": {
+        "low": 27921150,
+        "high": 27921150,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-03-31",
+        "counted_at_end": "2026-03-31",
+        "reported_at": "2026-09-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "ABS estimated resident population (ERP), carried forward from the 2021 Census with births, deaths and migration data.",
+        "coverage_notes": "Estimated resident population: all people who usually live in Australia, except people present for foreign consular or diplomatic reasons."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_national_state_territory_population_mar2026",
+        "locator": "Key statistics, first bullet",
+        "verbatim_excerpt": "Australia’s population was 27,921,150 people at 31 March 2026."
+      }
+    },
+    {
+      "id": "obs_gb_human_2025_ons",
+      "region_id": "iso:GB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 69484000,
+      "uncertainty": {
+        "low": 69483500,
+        "high": 69484500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2026-10-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "ONS mid-year population estimate for the UK, rolled forward from the census using births, deaths and migration.",
+        "coverage_notes": "Mid-2025 (30 June 2025) usual-resident population of the UK; revised from the provisional figure of 69,487,000."
+      },
+      "citation": {
+        "source_id": "src_ons_2026_mid2025_population_estimates",
+        "locator": "Section 5, Revisions to population data: 'Revision from provisional UK estimate'",
+        "verbatim_excerpt": "We now estimate the population of the UK to be 69,484,000, around 3,000 (less than 0.01%) smaller than the provisional estimate."
+      }
+    },
+    {
+      "id": "obs_cn_human_2025_nbs",
+      "region_id": "iso:CN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1404890000,
+      "uncertainty": {
+        "low": 1404885000,
+        "high": 1404895000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "National Bureau of Statistics year-end estimate of the national population, published as a preliminary figure in the annual statistical communique.",
+        "coverage_notes": "Preliminary. Covers 31 mainland provinces, autonomous regions and municipalities plus servicemen; excludes Hong Kong, Macao, Taiwan and foreigners. Printed as 1,404.89 million (to the nearest 10,000)."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2026_statistical_communique_2025",
+        "locator": "Section I (Overall situation), population paragraph",
+        "verbatim_excerpt": "By the end of 2025, the total number of national population [5] reached 1,404.89 million, a decrease of 3.39 million over that at the end of 2024."
+      }
+    },
+    {
+      "id": "obs_jp_human_2026_11_statjapan",
+      "region_id": "iso:JP",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 122430000,
+      "uncertainty": {
+        "low": 122425000,
+        "high": 122435000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-11-01",
+        "counted_at_end": "2026-11-01",
+        "reported_at": "2026-11-20",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "Statistics Bureau of Japan monthly population estimate, computed from the latest Population Census plus subsequent monthly population movements from other population-related data.",
+        "coverage_notes": "Preliminary (provisional) estimate of the total population, printed in units of ten thousand persons (12,243 x 10,000)."
+      },
+      "citation": {
+        "source_id": "src_stat_japan_2026_population_estimates_nov2026",
+        "locator": "English home page, 'Latest indicators' panel, item 'Preliminary counts of population of Japan' (November 1, 2026)",
+        "verbatim_excerpt": "Preliminary counts of population of Japan 12,243 ten thousand"
+      }
+    },
+    {
+      "id": "obs_de_human_2025_destatis",
+      "region_id": "iso:DE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 83500000,
+      "uncertainty": {
+        "low": 83450000,
+        "high": 83550000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-06-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "Destatis population update (Bevölkerungsfortschreibung) based on the 2022 Census, carried forward with births, deaths and registered migration.",
+        "coverage_notes": "Population at year-end 2025, printed as 83,5 Millionen (83.5 million, German decimal comma)."
+      },
+      "citation": {
+        "source_id": "src_destatis_2026_press_release_203_population_2025",
+        "locator": "Press release no. 203 of 16 June 2026, lead paragraph",
+        "verbatim_excerpt": "Zum Jahresende 2025 lebten 83,5 Millionen Menschen in Deutschland."
+      }
+    }
+  ]
+}

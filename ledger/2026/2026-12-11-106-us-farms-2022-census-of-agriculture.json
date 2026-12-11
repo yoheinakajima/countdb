@@ -1,0 +1,1530 @@
+{
+  "changeset_id": "cs_2026_12_11_106_us_farms_2022_census_of_agriculture",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-4-us-farms-establishments"
+  },
+  "summary": "Define the economy.farm entity and add 2022 Census of Agriculture farm counts for the United States and all 50 states (USDA NASS Table 1).",
+  "entities": [
+    {
+      "id": "economy.farm",
+      "name": "Farms and Ranches",
+      "category": "economy_institutions",
+      "parent_entity_id": null,
+      "unit": "farms",
+      "description": "Agricultural operations that produced and sold, or normally would have sold, at least the census's minimum value of agricultural products during the census year.",
+      "inclusion_criteria": "Use the national agricultural census definition; state its sales threshold in the observation's coverage_notes.",
+      "aliases": [
+        "farms",
+        "ranches",
+        "farm operations",
+        "agricultural holdings"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 1.1,
+      "refresh_cadence_days": 1826,
+      "target_levels": [
+        "global",
+        "country",
+        "admin1",
+        "admin2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_usda_nass_2022_census_of_agriculture",
+      "title": "2022 Census of Agriculture, Volume 1, Chapter 2: U.S. State Level Data",
+      "publisher": "USDA National Agricultural Statistics Service",
+      "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-02-13",
+      "license": "US Public Domain"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_farm_2022_usda_coa",
+      "region_id": "iso:US",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 1900487,
+      "uncertainty": {
+        "low": 1900487,
+        "high": 1900487,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in United States for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"United States\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 1,900,487",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_al_farm_2022_usda_coa",
+      "region_id": "iso:US-AL",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 37362,
+      "uncertainty": {
+        "low": 37362,
+        "high": 37362,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Alabama for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Alabama\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 37,362",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ak_farm_2022_usda_coa",
+      "region_id": "iso:US-AK",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 1173,
+      "uncertainty": {
+        "low": 1173,
+        "high": 1173,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Alaska for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Alaska\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 1,173",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_az_farm_2022_usda_coa",
+      "region_id": "iso:US-AZ",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 16710,
+      "uncertainty": {
+        "low": 16710,
+        "high": 16710,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Arizona for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Arizona\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 16,710",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ar_farm_2022_usda_coa",
+      "region_id": "iso:US-AR",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 37756,
+      "uncertainty": {
+        "low": 37756,
+        "high": 37756,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Arkansas for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Arkansas\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 37,756",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ca_farm_2022_usda_coa",
+      "region_id": "iso:US-CA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 63134,
+      "uncertainty": {
+        "low": 63134,
+        "high": 63134,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in California for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"California\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 63,134",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_co_farm_2022_usda_coa",
+      "region_id": "iso:US-CO",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 36056,
+      "uncertainty": {
+        "low": 36056,
+        "high": 36056,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Colorado for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Colorado\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 36,056",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ct_farm_2022_usda_coa",
+      "region_id": "iso:US-CT",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 5058,
+      "uncertainty": {
+        "low": 5058,
+        "high": 5058,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Connecticut for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Connecticut\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 5,058",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_de_farm_2022_usda_coa",
+      "region_id": "iso:US-DE",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 2158,
+      "uncertainty": {
+        "low": 2158,
+        "high": 2158,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Delaware for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Delaware\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 2,158",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_fl_farm_2022_usda_coa",
+      "region_id": "iso:US-FL",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 44703,
+      "uncertainty": {
+        "low": 44703,
+        "high": 44703,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Florida for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Florida\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 44,703",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ga_farm_2022_usda_coa",
+      "region_id": "iso:US-GA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 39264,
+      "uncertainty": {
+        "low": 39264,
+        "high": 39264,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Georgia for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Georgia\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 39,264",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_hi_farm_2022_usda_coa",
+      "region_id": "iso:US-HI",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 6569,
+      "uncertainty": {
+        "low": 6569,
+        "high": 6569,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Hawaii for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Hawaii\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 6,569",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_id_farm_2022_usda_coa",
+      "region_id": "iso:US-ID",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 22877,
+      "uncertainty": {
+        "low": 22877,
+        "high": 22877,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Idaho for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Idaho\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 22,877",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_il_farm_2022_usda_coa",
+      "region_id": "iso:US-IL",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 71123,
+      "uncertainty": {
+        "low": 71123,
+        "high": 71123,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Illinois for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Illinois\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 71,123",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_in_farm_2022_usda_coa",
+      "region_id": "iso:US-IN",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 53599,
+      "uncertainty": {
+        "low": 53599,
+        "high": 53599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Indiana for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Indiana\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 53,599",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ia_farm_2022_usda_coa",
+      "region_id": "iso:US-IA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 86911,
+      "uncertainty": {
+        "low": 86911,
+        "high": 86911,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Iowa for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Iowa\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 86,911",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ks_farm_2022_usda_coa",
+      "region_id": "iso:US-KS",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 55734,
+      "uncertainty": {
+        "low": 55734,
+        "high": 55734,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Kansas for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Kansas\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 55,734",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ky_farm_2022_usda_coa",
+      "region_id": "iso:US-KY",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 69425,
+      "uncertainty": {
+        "low": 69425,
+        "high": 69425,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Kentucky for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Kentucky\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 69,425",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_la_farm_2022_usda_coa",
+      "region_id": "iso:US-LA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 25006,
+      "uncertainty": {
+        "low": 25006,
+        "high": 25006,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Louisiana for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Louisiana\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 25,006",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_me_farm_2022_usda_coa",
+      "region_id": "iso:US-ME",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 7036,
+      "uncertainty": {
+        "low": 7036,
+        "high": 7036,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Maine for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Maine\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 7,036",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_md_farm_2022_usda_coa",
+      "region_id": "iso:US-MD",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 12550,
+      "uncertainty": {
+        "low": 12550,
+        "high": 12550,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Maryland for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Maryland\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 12,550",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ma_farm_2022_usda_coa",
+      "region_id": "iso:US-MA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 7083,
+      "uncertainty": {
+        "low": 7083,
+        "high": 7083,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Massachusetts for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Massachusetts\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 7,083",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mi_farm_2022_usda_coa",
+      "region_id": "iso:US-MI",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 45581,
+      "uncertainty": {
+        "low": 45581,
+        "high": 45581,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Michigan for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Michigan\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 45,581",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mn_farm_2022_usda_coa",
+      "region_id": "iso:US-MN",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 65531,
+      "uncertainty": {
+        "low": 65531,
+        "high": 65531,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Minnesota for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Minnesota\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 65,531",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ms_farm_2022_usda_coa",
+      "region_id": "iso:US-MS",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 31290,
+      "uncertainty": {
+        "low": 31290,
+        "high": 31290,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Mississippi for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Mississippi\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 31,290",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mo_farm_2022_usda_coa",
+      "region_id": "iso:US-MO",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 87887,
+      "uncertainty": {
+        "low": 87887,
+        "high": 87887,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Missouri for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Missouri\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 87,887",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_mt_farm_2022_usda_coa",
+      "region_id": "iso:US-MT",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 24266,
+      "uncertainty": {
+        "low": 24266,
+        "high": 24266,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Montana for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Montana\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 24,266",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ne_farm_2022_usda_coa",
+      "region_id": "iso:US-NE",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 44479,
+      "uncertainty": {
+        "low": 44479,
+        "high": 44479,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Nebraska for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Nebraska\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 44,479",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nv_farm_2022_usda_coa",
+      "region_id": "iso:US-NV",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 3122,
+      "uncertainty": {
+        "low": 3122,
+        "high": 3122,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Nevada for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Nevada\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 3,122",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nh_farm_2022_usda_coa",
+      "region_id": "iso:US-NH",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 3949,
+      "uncertainty": {
+        "low": 3949,
+        "high": 3949,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in New Hampshire for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"New Hampshire\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 3,949",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nj_farm_2022_usda_coa",
+      "region_id": "iso:US-NJ",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 9998,
+      "uncertainty": {
+        "low": 9998,
+        "high": 9998,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in New Jersey for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"New Jersey\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 9,998",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nm_farm_2022_usda_coa",
+      "region_id": "iso:US-NM",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 20976,
+      "uncertainty": {
+        "low": 20976,
+        "high": 20976,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in New Mexico for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"New Mexico\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 20,976",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ny_farm_2022_usda_coa",
+      "region_id": "iso:US-NY",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 30650,
+      "uncertainty": {
+        "low": 30650,
+        "high": 30650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in New York for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"New York\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 30,650",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nc_farm_2022_usda_coa",
+      "region_id": "iso:US-NC",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 42817,
+      "uncertainty": {
+        "low": 42817,
+        "high": 42817,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in North Carolina for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"North Carolina\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 42,817",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_nd_farm_2022_usda_coa",
+      "region_id": "iso:US-ND",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 25068,
+      "uncertainty": {
+        "low": 25068,
+        "high": 25068,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in North Dakota for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"North Dakota\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 25,068",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_oh_farm_2022_usda_coa",
+      "region_id": "iso:US-OH",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 76009,
+      "uncertainty": {
+        "low": 76009,
+        "high": 76009,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Ohio for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Ohio\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 76,009",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ok_farm_2022_usda_coa",
+      "region_id": "iso:US-OK",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 70378,
+      "uncertainty": {
+        "low": 70378,
+        "high": 70378,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Oklahoma for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Oklahoma\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 70,378",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_or_farm_2022_usda_coa",
+      "region_id": "iso:US-OR",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 35547,
+      "uncertainty": {
+        "low": 35547,
+        "high": 35547,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Oregon for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Oregon\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 35,547",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_pa_farm_2022_usda_coa",
+      "region_id": "iso:US-PA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 49053,
+      "uncertainty": {
+        "low": 49053,
+        "high": 49053,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Pennsylvania for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Pennsylvania\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 49,053",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ri_farm_2022_usda_coa",
+      "region_id": "iso:US-RI",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 1054,
+      "uncertainty": {
+        "low": 1054,
+        "high": 1054,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Rhode Island for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Rhode Island\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 1,054",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_sc_farm_2022_usda_coa",
+      "region_id": "iso:US-SC",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 22633,
+      "uncertainty": {
+        "low": 22633,
+        "high": 22633,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in South Carolina for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"South Carolina\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 22,633",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_sd_farm_2022_usda_coa",
+      "region_id": "iso:US-SD",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 28299,
+      "uncertainty": {
+        "low": 28299,
+        "high": 28299,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in South Dakota for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"South Dakota\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 28,299",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_tn_farm_2022_usda_coa",
+      "region_id": "iso:US-TN",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 63105,
+      "uncertainty": {
+        "low": 63105,
+        "high": 63105,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Tennessee for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Tennessee\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 63,105",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_tx_farm_2022_usda_coa",
+      "region_id": "iso:US-TX",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 230662,
+      "uncertainty": {
+        "low": 230662,
+        "high": 230662,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Texas for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Texas\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 230,662",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_ut_farm_2022_usda_coa",
+      "region_id": "iso:US-UT",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 17386,
+      "uncertainty": {
+        "low": 17386,
+        "high": 17386,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Utah for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Utah\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 17,386",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_vt_farm_2022_usda_coa",
+      "region_id": "iso:US-VT",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 6537,
+      "uncertainty": {
+        "low": 6537,
+        "high": 6537,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Vermont for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Vermont\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 6,537",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_va_farm_2022_usda_coa",
+      "region_id": "iso:US-VA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 38995,
+      "uncertainty": {
+        "low": 38995,
+        "high": 38995,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Virginia for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Virginia\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 38,995",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_wa_farm_2022_usda_coa",
+      "region_id": "iso:US-WA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 32076,
+      "uncertainty": {
+        "low": 32076,
+        "high": 32076,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Washington for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Washington\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 32,076",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_wv_farm_2022_usda_coa",
+      "region_id": "iso:US-WV",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 22787,
+      "uncertainty": {
+        "low": 22787,
+        "high": 22787,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in West Virginia for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"West Virginia\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 22,787",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_wi_farm_2022_usda_coa",
+      "region_id": "iso:US-WI",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 58521,
+      "uncertainty": {
+        "low": 58521,
+        "high": 58521,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Wisconsin for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Wisconsin\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 58,521",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    },
+    {
+      "id": "obs_us_wy_farm_2022_usda_coa",
+      "region_id": "iso:US-WY",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 10544,
+      "uncertainty": {
+        "low": 10544,
+        "high": 10544,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-02-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "USDA NASS enumeration of known and potential farm operations in Wyoming for calendar year 2022.",
+        "coverage_notes": "Farm = \"any place from which $1,000 or more of agricultural products were produced and sold, or normally would have been sold, during the census year\" (2022 Census of Agriculture, Appendix A). Counts are adjusted for undercoverage, nonresponse and misclassification."
+      },
+      "citation": {
+        "source_id": "src_usda_nass_2022_census_of_agriculture",
+        "locator": "Table 1. State Summary Highlights: 2022, column \"Wyoming\", row \"Farms ... number\"",
+        "verbatim_excerpt": "Farms 10,544",
+        "direct_url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Volume_1,_Chapter_2_US_State_Level/st99_2_001_001.pdf"
+      }
+    }
+  ]
+}

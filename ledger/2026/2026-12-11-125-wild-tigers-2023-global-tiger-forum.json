@@ -1,0 +1,391 @@
+{
+  "changeset_id": "cs_2026_12_11_125_wild_tigers_2023_global_tiger_forum",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-10-wildlife"
+  },
+  "summary": "Define animal.tiger.wild, register Nepal, Malaysia and Bhutan, and add Global Tiger Forum July 2023 wild tiger numbers for the world and ten range countries.",
+  "regions": [
+    {
+      "id": "iso:NP",
+      "name": "Nepal",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "NP",
+      "aliases": [
+        "Federal Democratic Republic of Nepal"
+      ]
+    },
+    {
+      "id": "iso:MY",
+      "name": "Malaysia",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "MY",
+      "aliases": [
+        "Federation of Malaysia"
+      ]
+    },
+    {
+      "id": "iso:BT",
+      "name": "Bhutan",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "BT",
+      "aliases": [
+        "Kingdom of Bhutan",
+        "Druk Yul"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "animal.tiger.wild",
+      "name": "Tigers (Wild)",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "animals",
+      "description": "Free-ranging tigers (Panthera tigris) living in the wild in tiger range countries.",
+      "inclusion_criteria": "Wild tigers as reported by tiger range country governments; excludes captive tigers.",
+      "aliases": [
+        "wild tigers",
+        "tigers",
+        "Panthera tigris",
+        "free-ranging tigers"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 3,
+      "priority_weight": 0.6,
+      "refresh_cadence_days": 1825,
+      "target_levels": [
+        "global",
+        "country"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_gtf_2023_global_tiger_day_press_release",
+      "title": "Press Release, 29 July 2023 (International Tiger Day): Global Tiger Population Status",
+      "publisher": "Global Tiger Forum",
+      "url": "https://globaltigerforum.org/wp-content/uploads/2023/07/Press-release_Global-Tiger-Day2023_GTF.pdf",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2023-07-29",
+      "license": "Public press release",
+      "notes": "Page 2 table 'Global Tiger Population Status', column 'Estimated tiger numbers (as on July 2023)', compiled from tiger range country inputs to Global Tiger Recovery Program 2.0. China is printed as '>60' (lower bound only) and is not recorded; Lao PDR, Cambodia and Vietnam are printed as 0."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_world_tiger_2023_gtf",
+      "region_id": "earth",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 5574,
+      "uncertainty": {
+        "low": 5574,
+        "high": 5574,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for all tiger range countries as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. Total of the 13 range countries' July 2023 figures, including 60 for China (printed '>60') and 0 for Cambodia, Lao PDR and Vietnam. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Total 3890 5574"
+      }
+    },
+    {
+      "id": "obs_in_tiger_2023_gtf",
+      "region_id": "iso:IN",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 3682,
+      "uncertainty": {
+        "low": 3682,
+        "high": 3682,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for India as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "India 2226 3682"
+      }
+    },
+    {
+      "id": "obs_ru_tiger_2023_gtf",
+      "region_id": "iso:RU",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 500,
+      "uncertainty": {
+        "low": 500,
+        "high": 500,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Russia as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Russia 433 500"
+      }
+    },
+    {
+      "id": "obs_id_tiger_2023_gtf",
+      "region_id": "iso:ID",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 393,
+      "uncertainty": {
+        "low": 393,
+        "high": 393,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Indonesia as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Indonesia 371 393"
+      }
+    },
+    {
+      "id": "obs_np_tiger_2023_gtf",
+      "region_id": "iso:NP",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 355,
+      "uncertainty": {
+        "low": 355,
+        "high": 355,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Nepal as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Nepal 198 355"
+      }
+    },
+    {
+      "id": "obs_th_tiger_2023_gtf",
+      "region_id": "iso:TH",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 161,
+      "uncertainty": {
+        "low": 148,
+        "high": 189,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Thailand as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Printed as 161 (148-189); bounds from the printed range. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Thailand 189 161 (148-189)"
+      }
+    },
+    {
+      "id": "obs_my_tiger_2023_gtf",
+      "region_id": "iso:MY",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 150,
+      "uncertainty": {
+        "low": 150,
+        "high": 150,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Malaysia as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Malaysia 250 150"
+      }
+    },
+    {
+      "id": "obs_bt_tiger_2023_gtf",
+      "region_id": "iso:BT",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 131,
+      "uncertainty": {
+        "low": 131,
+        "high": 131,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Bhutan as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Bhutan 103 131"
+      }
+    },
+    {
+      "id": "obs_bd_tiger_2023_gtf",
+      "region_id": "iso:BD",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 114,
+      "uncertainty": {
+        "low": 114,
+        "high": 114,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Bangladesh as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Bangladesh 106 114"
+      }
+    },
+    {
+      "id": "obs_mm_tiger_2023_gtf",
+      "region_id": "iso:MM",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 28,
+      "uncertainty": {
+        "low": 28,
+        "high": 28,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Myanmar as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Myanmar Data not available 28"
+      }
+    },
+    {
+      "id": "obs_vn_tiger_2023_gtf",
+      "region_id": "iso:VN",
+      "entity_id": "animal.tiger.wild",
+      "breakdown": {},
+      "value": 0,
+      "uncertainty": {
+        "low": 0,
+        "high": 0,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2023-07-29",
+        "counted_at_end": "2023-07-29",
+        "reported_at": "2023-07-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Wild tiger number for Vietnam as reported by the range country government(s) to the Global Tiger Forum (national camera-trap and sign surveys of varying years).",
+        "coverage_notes": "Point estimate as printed; the press release gives no interval. The underlying national surveys date from different years; the figure is 'as on July 2023'."
+      },
+      "citation": {
+        "source_id": "src_gtf_2023_global_tiger_day_press_release",
+        "locator": "p. 2, Global Tiger Population Status table, column \"Estimated tiger numbers (as on July 2023)\" (excerpt: row label, April 2016 figure, July 2023 figure)",
+        "verbatim_excerpt": "Vietnam <5 0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "changeset_id": "cs_2026_12_11_121_us_physicians_hospitals_post_offices_national",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-8-us-institutions-people"
+  },
+  "summary": "Define human.physician, institution.hospital and institution.post_office and add national totals: AAMC active physicians (2025), AHA hospitals (2024 survey) and USPS retail offices (FY2025).",
+  "entities": [
+    {
+      "id": "human.physician",
+      "name": "Active Physicians",
+      "category": "demographics",
+      "parent_entity_id": "human",
+      "unit": "persons",
+      "description": "Licensed physicians (MDs and DOs) who are professionally active, including direct patient care, teaching, research and administration.",
+      "inclusion_criteria": "Active physicians as defined by the AAMC from AMA Physician Professional Data (excludes retired and inactive physicians).",
+      "aliases": [
+        "doctors",
+        "physicians",
+        "active doctors",
+        "medical doctors"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 2,
+      "priority_weight": 1.0,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "institution.hospital",
+      "name": "Hospitals",
+      "category": "economy_institutions",
+      "parent_entity_id": null,
+      "unit": "hospitals",
+      "description": "Hospitals of all types: community, federal, nonfederal psychiatric and other long-term care hospitals.",
+      "inclusion_criteria": "Registered hospitals counted in the AHA Annual Survey ('Total Number of All U.S. Hospitals').",
+      "aliases": [
+        "hospitals",
+        "medical centers",
+        "acute care hospitals",
+        "health care hospitals"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 2,
+      "priority_weight": 1.2,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "institution.post_office",
+      "name": "Post Offices",
+      "category": "economy_institutions",
+      "parent_entity_id": null,
+      "unit": "offices",
+      "description": "Postal retail offices operated by the national postal service, including main post offices, stations and branches.",
+      "inclusion_criteria": "USPS-operated retail offices (Post Offices, stations and branches); excludes contract postal units and approved shippers.",
+      "aliases": [
+        "post offices",
+        "postal retail offices",
+        "postal outlets",
+        "USPS retail offices"
+      ],
+      "proxy_entity_id": "human",
+      "fill_phase": 3,
+      "priority_weight": 0.6,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_aamc_2026_physician_workforce_dashboard_key_findings",
+      "title": "U.S. Physician Workforce Data Dashboard 2026 Key Findings",
+      "publisher": "Association of American Medical Colleges",
+      "url": "https://www.aamc.org/data-reports/data/us-physician-workforce-data-dashboard-key-findings",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-11-13",
+      "license": "AAMC terms of use",
+      "notes": "2026 dashboard release (dated Nov. 13, 2026 on the AAMC Data & Reports index), based on AMA Physician Professional Data for 2025. State figures are only in the interactive Tableau dashboard and could not be read."
+    },
+    {
+      "id": "src_aha_2026_fast_facts_us_hospitals",
+      "title": "Fast Facts on U.S. Hospitals, 2026",
+      "publisher": "American Hospital Association (Health Forum LLC)",
+      "url": "https://www.aha.org/statistics/fast-facts-us-hospitals",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-02-01",
+      "license": "Copyright Health Forum LLC",
+      "notes": "Page 'Updated February 2026'; data from the 2024 AHA Annual Survey (AHA Hospital Statistics, 2026 edition)."
+    },
+    {
+      "id": "src_usps_2026_postal_facts_size_and_scope",
+      "title": "Postal Facts: Size & Scope",
+      "publisher": "United States Postal Service",
+      "url": "https://facts.usps.com/size-and-scope/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-05-15",
+      "license": "US Public Domain",
+      "notes": "USPS Fact #227, dated May 15, 2026: retail offices in fiscal year 2025."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_physician_2025_aamc",
+      "region_id": "iso:US",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1044078,
+      "uncertainty": {
+        "low": 1044078,
+        "high": 1044078,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-11-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "AAMC tabulation of active physicians from the AMA Physician Professional Data, located by office address (mailing address when missing).",
+        "coverage_notes": "2025 data year; the exact snapshot date is not printed. Whether the national figure includes Puerto Rico and other territories is not stated on the page."
+      },
+      "citation": {
+        "source_id": "src_aamc_2026_physician_workforce_dashboard_key_findings",
+        "locator": "Key Findings, second bullet",
+        "verbatim_excerpt": "In 2025, the United States had 1,044,078 active physicians of which 905,452 were direct patient care physicians"
+      }
+    },
+    {
+      "id": "obs_us_hospital_2024_aha",
+      "region_id": "iso:US",
+      "entity_id": "institution.hospital",
+      "breakdown": {},
+      "value": 6100,
+      "uncertainty": {
+        "low": 6100,
+        "high": 6100,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-02-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "AHA Annual Survey of Hospitals (2024), covering all registered hospitals; AHA fills nonresponse from prior data and other sources.",
+        "coverage_notes": "Sum of 5,121 community, 210 federal, 656 nonfederal psychiatric and 113 other hospitals; the 10 hospital units of institutions are listed separately."
+      },
+      "citation": {
+        "source_id": "src_aha_2026_fast_facts_us_hospitals",
+        "locator": "U.S. Hospital Statistics, row \"Total Number of All U.S. Hospitals\"",
+        "verbatim_excerpt": "Total Number of All U.S. Hospitals 6,100"
+      }
+    },
+    {
+      "id": "obs_us_post_office_2025_usps",
+      "region_id": "iso:US",
+      "entity_id": "institution.post_office",
+      "breakdown": {},
+      "value": 30972,
+      "uncertainty": {
+        "low": 30972,
+        "high": 30972,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2025-09-30",
+        "reported_at": "2026-05-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "USPS count of its retail offices (Post Offices, stations and branches) in fiscal year 2025.",
+        "coverage_notes": "'Retail offices across the United States', FY2025 (Oct 2024-Sep 2025); may include offices in U.S. territories."
+      },
+      "citation": {
+        "source_id": "src_usps_2026_postal_facts_size_and_scope",
+        "locator": "USPS Fact #227 (May 15, 2026), '30,972 total retail offices'",
+        "verbatim_excerpt": "The Postal Service had 30,972 retail offices across the United States in fiscal year 2025."
+      }
+    }
+  ]
+}

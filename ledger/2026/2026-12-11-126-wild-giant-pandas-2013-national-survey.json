@@ -1,0 +1,120 @@
+{
+  "changeset_id": "cs_2026_12_11_126_wild_giant_pandas_2013_national_survey",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-10-wildlife"
+  },
+  "summary": "Define animal.panda.giant.wild, register Sichuan (iso:CN-SC), and add the Fourth National Giant Panda Survey wild counts for China and Sichuan (end-2013).",
+  "regions": [
+    {
+      "id": "iso:CN-SC",
+      "name": "Sichuan",
+      "level": "admin1",
+      "parent_id": "iso:CN",
+      "iso_code": "CN-SC",
+      "aliases": [
+        "Sichuan Province",
+        "四川省",
+        "Szechwan"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "animal.panda.giant.wild",
+      "name": "Giant Pandas (Wild)",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "animals",
+      "description": "Free-ranging giant pandas (Ailuropoda melanoleuca) living in the wild.",
+      "inclusion_criteria": "Wild population from national surveys; excludes captive pandas.",
+      "aliases": [
+        "wild giant pandas",
+        "giant pandas",
+        "Ailuropoda melanoleuca",
+        "wild pandas"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 3,
+      "priority_weight": 0.5,
+      "refresh_cadence_days": 3650,
+      "target_levels": [
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_sfa_2015_fourth_national_giant_panda_survey",
+      "title": "第四次全国大熊猫调查主要结果（2011-2014年） (Main results of the Fourth National Giant Panda Survey, 2011-2014)",
+      "publisher": "State Forestry Administration of China (now National Forestry and Grassland Administration)",
+      "url": "https://www.forestry.gov.cn/main/65/20150302/758158.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2015-03-02",
+      "license": "Government publication",
+      "notes": "Results announced at a press conference on 28 February 2015 and posted 2015-03-02. Population as of end-2013. Only Sichuan's provincial figure is printed on this page (Shaanxi and Gansu are not)."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_cn_giant_panda_2013_sfa_survey4",
+      "region_id": "iso:CN",
+      "entity_id": "animal.panda.giant.wild",
+      "breakdown": {},
+      "value": 1864,
+      "uncertainty": {
+        "low": 1864,
+        "high": 1864,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2011-01-01",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2015-02-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Fourth National Giant Panda Survey (2011-2014): transect surveys (20,513 survey lines) with DNA analysis of droppings across Sichuan, Shaanxi and Gansu.",
+        "coverage_notes": "Wild population as of the end of 2013; point estimate, no interval printed. Captive pandas (375) excluded."
+      },
+      "citation": {
+        "source_id": "src_sfa_2015_fourth_national_giant_panda_survey",
+        "locator": "First paragraph",
+        "verbatim_excerpt": "截至2013年年底，全国野生大熊猫种群数量达1864只"
+      }
+    },
+    {
+      "id": "obs_cn_sc_giant_panda_2013_sfa_survey4",
+      "region_id": "iso:CN-SC",
+      "entity_id": "animal.panda.giant.wild",
+      "breakdown": {},
+      "value": 1387,
+      "uncertainty": {
+        "low": 1387,
+        "high": 1387,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2011-01-01",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2015-02-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Fourth National Giant Panda Survey (2011-2014) result for Sichuan Province.",
+        "coverage_notes": "Wild population as of the end of 2013; 74.4% of the national total; point estimate, no interval printed."
+      },
+      "citation": {
+        "source_id": "src_sfa_2015_fourth_national_giant_panda_survey",
+        "locator": "Second paragraph, point one",
+        "verbatim_excerpt": "其中，四川省1387只，占全国野生大熊猫总数的74.4%"
+      }
+    }
+  ]
+}

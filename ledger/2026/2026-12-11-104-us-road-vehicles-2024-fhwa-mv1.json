@@ -1,0 +1,1480 @@
+{
+  "changeset_id": "cs_2026_12_11_104_us_road_vehicles_2024_fhwa_mv1",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-3-us-road-vehicles"
+  },
+  "summary": "Add 2024 total registered motor vehicles (all types) for the United States, 50 states and the District of Columbia from FHWA Highway Statistics Table MV-1.",
+  "sources": [
+    {
+      "id": "src_fhwa_2024_highway_stats_mv1",
+      "title": "Highway Statistics 2024, Table MV-1: State Motor-Vehicle Registrations - 2024",
+      "publisher": "U.S. Department of Transportation, Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/pdf/mv1.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "license": "US Public Domain",
+      "notes": "Table header is dated January 2026 (no day printed). Footnote (1): published data reflects State-supplied data without FHWA estimation procedures applied."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 297525836,
+      "uncertainty": {
+        "low": 297525836,
+        "high": 297525836,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for United States.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Total\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Total 297,525,836"
+      }
+    },
+    {
+      "id": "obs_us_al_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-AL",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5655344,
+      "uncertainty": {
+        "low": 5655344,
+        "high": 5655344,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Alabama.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Alabama (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Alabama (2) 5,655,344"
+      }
+    },
+    {
+      "id": "obs_us_ak_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-AK",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 683022,
+      "uncertainty": {
+        "low": 683022,
+        "high": 683022,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Alaska.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Alaska\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Alaska 683,022"
+      }
+    },
+    {
+      "id": "obs_us_az_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-AZ",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 6692631,
+      "uncertainty": {
+        "low": 6692631,
+        "high": 6692631,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Arizona.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Arizona\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Arizona 6,692,631"
+      }
+    },
+    {
+      "id": "obs_us_ar_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-AR",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 3366650,
+      "uncertainty": {
+        "low": 3366650,
+        "high": 3366650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Arkansas.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Arkansas (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Arkansas (2) 3,366,650"
+      }
+    },
+    {
+      "id": "obs_us_ca_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-CA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 30940652,
+      "uncertainty": {
+        "low": 30940652,
+        "high": 30940652,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for California.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"California\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "California 30,940,652"
+      }
+    },
+    {
+      "id": "obs_us_co_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-CO",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5276703,
+      "uncertainty": {
+        "low": 5276703,
+        "high": 5276703,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Colorado.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Colorado\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Colorado 5,276,703"
+      }
+    },
+    {
+      "id": "obs_us_ct_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-CT",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2809456,
+      "uncertainty": {
+        "low": 2809456,
+        "high": 2809456,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Connecticut.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Connecticut (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Connecticut (2) 2,809,456"
+      }
+    },
+    {
+      "id": "obs_us_de_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-DE",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 447094,
+      "uncertainty": {
+        "low": 447094,
+        "high": 447094,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Delaware.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Delaware\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Delaware 447,094"
+      }
+    },
+    {
+      "id": "obs_us_dc_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-DC",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 302647,
+      "uncertainty": {
+        "low": 302647,
+        "high": 302647,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for District of Columbia.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Dist. of Col.\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Dist. of Col. 302,647"
+      }
+    },
+    {
+      "id": "obs_us_fl_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-FL",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 19696080,
+      "uncertainty": {
+        "low": 19696080,
+        "high": 19696080,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Florida.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Florida\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Florida 19,696,080"
+      }
+    },
+    {
+      "id": "obs_us_ga_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-GA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 9309408,
+      "uncertainty": {
+        "low": 9309408,
+        "high": 9309408,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Georgia.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Georgia\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Georgia 9,309,408"
+      }
+    },
+    {
+      "id": "obs_us_hi_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-HI",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1270153,
+      "uncertainty": {
+        "low": 1270153,
+        "high": 1270153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Hawaii.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Hawaii\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Hawaii 1,270,153"
+      }
+    },
+    {
+      "id": "obs_us_id_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-ID",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2030069,
+      "uncertainty": {
+        "low": 2030069,
+        "high": 2030069,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Idaho.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Idaho\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Idaho 2,030,069"
+      }
+    },
+    {
+      "id": "obs_us_il_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-IL",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 10546027,
+      "uncertainty": {
+        "low": 10546027,
+        "high": 10546027,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Illinois.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Illinois\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Illinois 10,546,027"
+      }
+    },
+    {
+      "id": "obs_us_in_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-IN",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 6100731,
+      "uncertainty": {
+        "low": 6100731,
+        "high": 6100731,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Indiana.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Indiana\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Indiana 6,100,731"
+      }
+    },
+    {
+      "id": "obs_us_ia_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-IA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 3856647,
+      "uncertainty": {
+        "low": 3856647,
+        "high": 3856647,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Iowa.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Iowa\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Iowa 3,856,647"
+      }
+    },
+    {
+      "id": "obs_us_ks_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-KS",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2007586,
+      "uncertainty": {
+        "low": 2007586,
+        "high": 2007586,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Kansas.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Kansas\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Kansas 2,007,586"
+      }
+    },
+    {
+      "id": "obs_us_ky_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-KY",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 4561539,
+      "uncertainty": {
+        "low": 4561539,
+        "high": 4561539,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Kentucky.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Kentucky\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Kentucky 4,561,539"
+      }
+    },
+    {
+      "id": "obs_us_la_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-LA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 4556436,
+      "uncertainty": {
+        "low": 4556436,
+        "high": 4556436,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Louisiana.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Louisiana\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Louisiana 4,556,436"
+      }
+    },
+    {
+      "id": "obs_us_me_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-ME",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1206967,
+      "uncertainty": {
+        "low": 1206967,
+        "high": 1206967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Maine.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Maine\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Maine 1,206,967"
+      }
+    },
+    {
+      "id": "obs_us_md_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MD",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 4965605,
+      "uncertainty": {
+        "low": 4965605,
+        "high": 4965605,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Maryland.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Maryland\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Maryland 4,965,605"
+      }
+    },
+    {
+      "id": "obs_us_ma_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5094689,
+      "uncertainty": {
+        "low": 5094689,
+        "high": 5094689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Massachusetts.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Massachusetts\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Massachusetts 5,094,689"
+      }
+    },
+    {
+      "id": "obs_us_mi_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MI",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 9606801,
+      "uncertainty": {
+        "low": 9606801,
+        "high": 9606801,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Michigan.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Michigan (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Michigan (2) 9,606,801"
+      }
+    },
+    {
+      "id": "obs_us_mn_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MN",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5937412,
+      "uncertainty": {
+        "low": 5937412,
+        "high": 5937412,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Minnesota.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Minnesota (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Minnesota (2) 5,937,412"
+      }
+    },
+    {
+      "id": "obs_us_ms_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MS",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2214249,
+      "uncertainty": {
+        "low": 2214249,
+        "high": 2214249,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Mississippi.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Mississippi\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Mississippi 2,214,249"
+      }
+    },
+    {
+      "id": "obs_us_mo_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MO",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5422419,
+      "uncertainty": {
+        "low": 5422419,
+        "high": 5422419,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Missouri.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Missouri (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Missouri (2) 5,422,419"
+      }
+    },
+    {
+      "id": "obs_us_mt_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-MT",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2473269,
+      "uncertainty": {
+        "low": 2473269,
+        "high": 2473269,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Montana.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Montana\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Montana 2,473,269"
+      }
+    },
+    {
+      "id": "obs_us_ne_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NE",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1989172,
+      "uncertainty": {
+        "low": 1989172,
+        "high": 1989172,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Nebraska.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Nebraska\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Nebraska 1,989,172"
+      }
+    },
+    {
+      "id": "obs_us_nv_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NV",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 2388916,
+      "uncertainty": {
+        "low": 2388916,
+        "high": 2388916,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Nevada.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Nevada\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Nevada 2,388,916"
+      }
+    },
+    {
+      "id": "obs_us_nh_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NH",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1390610,
+      "uncertainty": {
+        "low": 1390610,
+        "high": 1390610,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for New Hampshire.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"New Hampshire\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "New Hampshire 1,390,610"
+      }
+    },
+    {
+      "id": "obs_us_nj_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NJ",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 6256097,
+      "uncertainty": {
+        "low": 6256097,
+        "high": 6256097,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for New Jersey.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"New Jersey (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "New Jersey (2) 6,256,097"
+      }
+    },
+    {
+      "id": "obs_us_nm_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NM",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1930353,
+      "uncertainty": {
+        "low": 1930353,
+        "high": 1930353,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for New Mexico.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"New Mexico\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "New Mexico 1,930,353"
+      }
+    },
+    {
+      "id": "obs_us_ny_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NY",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 20991098,
+      "uncertainty": {
+        "low": 20991098,
+        "high": 20991098,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for New York.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (3): FHWA moved from estimated data for 2022-2023 to actual State-reported data for 2024."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"New York (3)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "New York (3) 20,991,098"
+      }
+    },
+    {
+      "id": "obs_us_nc_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-NC",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 8862420,
+      "uncertainty": {
+        "low": 8862420,
+        "high": 8862420,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for North Carolina.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"North Carolina\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "North Carolina 8,862,420"
+      }
+    },
+    {
+      "id": "obs_us_nd_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-ND",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1076690,
+      "uncertainty": {
+        "low": 1076690,
+        "high": 1076690,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for North Dakota.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"North Dakota\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "North Dakota 1,076,690"
+      }
+    },
+    {
+      "id": "obs_us_oh_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-OH",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 11366695,
+      "uncertainty": {
+        "low": 11366695,
+        "high": 11366695,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Ohio.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Ohio\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Ohio 11,366,695"
+      }
+    },
+    {
+      "id": "obs_us_ok_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-OK",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 3707717,
+      "uncertainty": {
+        "low": 3707717,
+        "high": 3707717,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Oklahoma.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Oklahoma\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Oklahoma 3,707,717"
+      }
+    },
+    {
+      "id": "obs_us_or_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-OR",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 4254488,
+      "uncertainty": {
+        "low": 4254488,
+        "high": 4254488,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Oregon.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Oregon\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Oregon 4,254,488"
+      }
+    },
+    {
+      "id": "obs_us_pa_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-PA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 10612158,
+      "uncertainty": {
+        "low": 10612158,
+        "high": 10612158,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Pennsylvania.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Pennsylvania\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Pennsylvania 10,612,158"
+      }
+    },
+    {
+      "id": "obs_us_ri_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-RI",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 838866,
+      "uncertainty": {
+        "low": 838866,
+        "high": 838866,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Rhode Island.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Rhode Island\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Rhode Island 838,866"
+      }
+    },
+    {
+      "id": "obs_us_sc_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-SC",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5065151,
+      "uncertainty": {
+        "low": 5065151,
+        "high": 5065151,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for South Carolina.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"South Carolina\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "South Carolina 5,065,151"
+      }
+    },
+    {
+      "id": "obs_us_sd_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-SD",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1406923,
+      "uncertainty": {
+        "low": 1406923,
+        "high": 1406923,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for South Dakota.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"South Dakota\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "South Dakota 1,406,923"
+      }
+    },
+    {
+      "id": "obs_us_tn_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-TN",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 7175641,
+      "uncertainty": {
+        "low": 7175641,
+        "high": 7175641,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Tennessee.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Tennessee\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Tennessee 7,175,641"
+      }
+    },
+    {
+      "id": "obs_us_tx_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-TX",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 23606401,
+      "uncertainty": {
+        "low": 23606401,
+        "high": 23606401,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Texas.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Texas\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Texas 23,606,401"
+      }
+    },
+    {
+      "id": "obs_us_ut_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-UT",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 3207140,
+      "uncertainty": {
+        "low": 3207140,
+        "high": 3207140,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Utah.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Utah\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Utah 3,207,140"
+      }
+    },
+    {
+      "id": "obs_us_vt_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-VT",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 671376,
+      "uncertainty": {
+        "low": 671376,
+        "high": 671376,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Vermont.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Vermont\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Vermont 671,376"
+      }
+    },
+    {
+      "id": "obs_us_va_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-VA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 7985530,
+      "uncertainty": {
+        "low": 7985530,
+        "high": 7985530,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Virginia.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Virginia\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Virginia 7,985,530"
+      }
+    },
+    {
+      "id": "obs_us_wa_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-WA",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 7519050,
+      "uncertainty": {
+        "low": 7519050,
+        "high": 7519050,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Washington.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Washington (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Washington (2) 7,519,050"
+      }
+    },
+    {
+      "id": "obs_us_wv_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-WV",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 1479130,
+      "uncertainty": {
+        "low": 1479130,
+        "high": 1479130,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for West Virginia.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"West Virginia (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "West Virginia (2) 1,479,130"
+      }
+    },
+    {
+      "id": "obs_us_wi_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-WI",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 5836776,
+      "uncertainty": {
+        "low": 5836776,
+        "high": 5836776,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Wisconsin.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation. Footnote (2): State did not report one or more publicly-owned registered vehicle types."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Wisconsin (2)\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Wisconsin (2) 5,836,776"
+      }
+    },
+    {
+      "id": "obs_us_wy_vehicle_2024_fhwa_mv1",
+      "region_id": "iso:US-WY",
+      "entity_id": "vehicle.road",
+      "breakdown": {},
+      "value": 877152,
+      "uncertainty": {
+        "low": 877152,
+        "high": 877152,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "State motor-vehicle registration records for calendar year 2024 compiled by FHWA for Wyoming.",
+        "coverage_notes": "Includes automobiles, buses, trucks and motorcycles, private/commercial and publicly owned, as reported by the State without FHWA estimation."
+      },
+      "citation": {
+        "source_id": "src_fhwa_2024_highway_stats_mv1",
+        "locator": "Table MV-1 (2024), row \"Wyoming\", column \"All Motor Vehicles: Total\"",
+        "verbatim_excerpt": "Wyoming 877,152"
+      }
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "changeset_id": "cs_2026_12_11_122_canada_provinces_territories_population_2021_census",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-9-canada-mexico"
+  },
+  "summary": "Register Canada's 10 provinces and 3 territories as members of the ca_provinces_territories partition of iso:CA and add 2021 Census populations for Canada and all 13.",
+  "regions": [
+    {
+      "id": "iso:CA-NL",
+      "name": "Newfoundland and Labrador",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-NL",
+      "aliases": [
+        "NL",
+        "Newfoundland",
+        "Terre-Neuve-et-Labrador"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-PE",
+      "name": "Prince Edward Island",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-PE",
+      "aliases": [
+        "PEI",
+        "PE",
+        "Île-du-Prince-Édouard"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-NS",
+      "name": "Nova Scotia",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-NS",
+      "aliases": [
+        "NS",
+        "Nouvelle-Écosse"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-NB",
+      "name": "New Brunswick",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-NB",
+      "aliases": [
+        "NB",
+        "Nouveau-Brunswick"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-QC",
+      "name": "Quebec",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-QC",
+      "aliases": [
+        "QC",
+        "Québec"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-ON",
+      "name": "Ontario",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-ON",
+      "aliases": [
+        "ON"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-MB",
+      "name": "Manitoba",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-MB",
+      "aliases": [
+        "MB"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-SK",
+      "name": "Saskatchewan",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-SK",
+      "aliases": [
+        "SK"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-AB",
+      "name": "Alberta",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-AB",
+      "aliases": [
+        "AB"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-BC",
+      "name": "British Columbia",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-BC",
+      "aliases": [
+        "BC",
+        "Colombie-Britannique"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-YT",
+      "name": "Yukon",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-YT",
+      "aliases": [
+        "YT",
+        "Yukon Territory"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-NT",
+      "name": "Northwest Territories",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-NT",
+      "aliases": [
+        "NWT",
+        "NT",
+        "Territoires du Nord-Ouest"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    },
+    {
+      "id": "iso:CA-NU",
+      "name": "Nunavut",
+      "level": "admin1",
+      "parent_id": "iso:CA",
+      "iso_code": "CA-NU",
+      "aliases": [
+        "NU"
+      ],
+      "partition_memberships": [
+        {
+          "parent_id": "iso:CA",
+          "group": "ca_provinces_territories"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_statcan_2022_census_2021_population_dwelling_counts",
+      "title": "Table 98-10-0001-01 Population and dwelling counts: Canada, provinces and territories (2021 Census of Population)",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000101",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-02-09",
+      "license": "Statistics Canada Open Licence",
+      "notes": "CSV 98100001.csv from the full-table download (file dated 2022-02-03; 2021 Census population and dwelling counts released 2022-02-09). Excerpts quote the first five fields of each record (REF_DATE, GEO, DGUID, Coordinate, Population 2021)."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_ca_human_2021_census",
+      "region_id": "iso:CA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 36991981,
+      "uncertainty": {
+        "low": 36991981,
+        "high": 36991981,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Canada on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Canada\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Canada\",\"2021A000011124\",\"1\",\"36991981\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_nl_human_2021_census",
+      "region_id": "iso:CA-NL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 510550,
+      "uncertainty": {
+        "low": 510550,
+        "high": 510550,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Newfoundland and Labrador on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Newfoundland and Labrador\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Newfoundland and Labrador\",\"2021A000210\",\"2\",\"510550\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_pe_human_2021_census",
+      "region_id": "iso:CA-PE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 154331,
+      "uncertainty": {
+        "low": 154331,
+        "high": 154331,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Prince Edward Island on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Prince Edward Island\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Prince Edward Island\",\"2021A000211\",\"3\",\"154331\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_ns_human_2021_census",
+      "region_id": "iso:CA-NS",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 969383,
+      "uncertainty": {
+        "low": 969383,
+        "high": 969383,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Nova Scotia on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Nova Scotia\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Nova Scotia\",\"2021A000212\",\"4\",\"969383\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_nb_human_2021_census",
+      "region_id": "iso:CA-NB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 775610,
+      "uncertainty": {
+        "low": 775610,
+        "high": 775610,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of New Brunswick on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"New Brunswick\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"New Brunswick\",\"2021A000213\",\"5\",\"775610\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_qc_human_2021_census",
+      "region_id": "iso:CA-QC",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 8501833,
+      "uncertainty": {
+        "low": 8501833,
+        "high": 8501833,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Quebec on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Quebec\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Quebec\",\"2021A000224\",\"6\",\"8501833\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_on_human_2021_census",
+      "region_id": "iso:CA-ON",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 14223942,
+      "uncertainty": {
+        "low": 14223942,
+        "high": 14223942,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Ontario on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Ontario\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Ontario\",\"2021A000235\",\"7\",\"14223942\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_mb_human_2021_census",
+      "region_id": "iso:CA-MB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1342153,
+      "uncertainty": {
+        "low": 1342153,
+        "high": 1342153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Manitoba on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Manitoba\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Manitoba\",\"2021A000246\",\"8\",\"1342153\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_sk_human_2021_census",
+      "region_id": "iso:CA-SK",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1132505,
+      "uncertainty": {
+        "low": 1132505,
+        "high": 1132505,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Saskatchewan on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Saskatchewan\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Saskatchewan\",\"2021A000247\",\"9\",\"1132505\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_ab_human_2021_census",
+      "region_id": "iso:CA-AB",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4262635,
+      "uncertainty": {
+        "low": 4262635,
+        "high": 4262635,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Alberta on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Alberta\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Alberta\",\"2021A000248\",\"10\",\"4262635\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_bc_human_2021_census",
+      "region_id": "iso:CA-BC",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5000879,
+      "uncertainty": {
+        "low": 5000879,
+        "high": 5000879,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of British Columbia on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"British Columbia\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"British Columbia\",\"2021A000259\",\"11\",\"5000879\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_yt_human_2021_census",
+      "region_id": "iso:CA-YT",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 40232,
+      "uncertainty": {
+        "low": 40232,
+        "high": 40232,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Yukon on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Yukon\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Yukon\",\"2021A000260\",\"12\",\"40232\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_nt_human_2021_census",
+      "region_id": "iso:CA-NT",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 41070,
+      "uncertainty": {
+        "low": 41070,
+        "high": 41070,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Northwest Territories on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Northwest Territories\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Northwest Territories\",\"2021A000261\",\"13\",\"41070\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    },
+    {
+      "id": "obs_ca_nu_human_2021_census",
+      "region_id": "iso:CA-NU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 36858,
+      "uncertainty": {
+        "low": 36858,
+        "high": 36858,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-11",
+        "counted_at_end": "2021-05-11",
+        "reported_at": "2022-02-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population enumeration of the usual-resident population of Nunavut on Census Day, May 11, 2021.",
+        "coverage_notes": "Census counts as published (not adjusted for net undercoverage)."
+      },
+      "citation": {
+        "source_id": "src_statcan_2022_census_2021_population_dwelling_counts",
+        "locator": "98100001.csv, GEO \"Nunavut\", column \"Population, 2021\"",
+        "verbatim_excerpt": "\"2021\",\"Nunavut\",\"2021A000262\",\"14\",\"36858\"",
+        "direct_url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100001-eng.zip"
+      }
+    }
+  ]
+}

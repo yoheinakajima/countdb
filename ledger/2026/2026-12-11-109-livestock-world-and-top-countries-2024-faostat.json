@@ -1,0 +1,1778 @@
+{
+  "changeset_id": "cs_2026_12_11_109_livestock_world_and_top_countries_2024_faostat",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-6-livestock"
+  },
+  "summary": "Define six livestock entities (cattle, pigs, sheep, goats, chickens, horses), register Chad, Mali, Mongolia and Kazakhstan, and add FAOSTAT 2024 live-animal stocks for the world and the top eight countries per species.",
+  "regions": [
+    {
+      "id": "iso:TD",
+      "name": "Chad",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "TD",
+      "aliases": [
+        "Republic of Chad",
+        "Tchad"
+      ]
+    },
+    {
+      "id": "iso:ML",
+      "name": "Mali",
+      "level": "country",
+      "parent_id": "cont:africa",
+      "iso_code": "ML",
+      "aliases": [
+        "Republic of Mali"
+      ]
+    },
+    {
+      "id": "iso:MN",
+      "name": "Mongolia",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "MN",
+      "aliases": [
+        "Mongol Uls"
+      ]
+    },
+    {
+      "id": "iso:KZ",
+      "name": "Kazakhstan",
+      "level": "country",
+      "parent_id": "cont:asia",
+      "iso_code": "KZ",
+      "aliases": [
+        "Republic of Kazakhstan",
+        "Qazaqstan"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "animal.cattle",
+      "name": "Cattle",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "head",
+      "description": "Domestic cattle (Bos taurus and Bos indicus) of all ages and sexes kept on farms, counted as live head in inventory.",
+      "aliases": [
+        "cows",
+        "bovines",
+        "cattle herd",
+        "beef and dairy cattle"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 1.0,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "animal.pig",
+      "name": "Pigs",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "head",
+      "description": "Domestic pigs (Sus scrofa domesticus) of all ages kept for meat or breeding, counted as live head in inventory.",
+      "aliases": [
+        "swine",
+        "hogs",
+        "hogs and pigs",
+        "domestic pigs"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.9,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "animal.sheep",
+      "name": "Sheep",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "head",
+      "description": "Domestic sheep (Ovis aries) of all ages kept for meat, wool or milk, counted as live head in inventory.",
+      "aliases": [
+        "domestic sheep",
+        "ovines",
+        "sheep and lambs",
+        "sheep flock"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.8,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "animal.goat",
+      "name": "Goats",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "head",
+      "description": "Domestic goats (Capra hircus) of all ages kept for meat, milk or fibre, counted as live head in inventory.",
+      "aliases": [
+        "domestic goats",
+        "caprines",
+        "goats and kids"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.7,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country"
+      ]
+    },
+    {
+      "id": "animal.chicken",
+      "name": "Chickens",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "birds",
+      "description": "Domestic chickens (Gallus gallus domesticus) of all ages, including layers, broilers and breeders, counted as live birds in inventory.",
+      "aliases": [
+        "domestic chickens",
+        "poultry chickens",
+        "fowl",
+        "broilers and layers"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.9,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country",
+        "admin1"
+      ]
+    },
+    {
+      "id": "animal.horse",
+      "name": "Horses",
+      "category": "animals_biosphere",
+      "parent_entity_id": null,
+      "unit": "head",
+      "description": "Domestic horses (Equus caballus) of all ages, counted as live head in inventory.",
+      "aliases": [
+        "domestic horses",
+        "equines (horses)",
+        "horse population"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.6,
+      "refresh_cadence_days": 365,
+      "target_levels": [
+        "global",
+        "continent",
+        "country"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_fao_2025_faostat_qcl",
+      "title": "FAOSTAT Production: Crops and livestock products (QCL), bulk download (Normalized), element Stocks",
+      "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
+      "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "archive_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2025-12-23",
+      "license": "CC BY 4.0",
+      "notes": "File Production_Crops_Livestock_E_All_Data_(Normalized).csv (dated 23 Dec 2025 inside the zip); latest year 2024. Flags: A official figure, E estimated value, I imputed value, X figure from international organizations. Excerpts quote the full CSV record for element 5111 Stocks."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_world_cattle_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1578614149,
+      "uncertainty": {
+        "low": 1578614149,
+        "high": 1578614149,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"1578614149.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_br_cattle_2024_faostat",
+      "region_id": "iso:BR",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 238180757,
+      "uncertainty": {
+        "low": 238180757,
+        "high": 238180757,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Brazil, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Brazil\" (code 21), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"21\",\"'076\",\"Brazil\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"238180757.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_in_cattle_2024_faostat",
+      "region_id": "iso:IN",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 194753479,
+      "uncertainty": {
+        "low": 194753479,
+        "high": 194753479,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for India, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"India\" (code 100), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"100\",\"'356\",\"India\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"194753479.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_us_cattle_2024_faostat",
+      "region_id": "iso:US",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 87157400,
+      "uncertainty": {
+        "low": 87157400,
+        "high": 87157400,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for United States of America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"United States of America\" (code 231), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"231\",\"'840\",\"United States of America\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"87157400.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_et_cattle_2024_faostat",
+      "region_id": "iso:ET",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 71916930,
+      "uncertainty": {
+        "low": 71916930,
+        "high": 71916930,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Ethiopia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Ethiopia\" (code 238), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"238\",\"'231\",\"Ethiopia\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"71916930.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_cattle_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 70325500,
+      "uncertainty": {
+        "low": 70325500,
+        "high": 70325500,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"70325500.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_pk_cattle_2024_faostat",
+      "region_id": "iso:PK",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 57541000,
+      "uncertainty": {
+        "low": 57541000,
+        "high": 57541000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Pakistan, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Pakistan\" (code 165), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"165\",\"'586\",\"Pakistan\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"57541000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ar_cattle_2024_faostat",
+      "region_id": "iso:AR",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 52783892,
+      "uncertainty": {
+        "low": 52783892,
+        "high": 52783892,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Argentina, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Argentina\" (code 9), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"9\",\"'032\",\"Argentina\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"52783892.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_td_cattle_2024_faostat",
+      "region_id": "iso:TD",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 39625902,
+      "uncertainty": {
+        "low": 39625902,
+        "high": 39625902,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Chad, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Chad\" (code 39), Item \"Cattle\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"39\",\"'148\",\"Chad\",\"866\",\"'02111\",\"Cattle\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"39625902.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_world_pig_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 962441623,
+      "uncertainty": {
+        "low": 962441623,
+        "high": 962441623,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"962441623.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_pig_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 427430000,
+      "uncertainty": {
+        "low": 427430000,
+        "high": 427430000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"427430000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_us_pig_2024_faostat",
+      "region_id": "iso:US",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 74905400,
+      "uncertainty": {
+        "low": 74905400,
+        "high": 74905400,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for United States of America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"United States of America\" (code 231), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"231\",\"'840\",\"United States of America\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"74905400.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_br_pig_2024_faostat",
+      "region_id": "iso:BR",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 43914785,
+      "uncertainty": {
+        "low": 43914785,
+        "high": 43914785,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Brazil, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Brazil\" (code 21), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"21\",\"'076\",\"Brazil\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"43914785.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_es_pig_2024_faostat",
+      "region_id": "iso:ES",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 34565280,
+      "uncertainty": {
+        "low": 34565280,
+        "high": 34565280,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Spain, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Spain\" (code 203), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"203\",\"'724\",\"Spain\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"34565280.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ru_pig_2024_faostat",
+      "region_id": "iso:RU",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 29015221,
+      "uncertainty": {
+        "low": 29015221,
+        "high": 29015221,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Russian Federation, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Russian Federation\" (code 185), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"185\",\"'643\",\"Russian Federation\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"29015221.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_vn_pig_2024_faostat",
+      "region_id": "iso:VN",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 26519409,
+      "uncertainty": {
+        "low": 26519409,
+        "high": 26519409,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Viet Nam, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Viet Nam\" (code 237), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"237\",\"'704\",\"Viet Nam\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"26519409.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_de_pig_2024_faostat",
+      "region_id": "iso:DE",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 21292300,
+      "uncertainty": {
+        "low": 21292300,
+        "high": 21292300,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Germany, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Germany\" (code 79), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"79\",\"'276\",\"Germany\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"21292300.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_mx_pig_2024_faostat",
+      "region_id": "iso:MX",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 19856591,
+      "uncertainty": {
+        "low": 19856591,
+        "high": 19856591,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Mexico, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Mexico\" (code 138), Item \"Swine / pigs\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"138\",\"'484\",\"Mexico\",\"1034\",\"'02140\",\"Swine / pigs\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"19856591.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_world_sheep_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 1362590940,
+      "uncertainty": {
+        "low": 1362590940,
+        "high": 1362590940,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"1362590940.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_sheep_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 182939000,
+      "uncertainty": {
+        "low": 182939000,
+        "high": 182939000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"182939000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_in_sheep_2024_faostat",
+      "region_id": "iso:IN",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 114623765,
+      "uncertainty": {
+        "low": 114623765,
+        "high": 114623765,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for India, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"India\" (code 100), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"100\",\"'356\",\"India\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"114623765.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_au_sheep_2024_faostat",
+      "region_id": "iso:AU",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 79330000,
+      "uncertainty": {
+        "low": 79330000,
+        "high": 79330000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Australia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Australia\" (code 10), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"10\",\"'036\",\"Australia\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"79330000.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ir_sheep_2024_faostat",
+      "region_id": "iso:IR",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 53820779,
+      "uncertainty": {
+        "low": 53820779,
+        "high": 53820779,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Iran (Islamic Republic of), 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Iran (Islamic Republic of)\" (code 102), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"102\",\"'364\",\"Iran (Islamic Republic of)\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"53820779.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ng_sheep_2024_faostat",
+      "region_id": "iso:NG",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 52136324,
+      "uncertainty": {
+        "low": 52136324,
+        "high": 52136324,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Nigeria, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Nigeria\" (code 159), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"159\",\"'566\",\"Nigeria\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"52136324.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_td_sheep_2024_faostat",
+      "region_id": "iso:TD",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 45168961,
+      "uncertainty": {
+        "low": 45168961,
+        "high": 45168961,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Chad, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Chad\" (code 39), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"39\",\"'148\",\"Chad\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"45168961.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_tr_sheep_2024_faostat",
+      "region_id": "iso:TR",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 44080584,
+      "uncertainty": {
+        "low": 44080584,
+        "high": 44080584,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Türkiye, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Türkiye\" (code 223), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"223\",\"'792\",\"Türkiye\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"44080584.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_et_sheep_2024_faostat",
+      "region_id": "iso:ET",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 41050910,
+      "uncertainty": {
+        "low": 41050910,
+        "high": 41050910,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Ethiopia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Ethiopia\" (code 238), Item \"Sheep\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"238\",\"'231\",\"Ethiopia\",\"976\",\"'02122\",\"Sheep\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"41050910.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_world_goat_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 1187524236,
+      "uncertainty": {
+        "low": 1187524236,
+        "high": 1187524236,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"1187524236.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_in_goat_2024_faostat",
+      "region_id": "iso:IN",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 210632609,
+      "uncertainty": {
+        "low": 210632609,
+        "high": 210632609,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for India, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"India\" (code 100), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"100\",\"'356\",\"India\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"210632609.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_goat_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 117554000,
+      "uncertainty": {
+        "low": 117554000,
+        "high": 117554000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"117554000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ng_goat_2024_faostat",
+      "region_id": "iso:NG",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 90970883,
+      "uncertainty": {
+        "low": 90970883,
+        "high": 90970883,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Nigeria, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Nigeria\" (code 159), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"159\",\"'566\",\"Nigeria\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"90970883.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_pk_goat_2024_faostat",
+      "region_id": "iso:PK",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 87035000,
+      "uncertainty": {
+        "low": 87035000,
+        "high": 87035000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Pakistan, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Pakistan\" (code 165), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"165\",\"'586\",\"Pakistan\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"87035000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_et_goat_2024_faostat",
+      "region_id": "iso:ET",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 53982678,
+      "uncertainty": {
+        "low": 53982678,
+        "high": 53982678,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Ethiopia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Ethiopia\" (code 238), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"238\",\"'231\",\"Ethiopia\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"53982678.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_td_goat_2024_faostat",
+      "region_id": "iso:TD",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 46494274,
+      "uncertainty": {
+        "low": 46494274,
+        "high": 46494274,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Chad, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head). Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Chad\" (code 39), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"39\",\"'148\",\"Chad\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"46494274.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ke_goat_2024_faostat",
+      "region_id": "iso:KE",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 38426161,
+      "uncertainty": {
+        "low": 38426161,
+        "high": 38426161,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Kenya, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Kenya\" (code 114), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"114\",\"'404\",\"Kenya\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"38426161.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ml_goat_2024_faostat",
+      "region_id": "iso:ML",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 33803901,
+      "uncertainty": {
+        "low": 33803901,
+        "high": 33803901,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Mali, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Mali\" (code 133), Item \"Goats\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"133\",\"'466\",\"Mali\",\"1016\",\"'02123\",\"Goats\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"33803901.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_world_chicken_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 27680730000,
+      "uncertainty": {
+        "low": 27680729500,
+        "high": 27680730500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 27,680,730 x 1,000. Flag E (FAO estimated value)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"27680730.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_chicken_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 5243707000,
+      "uncertainty": {
+        "low": 5243706500,
+        "high": 5243707500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 5,243,707 x 1,000. Flag I (FAO imputed value). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"5243707.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_id_chicken_2024_faostat",
+      "region_id": "iso:ID",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 3709617000,
+      "uncertainty": {
+        "low": 3709616500,
+        "high": 3709617500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Indonesia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 3,709,617 x 1,000. Flag A (official figure). Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Indonesia\" (code 101), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"101\",\"'360\",\"Indonesia\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"3709617.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_pk_chicken_2024_faostat",
+      "region_id": "iso:PK",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2064210000,
+      "uncertainty": {
+        "low": 2064209500,
+        "high": 2064210500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Pakistan, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 2,064,210 x 1,000. Flag A (official figure). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Pakistan\" (code 165), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"165\",\"'586\",\"Pakistan\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"2064210.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_br_chicken_2024_faostat",
+      "region_id": "iso:BR",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1581216000,
+      "uncertainty": {
+        "low": 1581215500,
+        "high": 1581216500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Brazil, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 1,581,216 x 1,000. Flag A (official figure). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Brazil\" (code 21), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"21\",\"'076\",\"Brazil\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"1581216.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_us_chicken_2024_faostat",
+      "region_id": "iso:US",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1555000000,
+      "uncertainty": {
+        "low": 1554999500,
+        "high": 1555000500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for United States of America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 1,555,000 x 1,000. Flag E (FAO estimated value). Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"United States of America\" (code 231), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"231\",\"'840\",\"United States of America\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"1555000.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ir_chicken_2024_faostat",
+      "region_id": "iso:IR",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1032877000,
+      "uncertainty": {
+        "low": 1032876500,
+        "high": 1032877500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Iran (Islamic Republic of), 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 1,032,877 x 1,000. Flag E (FAO estimated value). Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Iran (Islamic Republic of)\" (code 102), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"102\",\"'364\",\"Iran (Islamic Republic of)\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"1032877.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_in_chicken_2024_faostat",
+      "region_id": "iso:IN",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 852885000,
+      "uncertainty": {
+        "low": 852884500,
+        "high": 852885500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for India, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 852,885 x 1,000. Flag I (FAO imputed value). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"India\" (code 100), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"100\",\"'356\",\"India\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"852885.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_mx_chicken_2024_faostat",
+      "region_id": "iso:MX",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 627299000,
+      "uncertainty": {
+        "low": 627298500,
+        "high": 627299500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Mexico, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "FAO reports chickens in 1000 An (thousand head); value = 627,299 x 1,000. Flag I (FAO imputed value). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Mexico\" (code 138), Item \"Chickens\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"138\",\"'484\",\"Mexico\",\"1057\",\"'02151\",\"Chickens\",\"5112\",\"Stocks\",\"2024\",\"2024\",\"1000 An\",\"627299.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_world_horse_2024_faostat",
+      "region_id": "earth",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 56211907,
+      "uncertainty": {
+        "low": 56211907,
+        "high": 56211907,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for World, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag E (FAO estimated value); unit An (animals, head)."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"World\" (code 5000), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"5000\",\"'001\",\"World\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"56211907.000000\",\"E\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_mx_horse_2024_faostat",
+      "region_id": "iso:MX",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 6421075,
+      "uncertainty": {
+        "low": 6421075,
+        "high": 6421075,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Mexico, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #1 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Mexico\" (code 138), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"138\",\"'484\",\"Mexico\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"6421075.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_us_horse_2024_faostat",
+      "region_id": "iso:US",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 6215569,
+      "uncertainty": {
+        "low": 6215569,
+        "high": 6215569,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for United States of America, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #2 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"United States of America\" (code 231), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"231\",\"'840\",\"United States of America\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"6215569.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_br_horse_2024_faostat",
+      "region_id": "iso:BR",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 5702612,
+      "uncertainty": {
+        "low": 5702612,
+        "high": 5702612,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Brazil, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #3 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Brazil\" (code 21), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"21\",\"'076\",\"Brazil\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"5702612.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_mn_horse_2024_faostat",
+      "region_id": "iso:MN",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 4683233,
+      "uncertainty": {
+        "low": 4683233,
+        "high": 4683233,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Mongolia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #4 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Mongolia\" (code 141), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"141\",\"'496\",\"Mongolia\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"4683233.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_kz_horse_2024_faostat",
+      "region_id": "iso:KZ",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 4353028,
+      "uncertainty": {
+        "low": 4353028,
+        "high": 4353028,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Kazakhstan, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #5 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Kazakhstan\" (code 108), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"108\",\"'398\",\"Kazakhstan\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"4353028.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_cn_horse_2024_faostat",
+      "region_id": "iso:CN",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 3521000,
+      "uncertainty": {
+        "low": 3521000,
+        "high": 3521000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for China, mainland, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). FAO area 'China, mainland' (code 41), excluding Hong Kong, Macao and Taiwan, mapped to iso:CN. Ranked #6 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"China, mainland\" (code 41), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"41\",\"'156\",\"China, mainland\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"3521000.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_ar_horse_2024_faostat",
+      "region_id": "iso:AR",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 2588704,
+      "uncertainty": {
+        "low": 2588704,
+        "high": 2588704,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Argentina, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag A (official figure); unit An (animals, head). Ranked #7 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Argentina\" (code 9), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"9\",\"'032\",\"Argentina\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"2588704.000000\",\"A\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    },
+    {
+      "id": "obs_et_horse_2024_faostat",
+      "region_id": "iso:ET",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 2293260,
+      "uncertainty": {
+        "low": 2293260,
+        "high": 2293260,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-12-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FAOSTAT live-animal stocks for Ethiopia, 2024, compiled by FAO from national questionnaires and official statistics, with FAO estimates or imputations where official data are missing.",
+        "coverage_notes": "Flag I (FAO imputed value); unit An (animals, head). Ranked #8 among countries for this species in FAOSTAT 2024 stocks."
+      },
+      "citation": {
+        "source_id": "src_fao_2025_faostat_qcl",
+        "locator": "Production_Crops_Livestock_E_All_Data_(Normalized).csv, Area \"Ethiopia\" (code 238), Item \"Horses\", Element \"Stocks\", Year 2024, column Value",
+        "verbatim_excerpt": "\"238\",\"'231\",\"Ethiopia\",\"1096\",\"'02131\",\"Horses\",\"5111\",\"Stocks\",\"2024\",\"2024\",\"An\",\"2293260.000000\",\"I\",",
+        "direct_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "changeset_id": "cs_2026_12_11_115_us_airports_2025_faa",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:grok",
+    "actor_type": "agent",
+    "task_id": "batch-7-us-infrastructure"
+  },
+  "summary": "Define the infrastructure.airport entity and add the FAA national airport count (ADIP, January 2025).",
+  "entities": [
+    {
+      "id": "infrastructure.airport",
+      "name": "Airports and Airfields",
+      "category": "transport_infrastructure",
+      "parent_entity_id": null,
+      "unit": "airports",
+      "description": "Landing facilities for aircraft, including public-use and private-use airports, heliports and seaplane bases where the source counts them together.",
+      "aliases": [
+        "airports",
+        "airfields",
+        "aerodromes",
+        "landing facilities"
+      ],
+      "proxy_entity_id": null,
+      "fill_phase": 2,
+      "priority_weight": 0.8,
+      "refresh_cadence_days": 1825,
+      "target_levels": [
+        "global",
+        "country",
+        "admin1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_faa_2025_air_traffic_by_the_numbers_fy2024",
+      "title": "Air Traffic By The Numbers (FY2024)",
+      "publisher": "Federal Aviation Administration, Air Traffic Organization",
+      "url": "https://www.faa.gov/air_traffic/by_the_numbers/air-traffic-by-the-numbers-FY2024.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-06-01",
+      "license": "US Public Domain",
+      "notes": "Published June 2025 (day not printed). Airports figure sourced to FAA Airport Data and Information Portal (ADIP), accessed January 29, 2025."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_us_airport_2025_faa_adip",
+      "region_id": "iso:US",
+      "entity_id": "infrastructure.airport",
+      "breakdown": {},
+      "value": 19482,
+      "uncertainty": {
+        "low": 19482,
+        "high": 19482,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-29",
+        "counted_at_end": "2025-01-29",
+        "reported_at": "2025-06-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Count of landing facilities in the FAA Airport Data and Information Portal (5,146 public-use plus 14,336 private-use).",
+        "coverage_notes": "FAA 'Airports' in ADIP include airports, heliports, seaplane bases and other landing facilities, and may include U.S. territories."
+      },
+      "citation": {
+        "source_id": "src_faa_2025_air_traffic_by_the_numbers_fy2024",
+        "locator": "Facts and figures panel, row \"Airports\"",
+        "verbatim_excerpt": "Airports 19,482"
+      }
+    }
+  ]
+}
