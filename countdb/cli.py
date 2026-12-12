@@ -13,7 +13,7 @@ from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.query import query_cells
 from countdb.reconcile import reconcile_repository
-from countdb.validate import validate_repository
+from countdb.validate import SchemaChecker, validate_repository
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -63,11 +63,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    # Only validate schema-checks raw files; the other commands load lean (see load_repository).
-    state = load_repository(Path(args.root), keep_raw=args.cmd == "validate")
+    # Every command loads lean (see load_repository); validate schema-checks each file as it is read.
+    checker = SchemaChecker(Path(args.root)) if args.cmd == "validate" else None
+    state = load_repository(Path(args.root), keep_raw=False, check_file=checker)
 
     if args.cmd == "validate":
-        report = validate_repository(state)
+        report = validate_repository(state, schema_checker=checker)
         for w in report.warnings:
             print(f"[WARN] {w}")
         for e in report.errors:

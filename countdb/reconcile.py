@@ -32,6 +32,24 @@ def _inherited_pts(inputs: list[dict[str, Any]], field: str, default: float) -> 
     return round(sum(vals) / len(vals), 2) if vals else default
 
 
+def _one_count(records: list[dict[str, Any]]) -> bool:
+    """True when a total and its known parts come from one count: direct observations citing the same
+    source, or different publications of one complete enumeration (a census and a statistics office's
+    tables built from it, all dated the census day). A residual is only as good as the agreement between
+    the total and its parts; parts and total from different counts (a survey's age bands under a modelled
+    national total) differ by more than the piece left over, so the gap would be reported as that piece."""
+    sources, ends, complete = set(), set(), True
+    for r in records:
+        if r.get("is_inferred"):
+            return False
+        sources.add((r.get("citation") or {}).get("source_id"))
+        ends.add(r["clocks"]["counted_at_end"])
+        complete = complete and (r.get("methodology") or {}).get("type") == "census_complete"
+    if None in sources:
+        return False
+    return len(sources) == 1 or (complete and len(ends) == 1)
+
+
 def reconcile_repository(
     state: RepositoryState,
     as_of: str | None = None,
@@ -41,6 +59,14 @@ def reconcile_repository(
     as_of_date = as_of or policy.get("as_of_default", "2026-12-11")
     tol = float(policy["reconciliation"]["conflict_relative_tolerance"])
     max_spread = int(policy["reconciliation"]["rollup_max_clock_spread_days"])
+    # A residual subtracts known parts from a total, so figures from different dates would count the
+    # change between those dates as part of the missing piece (a year of population growth read as
+    # people over 85). Residuals therefore need their inputs dated much closer together than sums do.
+    residual_spread = int(policy["reconciliation"].get("residual_max_clock_spread_days", max_spread))
+    # Parts and a total that agree corroborate each other across up to max_spread days, but a
+    # disagreement is only reported when both describe the same period: a 2021 age breakdown under
+    # a 2024 total differs by three years of growth, which is not a conflict between sources.
+    sum_conflict_spread = int(policy["reconciliation"].get("sum_conflict_max_clock_spread_days", max_spread))
     proxy_margin = float(policy["reconciliation"]["proxy_uncertainty_margin"])
 
     conflicts: list[dict[str, Any]] = []
@@ -215,7 +241,9 @@ def reconcile_repository(
             if _days_between(r["clocks"]["counted_at_end"], newest_date) <= 365
         ]
         candidates.sort(key=lambda r: (r["score"]["effective_score"], r["clocks"]["counted_at_end"]), reverse=True)
-        best_cells[cell] = dict(candidates[0])
+        # The best record itself, not a copy: the only later change to it (a corroborated score) is
+        # made to the observation's own record anyway.
+        best_cells[cell] = candidates[0]
 
     inferred_records: list[dict[str, Any]] = []
 
@@ -365,7 +393,7 @@ def reconcile_repository(
                                         mark_corroborated(total_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    else:
+                                    elif gap <= sum_conflict_spread:
                                         cell_has_conflict.add(total_cell)
                                         add_conflict(
                                             "breakdown_sum_mismatch",
@@ -393,7 +421,8 @@ def reconcile_repository(
                         all_dates = [total_rec["clocks"]["counted_at_end"]] + [
                             inp["clocks"]["counted_at_end"] for inp in known_inputs
                         ]
-                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                        if (_days_between(min(all_dates), max(all_dates)) <= residual_spread
+                                and _one_count([total_rec] + known_inputs)):
                             known_sum = sum(float(inp["value"]) for inp in known_inputs)
                             res_val = float(total_rec["value"]) - known_sum
                             if res_val < 0:
@@ -546,7 +575,7 @@ def reconcile_repository(
                                         mark_corroborated(parent_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    else:
+                                    elif gap <= sum_conflict_spread:
                                         cell_has_conflict.add(parent_cell)
                                         add_conflict(
                                             "geo_partition_mismatch",
@@ -575,7 +604,8 @@ def reconcile_repository(
                         all_dates = [parent_rec["clocks"]["counted_at_end"]] + [
                             inp["clocks"]["counted_at_end"] for inp in known_inputs
                         ]
-                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                        if (_days_between(min(all_dates), max(all_dates)) <= residual_spread
+                                and _one_count([parent_rec] + known_inputs)):
                             known_sum = sum(float(inp["value"]) for inp in known_inputs)
                             res_val = float(parent_rec["value"]) - known_sum
                             if res_val < 0:

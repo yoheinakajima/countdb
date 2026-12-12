@@ -777,10 +777,8 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[
     as_of_date = as_of or state.policy.get("as_of_default", "2026-12-11")
     emb = build_entity_embeddings(state, write_disk=True)
     rec = reconcile_repository(state, as_of=as_of_date, write_disk=True)
-    plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=True)
-    # The site lists only the first tasks; the rest are on disk (queue/frontier.jsonl) and need not
-    # stay in memory while the site files are built.
-    del plan["tasks"][FRONTIER_TASK_LIMIT:]
+    # The site lists only the first tasks; the rest are on disk (queue/frontier.jsonl).
+    plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=True, keep_tasks=FRONTIER_TASK_LIMIT)
     gc.collect()
 
     writer = SiteWriter(state.root / "site" / "data")

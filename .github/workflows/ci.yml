@@ -23,12 +23,25 @@ jobs:
             echo "$tracked"
             exit 1
           fi
+      # Each heavy step reports its peak memory (GNU time's "Maximum resident set size") so the log
+      # shows how close the build is to the runner's memory as the ledger grows.
+      - name: Show the runner's memory
+        run: free -m
       - name: Validate repository schemas, DAG, and Three Clocks
-        run: python3 -m countdb validate
+        run: |
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T python3 -m countdb validate 2> >(tee validate-time.log >&2)
       - name: Build derived outputs, frontier queue, and site data
-        run: python3 -m countdb build-site
+        run: |
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T python3 -m countdb build-site 2> >(tee build-time.log >&2)
       - name: Run unit and reconciliation test suite
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T python3 -m unittest discover -s tests -v 2> >(tee test-time.log >&2)
+      - name: Peak memory and time of each step
+        if: always()
+        run: grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" validate-time.log build-time.log test-time.log || true
       - name: Keep the explorer site as a downloadable artifact
         # derived/ (gigabytes at a million observations) is not kept: GitHub's free artifact
         # storage is 500 MB. Rebuild it locally with `make all`.

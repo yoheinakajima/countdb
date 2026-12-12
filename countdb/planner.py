@@ -14,7 +14,10 @@ def generate_frontier(
     reconciled: dict[str, Any] | None = None,
     as_of: str | None = None,
     write_disk: bool = True,
+    keep_tasks: int | None = None,
 ) -> dict[str, Any]:
+    """Returns {"summary", "tasks"}. keep_tasks limits the returned tasks to the first N in queue
+    order (the site shows only those); every task is still counted and written to queue/frontier.jsonl."""
     policy = state.policy
     as_of_date = as_of or policy.get("as_of_default", "2026-12-11")
     rec = reconciled or reconcile_repository(state, as_of=as_of_date, write_disk=False)
@@ -40,8 +43,20 @@ def generate_frontier(
         for c in rec["cells"]
     }
 
-    tasks: list[dict[str, Any]] = []
+    # Each task is kept as its finished JSON line plus its sort key: at a million tasks the dicts
+    # themselves cost about twice as much memory, and only the first few are ever read back.
+    tasks: list[tuple[int, float, str, str]] = []
     seen_task_ids: set[str] = set()
+    by_phase: dict[int, int] = {}
+    by_type: dict[str, int] = {}
+    open_count = 0
+    members_cache: dict[tuple[str, str], list[str]] = {}
+
+    def partition_members(parent_id: str, group: str) -> list[str]:
+        key = (parent_id, group)
+        if key not in members_cache:
+            members_cache[key] = state.partition_members(parent_id, group)
+        return members_cache[key]
 
     def push_task(
         task_id: str,
@@ -72,14 +87,19 @@ def generate_frontier(
         }
         if extra:
             item.update(extra)
-        tasks.append(item)
+        nonlocal open_count
+        by_phase[phase] = by_phase.get(phase, 0) + 1
+        by_type[task_type] = by_type.get(task_type, 0) + 1
+        if item["status"] == "open":
+            open_count += 1
+        tasks.append((phase, -item["priority_score"], task_id, json.dumps(item, ensure_ascii=False)))
 
     # A. Phase 0: Incomplete regional partitions
     for rid, r in sorted(state.regions.items()):
         for cp in r.get("complete_partitions", []):
             grp = cp["group"]
             expected = int(cp["expected_count"])
-            members = state.partition_members(rid, grp)
+            members = partition_members(rid, grp)
             if len(members) < expected:
                 missing_n = expected - len(members)
                 lvl_w = float(level_weights.get(r["level"], 0.6))
@@ -141,7 +161,7 @@ def generate_frontier(
                 cp_list = [cp for cp in state.regions[p_id].get("complete_partitions", []) if cp["group"] == grp]
                 if cp_list:
                     exp_n = int(cp_list[0]["expected_count"])
-                    members = state.partition_members(p_id, grp)
+                    members = partition_members(p_id, grp)
                     if len(members) == exp_n:
                         known_siblings = sum(
                             1 for mid in members
@@ -251,20 +271,16 @@ def generate_frontier(
                 extra={"observation_id": obs["id"], "secondary_source_id": sid},
             )
 
-    tasks.sort(key=lambda t: (t["phase"], -t["priority_score"], t["task_id"]))
+    seen_task_ids.clear()
+    members_cache.clear()
+    tasks.sort(key=lambda t: t[:3])
 
     summary = {
         "as_of": as_of_date,
         "total_tasks": len(tasks),
-        "open_tasks": sum(1 for t in tasks if t["status"] == "open"),
-        "by_phase": {
-            f"phase_{p}": sum(1 for t in tasks if t["phase"] == p)
-            for p in range(5)
-        },
-        "by_task_type": {
-            tt: sum(1 for t in tasks if t["task_type"] == tt)
-            for tt in sorted({t["task_type"] for t in tasks})
-        },
+        "open_tasks": open_count,
+        "by_phase": {f"phase_{p}": by_phase.get(p, 0) for p in range(5)},
+        "by_task_type": {tt: by_type[tt] for tt in sorted(by_type)},
     }
 
     if write_disk:
@@ -272,10 +288,11 @@ def generate_frontier(
         qdir.mkdir(parents=True, exist_ok=True)
         # Written line by line: at a million counts the whole file as one string is several hundred MB.
         with (qdir / "frontier.jsonl").open("w", encoding="utf-8") as f:
-            f.writelines(json.dumps(t, ensure_ascii=False) + "\n" for t in tasks)
+            f.writelines(t[3] + "\n" for t in tasks)
         (qdir / "summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
 
-    return {"summary": summary, "tasks": tasks}
+    shown = tasks if keep_tasks is None else tasks[:keep_tasks]
+    return {"summary": summary, "tasks": [json.loads(t[3]) for t in shown]}

@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+from pathlib import Path
+from typing import Any
 
-from countdb.loader import RepositoryState
+from countdb.loader import RepositoryState, iter_data_files, load_structured_file
 
 
 @dataclass
@@ -26,55 +28,83 @@ def _parse_iso_date(val: str, ctx: str, errors: list[str]) -> date | None:
         return None
 
 
-def _validate_with_jsonschema(state: RepositoryState, report: ValidationReport) -> None:
-    try:
-        from jsonschema import Draft202012Validator
-    except ImportError:
-        report.warnings.append("jsonschema package not installed; skipped JSON Schema pass.")
-        return
+class SchemaChecker:
+    """JSON Schema checks for one data file at a time. Pass an instance to load_repository as
+    check_file and then to validate_repository: the ledger is checked as it is read, so validation
+    never holds a raw copy of every file (at millions of observations that copy alone needs
+    gigabytes). Errors and warnings are the same, in the same order, as checking afterwards."""
 
-    if not state.raw_changesets_kept:
-        raise ValueError("validate needs the raw changesets: load the repository with keep_raw=True")
-    validators = {
-        name: Draft202012Validator(schema)
-        for name, schema in state.schemas.items()
-    }
+    def __init__(self, root: Path | str, schemas: dict[str, dict[str, Any]] | None = None) -> None:
+        self.root = Path(root)
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+        self._schemas = schemas
+        self._validators: dict[str, Any] | None = None
 
-    for kind, fp, payload in state.raw_files:
-        rel = fp.relative_to(state.root)
-        if kind == "region_list":
-            v = validators.get("region")
+    @property
+    def available(self) -> bool:
+        self._prepare()
+        return self._validators is not None and self._validators is not False
+
+    def _prepare(self) -> None:
+        if self._validators is not None:
+            return
+        try:
+            from jsonschema import Draft202012Validator
+        except ImportError:
+            self.warnings.append("jsonschema package not installed; skipped JSON Schema pass.")
+            self._validators = False  # type: ignore[assignment]
+            return
+        schemas = self._schemas
+        if schemas is None:
+            schemas = {sp.name.split(".")[0]: load_structured_file(sp) for sp in iter_data_files(self.root / "schemas")}
+        self._validators = {name: Draft202012Validator(schema) for name, schema in schemas.items()}
+
+    def __call__(self, kind: str, fp: Path, payload: Any) -> None:
+        self._prepare()
+        validators = self._validators
+        if not validators:
+            return
+        rel = fp.relative_to(self.root)
+        if kind in ("region_list", "entity_list", "source_list"):
+            v = validators.get(kind.split("_")[0])
             if v:
                 for idx, item in enumerate(payload):
                     for err in v.iter_errors(item):
-                        report.errors.append(f"{rel}[{idx}] schema error: {err.message}")
-        elif kind == "entity_list":
-            v = validators.get("entity")
-            if v:
-                for idx, item in enumerate(payload):
-                    for err in v.iter_errors(item):
-                        report.errors.append(f"{rel}[{idx}] schema error: {err.message}")
-        elif kind == "source_list":
-            v = validators.get("source")
-            if v:
-                for idx, item in enumerate(payload):
-                    for err in v.iter_errors(item):
-                        report.errors.append(f"{rel}[{idx}] schema error: {err.message}")
+                        self.errors.append(f"{rel}[{idx}] schema error: {err.message}")
         elif kind == "changeset":
             v = validators.get("changeset")
             if v:
                 for err in v.iter_errors(payload):
                     loc = ".".join(str(p) for p in err.path)
-                    report.errors.append(f"{rel} ({loc}) schema error: {err.message}")
+                    self.errors.append(f"{rel} ({loc}) schema error: {err.message}")
 
 
-def validate_repository(state: RepositoryState) -> ValidationReport:
+def _validate_with_jsonschema(state: RepositoryState, report: ValidationReport) -> None:
+    checker = SchemaChecker(state.root, state.schemas)
+    if checker.available:
+        if not state.raw_changesets_kept:
+            raise ValueError("validate needs the raw changesets: load the repository with keep_raw=True")
+        for kind, fp, payload in state.raw_files:
+            checker(kind, fp, payload)
+    report.errors.extend(checker.errors)
+    report.warnings.extend(checker.warnings)
+
+
+def validate_repository(state: RepositoryState, schema_checker: SchemaChecker | None = None) -> ValidationReport:
+    """schema_checker: the SchemaChecker that load_repository was given as check_file, if any;
+    otherwise the raw files kept by load_repository(keep_raw=True) are schema-checked here."""
     report = ValidationReport()
 
     for dup in state.duplicate_ids:
         report.errors.append(f"Duplicate canonical ID: {dup}")
 
-    _validate_with_jsonschema(state, report)
+    if schema_checker is not None:
+        schema_checker._prepare()
+        report.errors.extend(schema_checker.errors)
+        report.warnings.extend(schema_checker.warnings)
+    else:
+        _validate_with_jsonschema(state, report)
 
     if "earth" not in state.regions:
         report.errors.append("Missing required root global region 'earth'.")
