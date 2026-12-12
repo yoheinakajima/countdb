@@ -19,11 +19,12 @@ FIRST_VIEW_MAX = 4 * MB
 TOTAL_MAX = 150 * MB
 FILES_MAX = 600
 FILE_MAX = 1_500_000
-# What the front page fetches before it can be used: the page itself, its libraries and fonts, the
-# core, the world shapes and the index of finer shapes. (Parts, series and search vectors follow
-# when something asks for them.)
+# What the front page fetches without being asked: the page itself, its libraries and font, the
+# core, the world shapes, the index of finer shapes, the featured thing's parts (population) and,
+# when idle, the search vectors. Yearly series, packs and provenance wait for a scroll or a click.
 FIRST_VIEW = ("index.html", "app.js", "styles.css", "vendor/d3.min.js", "vendor/topojson-client.min.js",
-              "vendor/fonts/hanken-grotesk-latin.woff2", "data/core.json", "data/geo.json", "data/geo/index.json")
+              "vendor/fonts/hanken-grotesk-latin.woff2", "data/core.json", "data/geo.json", "data/geo/index.json",
+              "data/parts/human.json", "data/search.json")
 
 
 def measure(data_dir: Path) -> dict:

@@ -742,11 +742,12 @@ function start(B, G, GEO2) {
     const line = pts.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join('');
     const first = pts[0], last = pts[pts.length - 1], ch = changeOf(first[1], last[1]);
     const peak = pts.reduce((a, q) => (q[1] > a[1] ? q : a));
+    const nsrc = new Set(pts.map(q => q[2])).size;
     const sel = state.year ? atYear(rid, eid, bk, state.year) : null;
     const span = y1 - y0, step = span > 80 ? 20 : span > 30 ? 10 : span > 12 ? 5 : span > 6 ? 2 : 1, ticks = [];
     for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) if (y - y0 >= step * 0.7 && y1 - y >= step * 0.7) ticks.push(y);
     const unit = unitName(E.get(eid));
-    const summary = `${ch ? `${arrow(ch)} ${ch.text} since ${y0}` : `Since ${y0}`}${peak !== last && peak[1] > last[1] * 1.05 ? ` · peaked in ${peak[0]} at ${cf.format(peak[1])}` : ''} · ${pts.length} yearly figures`;
+    const summary = `${ch ? `${arrow(ch)} ${ch.text} since ${y0}` : `Since ${y0}`}${peak !== last && peak[1] > last[1] * 1.05 ? ` · peaked in ${peak[0]} at ${cf.format(peak[1])}` : ''} · ${pts.length} yearly figures${nsrc > 1 ? ` from ${nsrc} sources${first[2] !== last[2] ? ', so some of the change may be how they count' : ''}` : ''}`;
     trend = { pts, X, Y, TW, unit, summary };
     return html`<figure class="trendbox">
       <svg class="trend" viewBox="0 0 ${TW} ${TH}" role="img" aria-label="${thingName(eid)} from ${y0} to ${y1}: ${cf.format(first[1])} to ${cf.format(last[1])}. Click a year to map it.">
@@ -1836,7 +1837,7 @@ function start(B, G, GEO2) {
     const el = $('#overtime');
     if (el && overTime.length) {
       const go = () => overTime.forEach(id => ensureSeries(id));
-      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px' }); io.observe(el); } else go();
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '150px' }); io.observe(el); } else go();
     }
   }
 
