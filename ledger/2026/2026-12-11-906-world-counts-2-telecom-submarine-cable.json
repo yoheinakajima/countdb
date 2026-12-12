@@ -1,0 +1,40 @@
+{
+  "changeset_id": "cs_2026_12_11_906_world_counts_2_telecom_submarine_cable",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "world-counts-2"
+  },
+  "summary": "Per-country and global counts: nuclear warheads, post offices, police, golf courses, FEDIAF pets, airliners, submarine cables (telecom.submarine_cable, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_telecom_submarine_cable_2026_telegeography_2026_submarine",
+      "region_id": "earth",
+      "entity_id": "telecom.submarine_cable",
+      "breakdown": {},
+      "value": 600,
+      "uncertainty": {
+        "low": 550,
+        "high": 650,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "TeleGeography maintains the Submarine Cable Map database of active and planned cable systems from operator and consortium information.",
+        "coverage_notes": "Printed as \"more than 600\" (a floor, not an exact count); includes planned cables, not only those in service. Page last-modified header 2026-12-11."
+      },
+      "citation": {
+        "source_id": "src_telegeography_2026_submarine_cable_faq",
+        "locator": "Submarine Cable 101, \"How many cables are there?\"",
+        "verbatim_excerpt": "As of 2026, we track more than 600 active and planned submarine cables."
+      }
+    }
+  ]
+}

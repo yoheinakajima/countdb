@@ -1,0 +1,1234 @@
+{
+  "changeset_id": "cs_2026_12_11_900_world_counts_2_animal_cat_pet",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "world-counts-2"
+  },
+  "summary": "Per-country and global counts: nuclear warheads, post offices, police, golf courses, FEDIAF pets, airliners, submarine cables (animal.cat.pet, 41 observations)",
+  "sources": [
+    {
+      "id": "src_fas_2026_status_world_nuclear_forces",
+      "title": "Status of World Nuclear Forces (2026 table)",
+      "publisher": "Federation of American Scientists",
+      "url": "https://fas.org/initiative/status-world-nuclear-forces/",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-06-09"
+    },
+    {
+      "id": "src_sipri_2026_yearbook_press_release",
+      "title": "Increasing focus on nuclear weapons amid heightened escalation risks, new SIPRI Yearbook out now",
+      "publisher": "Stockholm International Peace Research Institute",
+      "url": "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-06-08"
+    },
+    {
+      "id": "src_upu_2025_postal_statistics_2024",
+      "title": "Postal Statistics 2024 (main report), table 4.1 Total number of permanent post offices",
+      "publisher": "Universal Postal Union",
+      "url": "https://www.upu.int/en/publications/statistics/postal-statistics-2024",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2025-12-01"
+    },
+    {
+      "id": "src_unodc_2026_cts_access_functioning_justice",
+      "title": "dataUNODC Criminal Justice Personnel (UN-CTS data, access and functioning of justice)",
+      "publisher": "UNODC",
+      "url": "https://data.unodc.org/datareport/cjs-personnel",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-07-13"
+    },
+    {
+      "id": "src_randa_2026_global_golf_participation_2025",
+      "title": "Global Golf Participation 2025 (Sporting Insights Report)",
+      "publisher": "The R&A",
+      "url": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/d0c84c59-aa7b-4b6c-a505-095aabc9dbdc/Sporting%20Insights%20Report_The%20R_A_Global%20Golf%20Participation%202025_May%202026.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-06-01"
+    },
+    {
+      "id": "src_oliverwyman_2026_global_fleet_mro_forecast",
+      "title": "Global Fleet and MRO Market Forecast 2026-2036",
+      "publisher": "Oliver Wyman",
+      "url": "https://www.oliverwyman.com/content/dam/ow/en/documents/2026/global-fleet-and-mro-market-forecast-2026-2036.pdf",
+      "authority_tier": "tier_4_industry_news",
+      "is_primary": true,
+      "published_at": "2026-02-23"
+    },
+    {
+      "id": "src_telegeography_2026_submarine_cable_faq",
+      "title": "Submarine Cable FAQs (Submarine Cable 101)",
+      "publisher": "TeleGeography",
+      "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+      "authority_tier": "tier_4_industry_news",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_fediaf_2026_facts_figures",
+      "title": "Facts & Figures 2026: European Pet Food Data (pet population by country, 2024 data)",
+      "publisher": "FEDIAF - European Pet Food Industry Federation",
+      "url": "https://www.zzf.de/fileadmin/ZZF/Dokumente/Heimtiermarkt/FEDIAF_Facts_Figures_2026.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-05-28"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_al_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:AL",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 98000,
+      "uncertainty": {
+        "low": 97500,
+        "high": 98500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Albania; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Albania",
+        "verbatim_excerpt": "Albania 98,000"
+      }
+    },
+    {
+      "id": "obs_iso_at_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:AT",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 2019000,
+      "uncertainty": {
+        "low": 2018500,
+        "high": 2019500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Austria; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Austria",
+        "verbatim_excerpt": "Austria 2,019,000"
+      }
+    },
+    {
+      "id": "obs_iso_ba_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BA",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 199000,
+      "uncertainty": {
+        "low": 198500,
+        "high": 199500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Bosnia & Herzegovina; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Bosnia & Herzegovina",
+        "verbatim_excerpt": "Bosnia & Herzegovina 199,000"
+      }
+    },
+    {
+      "id": "obs_iso_be_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BE",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 3128000,
+      "uncertainty": {
+        "low": 3127500,
+        "high": 3128500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Belgium; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Belgium",
+        "verbatim_excerpt": "Belgium 3,128,000"
+      }
+    },
+    {
+      "id": "obs_iso_bg_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BG",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 793000,
+      "uncertainty": {
+        "low": 792500,
+        "high": 793500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Bulgaria; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Bulgaria",
+        "verbatim_excerpt": "Bulgaria 793,000"
+      }
+    },
+    {
+      "id": "obs_iso_ch_animal_cat_pet_2025_fediaf_2026_facts_figures",
+      "region_id": "iso:CH",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 1520000,
+      "uncertainty": {
+        "low": 1519500,
+        "high": 1520500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Switzerland; 2024 data published in the 2026 edition (national association data). Switzerland is 2025 data with a new methodology. Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Switzerland",
+        "verbatim_excerpt": "Switzerland 1,520,000"
+      }
+    },
+    {
+      "id": "obs_iso_cy_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:CY",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 55000,
+      "uncertainty": {
+        "low": 54500,
+        "high": 55500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Cyprus; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Cyprus",
+        "verbatim_excerpt": "Cyprus 55,000"
+      }
+    },
+    {
+      "id": "obs_iso_cz_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:CZ",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 1395000,
+      "uncertainty": {
+        "low": 1394500,
+        "high": 1395500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Czechia; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Czechia",
+        "verbatim_excerpt": "Czechia 1,395,000"
+      }
+    },
+    {
+      "id": "obs_iso_de_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:DE",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 15900000,
+      "uncertainty": {
+        "low": 15899500,
+        "high": 15900500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Germany; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Germany",
+        "verbatim_excerpt": "Germany 15,900,000"
+      }
+    },
+    {
+      "id": "obs_iso_dk_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:DK",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 670000,
+      "uncertainty": {
+        "low": 669500,
+        "high": 670500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Denmark; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Denmark",
+        "verbatim_excerpt": "Denmark 670,000"
+      }
+    },
+    {
+      "id": "obs_iso_ee_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:EE",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 313000,
+      "uncertainty": {
+        "low": 312500,
+        "high": 313500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Estonia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Estonia",
+        "verbatim_excerpt": "Estonia 313,000"
+      }
+    },
+    {
+      "id": "obs_iso_es_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:ES",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 4939000,
+      "uncertainty": {
+        "low": 4938500,
+        "high": 4939500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Spain; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Spain",
+        "verbatim_excerpt": "Spain 4,939,000"
+      }
+    },
+    {
+      "id": "obs_iso_fi_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:FI",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 1003000,
+      "uncertainty": {
+        "low": 1002500,
+        "high": 1003500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Finland; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Finland",
+        "verbatim_excerpt": "Finland 1,003,000"
+      }
+    },
+    {
+      "id": "obs_iso_fr_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:FR",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 16700000,
+      "uncertainty": {
+        "low": 16699500,
+        "high": 16700500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in France; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row France",
+        "verbatim_excerpt": "France 16,700,000"
+      }
+    },
+    {
+      "id": "obs_iso_gb_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:GB",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 12300000,
+      "uncertainty": {
+        "low": 12299500,
+        "high": 12300500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in United Kingdom; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row United Kingdom",
+        "verbatim_excerpt": "United Kingdom 12,300,000"
+      }
+    },
+    {
+      "id": "obs_iso_gr_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:GR",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 601000,
+      "uncertainty": {
+        "low": 600500,
+        "high": 601500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Greece; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Greece",
+        "verbatim_excerpt": "Greece 601,000"
+      }
+    },
+    {
+      "id": "obs_iso_hr_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:HR",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 456000,
+      "uncertainty": {
+        "low": 455500,
+        "high": 456500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Croatia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Croatia",
+        "verbatim_excerpt": "Croatia 456,000"
+      }
+    },
+    {
+      "id": "obs_iso_hu_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:HU",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 2357000,
+      "uncertainty": {
+        "low": 2356500,
+        "high": 2357500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Hungary; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Hungary",
+        "verbatim_excerpt": "Hungary 2,357,000"
+      }
+    },
+    {
+      "id": "obs_iso_ie_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IE",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 404000,
+      "uncertainty": {
+        "low": 403500,
+        "high": 404500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Ireland; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Ireland",
+        "verbatim_excerpt": "Ireland 404,000"
+      }
+    },
+    {
+      "id": "obs_iso_is_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IS",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 40000,
+      "uncertainty": {
+        "low": 39500,
+        "high": 40500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Iceland; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Iceland",
+        "verbatim_excerpt": "Iceland 40,000"
+      }
+    },
+    {
+      "id": "obs_iso_it_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IT",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 11900000,
+      "uncertainty": {
+        "low": 11899500,
+        "high": 11900500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Italy; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Italy",
+        "verbatim_excerpt": "Italy 11,900,000"
+      }
+    },
+    {
+      "id": "obs_iso_li_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LI",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 9000,
+      "uncertainty": {
+        "low": 8500,
+        "high": 9500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Liechtenstein; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Liechtenstein",
+        "verbatim_excerpt": "Liechtenstein 9,000"
+      }
+    },
+    {
+      "id": "obs_iso_lt_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LT",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 163000,
+      "uncertainty": {
+        "low": 162500,
+        "high": 163500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Lithuania; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Lithuania",
+        "verbatim_excerpt": "Lithuania 163,000"
+      }
+    },
+    {
+      "id": "obs_iso_lu_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LU",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 105000,
+      "uncertainty": {
+        "low": 104500,
+        "high": 105500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Luxembourg; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Luxembourg",
+        "verbatim_excerpt": "Luxembourg 105,000"
+      }
+    },
+    {
+      "id": "obs_iso_lv_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LV",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 417000,
+      "uncertainty": {
+        "low": 416500,
+        "high": 417500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Latvia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Latvia",
+        "verbatim_excerpt": "Latvia 417,000"
+      }
+    },
+    {
+      "id": "obs_iso_md_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MD",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 185000,
+      "uncertainty": {
+        "low": 184500,
+        "high": 185500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Rep. of Moldova; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Rep. of Moldova",
+        "verbatim_excerpt": "Rep. of Moldova 185,000"
+      }
+    },
+    {
+      "id": "obs_iso_me_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:ME",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 45000,
+      "uncertainty": {
+        "low": 44500,
+        "high": 45500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Montenegro; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Montenegro",
+        "verbatim_excerpt": "Montenegro 45,000"
+      }
+    },
+    {
+      "id": "obs_iso_mk_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MK",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 106000,
+      "uncertainty": {
+        "low": 105500,
+        "high": 106500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in North Macedonia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row North Macedonia",
+        "verbatim_excerpt": "North Macedonia 106,000"
+      }
+    },
+    {
+      "id": "obs_iso_mt_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MT",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 23000,
+      "uncertainty": {
+        "low": 22500,
+        "high": 23500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Malta; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Malta",
+        "verbatim_excerpt": "Malta 23,000"
+      }
+    },
+    {
+      "id": "obs_iso_nl_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:NL",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 3001000,
+      "uncertainty": {
+        "low": 3000500,
+        "high": 3001500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Netherlands; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Netherlands",
+        "verbatim_excerpt": "Netherlands 3,001,000"
+      }
+    },
+    {
+      "id": "obs_iso_no_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:NO",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 787000,
+      "uncertainty": {
+        "low": 786500,
+        "high": 787500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Norway; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Norway",
+        "verbatim_excerpt": "Norway 787,000"
+      }
+    },
+    {
+      "id": "obs_iso_pl_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:PL",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 7463000,
+      "uncertainty": {
+        "low": 7462500,
+        "high": 7463500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Poland; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Poland",
+        "verbatim_excerpt": "Poland 7,463,000"
+      }
+    },
+    {
+      "id": "obs_iso_pt_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:PT",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 2116000,
+      "uncertainty": {
+        "low": 2115500,
+        "high": 2116500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Portugal; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Portugal",
+        "verbatim_excerpt": "Portugal 2,116,000"
+      }
+    },
+    {
+      "id": "obs_iso_ro_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:RO",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 4439000,
+      "uncertainty": {
+        "low": 4438500,
+        "high": 4439500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Romania; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Romania",
+        "verbatim_excerpt": "Romania 4,439,000"
+      }
+    },
+    {
+      "id": "obs_iso_rs_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:RS",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 558000,
+      "uncertainty": {
+        "low": 557500,
+        "high": 558500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Serbia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Serbia",
+        "verbatim_excerpt": "Serbia 558,000"
+      }
+    },
+    {
+      "id": "obs_iso_se_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SE",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 1723000,
+      "uncertainty": {
+        "low": 1722500,
+        "high": 1723500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Sweden; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Sweden",
+        "verbatim_excerpt": "Sweden 1,723,000"
+      }
+    },
+    {
+      "id": "obs_iso_si_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SI",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 471000,
+      "uncertainty": {
+        "low": 470500,
+        "high": 471500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Slovenia; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Slovenia",
+        "verbatim_excerpt": "Slovenia 471,000"
+      }
+    },
+    {
+      "id": "obs_iso_sk_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SK",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 535000,
+      "uncertainty": {
+        "low": 534500,
+        "high": 535500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Slovakia; 2024 data published in the 2026 edition (national association data). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Slovakia",
+        "verbatim_excerpt": "Slovakia 535,000"
+      }
+    },
+    {
+      "id": "obs_iso_tr_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:TR",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 4928000,
+      "uncertainty": {
+        "low": 4927500,
+        "high": 4928500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Türkiye; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Türkiye",
+        "verbatim_excerpt": "Türkiye 4,928,000"
+      }
+    },
+    {
+      "id": "obs_iso_ua_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:UA",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 6944000,
+      "uncertainty": {
+        "low": 6943500,
+        "high": 6944500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Ukraine; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Ukraine",
+        "verbatim_excerpt": "Ukraine 6,944,000"
+      }
+    },
+    {
+      "id": "obs_iso_xk_animal_cat_pet_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:XK",
+      "entity_id": "animal.cat.pet",
+      "breakdown": {},
+      "value": 53000,
+      "uncertainty": {
+        "low": 52500,
+        "high": 53500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF compiles cat population figures supplied by its national associations, with gaps estimated by Soulor Consulting, rounded to thousands.",
+        "coverage_notes": "Owned cats in Kosovo; 2024 data published in the 2026 edition (a FEDIAF/Soulor Consulting estimate). Excludes shelter and free-roaming animals."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "Facts & Figures 2026, Pet population by country, European Cat Population, row Kosovo",
+        "verbatim_excerpt": "Kosovo 53,000"
+      }
+    }
+  ]
+}
