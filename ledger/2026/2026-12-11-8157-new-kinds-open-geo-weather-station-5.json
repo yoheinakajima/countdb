@@ -1,0 +1,2084 @@
+{
+  "changeset_id": "cs_2026_12_11_8157_new_kinds_open_geo_weather_station_5",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "new-kinds-open"
+  },
+  "summary": "Seven new kinds from open point lists and registries (GeoNames cities, GHCN-Daily stations, OurAirports heliports, meteorites, Glottolog languages, Nobel laureates) (geo.weather_station, 74 observations)",
+  "observations": [
+    {
+      "id": "obs_nuts_no072_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO072",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Troms (nuts:NO072)",
+        "verbatim_excerpt": "NO000001026  69.6539   18.9281  100.0    TROMSO                         GSN     01026"
+      }
+    },
+    {
+      "id": "obs_nuts_no073_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO073",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 26,
+      "uncertainty": {
+        "low": 26,
+        "high": 26,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Finnmark (nuts:NO073)",
+        "verbatim_excerpt": "NO000093300  69.5830   23.5330  374.0    SUOLOVUOPMI                            01051"
+      }
+    },
+    {
+      "id": "obs_nuts_no081_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO081",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Oslo (nuts:NO081)",
+        "verbatim_excerpt": "NOE00109903  60.0508   10.6864  360.0    BJORNHOLT"
+      }
+    },
+    {
+      "id": "obs_nuts_no083_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO083",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Østfold (nuts:NO083)",
+        "verbatim_excerpt": "NOE00100575  59.1225   11.3883    8.0    HALDEN"
+      }
+    },
+    {
+      "id": "obs_nuts_no084_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO084",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Akershus (nuts:NO084)",
+        "verbatim_excerpt": "NOE00109514  60.1881   11.0742  202.0    GARDERMOEN SOR                         01384"
+      }
+    },
+    {
+      "id": "obs_nuts_no085_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO085",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 20,
+      "uncertainty": {
+        "low": 20,
+        "high": 20,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Buskerud (nuts:NO085)",
+        "verbatim_excerpt": "NOE00105482  60.5683    9.1217  167.0    NESBYEN-SKOGLUND"
+      }
+    },
+    {
+      "id": "obs_nuts_no092_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO092",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 34,
+      "uncertainty": {
+        "low": 34,
+        "high": 34,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Agder (nuts:NO092)",
+        "verbatim_excerpt": "NO000001465  58.3831    8.7917   12.0    TORUNGEN FYR                   GSN     01465"
+      }
+    },
+    {
+      "id": "obs_nuts_no093_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO093",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Vestfold (nuts:NO093)",
+        "verbatim_excerpt": "NOE00105472  59.0267   10.5300    6.0    FAERDER FYR"
+      }
+    },
+    {
+      "id": "obs_nuts_no094_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO094",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 24,
+      "uncertainty": {
+        "low": 24,
+        "high": 24,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Telemark (nuts:NO094)",
+        "verbatim_excerpt": "NOE00109759  59.0269    8.5206  252.0    TVEITSUND"
+      }
+    },
+    {
+      "id": "obs_nuts_no0a1_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO0A1",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 27,
+      "uncertainty": {
+        "low": 27,
+        "high": 27,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Rogaland (nuts:NO0A1)",
+        "verbatim_excerpt": "NO000014030  59.3000    4.8830   56.0    UTSIRA FYR                     GSN     01403"
+      }
+    },
+    {
+      "id": "obs_nuts_no0a2_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO0A2",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 62,
+      "uncertainty": {
+        "low": 62,
+        "high": 62,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Vestland (nuts:NO0A2)",
+        "verbatim_excerpt": "NO000050350  60.4600    5.9000  370.0    SAMNANGER"
+      }
+    },
+    {
+      "id": "obs_nuts_no0a3_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:NO0A3",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 30,
+      "uncertainty": {
+        "low": 30,
+        "high": 30,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Møre og Romsdal (nuts:NO0A3)",
+        "verbatim_excerpt": "NOE00109737  62.8594    6.5392   13.0    ONA II                                 01212"
+      }
+    },
+    {
+      "id": "obs_nuts_ro112_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO112",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Bistriţa-Năsăud (nuts:RO112)",
+        "verbatim_excerpt": "ROM00015085  47.1500   24.5000  367.0    BISTRITA                       GSN     15085"
+      }
+    },
+    {
+      "id": "obs_nuts_ro113_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO113",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Cluj (nuts:RO113)",
+        "verbatim_excerpt": "ROE00100902  46.7831   23.5667  410.0    CLUJ NAPOCA                            15120"
+      }
+    },
+    {
+      "id": "obs_nuts_ro114_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO114",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Maramureş (nuts:RO114)",
+        "verbatim_excerpt": "ROE00100898  47.6667   23.5000  216.0    BAIA MARE"
+      }
+    },
+    {
+      "id": "obs_nuts_ro122_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO122",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Braşov (nuts:RO122)",
+        "verbatim_excerpt": "ROM00015280  45.4500   25.4500 2504.0    VARFU OMUL                     GSN     15280"
+      }
+    },
+    {
+      "id": "obs_nuts_ro124_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO124",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Harghita (nuts:RO124)",
+        "verbatim_excerpt": "ROE00108897  46.3667   25.7331  661.0    MIERCUREA CIUC"
+      }
+    },
+    {
+      "id": "obs_nuts_ro126_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO126",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Sibiu (nuts:RO126)",
+        "verbatim_excerpt": "ROE00108901  45.8000   24.1500  444.0    SIBIU                                  15260"
+      }
+    },
+    {
+      "id": "obs_nuts_ro211_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO211",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Bacău (nuts:RO211)",
+        "verbatim_excerpt": "ROE00108887  46.5331   26.9167  184.0    BACAU"
+      }
+    },
+    {
+      "id": "obs_nuts_ro212_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO212",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Botoşani (nuts:RO212)",
+        "verbatim_excerpt": "ROE00108888  47.6800   26.6700  161.0    BOTOSANI"
+      }
+    },
+    {
+      "id": "obs_nuts_ro213_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO213",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Iaşi (nuts:RO213)",
+        "verbatim_excerpt": "ROE00108896  47.1667   27.6331  102.0    IASI                                   15090"
+      }
+    },
+    {
+      "id": "obs_nuts_ro214_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO214",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Neamţ (nuts:RO214)",
+        "verbatim_excerpt": "ROE00108891  46.9300   25.9200 1897.0    CEAHLAU TOACA"
+      }
+    },
+    {
+      "id": "obs_nuts_ro215_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO215",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Suceava (nuts:RO215)",
+        "verbatim_excerpt": "ROM00015023  47.6880   26.3540  419.1    STEFAN CEL MARE                        15023"
+      }
+    },
+    {
+      "id": "obs_nuts_ro222_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO222",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Buzău (nuts:RO222)",
+        "verbatim_excerpt": "ROE00100900  45.1331   26.8500   97.0    BUZAU                                  15350"
+      }
+    },
+    {
+      "id": "obs_nuts_ro223_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO223",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Constanţa (nuts:RO223)",
+        "verbatim_excerpt": "ROE00108892  44.2200   28.6300   13.0    CONSTANTA                              15480"
+      }
+    },
+    {
+      "id": "obs_nuts_ro224_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO224",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Galaţi (nuts:RO224)",
+        "verbatim_excerpt": "ROE00108895  45.5000   28.0200   71.0    GALATI                                 15310"
+      }
+    },
+    {
+      "id": "obs_nuts_ro225_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO225",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Tulcea (nuts:RO225)",
+        "verbatim_excerpt": "ROE00108903  45.1831   28.8167    4.0    TULCEA"
+      }
+    },
+    {
+      "id": "obs_nuts_ro312_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO312",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Călăraşi (nuts:RO312)",
+        "verbatim_excerpt": "ROE00100901  44.2000   27.3331   19.0    CALARASI"
+      }
+    },
+    {
+      "id": "obs_nuts_ro317_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO317",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Teleorman (nuts:RO317)",
+        "verbatim_excerpt": "ROE00100905  43.7500   24.8831   31.0    TURNU MAGURELE"
+      }
+    },
+    {
+      "id": "obs_nuts_ro321_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO321",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Bucharest (nuts:RO321)",
+        "verbatim_excerpt": "ROE00100899  44.4167   26.1000   82.0    BUCURESTI FILARET"
+      }
+    },
+    {
+      "id": "obs_nuts_ro411_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO411",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Dolj (nuts:RO411)",
+        "verbatim_excerpt": "ROE00108893  44.2300   23.8700  192.0    CRAIOVA                                15450"
+      }
+    },
+    {
+      "id": "obs_nuts_ro412_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO412",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Gorj (nuts:RO412)",
+        "verbatim_excerpt": "ROE00100904  45.0331   23.2667  203.0    TG JIU"
+      }
+    },
+    {
+      "id": "obs_nuts_ro415_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO415",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Vâlcea (nuts:RO415)",
+        "verbatim_excerpt": "ROE00108899  45.1000   24.3700  239.0    RAMNICU VALCEA"
+      }
+    },
+    {
+      "id": "obs_nuts_ro421_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO421",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Arad (nuts:RO421)",
+        "verbatim_excerpt": "ROE00100829  46.1331   21.3500  117.0    ARAD"
+      }
+    },
+    {
+      "id": "obs_nuts_ro422_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO422",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Caraş-Severin (nuts:RO422)",
+        "verbatim_excerpt": "ROE00108890  45.4200   22.2500  241.0    CARANSEBES                             15292"
+      }
+    },
+    {
+      "id": "obs_nuts_ro423_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO423",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Hunedoara (nuts:RO423)",
+        "verbatim_excerpt": "ROE00108894  45.8667   22.9000  230.0    DEVA"
+      }
+    },
+    {
+      "id": "obs_nuts_ro424_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:RO424",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Timiş (nuts:RO424)",
+        "verbatim_excerpt": "ROM00015247  45.8100   21.3380  106.1    TRAIAN VUIA                            15247"
+      }
+    },
+    {
+      "id": "obs_nuts_se110_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE110",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 64,
+      "uncertainty": {
+        "low": 64,
+        "high": 64,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Stockholm County (nuts:SE110)",
+        "verbatim_excerpt": "SWE00136129  59.3500   18.1000   20.0    VARTAN"
+      }
+    },
+    {
+      "id": "obs_nuts_se121_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE121",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 43,
+      "uncertainty": {
+        "low": 43,
+        "high": 43,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Uppsala County (nuts:SE121)",
+        "verbatim_excerpt": "SWE00138990  59.5300   17.0400   15.0    NYBYHOLM"
+      }
+    },
+    {
+      "id": "obs_nuts_se122_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE122",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 45,
+      "uncertainty": {
+        "low": 45,
+        "high": 45,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Södermanland County (nuts:SE122)",
+        "verbatim_excerpt": "SWE00136012  58.9800   16.9200   40.0    RIPSA"
+      }
+    },
+    {
+      "id": "obs_nuts_se123_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE123",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 66,
+      "uncertainty": {
+        "low": 66,
+        "high": 66,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Östergötland County (nuts:SE123)",
+        "verbatim_excerpt": "SW000008525  58.4000   15.5331   93.0    LINKOEPING-MALMSLAETT                  02562"
+      }
+    },
+    {
+      "id": "obs_nuts_se124_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE124",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 53,
+      "uncertainty": {
+        "low": 53,
+        "high": 53,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Örebro County (nuts:SE124)",
+        "verbatim_excerpt": "SWE00136087  59.2700   15.2700   23.0    OREBRO_AUT"
+      }
+    },
+    {
+      "id": "obs_nuts_se125_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE125",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Västmanland County (nuts:SE125)",
+        "verbatim_excerpt": "SWE00138878  59.3300   15.8200   40.0    SICKELSJO"
+      }
+    },
+    {
+      "id": "obs_nuts_se211_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE211",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 70,
+      "uncertainty": {
+        "low": 70,
+        "high": 70,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Jönköping County (nuts:SE211)",
+        "verbatim_excerpt": "SW000002550  57.7500   14.0700  226.0    JONKOPINGS_FLYGPLATS                   02550"
+      }
+    },
+    {
+      "id": "obs_nuts_se212_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE212",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 45,
+      "uncertainty": {
+        "low": 45,
+        "high": 45,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Kronoberg County (nuts:SE212)",
+        "verbatim_excerpt": "SWE00100003  56.8667   14.8000  166.0    VAEXJOE"
+      }
+    },
+    {
+      "id": "obs_nuts_se213_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE213",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 60,
+      "uncertainty": {
+        "low": 60,
+        "high": 60,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Kalmar County (nuts:SE213)",
+        "verbatim_excerpt": "SWE00135337  56.6600   16.4400    5.0    OLANDSBRON V"
+      }
+    },
+    {
+      "id": "obs_nuts_se214_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE214",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Gotland County (nuts:SE214)",
+        "verbatim_excerpt": "SW000002590  57.6600   18.3400   42.0    VISBY_FLYGPLATS                        02590"
+      }
+    },
+    {
+      "id": "obs_nuts_se221_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE221",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 24,
+      "uncertainty": {
+        "low": 24,
+        "high": 24,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Blekinge County (nuts:SE221)",
+        "verbatim_excerpt": "SWE00137628  56.0100   14.8500   55.0    HANO_A"
+      }
+    },
+    {
+      "id": "obs_nuts_se224_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE224",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 117,
+      "uncertainty": {
+        "low": 117,
+        "high": 117,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Skåne County (nuts:SE224)",
+        "verbatim_excerpt": "SWE00135133  55.3800   13.0600   17.0    MAGLARP"
+      }
+    },
+    {
+      "id": "obs_nuts_se231_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE231",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 42,
+      "uncertainty": {
+        "low": 42,
+        "high": 42,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Halland County (nuts:SE231)",
+        "verbatim_excerpt": "SWE00135394  56.8900   12.6700   47.0    EFTRA-BROEN_V"
+      }
+    },
+    {
+      "id": "obs_nuts_se232_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE232",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 141,
+      "uncertainty": {
+        "low": 141,
+        "high": 141,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Västra Götaland County (nuts:SE232)",
+        "verbatim_excerpt": "SW000002512  57.7800   11.8800   20.0    SAVE                                   02512"
+      }
+    },
+    {
+      "id": "obs_nuts_se311_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE311",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 88,
+      "uncertainty": {
+        "low": 88,
+        "high": 88,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Värmland County (nuts:SE311)",
+        "verbatim_excerpt": "SW000024180  59.3500   13.4667   46.0    KARLSTAD                               02418"
+      }
+    },
+    {
+      "id": "obs_nuts_se312_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE312",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 118,
+      "uncertainty": {
+        "low": 118,
+        "high": 118,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Dalarna County (nuts:SE312)",
+        "verbatim_excerpt": "SW000002410  60.6814   13.6994  308.0    MALUNG                                 02410"
+      }
+    },
+    {
+      "id": "obs_nuts_se313_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE313",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 76,
+      "uncertainty": {
+        "low": 76,
+        "high": 76,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Gävleborg County (nuts:SE313)",
+        "verbatim_excerpt": "SWE00136648  62.2800   15.6700  320.0    NORRBERG-NORRHOG_V"
+      }
+    },
+    {
+      "id": "obs_nuts_se321_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE321",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 90,
+      "uncertainty": {
+        "low": 90,
+        "high": 90,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Västernorrland County (nuts:SE321)",
+        "verbatim_excerpt": "SW000002361  62.6331   17.9331   15.0    HARNOSAND                              02361"
+      }
+    },
+    {
+      "id": "obs_nuts_se322_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE322",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 152,
+      "uncertainty": {
+        "low": 152,
+        "high": 152,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Jämtland County (nuts:SE322)",
+        "verbatim_excerpt": "NOE00156940  64.6853   14.4864  594.0    KRUTA FJELLSTUE II"
+      }
+    },
+    {
+      "id": "obs_nuts_se331_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE331",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 157,
+      "uncertainty": {
+        "low": 157,
+        "high": 157,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Västerbotten County (nuts:SE331)",
+        "verbatim_excerpt": "SW000002127  65.0667   17.1664  325.0    STENSELE                               02127"
+      }
+    },
+    {
+      "id": "obs_nuts_se332_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SE332",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 188,
+      "uncertainty": {
+        "low": 188,
+        "high": 188,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Norrbotten County (nuts:SE332)",
+        "verbatim_excerpt": "SW000002120  66.9597   17.7300  314.0    KVIKKJOKK-ARRENJARKA                   02120"
+      }
+    },
+    {
+      "id": "obs_nuts_si031_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI031",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Pomurska (nuts:SI031)",
+        "verbatim_excerpt": "SIE00115096  46.8000   16.3000  308.0    VELIKI DOLENCI"
+      }
+    },
+    {
+      "id": "obs_nuts_si032_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI032",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Podravska (nuts:SI032)",
+        "verbatim_excerpt": "SIE00115156  46.5000   15.7000  264.0    LETALISCE EDVARDA RUSJANA MARI"
+      }
+    },
+    {
+      "id": "obs_nuts_si033_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI033",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Koroška (nuts:SI033)",
+        "verbatim_excerpt": "SIE00115136  46.5000   15.1000  444.0    SMARTNO PRI SLOVENJ GRADCU"
+      }
+    },
+    {
+      "id": "obs_nuts_si034_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI034",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Savinjska (nuts:SI034)",
+        "verbatim_excerpt": "SIE00115176  46.2000   15.2000  242.0    CELJE-MEDLOG"
+      }
+    },
+    {
+      "id": "obs_nuts_si037_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI037",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Jugovzhodna Slovenija (nuts:SI037)",
+        "verbatim_excerpt": "SIE00114856  45.6000   15.2000  157.0    CRNOMELJ-DOBLICE"
+      }
+    },
+    {
+      "id": "obs_nuts_si038_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI038",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Primorsko-notranjska (nuts:SI038)",
+        "verbatim_excerpt": "SIE00115066  45.8000   14.5000  722.0    NOVA VAS NA BLOKAH"
+      }
+    },
+    {
+      "id": "obs_nuts_si041_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI041",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Osrednjeslovenska (nuts:SI041)",
+        "verbatim_excerpt": "SIE00115006  46.1000   14.3858  680.0    TOPOL PRI MEDVODAH"
+      }
+    },
+    {
+      "id": "obs_nuts_si042_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI042",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Gorenjska (nuts:SI042)",
+        "verbatim_excerpt": "SIE00105938  46.3792   13.8539 2514.0    KREDARICA                              14008"
+      }
+    },
+    {
+      "id": "obs_nuts_si043_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI043",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Goriška (nuts:SI043)",
+        "verbatim_excerpt": "SIE00115016  46.0000   13.9000 1067.0    VOJSKO"
+      }
+    },
+    {
+      "id": "obs_nuts_si044_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SI044",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Obalno-kraška (nuts:SI044)",
+        "verbatim_excerpt": "SIE00115166  45.5000   13.6000    2.0    PORTOROZ-LETALISCE"
+      }
+    },
+    {
+      "id": "obs_nuts_sk021_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK021",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Trnava Region (nuts:SK021)",
+        "verbatim_excerpt": "LOM00011826  48.6170   17.8330  164.0    PIESTANY                               11826"
+      }
+    },
+    {
+      "id": "obs_nuts_sk023_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK023",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Nitra Region (nuts:SK023)",
+        "verbatim_excerpt": "LOE00105562  47.8667   18.1831  115.0    HURBANOVO                              11858"
+      }
+    },
+    {
+      "id": "obs_nuts_sk031_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK031",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Žilina Region (nuts:SK031)",
+        "verbatim_excerpt": "LOE00116364  49.3667   19.1667  780.0    ORAVSKA LESNA"
+      }
+    },
+    {
+      "id": "obs_nuts_sk032_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK032",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Banská Bystrica Region (nuts:SK032)",
+        "verbatim_excerpt": "LOM00011903  48.6500   19.1500  315.0    SLIAC                                  11903"
+      }
+    },
+    {
+      "id": "obs_nuts_sk041_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK041",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Prešov Region (nuts:SK041)",
+        "verbatim_excerpt": "LO000011934  49.0667   20.2331  694.0    POPRAD/TATRY                   GSN     11934"
+      }
+    },
+    {
+      "id": "obs_nuts_sk042_geo_weather_station_2026_noaa_ncei_2026_ghcnd_station",
+      "region_id": "nuts:SK042",
+      "entity_id": "geo.weather_station",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the source list's points that fall in the region's boundary: stations in the GHCN-Daily station list.",
+        "coverage_notes": "Stations in the GHCN-Daily network (active and historical), not every national weather station. Flat file ghcnd-stations_flat.csv was parsed from the fixed-width original by scripts/build_points.py. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_noaa_ncei_2026_ghcnd_stations",
+        "locator": "ghcnd-stations.txt, stations in the GHCN-Daily station list located in Košice Region (nuts:SK042)",
+        "verbatim_excerpt": "LOE00116344  48.6667   21.2167  230.0    KOSICE                                 11968"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2364 @@
+{
+  "changeset_id": "cs_2026_12_11_8158_new_kinds_open_human_nobel_laureate",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "new-kinds-open"
+  },
+  "summary": "Seven new kinds from open point lists and registries (GeoNames cities, GHCN-Daily stations, OurAirports heliports, meteorites, Glottolog languages, Nobel laureates) (human.nobel_laureate, 84 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "earth",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1000,
+      "uncertainty": {
+        "low": 1000,
+        "high": 1000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: entries that are people rather than organisations.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow). The API's 'count' of 1028 includes the organisations. Earth total includes people whose birth country is not given."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, entries with a birth object (persons, not organisations)",
+        "verbatim_excerpt": "\"meta\":{\"offset\":0,\"limit\":2000,\"count\":1028"
+      }
+    },
+    {
+      "id": "obs_iso_ar_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:AR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Argentina",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Argentina\",\"no\":\"Argentina\",\"se\":\"Argentina\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q414\"],\"latitude\":\"-34.000000\",\"longitude\":\"-64.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_at_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:AT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 19,
+      "uncertainty": {
+        "low": 19,
+        "high": 19,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Austria",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Austria\",\"no\":\"Østerrike\",\"se\":\"Österrike\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q40\"],\"latitude\":\"48.000000\",\"longitude\":\"14.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_au_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:AU",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Australia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Australia\",\"no\":\"Australia\",\"se\":\"Australien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q408\"],\"latitude\":\"-28.000000\",\"longitude\":\"137.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_az_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:AZ",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Azerbaijan",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Azerbaijan\",\"no\":\"Aserbajdsjan\",\"se\":\"Azerbajdzjan\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q227\"],\"latitude\":\"40.300000\",\"longitude\":\"47.700000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ba_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BA",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Bosnia and Herzegovina",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Bosnia and Herzegovina\",\"no\":\"Bosnia-Hercegovina\",\"se\":\"Bosnien och Hercegovina\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q225\"],\"latitude\":\"44.000000\",\"longitude\":\"18.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_bd_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BD",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Bangladesh",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Bangladesh\",\"no\":\"Bangladesh\",\"se\":\"Bangladesh\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q902\"]}"
+      }
+    },
+    {
+      "id": "obs_iso_be_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Belgium",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Belgium\",\"no\":\"Belgia\",\"se\":\"Belgien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q31\"],\"latitude\":\"50.641111\",\"longitude\":\"4.668056\"}"
+      }
+    },
+    {
+      "id": "obs_iso_bg_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BG",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Bulgaria",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Bulgaria\",\"no\":\"Bulgaria\",\"se\":\"Bulgarien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q219\"],\"latitude\":\"42.750000\",\"longitude\":\"25.500000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_br_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Brazil",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Brazil\",\"no\":\"Brasil\",\"se\":\"Brasilien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q155\"],\"latitude\":\"-14.000000\",\"longitude\":\"-53.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_by_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:BY",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Belarus",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Belarus\",\"no\":\"Hviterussland\",\"se\":\"Vitryssland\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ca_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CA",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 23,
+      "uncertainty": {
+        "low": 23,
+        "high": 23,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Canada",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Canada\",\"no\":\"Canada\",\"se\":\"Kanada\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q16\"],\"latitude\":\"60.000000\",\"longitude\":\"-110.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cd_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CD",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Democratic Republic of the Congo",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Democratic Republic of the Congo\",\"no\":\"den demokratiske republikken Kongo\",\"se\":\"Demokratiska republiken Kongo\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q974\"],\"latitude\":\"-2.900000\",\"longitude\":\"23.700000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ch_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CH",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 19,
+      "uncertainty": {
+        "low": 19,
+        "high": 19,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Switzerland",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Switzerland\",\"no\":\"Sveits\",\"se\":\"Schweiz\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q39\"],\"latitude\":\"46.798562\",\"longitude\":\"8.231973\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cl_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CL",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Chile",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Chile\",\"no\":\"Chile\",\"se\":\"Chile\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q298\"],\"latitude\":\"-33.000000\",\"longitude\":\"-71.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cn_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CN",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = China",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"China\",\"no\":\"Kina\",\"se\":\"Kina\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q148\"],\"latitude\":\"35.844722\",\"longitude\":\"103.451944\"}"
+      }
+    },
+    {
+      "id": "obs_iso_co_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CO",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Colombia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Colombia\",\"no\":\"Colombia\",\"se\":\"Colombia\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q739\"],\"latitude\":\"4.000000\",\"longitude\":\"-73.250000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Costa Rica",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Costa Rica\",\"no\":\"Costa Rica\",\"se\":\"Costa rica\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q800\"],\"latitude\":\"10.000000\",\"longitude\":\"-84.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cy_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CY",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Cyprus",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Cyprus\",\"no\":\"Kypros\",\"se\":\"Cypern\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q229\"],\"latitude\":\"35.000000\",\"longitude\":\"33.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_cz_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:CZ",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Czech Republic",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Czech Republic\",\"no\":\"Tsjekkia\",\"se\":\"Tjeckien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q213\"],\"latitude\":\"50.000000\",\"longitude\":\"16.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_de_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:DE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 86,
+      "uncertainty": {
+        "low": 86,
+        "high": 86,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Germany",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Germany\",\"no\":\"Tyskland\",\"se\":\"Tyskland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q183\"],\"latitude\":\"51.000000\",\"longitude\":\"10.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_dk_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:DK",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Denmark",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Denmark\",\"no\":\"Danmark\",\"se\":\"Danmark\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q35\"],\"latitude\":\"56.000000\",\"longitude\":\"10.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_dz_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:DZ",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Algeria",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Algeria\",\"no\":\"Algerie\",\"se\":\"Algeriet\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q262\"],\"latitude\":\"28.000000\",\"longitude\":\"1.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_eg_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:EG",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Egypt",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Egypt\",\"no\":\"Egypt\",\"se\":\"Egypten\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q79\"],\"latitude\":\"27.000000\",\"longitude\":\"29.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_es_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:ES",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Spain",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Spain\",\"no\":\"Spania\",\"se\":\"Spanien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q29\"],\"latitude\":\"40.200000\",\"longitude\":\"-3.500000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_et_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:ET",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Ethiopia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Ethiopia\",\"no\":\"Etiopia\",\"se\":\"Etiopien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q115\"],\"latitude\":\"9.000000\",\"longitude\":\"40.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_fi_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:FI",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Finland",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Finland\",\"no\":\"Finland\",\"se\":\"Finland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q33\"],\"latitude\":\"65.000000\",\"longitude\":\"27.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_fo_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:FO",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Faroe Islands (Denmark)",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Faroe Islands (Denmark)\",\"no\":\"Færøyene (Danmark)\",\"se\":\"Färöarna (Danmark)\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q4628\"],\"latitude\":\"61.970000\",\"longitude\":\"-6.844444\"}"
+      }
+    },
+    {
+      "id": "obs_iso_fr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:FR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 64,
+      "uncertainty": {
+        "low": 64,
+        "high": 64,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = France",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"France\",\"no\":\"Frankrike\",\"se\":\"Frankrike\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q142\"],\"latitude\":\"47.000000\",\"longitude\":\"2.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_gb_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:GB",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 110,
+      "uncertainty": {
+        "low": 110,
+        "high": 110,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow). Includes birthplaces the API lists as Scotland, United Kingdom (parts of the same state)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Northern Ireland / Scotland / United Kingdom",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Northern Ireland\",\"no\":\"Nord-Irland\",\"se\":\"Nordirland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q26\"],\"latitude\":\"54.674427\",\"longitude\":\"-6.681542\"}"
+      }
+    },
+    {
+      "id": "obs_iso_gh_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:GH",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Ghana",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Ghana\",\"no\":\"Ghana\",\"se\":\"Ghana\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q117\"],\"latitude\":\"8.030000\",\"longitude\":\"-1.080000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_gr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:GR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Greece",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Greece\",\"no\":\"Hellas\",\"se\":\"Grekland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q41\"],\"latitude\":\"38.500000\",\"longitude\":\"23.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_gt_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:GT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Guatemala",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Guatemala\",\"no\":\"Guatemala\",\"se\":\"Guatemala\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q774\"],\"latitude\":\"15.500000\",\"longitude\":\"-90.250000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_hr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:HR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Croatia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Croatia\",\"no\":\"Kroatia\",\"se\":\"Kroatien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q224\"],\"latitude\":\"45.250000\",\"longitude\":\"15.466669\"}"
+      }
+    },
+    {
+      "id": "obs_iso_hu_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:HU",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Hungary",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Hungary\",\"no\":\"Ungarn\",\"se\":\"Ungern\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q28\"],\"latitude\":\"47.000000\",\"longitude\":\"19.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_id_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:ID",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Indonesia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Indonesia\",\"no\":\"Indonesia\",\"se\":\"Indonesien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q252\"],\"latitude\":\"-2.000000\",\"longitude\":\"118.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ie_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Ireland",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Ireland\",\"no\":\"Irland\",\"se\":\"Irland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q27\"],\"latitude\":\"53.000000\",\"longitude\":\"-8.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_il_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IL",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Israel",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Israel\",\"no\":\"Israel\",\"se\":\"Israel\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q801\"],\"latitude\":\"31.000000\",\"longitude\":\"35.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_in_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IN",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = India",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"India\",\"no\":\"India\",\"se\":\"Indien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q668\"],\"latitude\":\"22.800000\",\"longitude\":\"83.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_iq_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IQ",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Iraq",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Iraq\",\"no\":\"Irak\",\"se\":\"Irak\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q796\"],\"latitude\":\"33.000000\",\"longitude\":\"43.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ir_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Iran",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Iran\",\"no\":\"Iran\",\"se\":\"Iran\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q794\"],\"latitude\":\"32.000000\",\"longitude\":\"53.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_is_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IS",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Iceland",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Iceland\",\"no\":\"Island\",\"se\":\"Island\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q189\"],\"latitude\":\"65.000000\",\"longitude\":\"-19.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_it_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:IT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 20,
+      "uncertainty": {
+        "low": 20,
+        "high": 20,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Italy",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Italy\",\"no\":\"Italia\",\"se\":\"Italien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q38\"],\"latitude\":\"42.500000\",\"longitude\":\"12.500000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_jo_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:JO",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Jordan",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Jordan\",\"no\":\"Jordan\",\"se\":\"Jordanien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q810\"],\"latitude\":\"31.000000\",\"longitude\":\"36.500000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_jp_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:JP",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 31,
+      "uncertainty": {
+        "low": 31,
+        "high": 31,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Japan",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Japan\",\"no\":\"Japan\",\"se\":\"Japan\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q17\"],\"latitude\":\"35.000000\",\"longitude\":\"136.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ke_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:KE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Kenya",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Kenya\",\"no\":\"Kenya\",\"se\":\"Kenya\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q114\"],\"latitude\":\"0.100000\",\"longitude\":\"38.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_kr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:KR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = South Korea",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"South Korea\",\"no\":\"Sør-Korea\",\"se\":\"Sydkorea\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q884\"],\"latitude\":\"36.000000\",\"longitude\":\"128.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lb_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LB",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Lebanon",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Lebanon\",\"no\":\"Libanon\",\"se\":\"Libanon\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q822\"],\"latitude\":\"33.833331\",\"longitude\":\"35.766669\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lc_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LC",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Saint Lucia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Saint Lucia\",\"no\":\"Saint Lucia\",\"se\":\"Saint Lucia\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q760\"],\"latitude\":\"13.883333\",\"longitude\":\"-60.966667\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Liberia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Liberia\",\"no\":\"Liberia\",\"se\":\"Liberia\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q1014\"],\"latitude\":\"6.533331\",\"longitude\":\"-9.750000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lt_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Lithuania",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Lithuania\",\"no\":\"Litauen\",\"se\":\"Litauen\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q37\"],\"latitude\":\"55.200000\",\"longitude\":\"24.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lu_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LU",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Luxembourg",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Luxembourg\",\"no\":\"Luxembourg\",\"se\":\"Luxemburg\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q32\"],\"latitude\":\"49.770000\",\"longitude\":\"6.130000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_lv_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:LV",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Latvia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Latvia\",\"no\":\"Latvia\",\"se\":\"Lettland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q211\"],\"latitude\":\"57.000000\",\"longitude\":\"25.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ma_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:MA",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Morocco",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Morocco\",\"no\":\"Marokko\",\"se\":\"Marocko\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q1028\"],\"latitude\":\"32.000000\",\"longitude\":\"-6.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_mg_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:MG",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Madagascar",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Madagascar\",\"no\":\"Madagaskar\",\"se\":\"Madagascar\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q1019\"],\"latitude\":\"-20.000000\",\"longitude\":\"47.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_mk_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:MK",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = North Macedonia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"North Macedonia\",\"no\":\"Nord-Makedonia\",\"se\":\"Nordmakedonien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q221\"],\"latitude\":\"41.650000\",\"longitude\":\"21.716669\"}"
+      }
+    },
+    {
+      "id": "obs_iso_mm_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:MM",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Myanmar",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Myanmar\",\"no\":\"Myanmar\",\"se\":\"Myanmar\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q836\"],\"latitude\":\"22.000000\",\"longitude\":\"96.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_mx_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:MX",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Mexico",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Mexico\",\"no\":\"Mexico\",\"se\":\"Mexiko\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q96\"],\"latitude\":\"23.000000\",\"longitude\":\"-102.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ng_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:NG",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Nigeria",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Nigeria\",\"no\":\"Nigeria\",\"se\":\"Nigeria\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q1033\"],\"latitude\":\"9.000000\",\"longitude\":\"8.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_nl_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:NL",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 20,
+      "uncertainty": {
+        "low": 20,
+        "high": 20,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = the Netherlands",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"the Netherlands\",\"no\":\"Nederland\",\"se\":\"Nederländerna\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q55\"],\"latitude\":\"52.316667\",\"longitude\":\"5.550000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_no_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:NO",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Norway",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Norway\",\"no\":\"Norge\",\"se\":\"Norge\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q20\"],\"latitude\":\"65.000000\",\"longitude\":\"11.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_nz_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:NZ",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = New Zealand",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"New Zealand\",\"no\":\"New Zealand\",\"se\":\"Nya Zeeland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q664\"],\"latitude\":\"-41.200000\",\"longitude\":\"174.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_pe_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:PE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Peru",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Peru\",\"no\":\"Peru\",\"se\":\"Peru\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q419\"],\"latitude\":\"-9.400000\",\"longitude\":\"-76.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ph_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:PH",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Philippines",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Philippines\",\"no\":\"Philippines\",\"se\":\"Filippinerna\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q928\"],\"latitude\":\"12.000000\",\"longitude\":\"123.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_pk_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:PK",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Pakistan",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Pakistan\",\"no\":\"Pakistan\",\"se\":\"Pakistan\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q843\"],\"latitude\":\"30.000000\",\"longitude\":\"71.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_pl_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:PL",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 28,
+      "uncertainty": {
+        "low": 28,
+        "high": 28,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Poland",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Poland\",\"no\":\"Polen\",\"se\":\"Polen\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q36\"],\"latitude\":\"52.000000\",\"longitude\":\"19.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_pt_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:PT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Portugal",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Portugal\",\"no\":\"Portugal\",\"se\":\"Portugal\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q45\"],\"latitude\":\"39.000000\",\"longitude\":\"-9.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ro_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:RO",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Romania",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Romania\",\"no\":\"Romania\",\"se\":\"Rumänien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q218\"],\"latitude\":\"46.000000\",\"longitude\":\"25.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ru_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:RU",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Russia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Russia\",\"no\":\"Russland\",\"se\":\"Ryssland\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q159\"],\"latitude\":\"66.416667\",\"longitude\":\"94.250000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_se_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:SE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 30,
+      "uncertainty": {
+        "low": 30,
+        "high": 30,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Sweden",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Sweden\",\"no\":\"Sverige\",\"se\":\"Sverige\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q34\"],\"latitude\":\"61.000000\",\"longitude\":\"15.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_si_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:SI",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Slovenia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Slovenia\",\"no\":\"Slovenia\",\"se\":\"Slovenien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q215\"],\"latitude\":\"46.000000\",\"longitude\":\"15.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_sk_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:SK",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Slovakia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Slovakia\",\"no\":\"Slovakia\",\"se\":\"Slovakien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q214\"],\"latitude\":\"49.000000\",\"longitude\":\"20.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_tl_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:TL",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = East Timor",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"East Timor\",\"no\":\"Øst-Timor\",\"se\":\"Östtimor\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q574\"],\"latitude\":\"-8.966669\",\"longitude\":\"125.750000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_tn_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:TN",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Tunisia",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Tunisia\",\"no\":\"Tunisia\",\"se\":\"Tunisien\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q948\"],\"latitude\":\"34.000000\",\"longitude\":\"10.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_tr_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:TR",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Turkey",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Turkey\",\"no\":\"Tyrkia\",\"se\":\"Turkiet\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q43\"],\"latitude\":\"39.000000\",\"longitude\":\"36.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_tt_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:TT",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Trinidad and Tobago",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Trinidad and Tobago\",\"no\":\"Trinidad og Tobago\",\"se\":\"Trinidad och Tobago\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q754\"],\"latitude\":\"10.666667\",\"longitude\":\"-61.516667\"}"
+      }
+    },
+    {
+      "id": "obs_iso_tw_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:TW",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Taiwan",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Taiwan\",\"no\":\"Taiwan\",\"se\":\"Taiwan\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q865\"],\"latitude\":\"24.000000\",\"longitude\":\"121.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ua_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:UA",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Ukraine",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Ukraine\",\"no\":\"Ukraina\",\"se\":\"Ukraina\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q212\"]}"
+      }
+    },
+    {
+      "id": "obs_iso_us_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:US",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 299,
+      "uncertainty": {
+        "low": 299,
+        "high": 299,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = USA",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"USA\",\"no\":\"USA\",\"se\":\"USA\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q30\"],\"latitude\":\"39.828175\",\"longitude\":\"-98.579500\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ve_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:VE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Venezuela",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Venezuela\",\"no\":\"Venezuela\",\"se\":\"Venezuela\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q717\"],\"latitude\":\"8.000000\",\"longitude\":\"-67.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_vn_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:VN",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Vietnam",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Vietnam\",\"no\":\"Vietnam\",\"se\":\"Vietnam\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q881\"],\"latitude\":\"16.000000\",\"longitude\":\"108.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_ye_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:YE",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Yemen",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Yemen\",\"no\":\"Jemen\",\"se\":\"Jemen\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q805\"],\"latitude\":\"15.500000\",\"longitude\":\"48.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_za_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:ZA",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = South Africa",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"South Africa\",\"no\":\"Sør-Afrika\",\"se\":\"Sydafrika\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q258\"],\"latitude\":\"-29.000000\",\"longitude\":\"24.000000\"}"
+      }
+    },
+    {
+      "id": "obs_iso_zw_human_nobel_laureate_2026_nobel_prize_2026_api_laureat",
+      "region_id": "iso:ZW",
+      "entity_id": "human.nobel_laureate",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the API's laureate list: people whose birthplace's present-day country is this one.",
+        "coverage_notes": "People only (the API's 28 organisation laureates, e.g. the Red Cross, are excluded), each person counted once even with several prizes; country is the present-day country of the birthplace (countryNow)."
+      },
+      "citation": {
+        "source_id": "src_nobel_prize_2026_api_laureates",
+        "locator": "laureates API response, persons with birth.place.countryNow.en = Zimbabwe",
+        "verbatim_excerpt": "\"countryNow\":{\"en\":\"Zimbabwe\",\"no\":\"Zimbabwe\",\"se\":\"Zimbabwe\",\"sameAs\":[\"https://www.wikidata.org/wiki/Q954\"],\"latitude\":\"-19.000000\",\"longitude\":\"30.000000\"}"
+      }
+    }
+  ]
+}
