@@ -17,7 +17,7 @@ jobs:
         run: pip install jsonschema pyyaml
       - name: Refuse committed build outputs
         run: |
-          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json site/data | grep -vx 'site/data/geo.json' || true)
+          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json site/data | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
           if [ -n "$tracked" ]; then
             echo "::error::Build outputs are committed. They are built here instead; untrack them with 'git rm -r --cached <path>':"
             echo "$tracked"

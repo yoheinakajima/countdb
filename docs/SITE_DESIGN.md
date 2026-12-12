@@ -83,7 +83,8 @@ count-up, cross-fade, auto-rotation and fly animation; the front page lets the p
 | File | Loaded | Contents |
 | --- | --- | --- |
 | `data/core.json` | at start | entities, regions, one short row per cell |
-| `data/geo.json` | at start | unchanged TopoJSON (owned by `scripts/build_geo.sh`) |
+| `data/geo.json` | at start | TopoJSON: countries, continents, first-level regions, city points (owned by `scripts/build_geo.sh`) |
+| `data/geo/admin2-<cc>.json` | when that country is opened | second-level shapes of one country; `data/geo/index.json` lists them |
 | `data/search.json` | when idle or on first search | concept axes and entity vectors |
 | `data/detail/<entity_id>.json` | when one of that thing's figures is opened | provenance for its cells |
 | `data/sources.json` | with the first detail file | source registry |

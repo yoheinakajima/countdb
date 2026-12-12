@@ -24,7 +24,7 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 `make all` (`python3 -m countdb validate`, then `build-site`, then the tests) writes everything derived from the ledger:
 `derived/` (reconciled cells, inferred records, conflicts, scored observations, embeddings), `queue/frontier.jsonl`, `queue/summary.json` and the explorer's data under `site/data/`.
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
-Only `site/data/geo.json` (map shapes, built by `scripts/build_geo.sh`) is committed.
+Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
 CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps them as the workflow artifact `countdb-build-<sha>` (7 days for pull requests, 30 for `main`). To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
