@@ -1,0 +1,1439 @@
+{
+  "changeset_id": "cs_2026_12_11_980_jp_kr_tr_animal_pig",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "jp-kr-tr"
+  },
+  "summary": "More facts for prefectures/provinces of Japan, South Korea and Turkiye (physicians, hospitals, vehicles, students, livestock, households) (animal.pig, 47 observations)",
+  "sources": [
+    {
+      "id": "src_mhlw_2025_survey_physicians_dentists_pharmacists_2024",
+      "title": "Survey of Physicians, Dentists and Pharmacists 2024 (令和6年医師・歯科医師・薬剤師統計), Statistical Table 9",
+      "publisher": "Ministry of Health, Labour and Welfare (Japan)",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/index.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-12-23"
+    },
+    {
+      "id": "src_mhlw_2026_survey_medical_institutions_2025",
+      "title": "Survey of Medical Institutions 2025 (令和7年医療施設(静態・動態)調査), Statistical Table 9: facilities by prefecture",
+      "publisher": "Ministry of Health, Labour and Welfare (Japan)",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/25/index.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-10"
+    },
+    {
+      "id": "src_stat_japan_2027_yearbook_76_t25",
+      "title": "Japan Statistical Yearbook 2027 (76th edition), Tables 25-4, 25-5, 25-6: schools, teachers and enrolled students by prefecture (MEXT School Basic Survey 2025)",
+      "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications (data: MEXT School Basic Survey)",
+      "url": "https://www.stat.go.jp/english/data/nenkan/76nenkan/1431-25.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-16"
+    },
+    {
+      "id": "src_airia_2026_vehicle_ownership_by_prefecture",
+      "title": "Number of vehicles owned by prefecture and vehicle type incl. kei vehicles (都道府県別・車種別自動車保有台数), end of September 2026",
+      "publisher": "Automobile Inspection & Registration Information Association (AIRIA), from MLIT registration data",
+      "url": "https://www.airia.or.jp/publish/statistics/number.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-10"
+    },
+    {
+      "id": "src_maff_2026_livestock_statistics_20260201",
+      "title": "Livestock Statistics (畜産統計) as of 1 February 2026, final report: dairy cattle, beef cattle, pigs, layers, broilers by prefecture",
+      "publisher": "Ministry of Agriculture, Forestry and Fisheries (Japan)",
+      "url": "https://www.maff.go.jp/j/tokei/kouhyou/tikusan/index.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-27"
+    },
+    {
+      "id": "src_mext_2025_school_basic_survey_universities_t7",
+      "title": "School Basic Survey 2025 (令和7年度学校基本調査) final results, universities, table 7: schools and students by prefecture",
+      "publisher": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), via e-Stat",
+      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00400001&tstat=000001011528",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-12-26"
+    },
+    {
+      "id": "src_molit_2026_tongkyenuri_vehicle_registrations",
+      "title": "Total Registered Motor Vehicles (자동차등록현황보고) - 자동차등록대수현황 시도별, October 2026",
+      "publisher": "Ministry of Land, Infrastructure and Transport (Republic of Korea), Statistics Nuri",
+      "url": "https://stat.molit.go.kr/portal/cate/statView.do?hRsId=58&hFormId=5498",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_jp_01_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-01",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 752400,
+      "uncertainty": {
+        "low": 752350,
+        "high": 752450,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 北海道, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "北海道,,13,,160,142,752400,68200,1510,620600,62100,9.1,4702.5,480.3,86,100,,13,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_02_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-02",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 355900,
+      "uncertainty": {
+        "low": 355850,
+        "high": 355950,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 青森, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "青森,,14,,49,38,355900,26900,360,302400,26200,7.6,7263.3,707.9,102.1,106.3,,14,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_03_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-03",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 450500,
+      "uncertainty": {
+        "low": 450450,
+        "high": 450550,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 岩手, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "岩手,,15,,76,60,450500,42900,780,381900,24900,9.5,5927.6,715,91.6,98.1,,15,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_04_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-04",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 181000,
+      "uncertainty": {
+        "low": 180950,
+        "high": 181050,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 宮城, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "宮城,,16,,85,70,181000,18500,690,143800,17900,10.2,2129.4,264.3,96.6,100.6,,16,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_05_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-05",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 312200,
+      "uncertainty": {
+        "low": 312150,
+        "high": 312250,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 秋田, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "秋田,,17,,65,52,312200,29400,490,243600,38700,9.4,4803.1,565.4,97,101.2,,17,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_06_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-06",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 162500,
+      "uncertainty": {
+        "low": 162450,
+        "high": 162550,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 山形, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "山形,,18,,58,47,162500,13600,310,139600,9050,8.4,2801.7,289.4,107.4,101.6,,18,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_07_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-07",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 119200,
+      "uncertainty": {
+        "low": 119150,
+        "high": 119250,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 福島, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "福島,,19,,47,37,119200,10100,260,88500,20300,8.5,2536.2,273,95.9,106.8,,19,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_08_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-08",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 421000,
+      "uncertainty": {
+        "low": 420950,
+        "high": 421050,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 茨城, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "茨城,,20,,185,152,421000,38600,1500,362800,18100,9.2,2275.7,253.9,88.9,99.3,,20,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_09_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-09",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 331300,
+      "uncertainty": {
+        "low": 331250,
+        "high": 331350,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 栃木, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "栃木,,21,,71,51,331300,26000,470,289700,15200,7.8,4666.2,509.8,86.6,102,,21,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_10_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-10",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 577700,
+      "uncertainty": {
+        "low": 577650,
+        "high": 577750,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 群馬, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "群馬,,22,,145,119,577700,47800,1070,515600,13200,8.3,3984.1,401.7,89,94.6,,22,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_11_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-11",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 79100,
+      "uncertainty": {
+        "low": 79095,
+        "high": 79105,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 埼玉, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "埼玉,,23,,55,46,79100,5720,310,70600,2400,7.2,1438.2,124.3,96.5,104.6,,23,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_12_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-12",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 699400,
+      "uncertainty": {
+        "low": 699350,
+        "high": 699450,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 千葉, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "千葉,,24,,219,175,699400,55600,1440,592000,50500,7.9,3193.6,317.7,101.4,120.4,,24,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_13_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-13",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 2070,
+      "uncertainty": {
+        "low": 2065,
+        "high": 2075,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 東京, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "東京,,25,,9,5,2070,110,30,1710,220,5.3,230,22,90,102,,25,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_14_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-14",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 57600,
+      "uncertainty": {
+        "low": 57595,
+        "high": 57605,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 神奈川, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "神奈川,,26,,39,29,57600,4930,240,49500,2860,8.6,1476.9,170,95.1,85.7,,26,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_15_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-15",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 134500,
+      "uncertainty": {
+        "low": 134450,
+        "high": 134550,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 新潟, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "新潟,,27,,67,54,134500,12200,530,120700,1050,9.1,2007.5,225.9,94.4,100.8,,27,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_16_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-16",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 20600,
+      "uncertainty": {
+        "low": 20595,
+        "high": 20605,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 富山, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "富山,,28,,12,7,20600,1300,120,16400,2860,6.3,1716.7,185.7,100,104.6,,28,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_17_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-17",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 16000,
+      "uncertainty": {
+        "low": 15995,
+        "high": 16005,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 石川, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "石川,,29,,11,10,16000,1470,80,12600,1820,9.2,1454.5,147,100,101.3,,29,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_18_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-18",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 2440,
+      "uncertainty": {
+        "low": 2435,
+        "high": 2445,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 福井, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "福井,,30,,3,2,2440,x,0,2240,10,x,813.3,x,100,102.1,,30,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_19_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-19",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 10200,
+      "uncertainty": {
+        "low": 10195,
+        "high": 10205,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 山梨, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "山梨,,31,,12,10,10200,1020,100,8860,200,10,850,102,85.7,92.7,,31,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_20_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-20",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 63500,
+      "uncertainty": {
+        "low": 63495,
+        "high": 63505,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 長野, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "長野,,32,,43,29,63500,5130,220,54200,3880,8.1,1476.7,176.9,93.5,119.8,,32,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_21_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-21",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 97700,
+      "uncertainty": {
+        "low": 97695,
+        "high": 97705,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 岐阜, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "岐阜,,33,,25,18,97700,6640,180,90700,150,6.8,3908,368.9,96.2,107,,33,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_22_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-22",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 88900,
+      "uncertainty": {
+        "low": 88895,
+        "high": 88905,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 静岡, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "静岡,,34,,61,56,88900,9890,800,68300,9870,11.1,1457.4,176.6,88.4,91.6,,34,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_23_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-23",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 290800,
+      "uncertainty": {
+        "low": 290750,
+        "high": 290850,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 愛知, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "愛知,,35,,130,108,290800,22000,880,254600,13200,7.6,2236.9,203.7,94.2,101.2,,35,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_24_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-24",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 87000,
+      "uncertainty": {
+        "low": 86995,
+        "high": 87005,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 三重, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "三重,,36,,37,31,87000,6590,150,78100,2240,7.6,2351.4,212.6,92.5,88,,36,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_25_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-25",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1280,
+      "uncertainty": {
+        "low": 1275,
+        "high": 1285,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 滋賀, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "滋賀,,37,,3,-,1280,-,-,1280,-,-,426.7,nc,100,86.5,,37,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_26_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-26",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 13100,
+      "uncertainty": {
+        "low": 13095,
+        "high": 13105,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 京都, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "京都,,38,,9,6,13100,1000,50,7600,4410,7.6,1455.6,166.7,100,104,,38,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_27_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-27",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 2470,
+      "uncertainty": {
+        "low": 2465,
+        "high": 2475,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 大阪, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "大阪,,39,,5,2,2470,x,10,2340,10,x,494,x,100,121.7,,39,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_28_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-28",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 24100,
+      "uncertainty": {
+        "low": 24095,
+        "high": 24105,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 兵庫, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "兵庫,,40,,14,10,24100,1100,30,16800,6100,4.6,1721.4,110,87.5,120.5,,40,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_29_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-29",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 2710,
+      "uncertainty": {
+        "low": 2705,
+        "high": 2715,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 奈良, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "奈良,,41,,7,6,2710,230,20,2040,420,8.5,387.1,38.3,100,85,,41,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_30_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-30",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 870,
+      "uncertainty": {
+        "low": 865,
+        "high": 875,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 和歌山, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "和歌山,,42,,5,4,870,90,10,770,-,10.3,174,22.5,100,76.3,,42,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_31_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-31",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 41000,
+      "uncertainty": {
+        "low": 40995,
+        "high": 41005,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 鳥取, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "鳥取,,43,,12,10,41000,1610,60,39200,130,3.9,3416.7,161,85.7,66.3,,43,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_32_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-32",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 22100,
+      "uncertainty": {
+        "low": 22095,
+        "high": 22105,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 島根, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "島根,,44,,4,4,22100,3540,60,18500,-,16,5525,885,80,56.4,,44,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_33_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-33",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 44400,
+      "uncertainty": {
+        "low": 44395,
+        "high": 44405,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 岡山, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "岡山,,45,,18,12,44400,4050,250,39900,150,9.1,2466.7,337.5,94.7,97.4,,45,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_34_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-34",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 138600,
+      "uncertainty": {
+        "low": 138550,
+        "high": 138650,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 広島, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "広島,,46,,21,16,138600,11400,140,115100,11900,8.2,6600,712.5,87.5,93.9,,46,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_35_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-35",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 30900,
+      "uncertainty": {
+        "low": 30895,
+        "high": 30905,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 山口, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "山口,,47,,6,5,30900,2330,100,24200,4240,7.5,5150,466,100,96.3,,47,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_36_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-36",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 53400,
+      "uncertainty": {
+        "low": 53395,
+        "high": 53405,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 徳島, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "徳島,,48,,18,17,53400,4800,150,40600,7860,9,2966.7,282.4,100,117.9,,48,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_37_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-37",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 22200,
+      "uncertainty": {
+        "low": 22195,
+        "high": 22205,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 香川, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "香川,,49,,19,15,22200,1600,360,18700,1520,7.2,1168.4,106.7,95,79.6,,49,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_38_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-38",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 191000,
+      "uncertainty": {
+        "low": 190950,
+        "high": 191050,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 愛媛, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "愛媛,,50,,56,50,191000,16700,450,143600,30200,8.7,3410.7,334,83.6,97.2,,50,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_39_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-39",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 22500,
+      "uncertainty": {
+        "low": 22495,
+        "high": 22505,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 高知, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "高知,,51,,14,14,22500,2290,90,20000,210,10.2,1607.1,163.6,93.3,102.7,,51,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_40_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-40",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 74100,
+      "uncertainty": {
+        "low": 74095,
+        "high": 74105,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 福岡, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "福岡,,52,,31,20,74100,5750,140,61100,7120,7.8,2390.3,287.5,79.5,92.9,,52,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_41_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-41",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 74600,
+      "uncertainty": {
+        "low": 74595,
+        "high": 74605,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 佐賀, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "佐賀,,53,,26,23,74600,6240,200,68000,90,8.4,2869.2,271.3,92.9,107.3,,53,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_42_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-42",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 172200,
+      "uncertainty": {
+        "low": 172150,
+        "high": 172250,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 長崎, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "長崎,,54,,57,50,172200,13800,440,156000,1960,8,3021.1,276,85.1,95,,54,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_43_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-43",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 339400,
+      "uncertainty": {
+        "low": 339350,
+        "high": 339450,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 熊本, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "熊本,,55,,110,100,339400,28900,730,276500,33300,8.5,3085.5,289,87.3,97.6,,55,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_44_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-44",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 149100,
+      "uncertainty": {
+        "low": 149050,
+        "high": 149150,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 大分, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "大分,,56,,31,22,149100,11900,310,118800,18000,8,4809.7,540.9,83.8,97.3,,56,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_45_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-45",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 733500,
+      "uncertainty": {
+        "low": 733450,
+        "high": 733550,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 宮崎, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "宮崎,,57,,246,144,733500,58700,2880,584900,86900,8,2981.7,407.6,94.3,101.6,,57,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_46_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-46",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1115000,
+      "uncertainty": {
+        "low": 1114500,
+        "high": 1115500,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 鹿児島, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "鹿児島,,58,,363,256,1115000,97400,2840,903200,111400,8.7,3071.6,380.5,93.8,92.9,,58,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    },
+    {
+      "id": "obs_iso_jp_47_animal_pig_2026_maff_2026_livestock_statisti",
+      "region_id": "iso:JP-47",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 174600,
+      "uncertainty": {
+        "low": 174550,
+        "high": 174650,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-11-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "MAFF Livestock Statistics (sample survey of pig farms with prefecture expansion, 1 Feb 2026), total pigs including breeding sows, boars, fattening pigs and others.",
+        "coverage_notes": "Total pigs on farms as of 1 Feb 2026 (飼養頭数 計 = 子取り用めす豚 + 種おす豚 + 肥育豚 + その他). Figures are MAFF-rounded (see 利用者のために, 数値の四捨五入について), so low/high are +/- half the rounding unit. Prefectures with withheld (x) or no pigs are skipped. Final report published 27 Nov 2026 (e-Stat)."
+      },
+      "citation": {
+        "source_id": "src_maff_2026_livestock_statistics_20260201",
+        "locator": "Table 3-1(1)ア Pigs (令和8年2月1日現在), row 沖縄, column 飼養頭数 計 (total head)",
+        "verbatim_excerpt": "沖縄,,59,,143,95,174600,14900,520,140600,18600,8.5,1221,156.8,82.2,94.6,,59,",
+        "direct_url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001495829"
+      }
+    }
+  ]
+}
