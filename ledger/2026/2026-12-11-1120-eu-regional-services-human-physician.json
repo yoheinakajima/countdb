@@ -1,0 +1,1484 @@
+{
+  "changeset_id": "cs_2026_12_11_1120_eu_regional_services_human_physician",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "eu-regional-services"
+  },
+  "summary": "Eurostat regional statistics: hospital beds, vehicle stock, tourist accommodation, physicians and tertiary students by NUTS region (human.physician, 50 observations)",
+  "sources": [
+    {
+      "id": "src_eurostat_2026_hlth_rs_bdsrg2",
+      "title": "Eurostat: Hospital beds by NUTS 2 region (hlth_rs_bdsrg2)",
+      "publisher": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bdsrg2/default/table",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-07-13",
+      "license": "CC BY 4.0 (Eurostat reuse policy)"
+    },
+    {
+      "id": "src_eurostat_2026_tour_cap_nuts2",
+      "title": "Eurostat: Capacity of tourist accommodation establishments by NUTS 2 region (tour_cap_nuts2)",
+      "publisher": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_cap_nuts2/default/table",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-11-12",
+      "license": "CC BY 4.0 (Eurostat reuse policy)"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_nuts_at11_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT11",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1492,
+      "uncertainty": {
+        "low": 1492,
+        "high": 1492,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT11 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT11, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT11,2024,1492.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at12_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT12",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 8636,
+      "uncertainty": {
+        "low": 8636,
+        "high": 8636,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT12 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT12, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT12,2024,8636.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at13_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT13",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 14462,
+      "uncertainty": {
+        "low": 14462,
+        "high": 14462,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT13 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT13, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT13,2024,14462.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at21_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT21",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2967,
+      "uncertainty": {
+        "low": 2967,
+        "high": 2967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT21 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT21, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT21,2024,2967.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at22_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT22",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 6941,
+      "uncertainty": {
+        "low": 6941,
+        "high": 6941,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT22 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT22, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT22,2024,6941.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at31_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT31",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 6945,
+      "uncertainty": {
+        "low": 6945,
+        "high": 6945,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT31 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT31, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT31,2024,6945.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at32_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT32",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3632,
+      "uncertainty": {
+        "low": 3632,
+        "high": 3632,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT32 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT32, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT32,2024,3632.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at33_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT33",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 4756,
+      "uncertainty": {
+        "low": 4756,
+        "high": 4756,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT33 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT33, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT33,2024,4756.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_at34_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:AT34",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1888,
+      "uncertainty": {
+        "low": 1888,
+        "high": 1888,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=AT34 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=AT34, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,AT34,2024,1888.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be10_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE10",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 6566,
+      "uncertainty": {
+        "low": 6566,
+        "high": 6566,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE10 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE10, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE10,2024,6566.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be21_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE21",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 5712,
+      "uncertainty": {
+        "low": 5712,
+        "high": 5712,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE21 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE21, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE21,2024,5712.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be22_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE22",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2535,
+      "uncertainty": {
+        "low": 2535,
+        "high": 2535,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE22 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE22, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE22,2024,2535.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be23_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE23",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 5027,
+      "uncertainty": {
+        "low": 5027,
+        "high": 5027,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE23 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE23, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE23,2024,5027.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be24_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE24",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3454,
+      "uncertainty": {
+        "low": 3454,
+        "high": 3454,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE24 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE24, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE24,2024,3454.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be25_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE25",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3427,
+      "uncertainty": {
+        "low": 3427,
+        "high": 3427,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE25 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE25, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE25,2024,3427.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be31_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE31",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1526,
+      "uncertainty": {
+        "low": 1526,
+        "high": 1526,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE31 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE31, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE31,2024,1526.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be32_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE32",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 4655,
+      "uncertainty": {
+        "low": 4655,
+        "high": 4655,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE32 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE32, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE32,2024,4655.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be33_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE33",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 4408,
+      "uncertainty": {
+        "low": 4408,
+        "high": 4408,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE33 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE33, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE33,2024,4408.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be34_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE34",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 767,
+      "uncertainty": {
+        "low": 767,
+        "high": 767,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE34 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE34, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE34,2024,767.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_be35_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:BE35",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1874,
+      "uncertainty": {
+        "low": 1874,
+        "high": 1874,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=BE35 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=BE35, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,BE35,2024,1874.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_dk01_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:DK01",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 11319,
+      "uncertainty": {
+        "low": 11319,
+        "high": 11319,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=DK01 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=DK01, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,DK01,2024,11319.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_dk02_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:DK02",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2136,
+      "uncertainty": {
+        "low": 2136,
+        "high": 2136,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=DK02 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=DK02, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,DK02,2024,2136.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_dk03_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:DK03",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 5504,
+      "uncertainty": {
+        "low": 5504,
+        "high": 5504,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=DK03 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=DK03, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,DK03,2024,5504.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_dk04_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:DK04",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 6415,
+      "uncertainty": {
+        "low": 6415,
+        "high": 6415,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=DK04 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=DK04, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,DK04,2024,6415.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_dk05_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:DK05",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2077,
+      "uncertainty": {
+        "low": 2077,
+        "high": 2077,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=DK05 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=DK05, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,DK05,2024,2077.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el30_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL30",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 32645,
+      "uncertainty": {
+        "low": 32645,
+        "high": 32645,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL30 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL30, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL30,2024,32645,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el41_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL41",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 746,
+      "uncertainty": {
+        "low": 746,
+        "high": 746,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL41 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL41, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL41,2024,746,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el42_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL42",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1270,
+      "uncertainty": {
+        "low": 1270,
+        "high": 1270,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL42 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL42, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL42,2024,1270,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el43_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL43",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3955,
+      "uncertainty": {
+        "low": 3955,
+        "high": 3955,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL43 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL43, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL43,2024,3955,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el51_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL51",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3118,
+      "uncertainty": {
+        "low": 3118,
+        "high": 3118,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL51 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL51, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL51,2024,3118,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el52_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL52",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 12483,
+      "uncertainty": {
+        "low": 12483,
+        "high": 12483,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL52 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL52, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL52,2024,12483,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el53_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL53",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 928,
+      "uncertainty": {
+        "low": 928,
+        "high": 928,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL53 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL53, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL53,2024,928,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el54_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL54",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2531,
+      "uncertainty": {
+        "low": 2531,
+        "high": 2531,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL54 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL54, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL54,2024,2531,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el61_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL61",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 4013,
+      "uncertainty": {
+        "low": 4013,
+        "high": 4013,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL61 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL61, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL61,2024,4013,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el62_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL62",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1050,
+      "uncertainty": {
+        "low": 1050,
+        "high": 1050,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL62 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL62, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL62,2024,1050,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el63_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL63",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3301,
+      "uncertainty": {
+        "low": 3301,
+        "high": 3301,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL63 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL63, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL63,2024,3301,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el64_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL64",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1715,
+      "uncertainty": {
+        "low": 1715,
+        "high": 1715,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL64 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL64, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL64,2024,1715,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_el65_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:EL65",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 2182,
+      "uncertainty": {
+        "low": 2182,
+        "high": 2182,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=EL65 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. Eurostat flag: d = definition differs (see metadata) Eurostat uses code EL for Greece."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=EL65, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,EL65,2024,2182,d,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl11_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL11",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3370,
+      "uncertainty": {
+        "low": 3370,
+        "high": 3370,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL11 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL11, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL11,2024,3370.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl12_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL12",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1632,
+      "uncertainty": {
+        "low": 1632,
+        "high": 1632,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL12 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL12, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL12,2024,1632.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl13_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL13",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 1583,
+      "uncertainty": {
+        "low": 1583,
+        "high": 1583,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL13 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL13, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL13,2024,1583.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl21_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL21",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 3459,
+      "uncertainty": {
+        "low": 3459,
+        "high": 3459,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL21 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL21, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL21,2024,3459.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl22_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL22",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 8689,
+      "uncertainty": {
+        "low": 8689,
+        "high": 8689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL22 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL22, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL22,2024,8689.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl23_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL23",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 574,
+      "uncertainty": {
+        "low": 574,
+        "high": 574,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL23 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL23, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL23,2024,574.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl32_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL32",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 14669,
+      "uncertainty": {
+        "low": 14669,
+        "high": 14669,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL32 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL32, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL32,2024,14669.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl34_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL34",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 645,
+      "uncertainty": {
+        "low": 645,
+        "high": 645,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL34 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL34, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL34,2024,645.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl35_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL35",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 8750,
+      "uncertainty": {
+        "low": 8750,
+        "high": 8750,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL35 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL35, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL35,2024,8750.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl36_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL36",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 15129,
+      "uncertainty": {
+        "low": 15129,
+        "high": 15129,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL36 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL36, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL36,2024,15129.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl41_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL41",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 7484,
+      "uncertainty": {
+        "low": 7484,
+        "high": 7484,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL41 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL41, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL41,2024,7484.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    },
+    {
+      "id": "obs_nuts_nl42_human_physician_2024_eurostat_2026_hlth_rs_physre",
+      "region_id": "nuts:NL42",
+      "entity_id": "human.physician",
+      "breakdown": {},
+      "value": 4342,
+      "uncertainty": {
+        "low": 4342,
+        "high": 4342,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Eurostat compiles physician counts reported by national health authorities/statistical offices through the Eurostat/OECD/WHO joint data collection by NUTS 2 region.",
+        "coverage_notes": "Eurostat dataset hlth_rs_physreg; geo=NL42 (NUTS code) Physicians; unit NR (number). Physician definition (practising, professionally active or licensed) varies by country; see Eurostat hlth_res metadata. Reference is annual average or 31 Dec depending on country. No Eurostat flag."
+      },
+      "citation": {
+        "source_id": "src_eurostat_2026_hlth_rs_physreg",
+        "locator": "Eurostat hlth_rs_physreg, geo=NL42, TIME_PERIOD=2024",
+        "verbatim_excerpt": "ESTAT:HLTH_RS_PHYSREG(1.0),13/07/26 11:00:00,A,NR,NL42,2024,4342.00,,",
+        "direct_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_rs_physreg?format=SDMX-CSV&startPeriod=2019"
+      }
+    }
+  ]
+}
