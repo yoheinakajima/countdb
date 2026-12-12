@@ -1,0 +1,292 @@
+{
+  "changeset_id": "cs_2026_12_11_1260_asia_oceania_admin1_economy_business_establishment",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "asia-oceania-admin1"
+  },
+  "summary": "First-level regions of Australia, Malaysia and South Korea: population by sex/age, households, dwellings, businesses (ABS, OpenDOSM, OECD) (economy.business_establishment, 8 observations)",
+  "sources": [
+    {
+      "id": "src_abs_2022_census2021_gcp_g36",
+      "title": "Census 2021 General Community Profile G36 Dwelling structure (ABS Data API C21_G36_SA2)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://data.api.abs.gov.au/rest/data/C21_G36_SA2",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-28"
+    },
+    {
+      "id": "src_abs_2026_cabee_8165_jun2026",
+      "title": "Counts of Australian Businesses, including Entries and Exits, July 2022 - June 2026 (8165.0, data cube 8165DC01)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/latest-release",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-08-18"
+    },
+    {
+      "id": "src_dosm_2026_population_state",
+      "title": "Population Table: States (OpenDOSM population_state)",
+      "publisher": "Department of Statistics Malaysia (OpenDOSM)",
+      "url": "https://open.dosm.gov.my/data-catalogue/population_state",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-07-31",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_dosm_2024_hh_lq_state",
+      "title": "Number of Households and Living Quarters by State (OpenDOSM hh_lq_state)",
+      "publisher": "Department of Statistics Malaysia (OpenDOSM)",
+      "url": "https://open.dosm.gov.my/data-catalogue/hh_profile_state",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-07-31",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_oecd_2026_reg_demo_pop_broad",
+      "title": "Population by broad age groups - Regions (OECD Regional Statistics, DSD_REG_DEMO@DF_POP_BROAD)",
+      "publisher": "OECD",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_DEMO@DF_POP_BROAD,2.4",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_au_act_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-ACT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 37785,
+      "uncertainty": {
+        "low": 37785,
+        "high": 37785,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Australian Capital Territory', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Australian Capital Territory | 36996 | 4568 | 2037 | 6605 | 4485 | 1079 | 5564 | -252 | 37785 | 789 | 2.1 | 17.9 | 15",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_nsw_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-NSW",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 942658,
+      "uncertainty": {
+        "low": 942658,
+        "high": 942658,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'New South Wales', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | New South Wales | 916601 | 106206 | 48430 | 154636 | 101999 | 25659 | 127658 | -921 | 942658 | 26057 | 2.8 | 16.9 | 13.9",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_nt_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-NT",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 17440,
+      "uncertainty": {
+        "low": 17440,
+        "high": 17440,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Northern Territory', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Northern Territory | 16797 | 2210 | 898 | 3108 | 1799 | 573 | 2372 | -93 | 17440 | 643 | 3.8 | 18.5 | 14.1",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_qld_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-QLD",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 543277,
+      "uncertainty": {
+        "low": 543277,
+        "high": 543277,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Queensland', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Queensland | 524033 | 61649 | 26988 | 88637 | 55213 | 15246 | 70459 | 1066 | 543277 | 19244 | 3.7 | 16.9 | 13.4",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_sa_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-SA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 174310,
+      "uncertainty": {
+        "low": 174310,
+        "high": 174310,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'South Australia', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | South Australia | 168697 | 18324 | 8088 | 26412 | 16015 | 4670 | 20685 | -114 | 174310 | 5613 | 3.3 | 15.7 | 12.3",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_tas_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-TAS",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 45094,
+      "uncertainty": {
+        "low": 45094,
+        "high": 45094,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Tasmania', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Tasmania | 44244 | 3879 | 2002 | 5881 | 3897 | 1223 | 5120 | 89 | 45094 | 850 | 1.9 | 13.3 | 11.6",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_vic_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-VIC",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 773986,
+      "uncertainty": {
+        "low": 773986,
+        "high": 773986,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Victoria', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Victoria | 754405 | 85782 | 42488 | 128270 | 86796 | 21665 | 108461 | -228 | 773986 | 19581 | 2.6 | 17 | 14.4",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_au_wa_economy_business_establishment_2026_abs_2026_cabee_8165_jun2026",
+      "region_id": "iso:AU-WA",
+      "entity_id": "economy.business_establishment",
+      "breakdown": {},
+      "value": 278520,
+      "uncertainty": {
+        "low": 278520,
+        "high": 278520,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-08-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ABS Counts of Australian Businesses (CABEE) counts actively trading businesses derived from the Australian Business Register and ATO administrative data.",
+        "coverage_notes": "Table 4 column 'Operating at end of financial year' (30 June 2026): actively trading businesses by state/territory, both employing and non-employing. This is a business count (a multi-location business is classified to a single state), not a count of employer establishments; businesses in the Profiled Population are classified at state level only. 'Other Territories/Currently Unknown' row not mapped. Extraction of the xlsx table saved as raw/abs_cabee_table4.txt (see scripts/extract_cabee.py)."
+      },
+      "citation": {
+        "source_id": "src_abs_2026_cabee_8165_jun2026",
+        "locator": "ABS 8165.0 data cube 8165DC01, Table 4, financial year 2025-26, row 'Western Australia', column 'Operating at end of financial year'",
+        "verbatim_excerpt": "Table 4 | 2025-26 | Western Australia | 266272 | 33313 | 13306 | 46619 | 27215 | 7609 | 34824 | 453 | 278520 | 12248 | 4.6 | 17.5 | 13.1",
+        "direct_url": "https://www.abs.gov.au/statistics/economy/business-indicators/counts-australian-businesses-including-entries-and-exits/jul2022-jun2026/8165DC01.xlsx"
+      }
+    }
+  ]
+}

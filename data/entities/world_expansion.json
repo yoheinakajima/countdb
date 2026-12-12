@@ -67,7 +67,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.armed_forces",
@@ -906,7 +917,8 @@
       "global",
       "continent",
       "country",
-      "admin1"
+      "admin1",
+      "admin2"
     ]
   },
   {

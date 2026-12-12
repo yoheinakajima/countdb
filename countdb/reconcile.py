@@ -7,7 +7,7 @@ import json
 from datetime import date
 from typing import Any
 
-from countdb.loader import RepositoryState, canonical_breakdown_key, parse_breakdown_key
+from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact, parse_breakdown_key
 from countdb.scoring import score_observation
 
 
@@ -51,50 +51,104 @@ def reconcile_repository(
     for obs in active_obs:
         bkey = canonical_breakdown_key(obs.get("breakdown"))
         cell = (obs["region_id"], obs["entity_id"], bkey)
-        cell_raw.setdefault(cell, []).append(copy.deepcopy(obs))
+        # No copy: scoring builds a new record per observation and replaces, never edits, nested fields.
+        cell_raw.setdefault(cell, []).append(obs)
 
     obs_corr_status: dict[str, str] = {}
     cell_has_conflict: set[tuple[str, str, str]] = set()
 
+    def comparable_pairs(items: list[dict[str, Any]]):
+        """Pairs of figures for one cell that ought to agree.
+
+        One source's figures under ~10 months apart (a revision, a second table) are compared;
+        a year or more apart they are a time series. Across sources, each figure is set against
+        the other source's figure closest in time, so two long yearly series are compared year by
+        year rather than every year against its neighbours, where growth alone looks like
+        disagreement.
+        """
+        by_src: dict[str, list[dict[str, Any]]] = {}
+        for o in items:
+            by_src.setdefault(o["citation"]["source_id"], []).append(o)
+        seen: set[tuple[str, str]] = set()
+        for src_items in by_src.values():
+            for i in range(len(src_items)):
+                for j in range(i + 1, len(src_items)):
+                    o1, o2 = src_items[i], src_items[j]
+                    if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
+                        yield o1, o2
+        srcs = sorted(by_src)
+        span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
+                for s, v in by_src.items()}
+        for a in range(len(srcs)):
+            for b in range(a + 1, len(srcs)):
+                (a0, a1), (b0, b1) = span[srcs[a]], span[srcs[b]]
+                # Two series that follow one another (a publisher's old table ends, the new one
+                # begins) are one series with a break, not two sources disagreeing.
+                if len(by_src[srcs[a]]) > 1 and len(by_src[srcs[b]]) > 1 and (a1 < b0 or b1 < a0):
+                    continue
+                for xs, ys in ((by_src[srcs[a]], by_src[srcs[b]]), (by_src[srcs[b]], by_src[srcs[a]])):
+                    for o1 in xs:
+                        end1 = o1["clocks"]["counted_at_end"]
+                        o2 = min(ys, key=lambda o: _days_between(end1, o["clocks"]["counted_at_end"]))
+                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > 545:
+                            continue
+                        pair = (o1["id"], o2["id"]) if o1["id"] < o2["id"] else (o2["id"], o1["id"])
+                        if pair not in seen:
+                            seen.add(pair)
+                            yield o1, o2
+
     for cell, items in cell_raw.items():
-        if len(items) > 1:
-            for i in range(len(items)):
-                for j in range(i + 1, len(items)):
-                    o1, o2 = items[i], items[j]
-                    gap = _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"])
-                    if gap <= 545:
-                        u1, u2 = o1["uncertainty"], o2["uncertainty"]
-                        v1, v2 = float(o1["value"]), float(o2["value"])
-                        rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
-                        overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
-                        if not overlap and rel_diff > tol:
-                            obs_corr_status[o1["id"]] = "conflicted"
-                            obs_corr_status[o2["id"]] = "conflicted"
-                            cell_has_conflict.add(cell)
-                            add_conflict(
-                                "cross_source_divergence",
-                                f"{o1['id']}_vs_{o2['id']}",
-                                {
-                                    "region_id": cell[0],
-                                    "entity_id": cell[1],
-                                    "breakdown": parse_breakdown_key(cell[2]),
-                                    "relative_divergence": round(rel_diff, 4),
-                                    "observation_ids": [o1["id"], o2["id"]],
-                                    "values": [v1, v2],
-                                    "summary": (
-                                        f"Contemporaneous counts for {cell[0]} / {cell[1]} "
-                                        f"({cell[2] or 'total'}) diverge by {rel_diff*100:.1f}%: "
-                                        f"{o1['id']}={v1:,.0f} vs {o2['id']}={v2:,.0f}."
-                                    ),
-                                },
-                            )
-                        elif o1["citation"]["source_id"] != o2["citation"]["source_id"]:
-                            if obs_corr_status.get(o1["id"]) != "conflicted":
-                                obs_corr_status[o1["id"]] = "corroborated"
-                            if obs_corr_status.get(o2["id"]) != "conflicted":
-                                obs_corr_status[o2["id"]] = "corroborated"
+        if len(items) < 2:
+            continue
+        # One conflict per cell and pair of sources, however many of their years disagree.
+        groups: dict[tuple[str, str], list[tuple[float, dict[str, Any], dict[str, Any]]]] = {}
+        for o1, o2 in comparable_pairs(items):
+            u1, u2 = o1["uncertainty"], o2["uncertainty"]
+            v1, v2 = float(o1["value"]), float(o2["value"])
+            rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+            overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
+            s1, s2 = o1["citation"]["source_id"], o2["citation"]["source_id"]
+            if not overlap and rel_diff > tol:
+                obs_corr_status[o1["id"]] = "conflicted"
+                obs_corr_status[o2["id"]] = "conflicted"
+                groups.setdefault((min(s1, s2), max(s1, s2)), []).append((rel_diff, o1, o2))
+            elif s1 != s2:
+                if obs_corr_status.get(o1["id"]) != "conflicted":
+                    obs_corr_status[o1["id"]] = "corroborated"
+                if obs_corr_status.get(o2["id"]) != "conflicted":
+                    obs_corr_status[o2["id"]] = "corroborated"
+        for (s1, s2), diffs in groups.items():
+            cell_has_conflict.add(cell)
+            rel_diff, o1, o2 = max(diffs, key=lambda t: t[0])
+            v1, v2 = float(o1["value"]), float(o2["value"])
+            years = sorted({o["clocks"]["counted_at_end"][:4] for _, a, b in diffs for o in (a, b)})
+            span = f" They disagree in {len(diffs)} comparisons, {years[0]}-{years[-1]}." if len(diffs) > 1 else ""
+            add_conflict(
+                "cross_source_divergence",
+                f"{cell[0]}|{cell[1]}|{cell[2]}|{s1}|{s2}",
+                {
+                    "region_id": cell[0],
+                    "entity_id": cell[1],
+                    "breakdown": parse_breakdown_key(cell[2]),
+                    "relative_divergence": round(rel_diff, 4),
+                    "observation_ids": [o1["id"], o2["id"]],
+                    "values": [v1, v2],
+                    "comparisons": len(diffs),
+                    "summary": (
+                        f"Contemporaneous counts for {cell[0]} / {cell[1]} "
+                        f"({cell[2] or 'total'}) diverge by {rel_diff*100:.1f}%: "
+                        f"{o1['id']}={v1:,.0f} vs {o2['id']}={v2:,.0f}.{span}"
+                    ),
+                },
+            )
 
     scored_raw_by_id: dict[str, dict[str, Any]] = {}
+    # Score records are never edited in place (re-scoring assigns a new one), so identical ones
+    # are shared: most observations of one source and year score the same.
+    score_table: dict[tuple, dict[str, Any]] = {}
+
+    def shared_score(sc: dict[str, Any]) -> dict[str, Any]:
+        return score_table.setdefault(tuple((k, v.__class__, v) for k, v in sc.items()), sc)
     best_cells: dict[tuple[str, str, str], dict[str, Any]] = {}
     cell_history: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
 
@@ -102,14 +156,13 @@ def reconcile_repository(
         enriched_list: list[dict[str, Any]] = []
         for obs in items:
             c_state = obs_corr_status.get(obs["id"], "neutral")
-            sc = score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state)
-            rec = {
-                **obs,
-                "is_inferred": False,
-                "origin": "direct_observation",
-                "lineage": None,
-                "score": sc,
-            }
+            sc = shared_score(score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state))
+            # Scored in place: a scored copy of every observation doubled the memory the build needs.
+            obs["is_inferred"] = False
+            obs["origin"] = "direct_observation"
+            obs["lineage"] = None
+            obs["score"] = sc
+            rec = obs
             scored_raw_by_id[obs["id"]] = rec
             enriched_list.append(rec)
 
@@ -125,7 +178,7 @@ def reconcile_repository(
             if _days_between(r["clocks"]["counted_at_end"], newest_date) <= 365
         ]
         candidates.sort(key=lambda r: (r["score"]["effective_score"], r["clocks"]["counted_at_end"]), reverse=True)
-        best_cells[cell] = copy.deepcopy(candidates[0])
+        best_cells[cell] = dict(candidates[0])
 
     inferred_records: list[dict[str, Any]] = []
 
@@ -142,7 +195,7 @@ def reconcile_repository(
                     "_inherited_authority_pts": rec["score"]["authority_pts"],
                     "_inherited_verifiability_pts": rec["score"]["verifiability_pts"],
                 }
-            rec["score"] = score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated")
+            rec["score"] = shared_score(score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated"))
             if not rec["is_inferred"] and rec["id"] in scored_raw_by_id:
                 scored_raw_by_id[rec["id"]]["score"] = rec["score"]
 
@@ -192,7 +245,7 @@ def reconcile_repository(
             "origin": mtype,
             "lineage": lineage,
         }
-        obs_like["score"] = score_observation(state, obs_like, as_of=as_of_date, corroboration_state="neutral")
+        obs_like["score"] = shared_score(score_observation(state, obs_like, as_of=as_of_date, corroboration_state="neutral"))
         obs_like.pop("_inherited_authority_pts", None)
         obs_like.pop("_inherited_verifiability_pts", None)
         return obs_like
@@ -722,25 +775,13 @@ def reconcile_repository(
     if write_disk:
         derived_dir = state.root / "derived"
         derived_dir.mkdir(parents=True, exist_ok=True)
-        (derived_dir / "reconciled.json").write_text(
-            json.dumps(
-                {"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells},
-                indent=2,
-                ensure_ascii=False,
-            ) + "\n",
-            encoding="utf-8",
-        )
-        (derived_dir / "inferred.jsonl").write_text(
-            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in inferred_records),
-            encoding="utf-8",
-        )
-        (derived_dir / "conflicts.jsonl").write_text(
-            "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in conflicts),
-            encoding="utf-8",
-        )
-        (derived_dir / "observations_scored.jsonl").write_text(
-            "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in scored_raw_by_id.values()),
-            encoding="utf-8",
-        )
+        # Streamed and compact: at 100k+ observations an indented one-shot dump needs gigabytes.
+        with (derived_dir / "reconciled.json").open("w", encoding="utf-8") as f:
+            dump_json_compact({"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells}, f, depth=2)
+            f.write("\n")
+        for name, rows in (("inferred.jsonl", inferred_records), ("conflicts.jsonl", conflicts),
+                           ("observations_scored.jsonl", scored_raw_by_id.values())):
+            with (derived_dir / name).open("w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
     return result

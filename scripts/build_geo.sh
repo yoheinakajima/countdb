@@ -1,21 +1,29 @@
 #!/usr/bin/env bash
-# Builds site/data/geo.json: one TopoJSON of the explorer's map shapes, whose
-# feature ids are CountDB region ids (iso:JP, iso:US-CA, iso:MX-CMX, fips:53033 ...).
+# Builds the explorer's map shapes, whose feature ids are CountDB region ids
+# (iso:JP, iso:US-CA, iso:MX-CMX, nuts:AT13, fips:53033 ...):
+#   site/data/geo.json             countries, continents, first-level regions and city points (loaded at start)
+#   site/data/geo/admin2-<cc>.json  second-level regions of one country (loaded when that country is opened)
+#   site/data/geo/index.json        which countries have an admin2 file
 #
-# Only needed when boundaries change; the output is committed. Needs Node (npx).
+# Only needed when boundaries change; the outputs are committed. Needs Node (npx).
 #   scripts/build_geo.sh [cache-dir]
 #
-# Sources (all public domain or ISC):
-#   Natural Earth v5.1.2  admin-0 countries 50m, admin-1 states/provinces 50m (US, Canada, China)
-#                         and 10m (Mexico and 14 more countries; France, Italy, Spain and the UK are
+# Sources:
+#   Natural Earth v5.1.2  (public domain) admin-0 countries 50m, admin-1 states/provinces 50m (US, Canada,
+#                         China) and 10m (Mexico and 17 more countries; France, Italy, Spain and the UK are
 #                         dissolved from departments/provinces/counties via scripts/admin1_groups.csv)
-#   us-atlas 3.0.1        Washington counties (Census 2017 cartographic boundaries)
+#   Eurostat GISCO NUTS 2024, 1:10 million (© EuroGeographics for the administrative boundaries)
+#                         first-level regions of 17 European countries and NUTS 3 districts of Germany,
+#                         France, Italy, Spain and Poland
+#   US Census Bureau      2020 cartographic boundary file, counties, 1:5 million (public domain)
 #   scripts/places.csv    city points (approximate city-center coordinates)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CACHE="${1:-${TMPDIR:-/tmp}/countdb-geo-cache}"
 OUT="$ROOT/site/data/geo.json"
+OUT2="$ROOT/site/data/geo"
+GISCO=https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson
 MS=(npx --yes mapshaper@0.8.22)
 NE=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson
 
@@ -23,7 +31,13 @@ mkdir -p "$CACHE"; cd "$CACHE"
 for f in ne_50m_admin_0_countries ne_50m_admin_1_states_provinces ne_10m_admin_1_states_provinces; do
   [ -s "$f.geojson" ] || curl -sSfL -o "$f.geojson" "$NE/$f.geojson"
 done
-[ -s counties-10m.json ] || curl -sSfL -o counties-10m.json https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json
+for l in 2 3; do
+  [ -s nuts_l$l.geojson ] || curl -sSfL -o nuts_l$l.geojson "$GISCO/NUTS_RG_10M_2024_4326_LEVL_$l.geojson"
+done
+if [ ! -s cb_2020_us_county_5m.shp ]; then
+  curl -sSfL -o cb_2020_us_county_5m.zip https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_county_5m.zip
+  unzip -o -q cb_2020_us_county_5m.zip
+fi
 
 # Countries (ISO_A2_EH fixes France and Norway, whose ISO_A2 is -99), then continents dissolved from them.
 # Australia's outlying islands share its code, so features are merged by id, keeping the largest one's name.
@@ -48,29 +62,57 @@ done
   -simplify 1.5% weighted keep-shapes \
   -o admin1_mx.geojson format=geojson
 
-# First-level divisions of 14 more countries from the 10m layer. Codes map straight to region ids, except
-# France, Italy, Spain and the UK, whose regions/nations are dissolved from smaller units (admin1_groups.csv).
+# First-level divisions of 17 more countries from the 10m layer. Codes map straight to region ids, except
+# France, Italy, Spain and the UK, whose regions/nations are dissolved from smaller units (admin1_groups.csv),
+# and Bogotá, which Natural Earth codes like the surrounding Cundinamarca department.
 "${MS[@]}" -i ne_10m_admin_1_states_provinces.geojson \
-  -filter '["BRA","ARG","ZAF","IND","AUS","JPN","KOR","DEU","POL","TUR","FRA","ITA","ESP","GBR"].indexOf(adm0_a3) > -1 && iso_3166_2.indexOf("~") < 0' \
+  -filter '["BRA","ARG","ZAF","IND","AUS","JPN","KOR","DEU","POL","TUR","FRA","ITA","ESP","GBR","CHL","COL","MYS"].indexOf(adm0_a3) > -1 && iso_3166_2.indexOf("~") < 0' \
   -join "$ROOT/scripts/admin1_groups.csv" keys=iso_3166_2,ne_code string-fields=ne_code,region_id \
-  -each 'id = region_id ? region_id : "iso:" + iso_3166_2, name = name_en || name' \
+  -each 'id = region_id ? region_id : (adm1_code == "COL-1399" ? "iso:CO-DC" : "iso:" + iso_3166_2), name = name_en || name' \
   -filter '["FRA","ITA","ESP","GBR"].indexOf(adm0_a3) < 0 || !!region_id' \
   -filter-fields id,name \
   -dissolve id copy-fields=name \
   -simplify 2.2% weighted keep-shapes \
   -o admin1_world.geojson format=geojson
 
-# Washington's 39 counties (King County is fips:53033).
-"${MS[@]}" -i counties-10m.json id-field=fips \
-  -target counties -filter 'fips.indexOf("53") == 0' \
-  -each 'id = "fips:" + fips' -filter-fields id,name \
-  -simplify 40% weighted keep-shapes \
-  -o counties_wa.geojson format=geojson
+# First-level regions of 17 European countries from Eurostat's NUTS 2024 (ids nuts:<code>, as in
+# data/regions/06_europe_nuts.json): NUTS 2 for five countries, NUTS 3 for twelve. Åland, Jan Mayen and
+# Svalbard are separate places in CountDB, so they are left out.
+NUTS2_C='["AT","BE","NL","DK","EL"]'
+NUTS3_C='["CZ","SE","HU","RO","BG","HR","SK","LT","FI","CH","SI","NO"]'
+for l in 2 3; do
+  list=$NUTS2_C; [ $l = 3 ] && list=$NUTS3_C
+  "${MS[@]}" -i nuts_l$l.geojson \
+    -filter "$list.indexOf(CNTR_CODE) > -1 && ['FI200','NO0B1','NO0B2'].indexOf(NUTS_ID) < 0" \
+    -each 'id = "nuts:" + NUTS_ID, name = NAME_LATN' -filter-fields id,name \
+    -simplify 35% weighted keep-shapes \
+    -o admin1_nuts$l.geojson format=geojson
+done
+
+# Second-level regions, one file per country. US counties of the 50 states (DC has none; Puerto Rico and the
+# island areas are separate places in CountDB):
+mkdir -p "$OUT2"
+"${MS[@]}" -i cb_2020_us_county_5m.shp \
+  -filter '["11","60","66","69","72","78"].indexOf(STATEFP) < 0' \
+  -each 'id = "fips:" + GEOID, name = NAME' -filter-fields id,name \
+  -simplify 5% weighted keep-shapes -rename-layers admin2 \
+  -o "$OUT2/admin2-us.json" format=topojson quantization=20000 id-field=id
+# NUTS 3 districts under the first-level regions CountDB already lists (overseas France, Ceuta and Melilla
+# are themselves first-level regions, so they are left out).
+for cc in DE FR IT ES PL; do
+  "${MS[@]}" -i nuts_l3.geojson \
+    -filter "CNTR_CODE == '$cc' && NUTS_ID.indexOf('FRY') < 0 && ['ES630','ES640'].indexOf(NUTS_ID) < 0" \
+    -each 'id = "nuts:" + NUTS_ID, name = NAME_LATN' -filter-fields id,name \
+    -simplify 40% weighted keep-shapes -rename-layers admin2 \
+    -o "$OUT2/admin2-$(echo $cc | tr A-Z a-z).json" format=topojson quantization=100000 id-field=id
+done
+printf '{"iso:US": "admin2-us.json", "iso:DE": "admin2-de.json", "iso:FR": "admin2-fr.json", "iso:IT": "admin2-it.json", "iso:ES": "admin2-es.json", "iso:PL": "admin2-pl.json"}\n' > "$OUT2/index.json"
 
 # City points: CountDB regions have no coordinates, so localities are listed in scripts/places.csv.
 "${MS[@]}" -i "$ROOT/scripts/places.csv" -points x=lon y=lat -filter-fields id,name -o places.geojson format=geojson
 
-"${MS[@]}" -i admin1_50m.geojson admin1_mx.geojson admin1_world.geojson combine-files -merge-layers name=admin1 -o admin1.geojson format=geojson
-"${MS[@]}" -i countries.geojson continents.geojson admin1.geojson counties_wa.geojson places.geojson combine-files \
+"${MS[@]}" -i admin1_50m.geojson admin1_mx.geojson admin1_world.geojson admin1_nuts2.geojson admin1_nuts3.geojson combine-files -merge-layers name=admin1 -o admin1.geojson format=geojson
+"${MS[@]}" -i countries.geojson continents.geojson admin1.geojson places.geojson combine-files \
   -o "$OUT" format=topojson quantization=100000 id-field=id
 echo "wrote $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes)"
+for f in "$OUT2"/admin2-*.json; do echo "wrote $f ($(wc -c < "$f" | tr -d ' ') bytes)"; done

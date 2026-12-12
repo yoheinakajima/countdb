@@ -71,6 +71,53 @@
           "male"
         ],
         "description": "Demographic sex breakdown as reported in official statistical tables."
+      },
+      "age_group_broad": {
+        "label": "Broad Age Group",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_0_14",
+          "age_15_64",
+          "age_65_plus"
+        ],
+        "description": "Children under 15, people of working age (15-64) and people 65 and over: the grouping used by the UN, World Bank and Eurostat."
+      },
+      "urbanization": {
+        "label": "Urban or Rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
+        ],
+        "description": "Residents of areas the national statistics office defines as urban, and everyone else."
+      },
+      "age_group_5yr": {
+        "label": "Age (5-year groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_00_04",
+          "age_05_09",
+          "age_10_14",
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_69",
+          "age_70_74",
+          "age_75_79",
+          "age_80_84",
+          "age_85_plus"
+        ],
+        "description": "Resident population in five-year age groups, 0-4 through 80-84, and 85 and over."
       }
     }
   },

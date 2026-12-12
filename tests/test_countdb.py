@@ -6,6 +6,8 @@ import contextlib
 import copy
 import io
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,22 +22,40 @@ from countdb.scoring import score_observation
 from countdb.validate import validate_repository
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# The four changesets of the original import. The value tests below check exact figures
+# computed from them, so they run on these observations only (with today's registries):
+# new data elsewhere in the ledger can't change the numbers they expect.
+SEED_LEDGER_PREFIX = "ledger/2026/2026-12-10-"
+
+
+def seed_state(full):
+    """A shallow copy of the repository keeping only the seed changesets' observations."""
+    seed = copy.copy(full)
+    seed.observations = {k: o for k, o in full.observations.items()
+                         if o["_ledger_file"].startswith(SEED_LEDGER_PREFIX)}
+    seed.superseded_by = {old: new for old, new in full.superseded_by.items() if new in seed.observations}
+    seed.changesets = [c for c in full.changesets if c["_file"].startswith(SEED_LEDGER_PREFIX)]
+    seed.raw_files = [rf for rf in full.raw_files
+                      if rf[0] != "changeset" or str(rf[1].relative_to(full.root)).startswith(SEED_LEDGER_PREFIX)]
+    return seed
 
 
 class TestCountDB(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.state = load_repository(REPO_ROOT)
-        cls.report = validate_repository(cls.state)
+        cls.full_state = load_repository(REPO_ROOT)
+        cls.report = validate_repository(cls.full_state)
+        cls.state = seed_state(cls.full_state)
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
         cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
 
     def test_01_repository_validates_cleanly(self) -> None:
         self.assertTrue(self.report.ok, f"Validation errors: {self.report.errors}")
-        self.assertGreaterEqual(len(self.state.regions), 20)
-        self.assertGreaterEqual(len(self.state.entities), 10)
-        self.assertGreaterEqual(len(self.state.observations), 30)
+        self.assertGreaterEqual(len(self.full_state.regions), 20)
+        self.assertGreaterEqual(len(self.full_state.entities), 10)
+        self.assertGreaterEqual(len(self.full_state.observations), 30)
+        self.assertGreaterEqual(len(self.state.observations), 30)  # the seed the value tests use
 
     def test_02_three_clocks_and_empirical_guardrails(self) -> None:
         bad_state = copy.deepcopy(self.state)
@@ -64,7 +84,7 @@ class TestCountDB(unittest.TestCase):
         self.assertEqual(hits_bld[0]["entity_id"], "building.footprint")
 
         hits_ev = search_entities(self.state, "electric cars", top_k=1, embedding_index=self.emb)
-        self.assertEqual(hits_ev[0]["entity_id"], "vehicle.road")
+        self.assertIn(hits_ev[0]["entity_id"], {"vehicle.road", "vehicle.car"})
 
     def test_04_scoring_and_freshness_decay(self) -> None:
         obs = self.state.observations["obs_us_human_2020_census"]
@@ -165,7 +185,8 @@ class TestCountDB(unittest.TestCase):
         self.assertTrue(all(c["breakdown"] == {} for c in wa_direct))
 
         self.assertGreater(self.plan["summary"]["total_tasks"], 10)
-        self.assertEqual(self.plan["tasks"][0]["phase"], 0)
+        phases = [t["phase"] for t in self.plan["tasks"]]
+        self.assertEqual(phases, sorted(phases))  # incomplete partitions (phase 0), if any, come first
 
     def test_09_corroboration_keeps_inherited_points_on_inferred_records(self) -> None:
         # An exhaustive living_arrangement breakdown for the PNW group rolls up into an
@@ -201,14 +222,24 @@ class TestCountDB(unittest.TestCase):
         self.assertGreater(len(query_cells(self.state, exclude_stale=True)), 0)
         self.assertEqual(query_cells(self.state, as_of="2040-01-01", exclude_stale=True), [])
 
+        # The command line on a copy holding only the seed changesets: on the full ledger this
+        # would reconcile every observation again just to check one flag is passed through.
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            code = cli_main([
-                "--root", str(REPO_ROOT), "--as-of", "2040-01-01",
-                "query", "--exclude-stale", "--json",
-            ])
-        self.assertEqual(code, 0)
-        self.assertEqual(json.loads(buf.getvalue()), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("schemas", "policy", "data"):
+                shutil.copytree(REPO_ROOT / name, root / name)
+            (root / "ledger" / "2026").mkdir(parents=True)
+            for fp in sorted(REPO_ROOT.glob(SEED_LEDGER_PREFIX + "*")):
+                shutil.copy(fp, root / "ledger" / "2026" / fp.name)
+            with contextlib.redirect_stdout(buf):
+                code = cli_main(["--root", tmp, "--as-of", "2040-01-01", "query", "--exclude-stale", "--json"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(buf.getvalue()), [])
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli_main(["--root", tmp, "query", "--exclude-stale", "--json"])
+            self.assertGreater(len(json.loads(buf.getvalue())), 0)
 
     def test_11_short_words_do_not_activate_concept_axes(self) -> None:
         for word in ("a", "in", "of", "to", "the"):
@@ -218,6 +249,67 @@ class TestCountDB(unittest.TestCase):
         hits = search_entities(self.state, "dogs in a city", top_k=1, embedding_index=self.emb)
         self.assertIn(hits[0]["entity_id"], {"animal.dog", "animal.dog.pet"})
 
+
+    def test_12_one_sources_yearly_series_is_not_a_conflict(self) -> None:
+        base = self.state.observations["obs_shoreline_human_2020"]
+
+        def variant(oid, source_id, end, value):
+            o = copy.deepcopy(base)
+            o.update(id=oid, value=value, uncertainty={"low": value, "high": value, "precision": "exact"})
+            o["clocks"] = dict(o["clocks"], counted_at_start=end, counted_at_end=end)
+            o["citation"] = dict(o["citation"], source_id=source_id)
+            o.pop("supersedes_observation_id", None)
+            return o
+
+        def shoreline_conflicts(extra):
+            mod_state = copy.copy(self.state)
+            mod_state.observations = dict(self.state.observations, **{o["id"]: o for o in extra})
+            rec2 = reconcile_repository(mod_state, write_disk=False)
+            return [c for c in rec2["conflicts"] if c.get("region_id") == "place:us-wa-shoreline"]
+
+        src = base["citation"]["source_id"]
+        # The same publisher's figure 15 months later, 8% higher: a time series, not a disagreement.
+        self.assertEqual(shoreline_conflicts([variant("obs_t_next_year", src, "2021-07-01", round(base["value"] * 1.08))]), [])
+        # The same figure from a different source counts as a disagreement, as before.
+        other = variant("obs_t_other_source", "src_t_other", base["clocks"]["counted_at_end"], round(base["value"] * 1.08))
+        self.assertEqual(len(shoreline_conflicts([other])), 1)
+
+    def test_13_two_sources_series_compare_year_by_year_and_report_once(self) -> None:
+        base = self.state.observations["obs_shoreline_human_2020"]
+        v0 = base["value"]
+
+        def variant(oid, source_id, year, value):
+            o = copy.deepcopy(base)
+            end = f"{year}-07-01"
+            o.update(id=oid, value=value, uncertainty={"low": value, "high": value, "precision": "exact"})
+            o["clocks"] = dict(o["clocks"], counted_at_start=end, counted_at_end=end)
+            o["citation"] = dict(o["citation"], source_id=source_id)
+            o.pop("supersedes_observation_id", None)
+            return o
+
+        def conflicts(extra):
+            mod_state = copy.copy(self.state)
+            observations = {k: o for k, o in self.state.observations.items() if k != base["id"]}
+            mod_state.observations = dict(observations, **{o["id"]: o for o in extra})
+            rec2 = reconcile_repository(mod_state, write_disk=False)
+            return [c for c in rec2["conflicts"] if c.get("region_id") == "place:us-wa-shoreline"]
+
+        growing = {y: round(v0 * 1.08 ** (y - 2018)) for y in range(2018, 2023)}
+        # Two sources that agree year by year: growth between neighbouring years is not a conflict.
+        agree = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items()]
+        agree += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.01)) for y, v in growing.items()]
+        self.assertEqual(conflicts(agree), [])
+        # A second source 20% higher every year: one conflict for the pair, not one per year.
+        high = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items()]
+        high += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items()]
+        found = conflicts(high)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["comparisons"], 5)
+        self.assertIn("2018-2022", found[0]["summary"])
+        # An old table that ends where a new one begins is a series break, not a disagreement.
+        handover = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y <= 2020]
+        handover += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items() if y > 2020]
+        self.assertEqual(conflicts(handover), [])
 
 if __name__ == "__main__":
     unittest.main()

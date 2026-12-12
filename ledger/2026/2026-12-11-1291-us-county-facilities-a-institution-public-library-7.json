@@ -1,0 +1,2112 @@
+{
+  "changeset_id": "cs_2026_12_11_1291_us_county_facilities_a_institution_public_library_7",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "us-county-facilities-a"
+  },
+  "summary": "US county facility counts (public K-12 schools, public library outlets, hospitals) as registry tallies (institution.public_library, 75 observations)",
+  "observations": [
+    {
+      "id": "obs_fips_55041_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55041",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Forest County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55041 (Forest County, WI)",
+        "verbatim_excerpt": "55041,WI,WI0068,002,Y,WI0068,CRANDON PUBLIC LIBRARY,110 W. POLK ST.,CRANDON,54520,1468,FOREST"
+      }
+    },
+    {
+      "id": "obs_fips_55043_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55043",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Grant County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55043 (Grant County, WI)",
+        "verbatim_excerpt": "55043,WI,WI0035,002,Y,WI0035,BLOOMINGTON PUBLIC LIBRARY,453 CANAL ST.,BLOOMINGTON,53804,9651,GRANT"
+      }
+    },
+    {
+      "id": "obs_fips_55045_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55045",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Green County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55045 (Green County, WI)",
+        "verbatim_excerpt": "55045,WI,WI0003,002,Y,WI0003,ALBERTSON MEMORIAL LIBRARY,200 N. WATER ST.,ALBANY,53502,9430,GREEN"
+      }
+    },
+    {
+      "id": "obs_fips_55047_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55047",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Green Lake County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55047 (Green Lake County, WI)",
+        "verbatim_excerpt": "55047,WI,WI0027,002,Y,WI0027,BERLIN PUBLIC LIBRARY,121 W. PARK AVE.,BERLIN,54923,1526,GREEN LAKE"
+      }
+    },
+    {
+      "id": "obs_fips_55049_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55049",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Iowa County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55049 (Iowa County, WI)",
+        "verbatim_excerpt": "55049,WI,WI0019,002,Y,WI0019,BARNEVELD PUBLIC LIBRARY,107 W. ORBISON ST.,BARNEVELD,53507,9400,IOWA"
+      }
+    },
+    {
+      "id": "obs_fips_55051_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55051",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Iron County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55051 (Iron County, WI)",
+        "verbatim_excerpt": "55051,WI,WI0138,002,Y,WI0138,HURLEY PUBLIC LIBRARY,405 5TH AVE. N.,HURLEY,54534,1178,IRON"
+      }
+    },
+    {
+      "id": "obs_fips_55053_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55053",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Jackson County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55053 (Jackson County, WI)",
+        "verbatim_excerpt": "55053,WI,WI0031,002,Y,WI0031,BLACK RIVER FALLS PUBLIC LIBRARY,222 FILLMORE ST.,BLACK RIVER FALLS,54615,1739,JACKSON"
+      }
+    },
+    {
+      "id": "obs_fips_55055_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55055",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Jefferson County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55055 (Jefferson County, WI)",
+        "verbatim_excerpt": "55055,WI,WI0105,002,Y,WI0105,DWIGHT FOSTER PUBLIC LIBRARY,209 MERCHANTS AVE.,FORT ATKINSON,53538,2201,JEFFERSON"
+      }
+    },
+    {
+      "id": "obs_fips_55057_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55057",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Juneau County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55057 (Juneau County, WI)",
+        "verbatim_excerpt": "55057,WI,WI0097,002,Y,WI0097,ELROY PUBLIC LIBRARY,501 SECOND MAIN ST.,ELROY,53929,1255,JUNEAU"
+      }
+    },
+    {
+      "id": "obs_fips_55059_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55059",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Kenosha County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55059 (Kenosha County, WI)",
+        "verbatim_excerpt": "55059,WI,WI0148,002,Y,WI0148-002,NORTHSIDE BRANCH,1500 27TH AVE.,KENOSHA,53140,4679,KENOSHA"
+      }
+    },
+    {
+      "id": "obs_fips_55061_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55061",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Kewaunee County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55061 (Kewaunee County, WI)",
+        "verbatim_excerpt": "55061,WI,WI0004,002,Y,WI0004,ALGOMA PUBLIC LIBRARY,406 FREMONT ST.,ALGOMA,54201,1399,KEWAUNEE"
+      }
+    },
+    {
+      "id": "obs_fips_55063_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55063",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county La Crosse County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55063 (La Crosse County, WI)",
+        "verbatim_excerpt": "55063,WI,WI0159,002,Y,WI0159-002,NORTH COMMUNITY BRANCH,1552 KANE ST.,LA CROSSE,54603,2229,LA CROSSE"
+      }
+    },
+    {
+      "id": "obs_fips_55065_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55065",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Lafayette County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55065 (Lafayette County, WI)",
+        "verbatim_excerpt": "55065,WI,WI0012,002,Y,WI0012,ARGYLE PUBLIC LIBRARY,401 E. MILWAUKEE,ARGYLE,53504,9578,LAFAYETTE"
+      }
+    },
+    {
+      "id": "obs_fips_55067_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55067",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Langlade County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55067 (Langlade County, WI)",
+        "verbatim_excerpt": "55067,WI,WI0009,002,Y,WI0009-002,ELCHO BRANCH,HIGHWAY 45 N.,ELCHO,54428,M,LANGLADE"
+      }
+    },
+    {
+      "id": "obs_fips_55069_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55069",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Lincoln County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55069 (Lincoln County, WI)",
+        "verbatim_excerpt": "55069,WI,WI0322,002,Y,WI0322,TOMAHAWK PUBLIC LIBRARY,300 W. LINCOLN AVE.,TOMAHAWK,54487,1102,LINCOLN"
+      }
+    },
+    {
+      "id": "obs_fips_55071_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55071",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Manitowoc County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55071 (Manitowoc County, WI)",
+        "verbatim_excerpt": "55071,WI,WI0152,002,Y,WI0152,KIEL PUBLIC LIBRARY,511 THIRD ST.,KIEL,53042,1496,MANITOWOC"
+      }
+    },
+    {
+      "id": "obs_fips_55073_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55073",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Marathon County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55073 (Marathon County, WI)",
+        "verbatim_excerpt": "55073,WI,WI0341,004,Y,WI0341-004,EDGAR BRANCH,224 S. THIRD AVE.,EDGAR,54426,9281,MARATHON"
+      }
+    },
+    {
+      "id": "obs_fips_55075_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55075",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Marinette County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55075 (Marinette County, WI)",
+        "verbatim_excerpt": "55075,WI,WI0394,002,Y,WI0394-002,COLEMAN BRANCH,123 W. MAIN ST.,COLEMAN,54112,9703,MARINETTE"
+      }
+    },
+    {
+      "id": "obs_fips_55077_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55077",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Marquette County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55077 (Marquette County, WI)",
+        "verbatim_excerpt": "55077,WI,WI0098,002,Y,WI0098,ENDEAVOR PUBLIC LIBRARY,400 CHURCH ST.,ENDEAVOR,53930,9714,MARQUETTE"
+      }
+    },
+    {
+      "id": "obs_fips_55078_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55078",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Menominee County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55078 (Menominee County, WI)",
+        "verbatim_excerpt": "55078,WI,WI9025,001,Y,WI9025,S. VERNA FOWLER ACADEMIC LIBRARY / MENOMINEE PUBLIC LIBRARY,N172 HWY. 47/55,KESHENA,54135,M,MENOMINEE"
+      }
+    },
+    {
+      "id": "obs_fips_55079_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55079",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 27,
+      "uncertainty": {
+        "low": 27,
+        "high": 27,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Milwaukee County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55079 (Milwaukee County, WI)",
+        "verbatim_excerpt": "55079,WI,WI0043,002,Y,WI0043,BROWN DEER PUBLIC LIBRARY,4301 W BROWN DEER RD STE 1,BROWN DEER,53223,2400,MILWAUKEE"
+      }
+    },
+    {
+      "id": "obs_fips_55081_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55081",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Monroe County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55081 (Monroe County, WI)",
+        "verbatim_excerpt": "55081,WI,WI0147,002,Y,WI0147,KENDALL PUBLIC LIBRARY,110 E. SOUTH RAILROAD ST.,KENDALL,54638,7085,MONROE"
+      }
+    },
+    {
+      "id": "obs_fips_55083_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55083",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Oconto County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55083 (Oconto County, WI)",
+        "verbatim_excerpt": "55083,WI,WI0169,002,Y,WI0169,LENA PUBLIC LIBRARY,200 E. MAIN ST.,LENA,54139,9497,OCONTO"
+      }
+    },
+    {
+      "id": "obs_fips_55085_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55085",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Oneida County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55085 (Oneida County, WI)",
+        "verbatim_excerpt": "55085,WI,WI0201,002,Y,WI0201,MINOCQUA PUBLIC LIBRARY,\"415 MENOMINEE ST., STE. 100\",MINOCQUA,54548,8772,ONEIDA"
+      }
+    },
+    {
+      "id": "obs_fips_55087_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55087",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Outagamie County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55087 (Outagamie County, WI)",
+        "verbatim_excerpt": "55087,WI,WI0010,002,Y,WI0010,APPLETON PUBLIC LIBRARY,200 N. APPLETON ST.,APPLETON,54911,4704,OUTAGAMIE"
+      }
+    },
+    {
+      "id": "obs_fips_55089_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55089",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Ozaukee County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55089 (Ozaukee County, WI)",
+        "verbatim_excerpt": "55089,WI,WI0055,002,Y,WI0055,CEDARBURG PUBLIC LIBRARY,W63N589 HANOVER AVE.,CEDARBURG,53012,1917,OZAUKEE"
+      }
+    },
+    {
+      "id": "obs_fips_55091_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55091",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Pepin County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55091 (Pepin County, WI)",
+        "verbatim_excerpt": "55091,WI,WI0086,002,Y,WI0086,DURAND COMMUNITY LIBRARY,604 7TH AVE. E.,DURAND,54736,1365,PEPIN"
+      }
+    },
+    {
+      "id": "obs_fips_55093_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55093",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Pierce County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55093 (Pierce County, WI)",
+        "verbatim_excerpt": "55093,WI,WI0094,002,Y,WI0094,ELLSWORTH PUBLIC LIBRARY,388 W. MAIN ST.,ELLSWORTH,54011,5087,PIERCE"
+      }
+    },
+    {
+      "id": "obs_fips_55095_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55095",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Polk County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55095 (Polk County, WI)",
+        "verbatim_excerpt": "55095,WI,WI0007,002,Y,WI0007,AMERY PUBLIC LIBRARY,104 MAPLE ST.,AMERY,54001,1049,POLK"
+      }
+    },
+    {
+      "id": "obs_fips_55097_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55097",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Portage County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55097 (Portage County, WI)",
+        "verbatim_excerpt": "55097,WI,WI0008,002,Y,WI0008,LETTIE W. JENSEN PUBLIC LIBRARY,278 N. MAIN ST.,AMHERST,54406,9101,PORTAGE"
+      }
+    },
+    {
+      "id": "obs_fips_55099_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55099",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Price County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55099 (Price County, WI)",
+        "verbatim_excerpt": "55099,WI,WI0232,002,Y,WI0232,OGEMA PUBLIC LIBRARY,W5005 STATE RD. 86,OGEMA,54459,8318,PRICE"
+      }
+    },
+    {
+      "id": "obs_fips_55101_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55101",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Racine County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55101 (Racine County, WI)",
+        "verbatim_excerpt": "55101,WI,WI0045,002,Y,WI0045,BURLINGTON PUBLIC LIBRARY,166 E. JEFFERSON ST.,BURLINGTON,53105,1491,RACINE"
+      }
+    },
+    {
+      "id": "obs_fips_55103_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55103",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Richland County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55103 (Richland County, WI)",
+        "verbatim_excerpt": "55103,WI,WI0173,002,Y,WI0173,LONE ROCK COMMUNITY LIBRARY,234 N. BROADWAY,LONE ROCK,53556,7100,RICHLAND"
+      }
+    },
+    {
+      "id": "obs_fips_55105_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55105",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Rock County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55105 (Rock County, WI)",
+        "verbatim_excerpt": "55105,WI,WI0025,002,Y,WI0025,BELOIT PUBLIC LIBRARY,605 ECLIPSE BLVD.,BELOIT,53511,3567,ROCK"
+      }
+    },
+    {
+      "id": "obs_fips_55107_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55107",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Rusk County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55107 (Rusk County, WI)",
+        "verbatim_excerpt": "55107,WI,WI0160,002,Y,WI0160,RUSK COUNTY COMMUNITY LIBRARY,418 CORBETT AVE. W.,LADYSMITH,54848,1708,RUSK"
+      }
+    },
+    {
+      "id": "obs_fips_55109_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55109",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county St. Croix County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55109 (St. Croix County, WI)",
+        "verbatim_excerpt": "55109,WI,WI0016,002,Y,WI0016,BALDWIN PUBLIC LIBRARY,400 CEDAR ST.,BALDWIN,54002,4927,ST. CROIX"
+      }
+    },
+    {
+      "id": "obs_fips_55111_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55111",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sauk County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55111 (Sauk County, WI)",
+        "verbatim_excerpt": "55111,WI,WI0018,002,Y,WI0018,CARNEGIE-SCHADDE MEMORIAL PUBLIC LIBRARY,230 FOURTH AVE.,BARABOO,53913,2194,SAUK"
+      }
+    },
+    {
+      "id": "obs_fips_55113_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55113",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sawyer County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55113 (Sawyer County, WI)",
+        "verbatim_excerpt": "55113,WI,WI0132,002,Y,WI0132,SHERMAN & RUTH WEISS COMMUNITY LIBRARY,10788 STATE HWY. 27/77,HAYWARD,54843,M,SAWYER"
+      }
+    },
+    {
+      "id": "obs_fips_55115_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55115",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Shawano County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55115 (Shawano County, WI)",
+        "verbatim_excerpt": "55115,WI,WI0291,003,Y,WI0291-003,BIRNAMWOOD BRANCH,337 MAIN ST.,BIRNAMWOOD,54414,9259,SHAWANO"
+      }
+    },
+    {
+      "id": "obs_fips_55117_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55117",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sheboygan County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55117 (Sheboygan County, WI)",
+        "verbatim_excerpt": "55117,WI,WI0054,002,Y,WI0054,CEDAR GROVE PUBLIC LIBRARY,131 VAN ALTENA AVE.,CEDAR GROVE,53013,1630,SHEBOYGAN"
+      }
+    },
+    {
+      "id": "obs_fips_55119_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55119",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Taylor County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55119 (Taylor County, WI)",
+        "verbatim_excerpt": "55119,WI,WI0115,002,Y,WI0115,WESTERN TAYLOR COUNTY PUBLIC LIBRARY,380 E. MAIN ST.,GILMAN,54433,M,TAYLOR"
+      }
+    },
+    {
+      "id": "obs_fips_55121_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55121",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Trempealeau County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55121 (Trempealeau County, WI)",
+        "verbatim_excerpt": "55121,WI,WI0011,002,Y,WI0011,ARCADIA FREE PUBLIC LIBRARY,730 RAIDER DRIVE SUITE 3140,ARCADIA,54612,9000,TREMPEALEAU"
+      }
+    },
+    {
+      "id": "obs_fips_55123_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55123",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Vernon County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55123 (Vernon County, WI)",
+        "verbatim_excerpt": "55123,WI,WI0081,002,Y,WI0081,DE SOTO PUBLIC LIBRARY,111 S. HOUGHTON ST.,DE SOTO,54624,3201,VERNON"
+      }
+    },
+    {
+      "id": "obs_fips_55125_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55125",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Vilas County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55125 (Vilas County, WI)",
+        "verbatim_excerpt": "55125,WI,WI0037,002,Y,WI0037,BOULDER JUNCTION PUBLIC LIBRARY,5392 PARK ST.,BOULDER JUNCTION,54512,9642,VILAS"
+      }
+    },
+    {
+      "id": "obs_fips_55127_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55127",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Walworth County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55127 (Walworth County, WI)",
+        "verbatim_excerpt": "55127,WI,WI0074,002,Y,WI0074,DARIEN PUBLIC LIBRARY,47 PARK ST.,DARIEN,53114,1611,WALWORTH"
+      }
+    },
+    {
+      "id": "obs_fips_55129_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55129",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Washburn County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55129 (Washburn County, WI)",
+        "verbatim_excerpt": "55129,WI,WI0294,002,Y,WI0294,SHELL LAKE PUBLIC LIBRARY,501 1ST ST.,SHELL LAKE,54871,9710,WASHBURN"
+      }
+    },
+    {
+      "id": "obs_fips_55131_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55131",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Washington County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55131 (Washington County, WI)",
+        "verbatim_excerpt": "55131,WI,WI0113,002,Y,WI0113,GERMANTOWN COMMUNITY LIBRARY,N112W16957 MEQUON RD.,GERMANTOWN,53022,3210,WASHINGTON"
+      }
+    },
+    {
+      "id": "obs_fips_55133_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55133",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 16,
+      "uncertainty": {
+        "low": 16,
+        "high": 16,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Waukesha County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55133 (Waukesha County, WI)",
+        "verbatim_excerpt": "55133,WI,WI0028,002,Y,WI0028,BIG BEND VILLAGE LIBRARY,W230 S9185 NEVINS ST.,BIG BEND,53103,9722,WAUKESHA"
+      }
+    },
+    {
+      "id": "obs_fips_55135_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55135",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Waupaca County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55135 (Waupaca County, WI)",
+        "verbatim_excerpt": "55135,WI,WI0062,002,Y,WI0062,CLINTONVILLE PUBLIC LIBRARY,75 HEMLOCK ST.,CLINTONVILLE,54929,1461,WAUPACA"
+      }
+    },
+    {
+      "id": "obs_fips_55137_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55137",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Waushara County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55137 (Waushara County, WI)",
+        "verbatim_excerpt": "55137,WI,WI0128,002,Y,WI0128,HANCOCK PUBLIC LIBRARY,114 S. MAIN ST.,HANCOCK,54943,9602,WAUSHARA"
+      }
+    },
+    {
+      "id": "obs_fips_55139_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55139",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Winnebago County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55139 (Winnebago County, WI)",
+        "verbatim_excerpt": "55139,WI,WI0190,002,Y,WI0190,ELISHA D. SMITH PUBLIC LIBRARY,440 FIRST ST.,MENASHA,54952,3143,WINNEBAGO"
+      }
+    },
+    {
+      "id": "obs_fips_55141_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:55141",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Wood County, WI).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=55141 (Wood County, WI)",
+        "verbatim_excerpt": "55141,WI,WI0013,002,Y,WI0013,LESTER PUBLIC LIBRARY OF ARPIN,8091 COUNTY RD. E,ARPIN,54410,9602,WOOD"
+      }
+    },
+    {
+      "id": "obs_fips_56001_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56001",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Albany County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56001 (Albany County, WY)",
+        "verbatim_excerpt": "56001,WY,WY0001,006,Y,ALBY-ROCK,ROCK RIVER BRANCH LIBRARY,321 AVE D,ROCK RIVER,82083,5010,ALBANY"
+      }
+    },
+    {
+      "id": "obs_fips_56003_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56003",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Big Horn County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56003 (Big Horn County, WY)",
+        "verbatim_excerpt": "56003,WY,WY0010,010,Y,BHN-DEAV,DEAVER BRANCH LIBRARY,180 W 1ST,DEAVER,82421,M,BIG HORN"
+      }
+    },
+    {
+      "id": "obs_fips_56005_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56005",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Campbell County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56005 (Campbell County, WY)",
+        "verbatim_excerpt": "56005,WY,WY0002,004,Y,CAMP-WRIG,WRIGHT BRANCH LIBRARY,305 WRIGHT BLVD,WRIGHT,82732,M,CAMPBELL"
+      }
+    },
+    {
+      "id": "obs_fips_56007_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56007",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Carbon County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56007 (Carbon County, WY)",
+        "verbatim_excerpt": "56007,WY,WY0011,003,Y,CARB-ELKMT,ELK MOUNTAIN LIBRARY,105 BRIDGE ST,ELK MOUNTAIN,82324,M,CARBON"
+      }
+    },
+    {
+      "id": "obs_fips_56009_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56009",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Converse County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56009 (Converse County, WY)",
+        "verbatim_excerpt": "56009,WY,WY0012,002,Y,CONV-MAIN,CONVERSE COUNTY LIBRARY,300 WALNUT,DOUGLAS,82633,2134,CONVERSE"
+      }
+    },
+    {
+      "id": "obs_fips_56011_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56011",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Crook County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56011 (Crook County, WY)",
+        "verbatim_excerpt": "56011,WY,WY0013,002,Y,CRK-HULE,HULETT BRANCH LIBRARY,401 SAGER,HULETT,82720,5034,CROOK"
+      }
+    },
+    {
+      "id": "obs_fips_56013_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56013",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Fremont County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56013 (Fremont County, WY)",
+        "verbatim_excerpt": "56013,WY,WY0003,002,Y,FREM-MAIN,FREMONT COUNTY LIBRARY SYSTEM,451 NORTH 2ND ST,LANDER,82520,2316,FREMONT"
+      }
+    },
+    {
+      "id": "obs_fips_56015_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56015",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Goshen County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56015 (Goshen County, WY)",
+        "verbatim_excerpt": "56015,WY,WY0014,002,Y,GOSH-MAIN,GOSHEN COUNTY LIBRARY,2001 EAST A ST,TORRINGTON,82240,2825,GOSHEN"
+      }
+    },
+    {
+      "id": "obs_fips_56017_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56017",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Hot Springs County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56017 (Hot Springs County, WY)",
+        "verbatim_excerpt": "56017,WY,WY0015,002,Y,HSPG-MAIN,HOT SPRINGS COUNTY LIBRARY,344 ARAPAHOE STREET,THERMOPOLIS,82443,2706,HOT SPRINGS"
+      }
+    },
+    {
+      "id": "obs_fips_56019_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56019",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Johnson County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56019 (Johnson County, WY)",
+        "verbatim_excerpt": "56019,WY,WY0016,003,Y,JOHN-KAYC,KAYCEE BRANCH LIBRARY,231 RITTER AVE,KAYCEE,82639,5000,JOHNSON"
+      }
+    },
+    {
+      "id": "obs_fips_56021_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56021",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Laramie County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56021 (Laramie County, WY)",
+        "verbatim_excerpt": "56021,WY,WY0004,002,Y,LARM-BURN,BURNS BRANCH LIBRARY,112 MAIN ST,BURNS,82053,5013,LARAMIE"
+      }
+    },
+    {
+      "id": "obs_fips_56023_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56023",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Lincoln County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56023 (Lincoln County, WY)",
+        "verbatim_excerpt": "56023,WY,WY0017,002,Y,LINC-STAR,STAR VALLEY BRANCH LIBRARY,261 WASHINGTON ST,AFTON,83110,5105,LINCOLN"
+      }
+    },
+    {
+      "id": "obs_fips_56025_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56025",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Natrona County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56025 (Natrona County, WY)",
+        "verbatim_excerpt": "56025,WY,WY0009,002,Y,NATR-EDGE,MJ DAVIS MEMORIAL LIBRARY,303 N 2ND,EDGERTON,82644,5002,NATRONA"
+      }
+    },
+    {
+      "id": "obs_fips_56027_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56027",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Niobrara County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56027 (Niobrara County, WY)",
+        "verbatim_excerpt": "56027,WY,WY0018,002,Y,NIOB-MAIN,NIOBRARA COUNTY LIBRARY,425 S. MAIN ST.,LUSK,82225,5091,NIOBRARA"
+      }
+    },
+    {
+      "id": "obs_fips_56029_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56029",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Park County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56029 (Park County, WY)",
+        "verbatim_excerpt": "56029,WY,WY0005,002,Y,PARK-MEET,MEETEETSE BRANCH LIBRARY,2107 IDAHO,MEETEETSE,82433,5064,PARK"
+      }
+    },
+    {
+      "id": "obs_fips_56031_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56031",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Platte County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56031 (Platte County, WY)",
+        "verbatim_excerpt": "56031,WY,WY0006,002,Y,PLAT-CHUG,CHUGWATER BRANCH LIBRARY,301 2ND ST,CHUGWATER,82201,5001,PLATTE"
+      }
+    },
+    {
+      "id": "obs_fips_56033_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56033",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sheridan County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56033 (Sheridan County, WY)",
+        "verbatim_excerpt": "56033,WY,WY0007,002,Y,SHER-CLEAR,CLEARMONT BRANCH LIBRARY,1240 FRONT ST,CLEARMONT,82835,5005,SHERIDAN"
+      }
+    },
+    {
+      "id": "obs_fips_56035_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56035",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sublette County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56035 (Sublette County, WY)",
+        "verbatim_excerpt": "56035,WY,WY0019,002,Y,SUBL-MAIN,PINEDALE LIBRARY,155 S TYLER AVE,PINEDALE,82941,5378,SUBLETTE"
+      }
+    },
+    {
+      "id": "obs_fips_56037_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56037",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Sweetwater County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56037 (Sweetwater County, WY)",
+        "verbatim_excerpt": "56037,WY,WY0008,002,Y,SWTR-BAIR,BAIROIL BRANCH LIBRARY,1002 ANTELOPE,BAIROIL,82935,M,SWEETWATER"
+      }
+    },
+    {
+      "id": "obs_fips_56039_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56039",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Teton County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56039 (Teton County, WY)",
+        "verbatim_excerpt": "56039,WY,WY0020,002,Y,TETN-MAIN,TETON COUNTY LIBRARY,125 VIRGINIAN LN,JACKSON,83001,8333,TETON"
+      }
+    },
+    {
+      "id": "obs_fips_56041_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56041",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Uinta County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56041 (Uinta County, WY)",
+        "verbatim_excerpt": "56041,WY,WY0021,002,Y,UINT-MAIN,UINTA COUNTY LIBRARY,701 MAIN ST,EVANSTON,82930,3552,UINTA"
+      }
+    },
+    {
+      "id": "obs_fips_56043_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56043",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Washakie County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56043 (Washakie County, WY)",
+        "verbatim_excerpt": "56043,WY,WY0022,002,Y,WASH-MAIN,WASHAKIE COUNTY LIBRARY,\"801 BIG HORN AVE., SUITE 100\",WORLAND,82401,2703,WASHAKIE"
+      }
+    },
+    {
+      "id": "obs_fips_56045_institution_public_library_2024_imls_2026_pls_fy2024_outlet",
+      "region_id": "fips:56045",
+      "entity_id": "institution.public_library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-09-30",
+        "counted_at_end": "2024-09-30",
+        "reported_at": "2026-05-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of the records in the IMLS Public Libraries Survey FY2024 outlet file (pls_fy24_outlet_pud24i.csv) (records with county Weston County, WY).",
+        "coverage_notes": "Tally of the records of the IMLS Public Libraries Survey FY2024 public-use outlet file (pls_fy24_outlet_pud24i.csv, 17,615 records, fiscal year ending 2024 per the file's README dated 2026-05-26), counting central (CE) and branch (BR) outlets only; bookmobile (BM) and books-by-mail (BS) outlet records are excluded. County = first 5 digits of the file's CENTRACT census-tract code (state+county FIPS), added as column FIPS5 in a derived copy of the file (the file's own CNTY column holds county names). Includes records of temporarily closed outlets. Connecticut counties skipped."
+      },
+      "citation": {
+        "source_id": "src_imls_2026_pls_fy2024_outlet",
+        "locator": "pls_fy24_outlet_fips.csv, FIPS5=56045 (Weston County, WY)",
+        "verbatim_excerpt": "56045,WY,WY0023,002,Y,WEST-MAIN,WESTON COUNTY LIBRARY SYSTEM,23 WEST MAIN ST,NEWCASTLE,82701,2121,WESTON"
+      }
+    }
+  ]
+}

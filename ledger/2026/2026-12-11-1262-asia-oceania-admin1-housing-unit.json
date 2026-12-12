@@ -1,0 +1,1452 @@
+{
+  "changeset_id": "cs_2026_12_11_1262_asia_oceania_admin1_housing_unit",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "asia-oceania-admin1"
+  },
+  "summary": "First-level regions of Australia, Malaysia and South Korea: population by sex/age, households, dwellings, businesses (ABS, OpenDOSM, OECD) (housing_unit, 48 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_au_act_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-ACT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 168400,
+      "uncertainty": {
+        "low": 168400,
+        "high": 168400,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 8 = Australian Capital Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=8 (Australian Capital Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,8,STE,8,2021,168400",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_act_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-ACT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 11988,
+      "uncertainty": {
+        "low": 11988,
+        "high": 11988,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 8 = Australian Capital Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=8 (Australian Capital Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,8,STE,8,2021,11988",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_act_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-ACT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 106433,
+      "uncertainty": {
+        "low": 106433,
+        "high": 106433,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 8 = Australian Capital Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=8 (Australian Capital Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,8,STE,8,2021,106433",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_act_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-ACT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 180389,
+      "uncertainty": {
+        "low": 180389,
+        "high": 180389,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 8 = Australian Capital Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=8 (Australian Capital Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,8,STE,8,2021,180389",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nsw_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NSW",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2900468,
+      "uncertainty": {
+        "low": 2900468,
+        "high": 2900468,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 1 = New South Wales. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=1 (New South Wales), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,1,STE,1,2021,2900468",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nsw_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NSW",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 299524,
+      "uncertainty": {
+        "low": 299524,
+        "high": 299524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 1 = New South Wales. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=1 (New South Wales), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,1,STE,1,2021,299524",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nsw_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NSW",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 1902734,
+      "uncertainty": {
+        "low": 1902734,
+        "high": 1902734,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 1 = New South Wales. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=1 (New South Wales), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,1,STE,1,2021,1902734",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nsw_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NSW",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3199988,
+      "uncertainty": {
+        "low": 3199988,
+        "high": 3199988,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 1 = New South Wales. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=1 (New South Wales), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,1,STE,1,2021,3199988",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nt_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 70660,
+      "uncertainty": {
+        "low": 70660,
+        "high": 70660,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 7 = Northern Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=7 (Northern Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,7,STE,7,2021,70660",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nt_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 10404,
+      "uncertainty": {
+        "low": 10404,
+        "high": 10404,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 7 = Northern Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=7 (Northern Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,7,STE,7,2021,10404",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nt_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 47212,
+      "uncertainty": {
+        "low": 47212,
+        "high": 47212,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 7 = Northern Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=7 (Northern Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,7,STE,7,2021,47212",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_nt_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-NT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 81067,
+      "uncertainty": {
+        "low": 81067,
+        "high": 81067,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 7 = Northern Territory. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=7 (Northern Territory), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,7,STE,7,2021,81067",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_qld_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-QLD",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 1869462,
+      "uncertainty": {
+        "low": 1869462,
+        "high": 1869462,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 3 = Queensland. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=3 (Queensland), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,3,STE,3,2021,1869462",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_qld_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-QLD",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 192393,
+      "uncertainty": {
+        "low": 192393,
+        "high": 192393,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 3 = Queensland. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=3 (Queensland), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,3,STE,3,2021,192393",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_qld_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-QLD",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 1397920,
+      "uncertainty": {
+        "low": 1397920,
+        "high": 1397920,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 3 = Queensland. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=3 (Queensland), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,3,STE,3,2021,1397920",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_qld_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-QLD",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2061855,
+      "uncertainty": {
+        "low": 2061855,
+        "high": 2061855,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 3 = Queensland. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=3 (Queensland), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,3,STE,3,2021,2061855",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_sa_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-SA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 691313,
+      "uncertainty": {
+        "low": 691313,
+        "high": 691313,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 4 = South Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=4 (South Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,4,STE,4,2021,691313",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_sa_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-SA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 83821,
+      "uncertainty": {
+        "low": 83821,
+        "high": 83821,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 4 = South Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=4 (South Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,4,STE,4,2021,83821",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_sa_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-SA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 539001,
+      "uncertainty": {
+        "low": 539001,
+        "high": 539001,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 4 = South Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=4 (South Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,4,STE,4,2021,539001",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_sa_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-SA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 775135,
+      "uncertainty": {
+        "low": 775135,
+        "high": 775135,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 4 = South Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=4 (South Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,4,STE,4,2021,775135",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_tas_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-TAS",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 218412,
+      "uncertainty": {
+        "low": 218412,
+        "high": 218412,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 6 = Tasmania. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=6 (Tasmania), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,6,STE,6,2021,218412",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_tas_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-TAS",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 29185,
+      "uncertainty": {
+        "low": 29185,
+        "high": 29185,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 6 = Tasmania. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=6 (Tasmania), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,6,STE,6,2021,29185",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_tas_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-TAS",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 191561,
+      "uncertainty": {
+        "low": 191561,
+        "high": 191561,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 6 = Tasmania. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=6 (Tasmania), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,6,STE,6,2021,191561",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_tas_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-TAS",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 247594,
+      "uncertainty": {
+        "low": 247594,
+        "high": 247594,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 6 = Tasmania. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=6 (Tasmania), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,6,STE,6,2021,247594",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_vic_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-VIC",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2390232,
+      "uncertainty": {
+        "low": 2390232,
+        "high": 2390232,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 2 = Victoria. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=2 (Victoria), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,2,STE,2,2021,2390232",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_vic_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-VIC",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 298029,
+      "uncertainty": {
+        "low": 298029,
+        "high": 298029,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 2 = Victoria. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=2 (Victoria), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,2,STE,2,2021,298029",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_vic_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-VIC",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 1755423,
+      "uncertainty": {
+        "low": 1755423,
+        "high": 1755423,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 2 = Victoria. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=2 (Victoria), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,2,STE,2,2021,1755423",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_vic_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-VIC",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2688261,
+      "uncertainty": {
+        "low": 2688261,
+        "high": 2688261,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 2 = Victoria. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=2 (Victoria), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,2,STE,2,2021,2688261",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_wa_housing_unit_occupied_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 964734,
+      "uncertainty": {
+        "low": 964734,
+        "high": 964734,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total occupied private dwellings' (DWTSTRD=OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 5 = Western Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=OCC (Total occupied private dwellings), SUM=D, REGION_TYPE=STE, REGION=5 (Western Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),OCC,D,5,STE,5,2021,964734",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_wa_housing_unit_vacant_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 118109,
+      "uncertainty": {
+        "low": 118109,
+        "high": 118109,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Unoccupied private dwelling' (DWTSTRD=N_OCC). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 5 = Western Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=N_OCC (Unoccupied private dwelling), SUM=D, REGION_TYPE=STE, REGION=5 (Western Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),N_OCC,D,5,STE,5,2021,118109",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_wa_housing_unit_single_family_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "structure_type": "single_family"
+      },
+      "value": 769038,
+      "uncertainty": {
+        "low": 769038,
+        "high": 769038,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Separate house' (DWTSTRD=11). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 5 = Western Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=11 (Separate house), SUM=D, REGION_TYPE=STE, REGION=5 (Western Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),11,D,5,STE,5,2021,769038",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_au_wa_housing_unit_2021_abs_2022_census2021_gcp_g36",
+      "region_id": "iso:AU-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1082844,
+      "uncertainty": {
+        "low": 1082844,
+        "high": 1082844,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2021 Census of Population and Housing counted private dwellings (occupied and unoccupied) on Census night, 10 August 2021.",
+        "coverage_notes": "ABS Census 2021 General Community Profile table G36 Dwelling structure, state/territory level (ABS Data API dataflow C21_G36_SA2, SUM=D dwellings, REGION_TYPE=STE). Row label 'Total private dwellings' (DWTSTRD=_T). Private dwellings only (non-private dwellings such as hotels, hospitals and prisons are excluded); based on place of enumeration. Region code 5 = Western Australia. 'Separate house' is mapped to structure_type single_family; 'Unoccupied private dwelling' to occupancy_status vacant."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g36",
+        "locator": "C21_G36_SA2, DWTSTRD=_T (Total private dwellings), SUM=D, REGION_TYPE=STE, REGION=5 (Western Australia), 2021",
+        "verbatim_excerpt": "ABS:C21_G36_SA2(1.0.0),_T,D,5,STE,5,2021,1082844",
+        "direct_url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_SA2/_T+OCC+N_OCC+11.D.1+2+3+4+5+6+7+8.STE.1+2+3+4+5+6+7+8"
+      }
+    },
+    {
+      "id": "obs_iso_my_01_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-01",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1405200,
+      "uncertainty": {
+        "low": 1405150,
+        "high": 1405250,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Johor, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Johor,2024-01-01,1130600,1405200",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_02_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-02",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 672200,
+      "uncertainty": {
+        "low": 672150,
+        "high": 672250,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Kedah, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Kedah,2024-01-01,565900,672200",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_03_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-03",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 473900,
+      "uncertainty": {
+        "low": 473850,
+        "high": 473950,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Kelantan, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Kelantan,2024-01-01,390500,473900",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_04_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-04",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 360100,
+      "uncertainty": {
+        "low": 360050,
+        "high": 360150,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Melaka, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Melaka,2024-01-01,303600,360100",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_05_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-05",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 429500,
+      "uncertainty": {
+        "low": 429450,
+        "high": 429550,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Negeri Sembilan, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Negeri Sembilan,2024-01-01,353200,429500",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_06_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-06",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 504600,
+      "uncertainty": {
+        "low": 504550,
+        "high": 504650,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Pahang, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Pahang,2024-01-01,442400,504600",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_07_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-07",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 641900,
+      "uncertainty": {
+        "low": 641850,
+        "high": 641950,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Pulau Pinang, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Pulau Pinang,2024-01-01,545100,641900",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_08_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-08",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 873100,
+      "uncertainty": {
+        "low": 873050,
+        "high": 873150,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Perak, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Perak,2024-01-01,718500,873100",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_09_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-09",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 78600,
+      "uncertainty": {
+        "low": 78550,
+        "high": 78650,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Perlis, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Perlis,2024-01-01,94900,78600",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_10_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-10",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2357400,
+      "uncertainty": {
+        "low": 2357350,
+        "high": 2357450,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Selangor, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Selangor,2024-01-01,2073199,2357400",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_11_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-11",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 349700,
+      "uncertainty": {
+        "low": 349650,
+        "high": 349750,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Terengganu, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Terengganu,2024-01-01,315500,349700",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_12_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-12",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 854000,
+      "uncertainty": {
+        "low": 853950,
+        "high": 854050,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Sabah, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Sabah,2024-01-01,806300,854000",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_13_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-13",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 865800,
+      "uncertainty": {
+        "low": 865750,
+        "high": 865850,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=Sarawak, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "Sarawak,2024-01-01,656300,865800",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_14_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-14",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 713500,
+      "uncertainty": {
+        "low": 713450,
+        "high": 713550,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=W.P. Kuala Lumpur, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "W.P. Kuala Lumpur,2024-01-01,647100,713500",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_15_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-15",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 24300,
+      "uncertainty": {
+        "low": 24250,
+        "high": 24350,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=W.P. Labuan, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "W.P. Labuan,2024-01-01,26700,24300",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    },
+    {
+      "id": "obs_iso_my_16_housing_unit_2024_dosm_2024_hh_lq_state",
+      "region_id": "iso:MY-16",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 44900,
+      "uncertainty": {
+        "low": 44850,
+        "high": 44950,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2024-07-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "DOSM household and living-quarters counts by state: census-based (2020 Census) figures rolled forward as intercensal mid-year estimates.",
+        "coverage_notes": "OpenDOSM hh_lq_state, column 'living_quarters', date 2024-01-01 = 2024 annual (mid-year) estimate; latest year in the file. Most intercensal values are printed rounded to hundreds; census years (e.g. 2020) are unrounded. Living quarters as defined by DOSM: includes empty dwellings (so occupied plus vacant units); used here for housing_unit."
+      },
+      "citation": {
+        "source_id": "src_dosm_2024_hh_lq_state",
+        "locator": "hh_lq_state.csv, state=W.P. Putrajaya, date=2024-01-01, column living_quarters",
+        "verbatim_excerpt": "W.P. Putrajaya,2024-01-01,34800,44900",
+        "direct_url": "https://storage.dosm.gov.my/demography/hh_lq_state.csv"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "human.asylum_seeker",
+    "name": "Asylum Seekers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People whose claim for international protection has not yet been decided, counted in the country where they applied (UNHCR end-year stock).",
+    "aliases": [
+      "asylum applicants pending",
+      "asylees awaiting decision"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.internally_displaced",
+    "name": "Internally Displaced People",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People forced to flee their homes who remain inside their own country's borders (stock at year end).",
+    "aliases": [
+      "IDPs",
+      "displaced persons"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ],
+    "inclusion_criteria": "UNHCR 'IDPs of concern' or IDMC stock figures; say which in coverage_notes."
+  },
+  {
+    "id": "human.stateless",
+    "name": "Stateless People",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People not considered nationals by any state under its law, counted where they live (UNHCR end-year stock).",
+    "aliases": [
+      "stateless persons"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.refugee_abroad",
+    "name": "Refugees From This Country",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Refugees and people in refugee-like situations whose country of origin is this place, wherever they now live (end-year stock).",
+    "aliases": [
+      "refugees by origin",
+      "refugee diaspora"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.student.pre_primary",
+    "name": "Pre-Primary Pupils",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Children enrolled in pre-primary education (ISCED 02: kindergarten, nursery, preschool), all ages.",
+    "aliases": [
+      "kindergarten pupils",
+      "preschoolers enrolled"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.teacher.pre_primary",
+    "name": "Pre-Primary Teachers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Teachers in pre-primary education (ISCED 02), headcount.",
+    "aliases": [
+      "kindergarten teachers",
+      "preschool teachers"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.teacher.tertiary",
+    "name": "Tertiary Teachers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Academic staff teaching in tertiary education (ISCED 5-8), headcount.",
+    "aliases": [
+      "university teachers",
+      "academic staff",
+      "professors and lecturers"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.physiotherapist",
+    "name": "Physiotherapists",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Physiotherapists (physical therapists), headcount of practising or licensed professionals as the source defines.",
+    "aliases": [
+      "physical therapists"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.judge",
+    "name": "Professional Judges",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Professional (career) judges and magistrates, headcount; excludes lay judges unless the source cannot separate them.",
+    "aliases": [
+      "magistrates",
+      "judges"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.prosecutor",
+    "name": "Prosecutors",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Public prosecutors, headcount.",
+    "aliases": [
+      "public prosecutors",
+      "district attorneys"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.researcher",
+    "name": "Researchers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Researchers in research and development, headcount (not full-time equivalent).",
+    "aliases": [
+      "R&D researchers",
+      "scientists in R&D"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.farm_producer",
+    "name": "Farm Producers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People who make decisions on a farm operation (operators/producers, up to four per farm in the US census).",
+    "aliases": [
+      "farm operators",
+      "farmers",
+      "agricultural producers"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
+  },
+  {
+    "id": "device.ct_scanner",
+    "name": "CT Scanners",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Computed tomography scanners installed in hospitals and ambulatory care.",
+    "aliases": [
+      "computed tomography scanners",
+      "CAT scanners"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "device.mri_unit",
+    "name": "MRI Units",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Magnetic resonance imaging units installed in hospitals and ambulatory care.",
+    "aliases": [
+      "MRI scanners",
+      "magnetic resonance imaging units"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "device.pet_scanner",
+    "name": "PET Scanners",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Positron emission tomography scanners (including PET-CT).",
+    "aliases": [
+      "positron emission tomography scanners",
+      "PET-CT"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "device.mammograph",
+    "name": "Mammographs",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Mammography units for breast imaging.",
+    "aliases": [
+      "mammography units",
+      "mammogram machines"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "device.radiotherapy_unit",
+    "name": "Radiotherapy Units",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "units",
+    "description": "Radiation therapy equipment (linear accelerators, cobalt units and similar).",
+    "aliases": [
+      "radiation therapy equipment",
+      "linear accelerators",
+      "LINACs"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "institution.nursing_home",
+    "name": "Nursing Homes",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "facilities",
+    "description": "Residential long-term care facilities providing nursing care (US: Medicare/Medicaid-certified nursing homes).",
+    "aliases": [
+      "skilled nursing facilities",
+      "care homes"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.home_health_agency",
+    "name": "Home Health Agencies",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "agencies",
+    "description": "Agencies providing skilled health care at home (US: Medicare-certified).",
+    "aliases": [
+      "home health care agencies"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.hospice",
+    "name": "Hospices",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "providers",
+    "description": "Hospice care providers (US: Medicare-certified).",
+    "aliases": [
+      "hospice providers",
+      "end-of-life care providers"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.dialysis_facility",
+    "name": "Dialysis Facilities",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "facilities",
+    "description": "Facilities providing kidney dialysis (US: Medicare-certified).",
+    "aliases": [
+      "dialysis centers",
+      "kidney dialysis clinics"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.community_health_center",
+    "name": "Community Health Center Sites",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "sites",
+    "description": "Service delivery sites of federally funded community health centers (US HRSA Health Center Program).",
+    "aliases": [
+      "health center sites",
+      "FQHC sites"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.school.private",
+    "name": "Private Schools",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "schools",
+    "description": "Private elementary and secondary schools (US: NCES Private School Universe Survey).",
+    "aliases": [
+      "private K-12 schools",
+      "independent schools",
+      "parochial schools"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.postsecondary",
+    "name": "Colleges and Postsecondary Institutions",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "institutions",
+    "description": "Institutions offering education after secondary school: universities, colleges, community colleges and career schools (US: IPEDS, Title IV).",
+    "aliases": [
+      "colleges",
+      "community colleges",
+      "trade schools",
+      "universities"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.fire_department",
+    "name": "Fire Departments",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "departments",
+    "description": "Fire departments (career, volunteer or mixed) registered with the national fire authority (US: USFA National Fire Department Registry).",
+    "aliases": [
+      "fire services",
+      "fire brigades"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "culture.museum",
+    "name": "Museums",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "museums",
+    "description": "Museums and related institutions (history, art, science, zoos, gardens and others as the source defines).",
+    "aliases": [
+      "museums",
+      "galleries"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "culture.historic_place",
+    "name": "Listed Historic Places",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "listings",
+    "description": "Properties listed on the national register of historic places (US: National Register of Historic Places).",
+    "aliases": [
+      "National Register listings",
+      "historic sites"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "culture.biosphere_reserve",
+    "name": "UNESCO Biosphere Reserves",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "reserves",
+    "description": "Sites in UNESCO's World Network of Biosphere Reserves (transboundary reserves count once per country).",
+    "aliases": [
+      "biosphere reserves",
+      "MAB reserves"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "geo.ramsar_site",
+    "name": "Ramsar Wetland Sites",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "sites",
+    "description": "Wetlands of International Importance designated under the Ramsar Convention.",
+    "aliases": [
+      "Ramsar sites",
+      "protected wetlands"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "tourism.bedroom",
+    "name": "Tourist Accommodation Bedrooms",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "bedrooms",
+    "description": "Bedrooms in hotels and similar tourist accommodation.",
+    "aliases": [
+      "hotel rooms",
+      "guest rooms"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "animal.mule",
+    "name": "Mules and Hinnies",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Mules and hinnies (horse-donkey hybrids) kept as livestock.",
+    "aliases": [
+      "mules",
+      "hinnies"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.rabbit",
+    "name": "Farmed Rabbits",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Rabbits (and hares) kept as livestock.",
+    "aliases": [
+      "rabbits and hares",
+      "meat rabbits"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.camelid_other",
+    "name": "Llamas, Alpacas and Other Camelids",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Camelids other than camels: llamas, alpacas, guanacos and vicunas kept as livestock (FAO 'Camelids, other').",
+    "aliases": [
+      "llamas",
+      "alpacas"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.bison",
+    "name": "Bison",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Bison kept on farms and ranches.",
+    "aliases": [
+      "buffalo (American)",
+      "American bison"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "machine.tractor",
+    "name": "Agricultural Tractors",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "tractors",
+    "description": "Wheeled and crawler tractors used in agriculture (excludes garden tractors).",
+    "aliases": [
+      "farm tractors"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "machine.combine_harvester",
+    "name": "Combine Harvesters",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "machines",
+    "description": "Combine harvester-threshers in use in agriculture.",
+    "aliases": [
+      "combines",
+      "harvester-threshers"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "machine.milking_machine",
+    "name": "Milking Machines",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "machines",
+    "description": "Milking machines in use on farms.",
+    "aliases": [
+      "milking units"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "rail.locomotive",
+    "name": "Railway Locomotives",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "locomotives",
+    "description": "Railway locomotives (electric, diesel and steam) owned or operated, as the source counts them.",
+    "aliases": [
+      "locomotives",
+      "engines"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "rail.passenger_car",
+    "name": "Railway Passenger Cars",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "vehicles",
+    "description": "Railway passenger coaches and self-propelled railcars.",
+    "aliases": [
+      "passenger coaches",
+      "railcars",
+      "carriages"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "rail.freight_wagon",
+    "name": "Railway Freight Wagons",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "wagons",
+    "description": "Railway goods wagons.",
+    "aliases": [
+      "freight cars",
+      "goods wagons"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "transport.aircraft.registered",
+    "name": "Registered Aircraft",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "aircraft",
+    "description": "Civil aircraft on a national aircraft register (all types: airplanes, helicopters, gliders, balloons).",
+    "aliases": [
+      "civil aircraft register",
+      "N-numbered aircraft"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "infrastructure.communication_tower",
+    "name": "Registered Antenna Towers",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "structures",
+    "description": "Antenna structures registered with the national telecom regulator (US: FCC Antenna Structure Registration).",
+    "aliases": [
+      "cell towers",
+      "radio towers",
+      "antenna structures"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "economy.enterprise",
+    "name": "Enterprises",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "enterprises",
+    "description": "Enterprises (legal units or combinations of them) active in the business economy, as structural business statistics count them.",
+    "aliases": [
+      "firms",
+      "companies",
+      "businesses"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1"
+    ],
+    "breakdown_dimensions": {
+      "nace_section": {
+        "label": "Industry (NACE section)",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "a_agriculture_forestry_fishing",
+          "b_mining_quarrying",
+          "c_manufacturing",
+          "d_electricity_gas_steam",
+          "e_water_supply_waste",
+          "f_construction",
+          "g_wholesale_retail_trade",
+          "h_transportation_storage",
+          "i_accommodation_food",
+          "j_information_communication",
+          "k_financial_insurance",
+          "l_real_estate",
+          "m_professional_scientific_technical",
+          "n_administrative_support",
+          "o_public_administration_defence",
+          "p_education",
+          "q_health_social_work",
+          "r_arts_entertainment_recreation",
+          "s_other_services",
+          "t_households_as_employers",
+          "u_extraterritorial"
+        ]
+      }
+    }
+  },
+  {
+    "id": "economy.nonemployer_business",
+    "name": "Nonemployer Businesses",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "businesses",
+    "description": "Businesses with no paid employees that file business income tax (mostly self-employed people), US Census Nonemployer Statistics.",
+    "aliases": [
+      "self-employed businesses",
+      "sole proprietorships"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ],
+    "breakdown_dimensions": {
+      "naics_sector": {
+        "label": "Industry (NAICS sector)",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "agriculture_forestry_fishing",
+          "mining_oil_gas",
+          "utilities",
+          "construction",
+          "manufacturing",
+          "wholesale_trade",
+          "retail_trade",
+          "transportation_warehousing",
+          "information",
+          "finance_insurance",
+          "real_estate_rental_leasing",
+          "professional_scientific_technical",
+          "management_of_companies",
+          "administrative_support_waste_management",
+          "educational_services",
+          "health_care_social_assistance",
+          "arts_entertainment_recreation",
+          "accommodation_food_services",
+          "other_services",
+          "industries_not_classified"
+        ]
+      }
+    }
+  }
+]
