@@ -4,41 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CountDB atlas</title>
-<meta name="claude:search" content="An interactive globe for exploring CountDB, an open ledger of sourced counts of people, homes, animals, infrastructure and institutions by place. Pick a thing, then click continents, countries and states to fly down and compare them on a shaded map with ranked bars, sources and quality scores. Deep blue atlas style with a glowing globe; also called a choropleth map explorer or data atlas.">
+<meta name="claude:search" content="An interactive globe for exploring CountDB, an open ledger of sourced counts of people, animals, natural features, infrastructure, technology and institutions by place. The front page shows how many of each thing exist on Earth; pick one, then click countries and states to fly down and compare them on a shaded map with ranked bars, per-person figures, sources and quality scores. Deep blue atlas style with a glowing globe; also called a choropleth map explorer or data atlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#content">Skip to the figures</a>
 <header>
-  <p class="brand">Count<b>DB</b> <span>atlas</span></p>
+  <a class="brand" href="#" aria-label="CountDB atlas, front page">Count<b>DB</b> <span>atlas</span></a>
+  <button id="browse" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><span class="lbl">Browse things</span><span id="browseN" class="n"></span></button>
   <div class="search" role="search">
-    <input id="q" type="search" placeholder="Search places and things" autocomplete="off" spellcheck="false" aria-label="Search places and things" aria-controls="results">
+    <input id="q" type="search" placeholder="Search places and things" autocomplete="off" spellcheck="false" aria-label="Search places and things" aria-controls="results" aria-keyshortcuts="/">
     <div id="results" hidden></div>
   </div>
 </header>
-<nav id="things" aria-label="What to map"></nav>
 <main>
-  <section id="map" aria-label="Map">
-    <canvas id="globe" role="img" aria-label="Globe"></canvas>
-    <p id="loading">Loading counts…</p>
-    <div id="tip" hidden></div>
-    <div id="legend"></div>
-    <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+  <section id="map" aria-label="Globe">
+    <div id="intro" aria-label="Introduction"></div>
+    <div id="stage">
+      <canvas id="globe" role="img" aria-label="Globe"></canvas>
+      <p id="loading">Loading counts…</p>
+      <div id="tip" hidden></div>
+      <button id="thing" type="button" aria-haspopup="dialog" hidden></button>
+      <p id="mapnote" hidden></p>
+      <div id="legend"></div>
+      <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+    </div>
   </section>
-  <aside id="panel">
+  <section id="catalog" aria-label="Everything counted"></section>
+  <aside id="panel" aria-label="Figures for the selected place">
     <nav id="crumbs" aria-label="Where you are"></nav>
     <h1 id="place">Earth</h1>
     <p id="meta">The whole planet</p>
     <section id="hero" aria-live="polite"></section>
     <section id="rank"></section>
+    <section id="standout"></section>
     <section id="here"></section>
     <section id="source"></section>
     <section id="wanted"></section>
-    <p class="foot">Drag to turn the globe, scroll or pinch to zoom, click a place to fly in. Hatched places are estimated from another count's share; solid ones were reported by a source, or added up from reported counts. Shapes: Natural Earth and US Census (us-atlas).</p>
+    <p class="foot">Drag to turn the globe, scroll or pinch to zoom, click a place to fly in. Hatched places are estimated from another count's share; solid ones were reported by a source, or added up from reported counts. A figure marked “partial sum” is added up here from the places that have one, and is a floor, not a total. Shapes: Natural Earth and US Census (us-atlas).</p>
   </aside>
 </main>
+<dialog id="picker" aria-label="Choose a thing to map">
+  <div class="pk-head">
+    <input id="pq" type="search" placeholder="Filter things, e.g. sheep, schools, glaciers" autocomplete="off" spellcheck="false" aria-label="Filter things" aria-controls="plist">
+    <button id="pclose" type="button" aria-label="Close">✕</button>
+  </div>
+  <nav id="pcats" aria-label="Categories"></nav>
+  <div id="plist"></div>
+</dialog>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script src="app.js"></script>

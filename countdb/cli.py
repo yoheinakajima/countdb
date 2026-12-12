@@ -26,7 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("embed", help="Build 128-dim entity embedding index in derived/embeddings/entities.json")
     sub.add_parser("reconcile", help="Run scoring, rollups, residuals, proxy inference, and conflict checks")
     sub.add_parser("plan", help="Generate ranked agent fill queue in queue/frontier.jsonl")
-    sub.add_parser("build-site", help="Run full pipeline and emit site/data/bundle.json")
+    sub.add_parser("build-site", help="Run full pipeline and write the atlas data files to site/data/")
 
     sp_search = sub.add_parser("search", help="Semantic + lexical search across countable entities")
     sp_search.add_argument("query", help="Natural-language query (e.g., 'puppies', 'skyscrapers')")
@@ -98,7 +98,8 @@ def main(argv: list[str] | None = None) -> int:
         bundle = build_site_bundle(state, as_of=args.as_of)
         print(
             f"Built site bundle: {bundle['reconciled']['summary']['total_reconciled_cells']} cells, "
-            f"{bundle['frontier']['summary']['total_tasks']} frontier tasks -> site/data/bundle.json"
+            f"{bundle['frontier']['summary']['total_tasks']} frontier tasks, "
+            f"{sum(bundle['files'].values()) / 1e6:.1f} MB -> site/data/"
         )
         return 0
 
