@@ -28,6 +28,12 @@
       <button id="thing" type="button" aria-haspopup="dialog" hidden></button>
       <p id="mapnote" hidden></p>
       <div id="legend"></div>
+      <div id="time" role="group" aria-label="Year shown on the map" hidden>
+        <button id="tplay" type="button" aria-label="Play through the years">▶</button>
+        <label><span id="tspan"></span><input id="tyear" type="range" step="1" aria-label="Year"></label>
+        <output id="tout" for="tyear">Latest</output>
+        <button id="tnow" type="button" hidden>Latest</button>
+      </div>
       <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
     </div>
   </section>
@@ -43,7 +49,7 @@
     <section id="here"></section>
     <section id="source"></section>
     <section id="wanted"></section>
-    <p class="foot">Drag to turn the globe, scroll or pinch to zoom, click a place to fly in. Hatched places are estimated from another count's share; solid ones were reported by a source, or added up from reported counts. A figure marked “partial sum” is added up here from the places that have one, and is a floor, not a total. Shapes: Natural Earth, US Census (us-atlas) and Eurostat GISCO (NUTS).</p>
+    <p class="foot">Drag to turn the globe, scroll or pinch to zoom, click a place to fly in. Hatched places are estimated from another count's share; solid ones were reported by a source, or added up from reported counts. A figure marked “partial sum” is added up here from the places that have one, and is a floor, not a total. Dots are cities and towns, sized by population. Shapes: Natural Earth, US Census (us-atlas, Gazetteer) and Eurostat GISCO (NUTS).</p>
   </aside>
 </main>
 <dialog id="picker" aria-label="Choose a thing to map, or find a place">

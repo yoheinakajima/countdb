@@ -270,10 +270,9 @@ def generate_frontier(
     if write_disk:
         qdir = state.root / "queue"
         qdir.mkdir(parents=True, exist_ok=True)
-        (qdir / "frontier.jsonl").write_text(
-            "".join(json.dumps(t, ensure_ascii=False) + "\n" for t in tasks),
-            encoding="utf-8",
-        )
+        # Written line by line: at a million counts the whole file as one string is several hundred MB.
+        with (qdir / "frontier.jsonl").open("w", encoding="utf-8") as f:
+            f.writelines(json.dumps(t, ensure_ascii=False) + "\n" for t in tasks)
         (qdir / "summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",

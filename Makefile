@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: validate embed reconcile plan build-site test all
+.PHONY: validate embed reconcile plan build-site budget test all
 
 validate:
 	$(PYTHON) -m countdb validate
@@ -16,6 +16,11 @@ plan:
 
 build-site:
 	$(PYTHON) -m countdb build-site
+	$(PYTHON) scripts/check_site_budget.py
+
+# Sizes of site/data against the atlas budgets (also run after every build-site).
+budget:
+	$(PYTHON) scripts/check_site_budget.py
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v

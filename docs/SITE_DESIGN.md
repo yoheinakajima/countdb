@@ -1,6 +1,94 @@
 # Atlas: design notes
 
-## Atlas v3: counties, composition, 3x data (latest)
+## Atlas v4: a million counts, years, towns (latest)
+
+Written for about a million observations (measured at 1,109,346; see the table). The earlier sections describe
+the page as it was; where they name data files, this section wins.
+
+### What a visitor gets
+
+- **Years.** A thing counted in more than one year gets a line under its headline figure (hover for a
+  year, click to put the map on it, and "All N yearly figures and their sources" lists every point with a
+  link to its source), a small line in each ranked row, and a scrubber on the map with play. The scrubber
+  recolours countries, states, NUTS regions, counties and towns from their own yearly figures; one colour
+  scale spans all years so a place darkens or lightens honestly. The year is in the address
+  (`#earth--animal-chicken--y1975`). A place with no figure of its own for that year shows the sum of its
+  parts that have one, labelled "at least" and with how many are missing. A line that mixes sources says so.
+- **Who and what it is made of.** Five-year age groups draw as an age profile (young, working-age and
+  older bands in three tones; a two-sided pyramid when a place publishes age crossed with sex). Sex,
+  broad age and urban/rural keep the segmented bar and add "how the shares moved" when yearly parts
+  exist. Breakdowns with more than six parts (NAICS sectors, NACE sections, fuels) are ranked bars; a
+  bar is a button that maps that part, by total or share.
+- **Towns.** In a US state or county the 19,479 cities and towns are dots sized by population, labelled
+  when there is room, with hover, click and their own pages. Search finds every county and town
+  (`places.json`, fetched on first search). A town page shows its figures, its line and its neighbours.
+- **Front page.** The four totals, the featured figure, "The world over time" (cards with a real line,
+  each a door to the map playing through the years), then the ladder of worldwide figures and the
+  categories.
+- **Place pages** lead with how many things are counted there, the first year on record, people,
+  parts and area, then the figure, its line and its make-up; "Where X stands out" and "How X has changed"
+  follow. Nothing is a dead end: a place without the selected thing lists what it does have.
+
+### Data files (format `v: 4`)
+
+| File | Loaded | Contents |
+| --- | --- | --- |
+| `data/core.json` | at start | things, places above county level, the latest total of every cell there, and indexes: `parts`, `series`, `series_span`, `packs`, `dimensions`, `by_level` |
+| `data/parts/<thing>.json` | when that thing is mapped | its breakdown cells (sex, age, sector ...) for the places in the core |
+| `data/series/<thing>.json`, `series/<thing>~<dimension>[.n].json` | with the thing, or when a part is opened | yearly values: runs of `[place, source, first year, [values]]` |
+| `data/cells/<cc>-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
+| `data/places.json` | on first search | every county, district and town: id, name, parent, whether it has figures |
+| `data/detail/index.json`, `detail/<n>.json` | when a figure's source card opens | provenance for the latest figure of each cell, filed by thing and by parent place |
+| `data/geo.json`, `geo/*` | at start / when opened | map shapes and `geo/places-us.json` (town points); inputs, not written by the build |
+| `data/search.json`, `sources.json`, `frontier.json` | when idle / with the first source / on entering the explorer | as before |
+
+Rows are packed: a block is `{d: [method, year, score, flags], r: [...]}` and a row is `[place, value]`
+when it matches the block's defaults, `[place, value, first year, first value]` when it has a history,
+or the full eight fields. Detail files share one row of dates, method, source and scores between cells
+that have the same, and store long texts once, as the difference from the previous text when twelve or
+more characters repeat (`decode_texts`). `scripts/check_site_budget.py` checks the budgets and runs at
+the end of `make build-site`.
+
+### What was dropped, and why
+
+- **Excerpts and locators of earlier counts.** The site keeps each earlier count as value, year and
+  source (with the source's link). The verbatim excerpt, locator, dates and method are kept for the
+  figure a cell shows today. The ledger still has every excerpt; carrying them for 837,312 yearly
+  points would cost more than the rest of the site together.
+- **Provenance filed by place, not by thing alone**, so one source card costs at most one file of about
+  0.8 MB (about 135 bytes a cell after sharing).
+- **No pyramid by sex yet in the data**: `age_group_5yr` is published on its own, so today's profile is
+  one-sided. The two-sided drawing switches on by itself when `age_group_5yr=...&sex=...` cells arrive.
+- **The year scrubber uses each place's own figures**; it does not interpolate between years, and a
+  place counted once stays "no figure" in other years.
+
+### Measured
+
+Full ledger, 12 December 2026: 1,109,346 observations, 502,308 cells (340,322 direct), 837,312 yearly
+points, 24,411 places with figures, 202 sources. Same machine and ledger for both columns; the v3
+figures are the coordinator's measurement of the previous builder.
+
+| | Budget | v3 | v4 |
+| --- | --- | --- | --- |
+| `core.json` | 3 MB | | 0.97 MB (0.26 MB gzipped) |
+| First view (page, libraries, font, core, world shapes, population parts, search vectors) | 4 MB | | 2.24 MB |
+| All of `site/data` | 150 MB | 392 MB | 95.4 MB (provenance 77.2, packs 9.1, series 4.4, shapes 2.0, places 1.0, core 1.0, parts 0.4) |
+| Files | 600 | | 246 (110 provenance, 90 series, 17 parts, 15 packs) |
+| Largest file, map shapes aside | 1.5 MB | | 1.02 MB (`places.json`); largest provenance file 0.91 MB, pack 0.89 MB, series 0.32 MB |
+| `countdb build-site` peak memory | 4 GB | 3.9 GB | 3.19 GB |
+| `countdb build-site` time | 10 min | | 3 min 6 s |
+
+`make all` (validate, build, budget check, 23 tests) took 17 min 9 s there, most of it the tests
+reloading the ledger. At 754,443 observations the same builder wrote 71.5 MB in 190 files in 2 min 41 s
+with a 2.73 GB peak, so size grows a little slower than the ledger (yearly points pack well).
+
+Checked in a browser at 1440x900 and 375 px against a 82,000-cell sample of the ledger: front page,
+`#earth--human` with the scrubber and `--y1975`, `#earth--animal-chicken` playing, `#iso-de--human`,
+`#iso-us-al--human` (counties and town dots), `#fips-01001--human` (age profile),
+`#fips-01001--economy-business-establishment` (sectors), `#place-us-0107000--human` (a town), search for a
+town, a source card from a detail file; no console errors and no sideways scroll at 375 px.
+
+## Atlas v3: counties, composition, 3x data
 
 Written for ~40,000 counts, ~5,000 places and ~100 things; sized for 50,000 and 6,000.
 

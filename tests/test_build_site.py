@@ -1,4 +1,4 @@
-"""The atlas data files: small core, lazy provenance."""
+"""The atlas data files: a small core, with breakdowns, yearly series, county packs and provenance fetched on demand."""
 
 from __future__ import annotations
 
@@ -7,7 +7,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from countdb.build_site import DETAIL_SPLIT_BYTES, FRONTIER_TASK_LIMIT, compile_site, detail_bucket, detail_text, write_site
+from countdb.build_site import (
+    FINE_LEVELS,
+    FRONTIER_TASK_LIMIT,
+    TextTable,
+    decode_texts,
+    compile_site,
+    detail_bucket,
+    pack_rows,
+    read_detail,
+    series_points,
+    series_runs,
+    unpack_rows,
+    write_site,
+    yearly_series,
+)
 from countdb.embed import build_entity_embeddings
 from countdb.loader import load_repository
 from countdb.planner import generate_frontier
@@ -15,6 +29,12 @@ from countdb.reconcile import reconcile_repository
 from test_countdb import seed_state
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Small enough that the seed data is split into several provenance, pack and series files.
+SMALL = {"detail": 6_000, "pack": 3_000, "series": 400}
+
+
+def size_of(obj) -> int:
+    return len(json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
 class TestBuildSite(unittest.TestCase):
@@ -26,74 +46,238 @@ class TestBuildSite(unittest.TestCase):
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
         cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
-        cls.files = compile_site(cls.state, cls.rec, cls.plan, cls.emb, cls.rec["as_of"])
+        cls.files = compile_site(cls.state, cls.rec, cls.plan, cls.emb, cls.rec["as_of"], limits=SMALL)
+        cls.core = cls.files["core.json"]
 
-    def test_core_has_one_row_per_cell_and_stays_small(self) -> None:
-        core = self.files["core.json"]
-        level = {r["id"]: r["level"] for r in core["regions"]}
-        rows = [(core["regions"][row[0]]["id"], eid, bk, row) for eid, by_bk in core["cells"].items() for bk, rs in by_bk.items() for row in rs]
-        # Second-level places live in one pack per country, never in the core.
-        self.assertFalse([r for r in rows if level[r[0]] == "admin2"])
-        core_count = len(rows)
+    def all_rows(self) -> dict[tuple[str, str, str], list]:
+        """Every cell row of every file, keyed by (region id, entity id, breakdown key)."""
+        core = self.core
+        out: dict[tuple[str, str, str], list] = {}
+
+        def take(region_id: str, eid: str, bk: str, row: list) -> None:
+            self.assertNotIn((region_id, eid, bk), out)
+            out[(region_id, eid, bk)] = row
+
+        for eid, block in core["cells"].items():
+            for row in unpack_rows(block):
+                take(core["regions"][row[0]]["id"], eid, "", row)
+        for eid in core["parts"]:
+            part = self.files[f"parts/{eid}.json"]
+            self.assertNotIn("", part["cells"])
+            for bk, block in part["cells"].items():
+                for row in unpack_rows(block):
+                    take(core["regions"][row[0]]["id"], eid, bk, row)
         for country_id, info in core["packs"].items():
-            pack = self.files[info["file"]]
-            self.assertEqual(pack["country"], country_id)
-            packed = [(pack["regions"][row[0]], eid, bk, row) for eid, by_bk in pack["cells"].items() for bk, rs in by_bk.items() for row in rs]
-            self.assertEqual(len(packed), info["cells"])
-            self.assertTrue(all(level[r[0]] == "admin2" for r in packed))
-            self.assertEqual(info["by_entity"], {eid: len(by_bk[""]) for eid, by_bk in pack["cells"].items() if "" in by_bk})
-            rows.extend(packed)
-        self.assertEqual(len(rows), len(self.rec["cells"]))
-        self.assertEqual(len({r[:3] for r in rows}), len(rows))
-        by_key = {(c["region_id"], c["entity_id"], c["breakdown_key"]): c for c in self.rec["cells"]}
-        for rid, eid, bk, row in rows[:: max(1, len(rows) // 80)]:
-            cell = by_key[(rid, eid, bk)]
-            self.assertAlmostEqual(row[1], cell["best"]["value"], delta=0.5)
-            self.assertEqual(bool(row[5] & core["flags"]["inferred"]), cell["best"]["is_inferred"])
-        size = len(json.dumps(core, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
-        # Fixed overhead (about 125 bytes a region, plus entities) and at most ~60 bytes a core cell.
-        self.assertLess(size, 100_000 + 140 * len(core["regions"]) + 60 * core_count)
+            seen_groups = set()
+            for n in range(1, info["files"] + 1):
+                pack = self.files[f"{info['prefix']}{n}.json"]
+                self.assertEqual(pack["country"], country_id)
+                for group_id, group in pack["groups"].items():
+                    self.assertEqual(info["groups"][group_id], n)
+                    seen_groups.add(group_id)
+                    for eid, by_bk in group["cells"].items():
+                        for bk, block in by_bk.items():
+                            for row in unpack_rows(block):
+                                take(group["regions"][row[0]][0], eid, bk, row)
+            self.assertEqual(seen_groups, set(info["groups"]))
+        return out
+
+    def test_every_cell_has_exactly_one_row(self) -> None:
+        core = self.core
+        rows = self.all_rows()
+        cells = {(c["region_id"], c["entity_id"], c["breakdown_key"]): c for c in self.rec["cells"]}
+        self.assertEqual(set(rows), set(cells))
+        self.assertEqual(sum(info["places"] for info in core["packs"].values()),
+                         sum(1 for r in self.state.regions.values() if r["level"] in FINE_LEVELS))
+        self.assertEqual(sum(info["cells"] for info in core["packs"].values()),
+                         sum(1 for rid, _, _ in rows if self.state.regions[rid]["level"] in FINE_LEVELS))
+        # The core lists no second-level place or town, and holds no breakdown rows.
+        self.assertFalse([r for r in core["regions"] if r["level"] in FINE_LEVELS])
+        for key, row in rows.items():
+            best = cells[key]["best"]
+            self.assertAlmostEqual(row[1], best["value"], delta=0.5)
+            self.assertEqual(bool(row[7] & core["flags"]["inferred"]), best["is_inferred"])
+            self.assertEqual(core["methods"][row[4]], best["origin"] if best["is_inferred"] else best["methodology"]["type"])
+            self.assertEqual(row[5], int(best["clocks"]["counted_at_end"][:4]))
         self.assertNotIn("citation", json.dumps(core))
+        by_level: dict[str, dict[str, int]] = {}
+        for (rid, eid, bk) in rows:
+            if not bk:
+                level = self.state.regions[rid]["level"]
+                by_level.setdefault(eid, {})[level] = by_level.setdefault(eid, {}).get(level, 0) + 1
+        self.assertEqual(core["by_level"], by_level)
+        self.assertEqual(core["dimensions"]["sex"]["buckets"][:2], ["female", "male"])
+        for eid, (first, last, n) in core["series_span"].items():
+            self.assertLess(first, last)
+            self.assertGreater(n, 0)
+            self.assertIn("", core["series"][eid])
+
+    def test_row_packing_round_trips(self) -> None:
+        rows = [[3, 10, 0, 0, 1, 2020, 50, 0], [1, 20, 1990, 5, 1, 2020, 50, 0], [2, 30, 0, 0, 2, 2019, 40, 1]]
+        block = pack_rows(rows)
+        self.assertEqual(block["d"], [1, 2020, 50, 0])
+        self.assertEqual(block["r"], [[1, 20, 1990, 5], [2, 30, 0, 0, 2, 2019, 40, 1], [3, 10]])
+        self.assertEqual(unpack_rows(block), sorted(rows))
+
+    def test_text_table_round_trips(self) -> None:
+        texts = [
+            "Eurostat demo_r_pjanaggr3, unit NR, NUTS 2024 code TRC21, sex F, age TOTAL; official estimate.",
+            "Eurostat demo_r_pjanaggr3, unit NR, NUTS 2024 code TRC22, sex F, age TOTAL; official estimate.",
+            "short", "Tabelle 12411-0015, Zeile München, Landeshauptstadt", "Tabelle 12411-0015, Zeile Nürnberg, Landeshauptstadt",
+            "count \U0001F600 of things in the table, row 1", "count \U0001F600 of things in the table, row 2",
+            "count of things in the table, row 2", "aaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaa",
+        ]
+        table = TextTable()
+        positions = [table.add(t) for t in texts]
+        self.assertEqual(table.add(""), 0)
+        self.assertEqual(table.add(None), 0)
+        self.assertEqual(positions[-1], positions[-3])  # the same text is stored once
+        decoded = decode_texts(json.loads(json.dumps(table.entries)))
+        self.assertEqual([decoded[p - 1] for p in positions], texts)
+        self.assertEqual(table.entries[1], [55, 38, "2"])
+        self.assertIsInstance(table.entries[5], str)  # outside the BMP: stored plain, and so is the next
+        self.assertIsInstance(table.entries[6], str)
+
+    def test_places_file_lists_every_fine_place(self) -> None:
+        places = self.files["places.json"]
+        core_regions = self.core["regions"]
+        fine = {r["id"]: r for r in self.state.regions.values() if r["level"] in FINE_LEVELS}
+        self.assertEqual({row[0] for row in places["rows"]}, set(fine))
+        for row in places["rows"][:: max(1, len(places["rows"]) // 200)]:
+            parent = core_regions[row[2]]["id"] if row[2] >= 0 else places["rows"][-2 - row[2]][0]
+            self.assertEqual(parent, fine[row[0]]["parent_id"])
+            self.assertEqual(row[1], fine[row[0]]["name"])
+        self.assertLess(size_of(places), 1_500_000)
+        # Pack region rows agree with the registry, and every pack group is a first-level region.
+        for country_id, info in self.core["packs"].items():
+            for group_id in info["groups"]:
+                self.assertIn(self.state.regions[group_id]["level"], ("admin1", "country"))
+
+    def test_yearly_series(self) -> None:
+        obs = lambda y, v, s: {"value": v, "clocks": {"counted_at_end": f"{y}-12-31"}, "citation": {"source_id": s}}  # noqa: E731
+        # Newest and best first, as reconcile hands them over; the second 2020 loses to the first.
+        history = [obs(2021, 5, "a"), obs(2020, 4, "a"), obs(2020, 99, "b"), obs(2018, 2, "a"), obs(2000, 1, "a"), obs(1999, 7, "b")]
+        points = yearly_series(history)
+        self.assertEqual(points, [(1999, 7, "b"), (2000, 1, "a"), (2018, 2, "a"), (2020, 4, "a"), (2021, 5, "a")])
+        index, sources = {}, []
+        runs = series_runs(points, 9, index, sources)
+        self.assertEqual(runs, [[9, 0, 1999, [7]], [9, 1, 2000, [1]], [9, 1, 2018, [2, None, 4, 5]]])
+        self.assertEqual(series_points(runs, sources), {9: points})
+
+    def test_series_files_match_the_history(self) -> None:
+        core = self.core
+        want: dict[tuple[str, str, str], list] = {}
+        for c in self.rec["cells"]:
+            points = yearly_series(c["history"])
+            if len(points) > 1:
+                want[(c["region_id"], c["entity_id"], c["breakdown_key"])] = points
+        self.assertTrue(want, "the seed data should hold at least one cell counted in two different years")
+        got: dict[tuple[str, str, str], list] = {}
+        for eid, by_dims in core["series"].items():
+            for dims, chunks in by_dims.items():
+                for n in range(1, chunks + 1):
+                    name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "") + ("" if n == 1 else f".{n}") + ".json"
+                    f = self.files[name]
+                    self.assertLess(size_of(f), 4 * SMALL["series"] + 2_000)
+                    for bk, rows in f["rows"].items():
+                        self.assertEqual("&".join(p.split("=")[0] for p in bk.split("&")) if bk else "", dims)
+                        for ri, points in series_points(rows, f["sources"]).items():
+                            got.setdefault((core["regions"][ri]["id"], eid, bk), []).extend(points)
+        for info in core["packs"].values():
+            for n in range(1, info["files"] + 1):
+                for group in self.files[f"{info['prefix']}{n}.json"]["groups"].values():
+                    for eid, by_bk in group["series"].items():
+                        for bk, rows in by_bk.items():
+                            for li, points in series_points(rows, group["sources"]).items():
+                                got.setdefault((group["regions"][li][0], eid, bk), []).extend(points)
+        self.assertEqual({k: sorted(v) for k, v in got.items()}, want)
+        rows = self.all_rows()
+        for key, points in want.items():
+            self.assertEqual(rows[key][2], points[0][0])  # first year, for "since 1990" without the series file
+            self.assertIn(points[0][2], self.state.sources)
+        self.assertEqual(core["summary"]["series_points"], sum(len(p) for p in want.values()))
 
     def test_detail_files_carry_provenance_for_every_cell(self) -> None:
-        split = self.files["core.json"]["detail_split"]
+        index = self.files["detail/index.json"]
+        self.assertGreater(index["files"], 2, "the small limits should split the seed provenance")
         for cell in self.rec["cells"]:
-            eid = cell["entity_id"]
-            name = f"detail/{eid}/{split[eid][detail_bucket(self.state.regions[cell['region_id']])]}.json" if eid in split else f"detail/{eid}.json"
-            detail = self.files[name]
-            entry = detail["cells"][f"{cell['region_id']}|{cell['breakdown_key']}"]
-            how = (cell["best"].get("methodology") or {}).get("how_summary")
-            if how:
-                self.assertEqual(detail_text(detail, entry, "method", "how"), how)
-            self.assertAlmostEqual(entry["value"], cell["best"]["value"], delta=abs(cell["best"]["value"]) * 1e-5 + 1e-9)
-            if cell["best"].get("citation"):
-                self.assertIn(entry["cite"]["source"], self.state.sources)
+            eid, best = cell["entity_id"], cell["best"]
+            n = index["groups"][eid][detail_bucket(self.state.regions[cell["region_id"]], self.state.regions)]
+            entry = read_detail(self.files[f"detail/{n}.json"], eid, cell["region_id"], cell["breakdown_key"])
+            self.assertAlmostEqual(entry["value"], best["value"], delta=abs(best["value"]) * 1e-5 + 1e-9)
+            self.assertEqual(entry["how"], (best.get("methodology") or {}).get("how_summary"))
+            self.assertEqual(entry["notes"], (best.get("methodology") or {}).get("coverage_notes") or None)
+            self.assertEqual(entry["method"], best["methodology"]["type"])
+            self.assertEqual(entry["clocks"]["end"], best["clocks"]["counted_at_end"])
+            self.assertEqual(entry["score"][5], best["score"]["effective_score"])
+            cite = best.get("citation")
+            if cite:
+                self.assertIn(entry["source"], self.state.sources)
+                self.assertEqual(entry["quote"], cite["verbatim_excerpt"])
+                self.assertEqual(entry["locator"], cite["locator"])
+            if (best.get("lineage") or {}).get("formula"):
+                self.assertEqual(entry["formula"], best["lineage"]["formula"])
+        for n in range(1, index["files"] + 1):
+            f = self.files[f"detail/{n}.json"]
+            for conflict in f["conflicts"]:
+                self.assertIn(conflict["bk"], f["cells"][conflict["entity_id"]][conflict["region_id"]])
+        self.assertEqual(sum(len(f["conflicts"]) for n, f in self.files.items() if n.startswith("detail/") and "conflicts" in f),
+                         len({(c["entity_id"], c["region_id"], json.dumps(c.get("breakdown"), sort_keys=True)) for c in self.rec["conflicts"]}))
         self.assertLessEqual(len(self.files["frontier.json"]["tasks"]), FRONTIER_TASK_LIMIT)
 
-    def test_no_detail_file_is_megabytes(self) -> None:
-        sizes = {n: len(json.dumps(f, separators=(",", ":"), ensure_ascii=False).encode("utf-8")) for n, f in self.files.items() if n.startswith("detail/")}
-        # A single file holds at most DETAIL_SPLIT_BYTES before repeats are folded; one group of siblings
-        # (the largest is a region's districts with every breakdown) stays well under a megabyte.
-        self.assertLess(max(sizes.values()), 4 * DETAIL_SPLIT_BYTES, max(sizes, key=sizes.get))
-        self.assertLess(len(sizes), 256)
-        for conflict_file in (f for n, f in self.files.items() if n.startswith("detail/")):
-            for conflict in conflict_file["conflicts"]:
-                self.assertTrue(any(k.startswith(conflict["region_id"] + "|") for k in conflict_file["cells"]))
+    def test_budgets(self) -> None:
+        sizes = {n: size_of(f) for n, f in self.files.items()}
+        cells = len(self.rec["cells"])
+        # The core: entities and core regions (about 150 bytes each), and at most ~40 bytes a total row.
+        core_rows = sum(len(b["r"]) for b in self.core["cells"].values())
+        self.assertLess(sizes["core.json"], 60_000 + 500 * len(self.core["entities"]) + 150 * len(self.core["regions"]) + 40 * core_rows)
+        # Provenance: a group is never split, so a file is at most the limit plus one group.
+        detail = {n: s for n, s in sizes.items() if n.startswith("detail/") and n != "detail/index.json"}
+        self.assertLess(max(detail.values()), 60_000, max(detail, key=detail.get))
+        # About 600 bytes a cell at seed scale (little is shared between 1,500 cells from dozens of sources).
+        self.assertLess(sum(detail.values()), 600 * cells)
+        packs = {n: s for n, s in sizes.items() if n.startswith("cells/")}
+        # A first-level region's places are never split: the largest seed group is a US state with
+        # every county and town listed.
+        self.assertLess(max(packs.values()), 150_000, max(packs, key=packs.get))
+        self.assertGreater(len(packs), 6)
+        # Full-ledger budgets (150 MB, 600 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
+
+    def test_budget_script_measures_a_built_site(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("check_site_budget", REPO_ROOT / "scripts" / "check_site_budget.py")
+        budget = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(budget)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site" / "data"
+            sizes = write_site(self.files, out)
+            (out / "geo").mkdir()
+            (out / "geo" / "big-shapes.json").write_text("x" * 2_000_000, encoding="utf-8")
+            m = budget.measure(out)
+            self.assertEqual(m["files"], len(sizes) + 1)
+            self.assertEqual(m["core"], sizes["core.json"])
+            self.assertEqual(m["total"], sum(sizes.values()) + 2_000_000)
+            # Map shape files are exempt from the per-file limit, so the largest file is never one.
+            self.assertFalse(m["largest"][0].startswith("geo/"))
+            self.assertLess(m["largest"][1], budget.FILE_MAX)
+            self.assertLess(m["core"], budget.CORE_MAX)
 
     def test_write_site_replaces_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
-            (out / "detail").mkdir()
-            (out / "detail" / "gone.json").write_text("{}")
-            (out / "bundle.json").write_text("{}")
-            (out / "cells").mkdir()
-            (out / "cells" / "admin2-zz.json").write_text("{}")
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json"):
+                (out / stale).parent.mkdir(parents=True, exist_ok=True)
+                (out / stale).write_text("{}")
+            (out / "geo").mkdir()
+            (out / "geo" / "index.json").write_text("{}")
             sizes = write_site(self.files, out)
-            self.assertFalse((out / "detail" / "gone.json").exists())
-            self.assertFalse((out / "bundle.json").exists())
-            self.assertFalse((out / "cells" / "admin2-zz.json").exists())
-            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 3)
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json"):
+                self.assertFalse((out / stale).exists())
+            self.assertTrue((out / "geo" / "index.json").exists())  # map shapes are an input, not an output
+            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 4)
             self.assertEqual(set(sizes), set(self.files))
+            self.assertEqual(json.loads((out / "detail" / "1.json").read_text()), self.files["detail/1.json"])
 
 
 if __name__ == "__main__":

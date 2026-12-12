@@ -26,6 +26,8 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
+`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 150 MB in 600 files, 1.5 MB a file apart from map shapes. The file layout is in `docs/SITE_DESIGN.md`.
+
 CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps the explorer site from them as the workflow artifact `countdb-build-<sha>` (3 days for pull requests, 14 for `main`). `derived/` and `queue/frontier.jsonl` are not kept (they run to gigabytes); rebuild them locally with `make all`. To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
 run=$(gh run list --repo <owner>/countdb --workflow ci.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
