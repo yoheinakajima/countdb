@@ -9,7 +9,7 @@ Region ids are "iso:" + the division's ISO 3166-2 code, as for the divisions alr
 
 Writes:
   data/regions/09_world_admin1.json   the new regions
-  scripts/admin1_ne_codes.csv         Natural Earth code -> region id, read by scripts/build_geo.sh
+  scripts/admin1_ne_codes.csv         Natural Earth feature (adm1_code) -> region id, read by scripts/build_geo.sh
   scripts/admin1_replace_codes.csv    replacement file + division name -> region id, read by scripts/build_geo.sh
 
 A country is left out when CountDB already lists divisions or NUTS regions under it, when Natural Earth has
@@ -57,6 +57,19 @@ REPL_NAME = {
 }
 # Natural Earth swaps Moscow's two codes: its RU-MOW feature is the oblast and RU-MOS the city.
 NE_CODE = {"RU-MOW": "RU-MOS", "RU-MOS": "RU-MOW"}
+# Single Natural Earth features (by adm1_code) whose ISO code is wrong or missing:
+#   Bosnia and Herzegovina: Posavina canton is coded BA-SRP but lies in the Federation (BA-BIH), and Republika
+#   Srpska's seven regions carry placeholder codes (BA-X0n~); they make up BA-SRP.
+#   Solomon Islands: Western province is coded SB-CH (Choiseul's code); it is SB-WE.
+#   Iran: Alborz (split from Tehran in 2010) is coded IR-07 (Tehran's); it is IR-32 (Natural Earth keeps Iran's
+#   pre-2018 numbering, under which Alborz was added as IR-32).
+#   Liberia's Gbarpolu and River Gee, Azerbaijan's Shusha and Tajikistan's Districts of Republican Subordination
+#   carry placeholder codes.
+FEATURE_CODE = {
+    "BIH-3153": "BA-BIH", "BIH-4801": "BA-SRP", "BIH-4802": "BA-SRP", "BIH-4804": "BA-SRP", "BIH-4805": "BA-SRP",
+    "BIH-4806": "BA-SRP", "BIH-4807": "BA-SRP", "BIH-4808": "BA-SRP", "SLB-3507": "SB-WE", "IRN-5490": "IR-32",
+    "LBR-1459": "LR-GP", "LBR-1458": "LR-RG", "AZE-5565": "AZ-SUS", "TJK-368": "TJ-RA",
+}
 # Names where Natural Earth's English name is wrong or shared by two divisions.
 NAME = {
     "RU-AL": "Altai Republic", "RU-ALT": "Altai Krai", "RU-MOW": "Moscow", "RU-MOS": "Moscow Oblast",
@@ -64,6 +77,16 @@ NAME = {
     "BM-HA": "City of Hamilton", "BM-HAM": "Hamilton Parish", "SC-13": "Grand'Anse Mahé", "SC-14": "Grand'Anse Praslin",
     "YE-SA": "Amanat Al Asimah (Sana'a city)", "YE-SN": "Sana'a Governorate", "UZ-TK": "Tashkent", "UZ-TO": "Tashkent Region",
     "AZ-LA": "Lankaran (city)", "AZ-LAN": "Lankaran District",
+    # Natural Earth's English name is a neighbour's, a macro-region's or a fragment, or the code covers several
+    # features and the first one's name was taken.
+    "BA-BIH": "Federation of Bosnia and Herzegovina", "BA-SRP": "Republika Srpska", "BA-BRC": "Brčko District",
+    "SB-CH": "Choiseul", "SB-WE": "Western", "IR-07": "Tehran", "IR-32": "Alborz", "LR-GP": "Gbarpolu",
+    "LR-RG": "River Gee", "AZ-SUS": "Shusha", "TJ-RA": "Districts of Republican Subordination", "TJ-SU": "Sughd",
+    "PA-1": "Bocas del Toro", "ML-3": "Sikasso", "VN-39": "Dong Nai", "VN-53": "Bac Kan", "VN-66": "Hung Yen",
+    "PG-NSB": "Bougainville", "PH-SUN": "Surigao del Norte", "PH-MNL": "Metro Manila", "PH-LAN": "Lanao del Norte",
+    "PH-SCO": "South Cotabato", "PH-ZMB": "Zambales", "PH-DAV": "Davao del Norte", "KH-5": "Kampong Speu",
+    "LY-TN": "Tajura wa an Nawahi al Arba", "MG-D": "Antsiranana", "MG-F": "Fianarantsoa", "MG-M": "Mahajanga",
+    "MG-U": "Toliara", "MG-T": "Antananarivo", "MG-A": "Toamasina", "SD-DS": "South Darfur",
 }
 QID = re.compile(r"^Q[0-9]+$")
 
@@ -96,13 +119,13 @@ def main(cache: str) -> None:
     groups: dict[str, list[dict]] = defaultdict(list)
     for f in features:
         p = f["properties"]
-        code, a2 = p.get("iso_3166_2") or "", p.get("iso_a2") or ""
+        code, a2 = FEATURE_CODE.get(p.get("adm1_code"), p.get("iso_3166_2") or ""), p.get("iso_a2") or ""
         if "~" in code or not re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{1,3}", code) or not code.startswith(a2 + "-"):
             continue
         cid = "iso:" + a2
         if cid not in countries or cid in covered or a2 in SKIP or a2 in REPLACE:
             continue
-        groups[NE_CODE.get(code, code)].append(p)
+        groups[NE_CODE.get(code, code) if p.get("adm1_code") not in FEATURE_CODE else code].append(p)
 
     by_country: dict[str, list[str]] = defaultdict(list)
     for code in groups:
@@ -140,7 +163,7 @@ def main(cache: str) -> None:
             if aliases:
                 r["aliases"] = aliases[:6]
             new.append(r)
-            rows.extend((ne, rid) for ne in sorted({p["iso_3166_2"] for p in ps}))
+            rows.extend((p["adm1_code"], rid) for p in ps)
 
     repl_rows = []
     for a2, (fname, name_f, code_f) in sorted(REPLACE.items()):
@@ -166,8 +189,8 @@ def main(cache: str) -> None:
         w.writerows(sorted(repl_rows))
     with CODES.open("w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["ne_code", "region_id"])
-        w.writerows(rows)
+        w.writerow(["adm1_code", "region_id"])
+        w.writerows(sorted(rows))
     print(f"wrote {OUT.relative_to(ROOT)}: {len(new)} regions in {len({r['parent_id'] for r in new})} countries")
 
 

@@ -89,7 +89,7 @@ fi
 # First-level divisions of every other country, from the same 10m layer, as listed by
 # scripts/admin1_ne_codes.csv (written by scripts/build_world_admin1.py with data/regions/09_world_admin1.json).
 "${MS[@]}" -i ne_10m_admin_1_states_provinces.geojson \
-  -join "$ROOT/scripts/admin1_ne_codes.csv" keys=iso_3166_2,ne_code string-fields=ne_code,region_id \
+  -join "$ROOT/scripts/admin1_ne_codes.csv" keys=adm1_code,adm1_code string-fields=adm1_code,region_id \
   -filter '!!region_id' \
   -each 'id = region_id, name = name_en || name' -filter-fields id,name \
   -dissolve id copy-fields=name \
