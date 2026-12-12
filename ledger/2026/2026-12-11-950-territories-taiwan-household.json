@@ -1,0 +1,312 @@
+{
+  "changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "territories-taiwan"
+  },
+  "summary": "Taiwan official statistics (population, households, students, health, labor, telecom) and population of small territories (household, 5 observations)",
+  "sources": [
+    {
+      "id": "src_moi_ris_2026_household_registration_202512",
+      "title": "Household registration statistics data analysis in Dec 2025",
+      "publisher": "Department of Household Registration, Ministry of the Interior (Taiwan)",
+      "url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-01-09"
+    },
+    {
+      "id": "src_moe_2026_education_in_taiwan_2026_2027",
+      "title": "Education in Taiwan 2026-2027 (Summary of Education at All Levels, SY 2025-2026)",
+      "publisher": "Ministry of Education (Taiwan)",
+      "url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-06-17"
+    },
+    {
+      "id": "src_mohw_2026_medical_care_utilization_2025",
+      "title": "Statistics of Medical Care Institution & Hospital Utilization 2025",
+      "publisher": "Ministry of Health and Welfare (Taiwan), Department of Statistics",
+      "url": "https://www.mohw.gov.tw/cp-7597-87298-2.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-07-31"
+    },
+    {
+      "id": "src_dgbas_2026_manpower_survey_oct2026",
+      "title": "Manpower Survey Results in October 2026 (Table 1)",
+      "publisher": "Directorate-General of Budget, Accounting and Statistics (DGBAS), Taiwan",
+      "url": "https://eng.stat.gov.tw/News_Content.aspx?n=2317&s=236877",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-23"
+    },
+    {
+      "id": "src_ncc_2026_mobile_market_stats_2025q4",
+      "title": "2025 Q4 Mobile Communications Market Statistics (行動通訊市場統計資訊)",
+      "publisher": "National Communications Commission (Taiwan)",
+      "url": "https://api.ncc.gov.tw/chncc/app/data/doc?id=587&module=commonMessage587&detailNo=1486197007730085888&serno=2f0f3c29-8aa4-4bed-86cb-365e2a1e02c2&type=s&preview=undefined&aplistdn=undefined",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-03-23"
+    },
+    {
+      "id": "src_stats_aland_2026_asub_faq",
+      "title": "Facts about Åland (FAQ): How many people live in Åland?",
+      "publisher": "Statistics and Research Åland (ÅSUB)",
+      "url": "https://asub.ax/en/aland-faq",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_fi_2024_falklands_census_2021",
+      "title": "Falkland Islands Census Report 2021",
+      "publisher": "Falkland Islands Government, Policy and Economic Development",
+      "url": "https://www.gov.fk/policy/2021-census/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-02-24"
+    },
+    {
+      "id": "src_cookislands_2022_census_2021",
+      "title": "2021 Census of Population and Dwellings: Census Report with Tables and Questionnaire",
+      "publisher": "Cook Islands Statistics Office, Ministry of Finance and Economic Management",
+      "url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-12-13"
+    },
+    {
+      "id": "src_niue_2024_census_2022",
+      "title": "2022 Niue Census of Population and Housing Report",
+      "publisher": "Statistics Niue (Niue Statistics Office)",
+      "url": "https://niuestatistics.nu/census/population-housing/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-03-07"
+    },
+    {
+      "id": "src_statsjersey_2024_population_migration_2023",
+      "title": "Jersey population and migration statistics 2023",
+      "publisher": "Statistics Jersey, Government of Jersey",
+      "url": "https://www.gov.je/News/2024/Pages/Population-and-migration-statistics-2023-published.aspx",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-12-11"
+    },
+    {
+      "id": "src_gov_gg_2026_population",
+      "title": "Population, Employment and Earnings (latest population information)",
+      "publisher": "States of Guernsey (gov.gg)",
+      "url": "https://gov.gg/population",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_insee_2025_populations_com_2023",
+      "title": "Populations des collectivités d'outre-mer en 2023 (Saint-Barthélemy, Saint-Pierre-et-Miquelon, Saint-Martin)",
+      "publisher": "Institut national de la statistique et des études économiques (INSEE)",
+      "url": "https://www.insee.fr/fr/statistiques/8680667",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-12-29"
+    },
+    {
+      "id": "src_insee_2024_wallis_futuna_2023",
+      "title": "Populations légales des circonscriptions des îles Wallis et Futuna en 2023",
+      "publisher": "Institut national de la statistique et des études économiques (INSEE)",
+      "url": "https://www.insee.fr/fr/statistiques/7756933",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-01-29"
+    },
+    {
+      "id": "src_abs_2022_census2021_norfolk_island",
+      "title": "2021 Census QuickStats: Norfolk Island (SAL90004)",
+      "publisher": "Australian Bureau of Statistics (ABS)",
+      "url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL90004",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_montserrat_2024_census_2023_final",
+      "title": "Labour Force Indicators and Final Census Figures: Population and Housing Census 2023",
+      "publisher": "Statistics Department, Government of Montserrat",
+      "url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-08-08"
+    },
+    {
+      "id": "src_pitcairn_2026_life_on_pitcairn",
+      "title": "Life On Pitcairn (Pitcairn Islands fact box)",
+      "publisher": "Government of the Pitcairn Islands",
+      "url": "https://www.government.pn/life-on-pitcairn",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_vaticanstate_2026_population",
+      "title": "Population (Vatican City State statistical data updated to 31 December 2024)",
+      "publisher": "Governorate of Vatican City State",
+      "url": "https://vaticanstate.va/en/state-and-government/general-informations/population.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_ck_household_2021_cookislands_2022_census_2021",
+      "region_id": "iso:CK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4681,
+      "uncertainty": {
+        "low": 4681,
+        "high": 4681,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-12-01",
+        "counted_at_end": "2021-12-01",
+        "reported_at": "2022-12-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "De facto census on 1 December 2021 counting occupied private dwellings and the households within them.",
+        "coverage_notes": "Private households enumerated at the 2021 census (average household size 3.2); 12 non-private dwellings excluded."
+      },
+      "citation": {
+        "source_id": "src_cookislands_2022_census_2021",
+        "locator": "Key results table, Number of private households",
+        "verbatim_excerpt": "Number of private households 4,681",
+        "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+      }
+    },
+    {
+      "id": "obs_iso_fk_household_2021_fi_2024_falklands_census_202",
+      "region_id": "iso:FK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1297,
+      "uncertainty": {
+        "low": 1297,
+        "high": 1297,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-10",
+        "counted_at_end": "2021-10-10",
+        "reported_at": "2024-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of all households on the night of Sunday 10 October 2021; households counted as occupied dwellings returning a census form.",
+        "coverage_notes": "Occupied households on census night, excluding civilian personnel at the Mount Pleasant Complex (MPC), who did not report household characteristics; an estimated 1,352 households exist excluding MPC. Understates all households versus the population figure which includes MPC."
+      },
+      "citation": {
+        "source_id": "src_fi_2024_falklands_census_2021",
+        "locator": "Census Report 2021, Housing and households, Household types",
+        "verbatim_excerpt": "1,352, of which 1,297 were occupied on the night of the census",
+        "direct_url": "https://www.gov.fk/policy/2021-census/"
+      }
+    },
+    {
+      "id": "obs_iso_ms_household_2023_montserrat_2024_census_2023",
+      "region_id": "iso:MS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2262,
+      "uncertainty": {
+        "low": 2262,
+        "high": 2262,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-09-12",
+        "counted_at_end": "2023-09-12",
+        "reported_at": "2024-08-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Montserrat 2023 Population and Housing Census, reference date 12 September 2023.",
+        "coverage_notes": "Final 2023 census household count (private households)."
+      },
+      "citation": {
+        "source_id": "src_montserrat_2024_census_2023_final",
+        "locator": "Final census figures paragraph, number of households",
+        "verbatim_excerpt": "the number of households has increased to 2,262",
+        "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+      }
+    },
+    {
+      "id": "obs_iso_nu_household_2022_niue_2024_census_2022",
+      "region_id": "iso:NU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 513,
+      "uncertainty": {
+        "low": 513,
+        "high": 513,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-03-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "De facto census on 11 November 2022 counting private households enumerated on census night.",
+        "coverage_notes": "Occupied private households enumerated; a further 85 households were absent during enumeration."
+      },
+      "citation": {
+        "source_id": "src_niue_2024_census_2022",
+        "locator": "Section 5 Households, Household size",
+        "verbatim_excerpt": "The 2022 census counted 513 private households",
+        "direct_url": "https://niuestatistics.nu/census/population-housing/"
+      }
+    },
+    {
+      "id": "obs_iso_tw_household_2025_moi_ris_2026_household_regis",
+      "region_id": "iso:TW",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9851532,
+      "uncertainty": {
+        "low": 9851532,
+        "high": 9851532,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+        "coverage_notes": "Registered households (household registration units, a legal registration concept, not occupied housing units) at end of December 2025."
+      },
+      "citation": {
+        "source_id": "src_moi_ris_2026_household_registration_202512",
+        "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 1",
+        "verbatim_excerpt": "there were 9,851,532 households at the end of Dec 2025.",
+        "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+      }
+    }
+  ]
+}

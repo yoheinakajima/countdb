@@ -1,17 +1,17 @@
 {
   "as_of": "2026-12-11",
   "summary": {
-    "total_reconciled_cells": 12310,
-    "direct_cells": 10428,
-    "inferred_cells": 1882,
+    "total_reconciled_cells": 12354,
+    "direct_cells": 10456,
+    "inferred_cells": 1898,
     "inferred_by_type": {
       "inferred_geo_rollup": 18,
       "inferred_breakdown_rollup": 2,
       "inferred_geo_residual": 16,
       "inferred_breakdown_residual": 2,
-      "inferred_proxy_disaggregation": 1844
+      "inferred_proxy_disaggregation": 1860
     },
-    "raw_observations_scored": 10457,
+    "raw_observations_scored": 10485,
     "conflicts_detected": 3
   },
   "cells": [
@@ -33266,6 +33266,129 @@
       ]
     },
     {
+      "cell_id": "iso:AI::human::total",
+      "region_id": "iso:AI",
+      "region_name": "Anguilla",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ai_human_2025_un_wpp_2024",
+        "region_id": "iso:AI",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 14728,
+        "uncertainty": {
+          "low": 14038,
+          "high": 15425,
+          "precision": "confidence_interval_95"
+        },
+        "clocks": {
+          "counted_at_start": "2025-07-01",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2024-07-11",
+          "discovered_at": "2026-12-11",
+          "is_forward_projection": true
+        },
+        "methodology": {
+          "type": "model_projection",
+          "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+          "coverage_notes": "UN WPP mid-year 2025 modelled Medium variant. The Anguilla census (2022, enumeration to Jan 2024) has only preliminary results (about 12,025 per press reports), so WPP differs from the census; treat as fallback. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+        },
+        "citation": {
+          "source_id": "src_un_wpp_2024",
+          "locator": "WPP2024_TotalPopulationBySex.csv, AIA, Time 2025, Variant Medium, PopTotal (thousands)",
+          "verbatim_excerpt": "241,660,19,AIA,AI,660,4,Country/Area,915,Anguilla,2,Medium,2025,2025.5,7.152,7.575,14.728,167.364",
+          "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 19.8,
+          "verifiability_pts": 14.0,
+          "precision_pts": 8.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 78.75,
+          "freshness_factor": 1.0,
+          "age_days": 528,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 78.75
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ai_human_2025_un_wpp_2024",
+          "region_id": "iso:AI",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 14728,
+          "uncertainty": {
+            "low": 14038,
+            "high": 15425,
+            "precision": "confidence_interval_95"
+          },
+          "clocks": {
+            "counted_at_start": "2025-07-01",
+            "counted_at_end": "2025-07-01",
+            "reported_at": "2024-07-11",
+            "discovered_at": "2026-12-11",
+            "is_forward_projection": true
+          },
+          "methodology": {
+            "type": "model_projection",
+            "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+            "coverage_notes": "UN WPP mid-year 2025 modelled Medium variant. The Anguilla census (2022, enumeration to Jan 2024) has only preliminary results (about 12,025 per press reports), so WPP differs from the census; treat as fallback. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+          },
+          "citation": {
+            "source_id": "src_un_wpp_2024",
+            "locator": "WPP2024_TotalPopulationBySex.csv, AIA, Time 2025, Variant Medium, PopTotal (thousands)",
+            "verbatim_excerpt": "241,660,19,AIA,AI,660,4,Country/Area,915,Anguilla,2,Medium,2025,2025.5,7.152,7.575,14.728,167.364",
+            "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 26.4,
+            "methodology_pts": 19.8,
+            "verifiability_pts": 14.0,
+            "precision_pts": 8.5,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 78.75,
+            "freshness_factor": 1.0,
+            "age_days": 528,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 78.75
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:AI::human.prison_population::total",
       "region_id": "iso:AI",
       "region_name": "Anguilla",
@@ -33627,6 +33750,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:AI::vehicle.road::total",
+      "region_id": "iso:AI",
+      "region_name": "Anguilla",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_AI_vehicle_road_via_human",
+        "region_id": "iso:AI",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 2856,
+        "uncertainty": {
+          "low": 2142,
+          "high": 3570,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:AI proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.8e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_ai_human_2025_un_wpp_2024",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:AI.human(14,728) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 25.2,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 70.15,
+          "freshness_factor": 0.8835,
+          "age_days": 528,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 38.43
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:AL::animal.beehive::total",
@@ -84208,6 +84396,192 @@
       "history": []
     },
     {
+      "cell_id": "iso:AX::human::total",
+      "region_id": "iso:AX",
+      "region_name": "Åland Islands",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ax_human_2025_stats_aland_2026_asub_faq",
+        "region_id": "iso:AX",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 30836,
+        "uncertainty": {
+          "low": 30836,
+          "high": 30836,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "ÅSUB, Åland's official statistics office, reports the population register count at year-end.",
+          "coverage_notes": "Residents of Åland at 31 Dec 2025 (Mariehamn 11,957; rest of mainland 16,889; archipelago 1,990). FAQ page is undated, reported_at is the access date; the same figure appears in ÅSUB Åland in Figures 2026 (raw/aland_ALSIFF26_ENG.pdf)."
+        },
+        "citation": {
+          "source_id": "src_stats_aland_2026_asub_faq",
+          "locator": "FAQ \"How many people live in Åland?\"",
+          "verbatim_excerpt": "Åland had 30,836 residents as of December 31, 2025",
+          "direct_url": "https://asub.ax/en/aland-faq"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ax_human_2025_stats_aland_2026_asub_faq",
+          "region_id": "iso:AX",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 30836,
+          "uncertainty": {
+            "low": 30836,
+            "high": 30836,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "ÅSUB, Åland's official statistics office, reports the population register count at year-end.",
+            "coverage_notes": "Residents of Åland at 31 Dec 2025 (Mariehamn 11,957; rest of mainland 16,889; archipelago 1,990). FAQ page is undated, reported_at is the access date; the same figure appears in ÅSUB Åland in Figures 2026 (raw/aland_ALSIFF26_ENG.pdf)."
+          },
+          "citation": {
+            "source_id": "src_stats_aland_2026_asub_faq",
+            "locator": "FAQ \"How many people live in Åland?\"",
+            "verbatim_excerpt": "Åland had 30,836 residents as of December 31, 2025",
+            "direct_url": "https://asub.ax/en/aland-faq"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:AX::vehicle.road::total",
+      "region_id": "iso:AX",
+      "region_name": "Åland Islands",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_AX_vehicle_road_via_human",
+        "region_id": "iso:AX",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 5980,
+        "uncertainty": {
+          "low": 4485,
+          "high": 7475,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:AX proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 3.76e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_ax_human_2025_stats_aland_2026_asub_faq",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:AX.human(30,836) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 0.62,
+          "effective_score": 44.24
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
+    },
+    {
       "cell_id": "iso:AZ::animal.beehive::total",
       "region_id": "iso:AZ",
       "region_name": "Azerbaijan",
@@ -128694,6 +129068,127 @@
       ]
     },
     {
+      "cell_id": "iso:BL::human::total",
+      "region_id": "iso:BL",
+      "region_name": "Saint Barthélemy",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_bl_human_2023_insee_2025_populations_com_2",
+        "region_id": "iso:BL",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 10660,
+        "uncertainty": {
+          "low": 10660,
+          "high": 10660,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-01-01",
+          "counted_at_end": "2023-01-01",
+          "reported_at": "2025-12-29",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+          "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+        },
+        "citation": {
+          "source_id": "src_insee_2025_populations_com_2023",
+          "locator": "Table: Population municipale, 977 Saint-Barthélemy",
+          "verbatim_excerpt": "977 Saint-Barthélemy 10 660",
+          "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.7636,
+          "age_days": 1440,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 71.82
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_bl_human_2023_insee_2025_populations_com_2",
+          "region_id": "iso:BL",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 10660,
+          "uncertainty": {
+            "low": 10660,
+            "high": 10660,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-01-01",
+            "counted_at_end": "2023-01-01",
+            "reported_at": "2025-12-29",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+            "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+          },
+          "citation": {
+            "source_id": "src_insee_2025_populations_com_2023",
+            "locator": "Table: Population municipale, 977 Saint-Barthélemy",
+            "verbatim_excerpt": "977 Saint-Barthélemy 10 660",
+            "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.7636,
+            "age_days": 1440,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 71.82
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:BL::infrastructure.airport::total",
       "region_id": "iso:BL",
       "region_name": "Saint Barthélemy",
@@ -128813,6 +129308,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:BL::vehicle.road::total",
+      "region_id": "iso:BL",
+      "region_name": "Saint Barthélemy",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_BL_vehicle_road_via_human",
+        "region_id": "iso:BL",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 2067,
+        "uncertainty": {
+          "low": 1551,
+          "high": 2584,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-12-29",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:BL proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.3e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_bl_human_2023_insee_2025_populations_com_2",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:BL.human(10,660) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:BM::biosphere.tree::total",
@@ -231436,6 +231996,248 @@
       ]
     },
     {
+      "cell_id": "iso:CK::household::total",
+      "region_id": "iso:CK",
+      "region_name": "Cook Islands",
+      "region_level": "country",
+      "entity_id": "household",
+      "entity_name": "Households",
+      "unit": "households",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ck_household_2021_cookislands_2022_census_2021",
+        "region_id": "iso:CK",
+        "entity_id": "household",
+        "breakdown": {},
+        "value": 4681,
+        "uncertainty": {
+          "low": 4681,
+          "high": 4681,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2021-12-01",
+          "counted_at_end": "2021-12-01",
+          "reported_at": "2022-12-13",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "De facto census on 1 December 2021 counting occupied private dwellings and the households within them.",
+          "coverage_notes": "Private households enumerated at the 2021 census (average household size 3.2); 12 non-private dwellings excluded."
+        },
+        "citation": {
+          "source_id": "src_cookislands_2022_census_2021",
+          "locator": "Key results table, Number of private households",
+          "verbatim_excerpt": "Number of private households 4,681",
+          "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+        },
+        "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.657,
+          "age_days": 1836,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 61.79
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ck_household_2021_cookislands_2022_census_2021",
+          "region_id": "iso:CK",
+          "entity_id": "household",
+          "breakdown": {},
+          "value": 4681,
+          "uncertainty": {
+            "low": 4681,
+            "high": 4681,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2021-12-01",
+            "counted_at_end": "2021-12-01",
+            "reported_at": "2022-12-13",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "De facto census on 1 December 2021 counting occupied private dwellings and the households within them.",
+            "coverage_notes": "Private households enumerated at the 2021 census (average household size 3.2); 12 non-private dwellings excluded."
+          },
+          "citation": {
+            "source_id": "src_cookislands_2022_census_2021",
+            "locator": "Key results table, Number of private households",
+            "verbatim_excerpt": "Number of private households 4,681",
+            "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+          },
+          "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.657,
+            "age_days": 1836,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 61.79
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:CK::human::total",
+      "region_id": "iso:CK",
+      "region_name": "Cook Islands",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ck_human_2021_cookislands_2022_census_2021",
+        "region_id": "iso:CK",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 14987,
+        "uncertainty": {
+          "low": 14987,
+          "high": 14987,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2021-12-01",
+          "counted_at_end": "2021-12-01",
+          "reported_at": "2022-12-13",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "De facto census of all persons present on 1 December 2021, with the resident population defined as usual residents.",
+          "coverage_notes": "Resident population (usual residents, 7,369 males and 7,618 females); total enumerated de facto population was 15,040 including visitors. reported_at is the PDF creation date."
+        },
+        "citation": {
+          "source_id": "src_cookislands_2022_census_2021",
+          "locator": "Key results table, Resident population",
+          "verbatim_excerpt": "Resident population 14,987",
+          "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.657,
+          "age_days": 1836,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 61.79
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ck_human_2021_cookislands_2022_census_2021",
+          "region_id": "iso:CK",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 14987,
+          "uncertainty": {
+            "low": 14987,
+            "high": 14987,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2021-12-01",
+            "counted_at_end": "2021-12-01",
+            "reported_at": "2022-12-13",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "De facto census of all persons present on 1 December 2021, with the resident population defined as usual residents.",
+            "coverage_notes": "Resident population (usual residents, 7,369 males and 7,618 females); total enumerated de facto population was 15,040 including visitors. reported_at is the PDF creation date."
+          },
+          "citation": {
+            "source_id": "src_cookislands_2022_census_2021",
+            "locator": "Key results table, Resident population",
+            "verbatim_excerpt": "Resident population 14,987",
+            "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.657,
+            "age_days": 1836,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 61.79
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:CK::human.dentist::total",
       "region_id": "iso:CK",
       "region_name": "Cook Islands",
@@ -232281,6 +233083,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:CK::vehicle.road::total",
+      "region_id": "iso:CK",
+      "region_name": "Cook Islands",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_CK_vehicle_road_via_human",
+        "region_id": "iso:CK",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 2907,
+        "uncertainty": {
+          "low": 2180,
+          "high": 3633,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:CK proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.83e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_ck_human_2021_cookislands_2022_census_2021",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:CK.human(14,987) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:CL::animal.beehive::total",
@@ -358978,6 +359845,194 @@
       ]
     },
     {
+      "cell_id": "iso:EH::human::total",
+      "region_id": "iso:EH",
+      "region_name": "Western Sahara",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_eh_human_2025_un_wpp_2024",
+        "region_id": "iso:EH",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 600904,
+        "uncertainty": {
+          "low": 591277,
+          "high": 610504,
+          "precision": "confidence_interval_95"
+        },
+        "clocks": {
+          "counted_at_start": "2025-07-01",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2024-07-11",
+          "discovered_at": "2026-12-11",
+          "is_forward_projection": true
+        },
+        "methodology": {
+          "type": "model_projection",
+          "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+          "coverage_notes": "Western Sahara (UN WPP location 732); mid-year 2025 modelled estimate with the Medium variant; fallback because no territory-level statistics office publishes a census. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+        },
+        "citation": {
+          "source_id": "src_un_wpp_2024",
+          "locator": "WPP2024_TotalPopulationBySex.csv, ESH, Time 2025, Variant Medium, PopTotal (thousands)",
+          "verbatim_excerpt": "101,732,,ESH,EH,732,4,Country/Area,912,Western Sahara,2,Medium,2025,2025.5,330.686,270.217,600.904,2.259",
+          "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 19.8,
+          "verifiability_pts": 14.0,
+          "precision_pts": 8.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 78.75,
+          "freshness_factor": 1.0,
+          "age_days": 528,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 78.75
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_eh_human_2025_un_wpp_2024",
+          "region_id": "iso:EH",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 600904,
+          "uncertainty": {
+            "low": 591277,
+            "high": 610504,
+            "precision": "confidence_interval_95"
+          },
+          "clocks": {
+            "counted_at_start": "2025-07-01",
+            "counted_at_end": "2025-07-01",
+            "reported_at": "2024-07-11",
+            "discovered_at": "2026-12-11",
+            "is_forward_projection": true
+          },
+          "methodology": {
+            "type": "model_projection",
+            "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+            "coverage_notes": "Western Sahara (UN WPP location 732); mid-year 2025 modelled estimate with the Medium variant; fallback because no territory-level statistics office publishes a census. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+          },
+          "citation": {
+            "source_id": "src_un_wpp_2024",
+            "locator": "WPP2024_TotalPopulationBySex.csv, ESH, Time 2025, Variant Medium, PopTotal (thousands)",
+            "verbatim_excerpt": "101,732,,ESH,EH,732,4,Country/Area,912,Western Sahara,2,Medium,2025,2025.5,330.686,270.217,600.904,2.259",
+            "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 26.4,
+            "methodology_pts": 19.8,
+            "verifiability_pts": 14.0,
+            "precision_pts": 8.5,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 78.75,
+            "freshness_factor": 1.0,
+            "age_days": 528,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 78.75
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:EH::vehicle.road::total",
+      "region_id": "iso:EH",
+      "region_name": "Western Sahara",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_EH_vehicle_road_via_human",
+        "region_id": "iso:EH",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 116537,
+        "uncertainty": {
+          "low": 87403,
+          "high": 145671,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:EH proportionally via 'human' share (0.007%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 7.328e-05,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_eh_human_2025_un_wpp_2024",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:EH.human(600,904) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 25.2,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 70.15,
+          "freshness_factor": 0.8835,
+          "age_days": 528,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 38.43
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
+    },
+    {
       "cell_id": "iso:ER::animal.camel::total",
       "region_id": "iso:ER",
       "region_name": "Eritrea",
@@ -409103,6 +410158,248 @@
       ]
     },
     {
+      "cell_id": "iso:FK::household::total",
+      "region_id": "iso:FK",
+      "region_name": "Falkland Islands",
+      "region_level": "country",
+      "entity_id": "household",
+      "entity_name": "Households",
+      "unit": "households",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_fk_household_2021_fi_2024_falklands_census_202",
+        "region_id": "iso:FK",
+        "entity_id": "household",
+        "breakdown": {},
+        "value": 1297,
+        "uncertainty": {
+          "low": 1297,
+          "high": 1297,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2021-10-10",
+          "counted_at_end": "2021-10-10",
+          "reported_at": "2024-02-24",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "Census of all households on the night of Sunday 10 October 2021; households counted as occupied dwellings returning a census form.",
+          "coverage_notes": "Occupied households on census night, excluding civilian personnel at the Mount Pleasant Complex (MPC), who did not report household characteristics; an estimated 1,352 households exist excluding MPC. Understates all households versus the population figure which includes MPC."
+        },
+        "citation": {
+          "source_id": "src_fi_2024_falklands_census_2021",
+          "locator": "Census Report 2021, Housing and households, Household types",
+          "verbatim_excerpt": "1,352, of which 1,297 were occupied on the night of the census",
+          "direct_url": "https://www.gov.fk/policy/2021-census/"
+        },
+        "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.6442,
+          "age_days": 1888,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 60.59
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_fk_household_2021_fi_2024_falklands_census_202",
+          "region_id": "iso:FK",
+          "entity_id": "household",
+          "breakdown": {},
+          "value": 1297,
+          "uncertainty": {
+            "low": 1297,
+            "high": 1297,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2021-10-10",
+            "counted_at_end": "2021-10-10",
+            "reported_at": "2024-02-24",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "Census of all households on the night of Sunday 10 October 2021; households counted as occupied dwellings returning a census form.",
+            "coverage_notes": "Occupied households on census night, excluding civilian personnel at the Mount Pleasant Complex (MPC), who did not report household characteristics; an estimated 1,352 households exist excluding MPC. Understates all households versus the population figure which includes MPC."
+          },
+          "citation": {
+            "source_id": "src_fi_2024_falklands_census_2021",
+            "locator": "Census Report 2021, Housing and households, Household types",
+            "verbatim_excerpt": "1,352, of which 1,297 were occupied on the night of the census",
+            "direct_url": "https://www.gov.fk/policy/2021-census/"
+          },
+          "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.6442,
+            "age_days": 1888,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 60.59
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:FK::human::total",
+      "region_id": "iso:FK",
+      "region_name": "Falkland Islands",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_fk_human_2021_fi_2024_falklands_census_202",
+        "region_id": "iso:FK",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 3662,
+        "uncertainty": {
+          "low": 3662,
+          "high": 3662,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2021-10-10",
+          "counted_at_end": "2021-10-10",
+          "reported_at": "2024-02-24",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "Census of all households on the night of Sunday 10 October 2021; the total adds usual residents overseas to those counted.",
+          "coverage_notes": "Estimated usually resident population (3,142 usually resident and present, plus about 520 usual residents overseas on census night); includes civilian Mount Pleasant Complex population; 3,541 people were physically counted including visitors. reported_at is the PDF creation date."
+        },
+        "citation": {
+          "source_id": "src_fi_2024_falklands_census_2021",
+          "locator": "Census Report 2021, Population change section",
+          "verbatim_excerpt": "reaching 3,662 persons in October 2021",
+          "direct_url": "https://www.gov.fk/policy/2021-census/"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.6442,
+          "age_days": 1888,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 60.59
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_fk_human_2021_fi_2024_falklands_census_202",
+          "region_id": "iso:FK",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 3662,
+          "uncertainty": {
+            "low": 3662,
+            "high": 3662,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2021-10-10",
+            "counted_at_end": "2021-10-10",
+            "reported_at": "2024-02-24",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "Census of all households on the night of Sunday 10 October 2021; the total adds usual residents overseas to those counted.",
+            "coverage_notes": "Estimated usually resident population (3,142 usually resident and present, plus about 520 usual residents overseas on census night); includes civilian Mount Pleasant Complex population; 3,541 people were physically counted including visitors. reported_at is the PDF creation date."
+          },
+          "citation": {
+            "source_id": "src_fi_2024_falklands_census_2021",
+            "locator": "Census Report 2021, Population change section",
+            "verbatim_excerpt": "reaching 3,662 persons in October 2021",
+            "direct_url": "https://www.gov.fk/policy/2021-census/"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.6442,
+            "age_days": 1888,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 60.59
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:FK::infrastructure.airport::total",
       "region_id": "iso:FK",
       "region_name": "Falkland Islands",
@@ -409343,6 +410640,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:FK::vehicle.road::total",
+      "region_id": "iso:FK",
+      "region_name": "Falkland Islands",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_FK_vehicle_road_via_human",
+        "region_id": "iso:FK",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 710,
+        "uncertainty": {
+          "low": 533,
+          "high": 888,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:FK proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 4.5e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_fk_human_2021_fi_2024_falklands_census_202",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:FK.human(3,662) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:FM::animal.buffalo::total",
@@ -465118,6 +466480,127 @@
       ]
     },
     {
+      "cell_id": "iso:GG::human::total",
+      "region_id": "iso:GG",
+      "region_name": "Guernsey",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_gg_human_2023_gov_gg_2026_population",
+        "region_id": "iso:GG",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 64781,
+        "uncertainty": {
+          "low": 64781,
+          "high": 64781,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-12-31",
+          "counted_at_end": "2023-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "model_projection",
+          "how_summary": "States of Guernsey Data and Analysis estimates population from administrative records and the 2021 census base.",
+          "coverage_notes": "Latest published official estimate (end 2023); later bulletins were delayed and the States noted the data may be out by a margin of about 1,000. Page undated, reported_at is the access date. Guernsey island only (excludes Alderney, Sark)."
+        },
+        "citation": {
+          "source_id": "src_gov_gg_2026_population",
+          "locator": "Population page, latest information",
+          "verbatim_excerpt": "the population was 64,781 on 31st December 2023",
+          "direct_url": "https://gov.gg/population"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 19.8,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 83.85,
+          "freshness_factor": 0.8769,
+          "age_days": 1076,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 73.53
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_gg_human_2023_gov_gg_2026_population",
+          "region_id": "iso:GG",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 64781,
+          "uncertainty": {
+            "low": 64781,
+            "high": 64781,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-12-31",
+            "counted_at_end": "2023-12-31",
+            "reported_at": "2026-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "model_projection",
+            "how_summary": "States of Guernsey Data and Analysis estimates population from administrative records and the 2021 census base.",
+            "coverage_notes": "Latest published official estimate (end 2023); later bulletins were delayed and the States noted the data may be out by a margin of about 1,000. Page undated, reported_at is the access date. Guernsey island only (excludes Alderney, Sark)."
+          },
+          "citation": {
+            "source_id": "src_gov_gg_2026_population",
+            "locator": "Population page, latest information",
+            "verbatim_excerpt": "the population was 64,781 on 31st December 2023",
+            "direct_url": "https://gov.gg/population"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 19.8,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 83.85,
+            "freshness_factor": 0.8769,
+            "age_days": 1076,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 73.53
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:GG::human.prison_population::total",
       "region_id": "iso:GG",
       "region_name": "Guernsey",
@@ -465358,6 +466841,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:GG::vehicle.road::total",
+      "region_id": "iso:GG",
+      "region_name": "Guernsey",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_GG_vehicle_road_via_human",
+        "region_id": "iso:GG",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 12563,
+        "uncertainty": {
+          "low": 9423,
+          "high": 15704,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:GG proportionally via 'human' share (0.001%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 7.9e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_gg_human_2023_gov_gg_2026_population",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:GG.human(64,781) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:GH::animal.cattle::total",
@@ -623649,6 +625197,127 @@
       ]
     },
     {
+      "cell_id": "iso:JE::human::total",
+      "region_id": "iso:JE",
+      "region_name": "Jersey",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_je_human_2023_statsjersey_2024_population",
+        "region_id": "iso:JE",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 103650,
+        "uncertainty": {
+          "low": 103650,
+          "high": 103650,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-12-31",
+          "counted_at_end": "2023-12-31",
+          "reported_at": "2024-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "model_projection",
+          "how_summary": "Statistics Jersey estimates year-end population from the 2021 census base plus births, deaths and registered migration.",
+          "coverage_notes": "Provisional end-2023 estimate; later provisional estimates (end-2024 about 104,540) were reported in the press but the official report could not be fetched. reported_at is the PDF creation date."
+        },
+        "citation": {
+          "source_id": "src_statsjersey_2024_population_migration_2023",
+          "locator": "Section 4.1 Population size",
+          "verbatim_excerpt": "The total population of Jersey at the end of 2023 is estimated to be 103,650.",
+          "direct_url": "https://www.gov.je/News/2024/Pages/Population-and-migration-statistics-2023-published.aspx"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 19.8,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 83.85,
+          "freshness_factor": 0.8769,
+          "age_days": 1076,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 73.53
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_je_human_2023_statsjersey_2024_population",
+          "region_id": "iso:JE",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 103650,
+          "uncertainty": {
+            "low": 103650,
+            "high": 103650,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-12-31",
+            "counted_at_end": "2023-12-31",
+            "reported_at": "2024-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "model_projection",
+            "how_summary": "Statistics Jersey estimates year-end population from the 2021 census base plus births, deaths and registered migration.",
+            "coverage_notes": "Provisional end-2023 estimate; later provisional estimates (end-2024 about 104,540) were reported in the press but the official report could not be fetched. reported_at is the PDF creation date."
+          },
+          "citation": {
+            "source_id": "src_statsjersey_2024_population_migration_2023",
+            "locator": "Section 4.1 Population size",
+            "verbatim_excerpt": "The total population of Jersey at the end of 2023 is estimated to be 103,650.",
+            "direct_url": "https://www.gov.je/News/2024/Pages/Population-and-migration-statistics-2023-published.aspx"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 19.8,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 83.85,
+            "freshness_factor": 0.8769,
+            "age_days": 1076,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 73.53
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:JE::human.prison_population::total",
       "region_id": "iso:JE",
       "region_name": "Jersey",
@@ -623889,6 +625558,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:JE::vehicle.road::total",
+      "region_id": "iso:JE",
+      "region_name": "Jersey",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_JE_vehicle_road_via_human",
+        "region_id": "iso:JE",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 20101,
+        "uncertainty": {
+          "low": 15076,
+          "high": 25127,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:JE proportionally via 'human' share (0.001%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.264e-05,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_je_human_2023_statsjersey_2024_population",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:JE.human(103,650) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:JM::animal.beehive::total",
@@ -830484,6 +832218,248 @@
       ]
     },
     {
+      "cell_id": "iso:MS::household::total",
+      "region_id": "iso:MS",
+      "region_name": "Montserrat",
+      "region_level": "country",
+      "entity_id": "household",
+      "entity_name": "Households",
+      "unit": "households",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ms_household_2023_montserrat_2024_census_2023",
+        "region_id": "iso:MS",
+        "entity_id": "household",
+        "breakdown": {},
+        "value": 2262,
+        "uncertainty": {
+          "low": 2262,
+          "high": 2262,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-09-12",
+          "counted_at_end": "2023-09-12",
+          "reported_at": "2024-08-08",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "Montserrat 2023 Population and Housing Census, reference date 12 September 2023.",
+          "coverage_notes": "Final 2023 census household count (private households)."
+        },
+        "citation": {
+          "source_id": "src_montserrat_2024_census_2023_final",
+          "locator": "Final census figures paragraph, number of households",
+          "verbatim_excerpt": "the number of households has increased to 2,262",
+          "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+        },
+        "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.841,
+          "age_days": 1186,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 79.1
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ms_household_2023_montserrat_2024_census_2023",
+          "region_id": "iso:MS",
+          "entity_id": "household",
+          "breakdown": {},
+          "value": 2262,
+          "uncertainty": {
+            "low": 2262,
+            "high": 2262,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-09-12",
+            "counted_at_end": "2023-09-12",
+            "reported_at": "2024-08-08",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "Montserrat 2023 Population and Housing Census, reference date 12 September 2023.",
+            "coverage_notes": "Final 2023 census household count (private households)."
+          },
+          "citation": {
+            "source_id": "src_montserrat_2024_census_2023_final",
+            "locator": "Final census figures paragraph, number of households",
+            "verbatim_excerpt": "the number of households has increased to 2,262",
+            "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+          },
+          "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.841,
+            "age_days": 1186,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 79.1
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:MS::human::total",
+      "region_id": "iso:MS",
+      "region_name": "Montserrat",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_ms_human_2023_montserrat_2024_census_2023",
+        "region_id": "iso:MS",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 4396,
+        "uncertainty": {
+          "low": 4396,
+          "high": 4396,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-09-12",
+          "counted_at_end": "2023-09-12",
+          "reported_at": "2024-08-08",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "Montserrat 2023 Population and Housing Census, enumerated Sept 2023 to Jan 2024 with reference date 12 September 2023.",
+          "coverage_notes": "Final 2023 census total population (usual residents, includes non-private dwellings); supersedes the preliminary 4,386."
+        },
+        "citation": {
+          "source_id": "src_montserrat_2024_census_2023_final",
+          "locator": "Final census figures paragraph, final total population",
+          "verbatim_excerpt": "The final total population is now 4,396 people",
+          "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.841,
+          "age_days": 1186,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 79.1
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_ms_human_2023_montserrat_2024_census_2023",
+          "region_id": "iso:MS",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 4396,
+          "uncertainty": {
+            "low": 4396,
+            "high": 4396,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-09-12",
+            "counted_at_end": "2023-09-12",
+            "reported_at": "2024-08-08",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "Montserrat 2023 Population and Housing Census, enumerated Sept 2023 to Jan 2024 with reference date 12 September 2023.",
+            "coverage_notes": "Final 2023 census total population (usual residents, includes non-private dwellings); supersedes the preliminary 4,386."
+          },
+          "citation": {
+            "source_id": "src_montserrat_2024_census_2023_final",
+            "locator": "Final census figures paragraph, final total population",
+            "verbatim_excerpt": "The final total population is now 4,396 people",
+            "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.841,
+            "age_days": 1186,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 79.1
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:MS::infrastructure.airport::total",
       "region_id": "iso:MS",
       "region_name": "Montserrat",
@@ -830603,6 +832579,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:MS::vehicle.road::total",
+      "region_id": "iso:MS",
+      "region_name": "Montserrat",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_MS_vehicle_road_via_human",
+        "region_id": "iso:MS",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 853,
+        "uncertainty": {
+          "low": 639,
+          "high": 1066,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:MS proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 5.4e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_ms_human_2023_montserrat_2024_census_2023",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:MS.human(4,396) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:MT::animal.cat.pet::total",
@@ -904838,6 +906879,127 @@
       "history": []
     },
     {
+      "cell_id": "iso:NF::human::total",
+      "region_id": "iso:NF",
+      "region_name": "Norfolk Island",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_nf_human_2021_abs_2022_census2021_norfolk",
+        "region_id": "iso:NF",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 2188,
+        "uncertainty": {
+          "low": 2188,
+          "high": 2188,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2021-08-10",
+          "counted_at_end": "2021-08-10",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "ABS 2021 Census of Population and Housing, counted by place of usual residence on census night, 10 August 2021.",
+          "coverage_notes": "Usual resident population at 2021 Census. Page is a live ABS QuickStats page, reported_at is the access date."
+        },
+        "citation": {
+          "source_id": "src_abs_2022_census2021_norfolk_island",
+          "locator": "QuickStats, Norfolk Island (SAL90004), People",
+          "verbatim_excerpt": "Suburbs and Localities Area code SAL90004 People 2,188",
+          "direct_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL90004"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.6294,
+          "age_days": 1949,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 59.2
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_nf_human_2021_abs_2022_census2021_norfolk",
+          "region_id": "iso:NF",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 2188,
+          "uncertainty": {
+            "low": 2188,
+            "high": 2188,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2021-08-10",
+            "counted_at_end": "2021-08-10",
+            "reported_at": "2026-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "ABS 2021 Census of Population and Housing, counted by place of usual residence on census night, 10 August 2021.",
+            "coverage_notes": "Usual resident population at 2021 Census. Page is a live ABS QuickStats page, reported_at is the access date."
+          },
+          "citation": {
+            "source_id": "src_abs_2022_census2021_norfolk_island",
+            "locator": "QuickStats, Norfolk Island (SAL90004), People",
+            "verbatim_excerpt": "Suburbs and Localities Area code SAL90004 People 2,188",
+            "direct_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL90004"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.6294,
+            "age_days": 1949,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 59.2
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:NF::infrastructure.airport::total",
       "region_id": "iso:NF",
       "region_name": "Norfolk Island",
@@ -904957,6 +907119,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:NF::vehicle.road::total",
+      "region_id": "iso:NF",
+      "region_name": "Norfolk Island",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_NF_vehicle_road_via_human",
+        "region_id": "iso:NF",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 424,
+        "uncertainty": {
+          "low": 318,
+          "high": 530,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:NF proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 2.7e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_nf_human_2021_abs_2022_census2021_norfolk",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:NF.human(2,188) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:NG::animal.camel::total",
@@ -930040,6 +932267,248 @@
       ]
     },
     {
+      "cell_id": "iso:NU::household::total",
+      "region_id": "iso:NU",
+      "region_name": "Niue",
+      "region_level": "country",
+      "entity_id": "household",
+      "entity_name": "Households",
+      "unit": "households",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_nu_household_2022_niue_2024_census_2022",
+        "region_id": "iso:NU",
+        "entity_id": "household",
+        "breakdown": {},
+        "value": 513,
+        "uncertainty": {
+          "low": 513,
+          "high": 513,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2022-11-11",
+          "counted_at_end": "2022-11-11",
+          "reported_at": "2024-03-07",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "De facto census on 11 November 2022 counting private households enumerated on census night.",
+          "coverage_notes": "Occupied private households enumerated; a further 85 households were absent during enumeration."
+        },
+        "citation": {
+          "source_id": "src_niue_2024_census_2022",
+          "locator": "Section 5 Households, Household size",
+          "verbatim_excerpt": "The 2022 census counted 513 private households",
+          "direct_url": "https://niuestatistics.nu/census/population-housing/"
+        },
+        "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.749,
+          "age_days": 1491,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 70.44
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_nu_household_2022_niue_2024_census_2022",
+          "region_id": "iso:NU",
+          "entity_id": "household",
+          "breakdown": {},
+          "value": 513,
+          "uncertainty": {
+            "low": 513,
+            "high": 513,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2022-11-11",
+            "counted_at_end": "2022-11-11",
+            "reported_at": "2024-03-07",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "De facto census on 11 November 2022 counting private households enumerated on census night.",
+            "coverage_notes": "Occupied private households enumerated; a further 85 households were absent during enumeration."
+          },
+          "citation": {
+            "source_id": "src_niue_2024_census_2022",
+            "locator": "Section 5 Households, Household size",
+            "verbatim_excerpt": "The 2022 census counted 513 private households",
+            "direct_url": "https://niuestatistics.nu/census/population-housing/"
+          },
+          "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.749,
+            "age_days": 1491,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 70.44
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:NU::human::total",
+      "region_id": "iso:NU",
+      "region_name": "Niue",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_nu_human_2022_niue_2024_census_2022",
+        "region_id": "iso:NU",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 1564,
+        "uncertainty": {
+          "low": 1564,
+          "high": 1564,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2022-11-11",
+          "counted_at_end": "2022-11-11",
+          "reported_at": "2024-03-07",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "De facto census on 11 November 2022 in which residents who considered Niue their usual residence were separated from visitors.",
+          "coverage_notes": "Usual residents present on census night (1,564); census night total was 1,681 including 117 visitors, and 125 usual residents were overseas. reported_at is the PDF creation date."
+        },
+        "citation": {
+          "source_id": "src_niue_2024_census_2022",
+          "locator": "Report overview, census night population",
+          "verbatim_excerpt": "Of the 2022 census night population, 1,564",
+          "direct_url": "https://niuestatistics.nu/census/population-housing/"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.749,
+          "age_days": 1491,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 70.44
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_nu_human_2022_niue_2024_census_2022",
+          "region_id": "iso:NU",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 1564,
+          "uncertainty": {
+            "low": 1564,
+            "high": 1564,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2022-11-11",
+            "counted_at_end": "2022-11-11",
+            "reported_at": "2024-03-07",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "De facto census on 11 November 2022 in which residents who considered Niue their usual residence were separated from visitors.",
+            "coverage_notes": "Usual residents present on census night (1,564); census night total was 1,681 including 117 visitors, and 125 usual residents were overseas. reported_at is the PDF creation date."
+          },
+          "citation": {
+            "source_id": "src_niue_2024_census_2022",
+            "locator": "Report overview, census night population",
+            "verbatim_excerpt": "Of the 2022 census night population, 1,564",
+            "direct_url": "https://niuestatistics.nu/census/population-housing/"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.749,
+            "age_days": 1491,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 70.44
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:NU::human.dentist::total",
       "region_id": "iso:NU",
       "region_name": "Niue",
@@ -930764,6 +933233,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:NU::vehicle.road::total",
+      "region_id": "iso:NU",
+      "region_name": "Niue",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_NU_vehicle_road_via_human",
+        "region_id": "iso:NU",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 303,
+        "uncertainty": {
+          "low": 227,
+          "high": 379,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:NU proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.9e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_nu_human_2022_niue_2024_census_2022",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:NU.human(1,564) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:NZ::animal.beehive::total",
@@ -988809,6 +991343,127 @@
       ]
     },
     {
+      "cell_id": "iso:PM::human::total",
+      "region_id": "iso:PM",
+      "region_name": "Saint Pierre and Miquelon",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_pm_human_2023_insee_2025_populations_com_2",
+        "region_id": "iso:PM",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 5790,
+        "uncertainty": {
+          "low": 5790,
+          "high": 5790,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-01-01",
+          "counted_at_end": "2023-01-01",
+          "reported_at": "2025-12-29",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+          "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+        },
+        "citation": {
+          "source_id": "src_insee_2025_populations_com_2023",
+          "locator": "Table: Population municipale, 975 Saint-Pierre-et-Miquelon",
+          "verbatim_excerpt": "975 Saint-Pierre-et-Miquelon 5 790",
+          "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 94.05,
+          "freshness_factor": 0.7636,
+          "age_days": 1440,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 71.82
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_pm_human_2023_insee_2025_populations_com_2",
+          "region_id": "iso:PM",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 5790,
+          "uncertainty": {
+            "low": 5790,
+            "high": 5790,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-01-01",
+            "counted_at_end": "2023-01-01",
+            "reported_at": "2025-12-29",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+            "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+          },
+          "citation": {
+            "source_id": "src_insee_2025_populations_com_2023",
+            "locator": "Table: Population municipale, 975 Saint-Pierre-et-Miquelon",
+            "verbatim_excerpt": "975 Saint-Pierre-et-Miquelon 5 790",
+            "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 94.05,
+            "freshness_factor": 0.7636,
+            "age_days": 1440,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 71.82
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:PM::infrastructure.airport::total",
       "region_id": "iso:PM",
       "region_name": "Saint Pierre and Miquelon",
@@ -988928,6 +991583,257 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:PM::vehicle.road::total",
+      "region_id": "iso:PM",
+      "region_name": "Saint Pierre and Miquelon",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_PM_vehicle_road_via_human",
+        "region_id": "iso:PM",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 1123,
+        "uncertainty": {
+          "low": 842,
+          "high": 1404,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-12-29",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:PM proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 7.1e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_pm_human_2023_insee_2025_populations_com_2",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:PM.human(5,790) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
+    },
+    {
+      "cell_id": "iso:PN::human::total",
+      "region_id": "iso:PN",
+      "region_name": "Pitcairn Islands",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_pn_human_2023_pitcairn_2026_life_on_pitcai",
+        "region_id": "iso:PN",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 35,
+        "uncertainty": {
+          "low": 35,
+          "high": 35,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-01-01",
+          "counted_at_end": "2023-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Government of the Pitcairn Islands states the resident population in its official fact box.",
+          "coverage_notes": "Permanent residents, stated as 35 for 2023 (text on the same page: \"around 35 permanent residents\"); the 2021 census counted more (about 49 permanent residents plus expatriates). Exact count date not stated; page undated so reported_at is the access date."
+        },
+        "citation": {
+          "source_id": "src_pitcairn_2026_life_on_pitcairn",
+          "locator": "Fact box, Population",
+          "verbatim_excerpt": "Capital: Adamstown Population: 35 (2023)",
+          "direct_url": "https://www.government.pn/life-on-pitcairn"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 0.8769,
+          "age_days": 1076,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 80.37
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_pn_human_2023_pitcairn_2026_life_on_pitcai",
+          "region_id": "iso:PN",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 35,
+          "uncertainty": {
+            "low": 35,
+            "high": 35,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-01-01",
+            "counted_at_end": "2023-12-31",
+            "reported_at": "2026-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Government of the Pitcairn Islands states the resident population in its official fact box.",
+            "coverage_notes": "Permanent residents, stated as 35 for 2023 (text on the same page: \"around 35 permanent residents\"); the 2021 census counted more (about 49 permanent residents plus expatriates). Exact count date not stated; page undated so reported_at is the access date."
+          },
+          "citation": {
+            "source_id": "src_pitcairn_2026_life_on_pitcairn",
+            "locator": "Fact box, Population",
+            "verbatim_excerpt": "Capital: Adamstown Population: 35 (2023)",
+            "direct_url": "https://www.government.pn/life-on-pitcairn"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 0.8769,
+            "age_days": 1076,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 80.37
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:PN::vehicle.road::total",
+      "region_id": "iso:PN",
+      "region_name": "Pitcairn Islands",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_PN_vehicle_road_via_human",
+        "region_id": "iso:PN",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 7,
+        "uncertainty": {
+          "low": 5,
+          "high": 8,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:PN proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 0.0,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_pn_human_2023_pitcairn_2026_life_on_pitcai",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:PN.human(35) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.62
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:PR::animal.beehive::total",
@@ -1054389,6 +1057295,129 @@
       ]
     },
     {
+      "cell_id": "iso:SH::human::total",
+      "region_id": "iso:SH",
+      "region_name": "Saint Helena",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_sh_human_2025_un_wpp_2024",
+        "region_id": "iso:SH",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 5197,
+        "uncertainty": {
+          "low": 5131,
+          "high": 5256,
+          "precision": "confidence_interval_95"
+        },
+        "clocks": {
+          "counted_at_start": "2025-07-01",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2024-07-11",
+          "discovered_at": "2026-12-11",
+          "is_forward_projection": true
+        },
+        "methodology": {
+          "type": "model_projection",
+          "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+          "coverage_notes": "UN WPP location \"Saint Helena\" covers Saint Helena, Ascension and Tristan da Cunha; mid-year 2025 modelled Medium variant (island of Saint Helena census 2021 counted 4,439 residents). Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+        },
+        "citation": {
+          "source_id": "src_un_wpp_2024",
+          "locator": "WPP2024_TotalPopulationBySex.csv, SHN, Time 2025, Variant Medium, PopTotal (thousands)",
+          "verbatim_excerpt": "122,654,4,SHN,SH,654,4,Country/Area,914,Saint Helena,2,Medium,2025,2025.5,2.577,2.619,5.197,13.324",
+          "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 19.8,
+          "verifiability_pts": 14.0,
+          "precision_pts": 8.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 78.75,
+          "freshness_factor": 1.0,
+          "age_days": 528,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 78.75
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_sh_human_2025_un_wpp_2024",
+          "region_id": "iso:SH",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 5197,
+          "uncertainty": {
+            "low": 5131,
+            "high": 5256,
+            "precision": "confidence_interval_95"
+          },
+          "clocks": {
+            "counted_at_start": "2025-07-01",
+            "counted_at_end": "2025-07-01",
+            "reported_at": "2024-07-11",
+            "discovered_at": "2026-12-11",
+            "is_forward_projection": true
+          },
+          "methodology": {
+            "type": "model_projection",
+            "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+            "coverage_notes": "UN WPP location \"Saint Helena\" covers Saint Helena, Ascension and Tristan da Cunha; mid-year 2025 modelled Medium variant (island of Saint Helena census 2021 counted 4,439 residents). Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+          },
+          "citation": {
+            "source_id": "src_un_wpp_2024",
+            "locator": "WPP2024_TotalPopulationBySex.csv, SHN, Time 2025, Variant Medium, PopTotal (thousands)",
+            "verbatim_excerpt": "122,654,4,SHN,SH,654,4,Country/Area,914,Saint Helena,2,Medium,2025,2025.5,2.577,2.619,5.197,13.324",
+            "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 26.4,
+            "methodology_pts": 19.8,
+            "verifiability_pts": 14.0,
+            "precision_pts": 8.5,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 78.75,
+            "freshness_factor": 1.0,
+            "age_days": 528,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 78.75
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:SH::infrastructure.airport::total",
       "region_id": "iso:SH",
       "region_name": "Saint Helena",
@@ -1054508,6 +1057537,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:SH::vehicle.road::total",
+      "region_id": "iso:SH",
+      "region_name": "Saint Helena",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_SH_vehicle_road_via_human",
+        "region_id": "iso:SH",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 1008,
+        "uncertainty": {
+          "low": 756,
+          "high": 1260,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2025-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:SH proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 6.3e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_sh_human_2025_un_wpp_2024",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:SH.human(5,197) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 25.2,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 70.15,
+          "freshness_factor": 0.8835,
+          "age_days": 528,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 38.43
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:SI::animal.beehive::total",
@@ -1188860,6 +1191954,490 @@
       ]
     },
     {
+      "cell_id": "iso:TW::household::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "household",
+      "entity_name": "Households",
+      "unit": "households",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_household_2025_moi_ris_2026_household_regis",
+        "region_id": "iso:TW",
+        "entity_id": "household",
+        "breakdown": {},
+        "value": 9851532,
+        "uncertainty": {
+          "low": 9851532,
+          "high": 9851532,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-01-09",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+          "coverage_notes": "Registered households (household registration units, a legal registration concept, not occupied housing units) at end of December 2025."
+        },
+        "citation": {
+          "source_id": "src_moi_ris_2026_household_registration_202512",
+          "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 1",
+          "verbatim_excerpt": "there were 9,851,532 households at the end of Dec 2025.",
+          "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+        },
+        "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_household_2025_moi_ris_2026_household_regis",
+          "region_id": "iso:TW",
+          "entity_id": "household",
+          "breakdown": {},
+          "value": 9851532,
+          "uncertainty": {
+            "low": 9851532,
+            "high": 9851532,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-01-09",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+            "coverage_notes": "Registered households (household registration units, a legal registration concept, not occupied housing units) at end of December 2025."
+          },
+          "citation": {
+            "source_id": "src_moi_ris_2026_household_registration_202512",
+            "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 1",
+            "verbatim_excerpt": "there were 9,851,532 households at the end of Dec 2025.",
+            "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+          },
+          "_changeset_id": "cs_2026_12_11_950_territories_taiwan_household",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-950-territories-taiwan-household.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::human::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_human_2025_moi_ris_2026_household_regis",
+        "region_id": "iso:TW",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 23299132,
+        "uncertainty": {
+          "low": 23299132,
+          "high": 23299132,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-01-09",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+          "coverage_notes": "Registered population (household registration) of Taiwan region at end of December 2025; includes registered nationals only, per MOI household registration."
+        },
+        "citation": {
+          "source_id": "src_moi_ris_2026_household_registration_202512",
+          "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 2",
+          "verbatim_excerpt": "By the end of Dec 2025, the total population was 23,299,132 with a decrease of 101,088",
+          "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_human_2025_moi_ris_2026_household_regis",
+          "region_id": "iso:TW",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 23299132,
+          "uncertainty": {
+            "low": 23299132,
+            "high": 23299132,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-01-09",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+            "coverage_notes": "Registered population (household registration) of Taiwan region at end of December 2025; includes registered nationals only, per MOI household registration."
+          },
+          "citation": {
+            "source_id": "src_moi_ris_2026_household_registration_202512",
+            "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 2",
+            "verbatim_excerpt": "By the end of Dec 2025, the total population was 23,299,132 with a decrease of 101,088",
+            "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::human.labor_force::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "human.labor_force",
+      "entity_name": "Labor Force",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_human_labor_force_2025_dgbas_2026_manpower_survey_o",
+        "region_id": "iso:TW",
+        "entity_id": "human.labor_force",
+        "breakdown": {},
+        "value": 12028000,
+        "uncertainty": {
+          "low": 12027500,
+          "high": 12028500,
+          "precision": "rounded_thousands"
+        },
+        "clocks": {
+          "counted_at_start": "2025-01-01",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-11-23",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "statistical_sample",
+          "how_summary": "DGBAS (Directorate-General of Budget, Accounting and Statistics) estimates the labor force from the monthly Manpower Survey of households; the value is the 2025 annual average.",
+          "coverage_notes": "Civilian labor force aged 15 and over (employed + unemployed), 2025 annual average in thousand persons x1000. Raw .txt is a dump of the DGBAS xlsx table. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+        },
+        "citation": {
+          "source_id": "src_dgbas_2026_manpower_survey_oct2026",
+          "locator": "Table 1, row \"AVE., 2025\", Labor Force Total (thousand persons)",
+          "verbatim_excerpt": "AVE., 2025 | 20238 | 12028 | 11626 | 403",
+          "direct_url": "https://eng.stat.gov.tw/News_Content.aspx?n=2317&s=236877"
+        },
+        "_changeset_id": "cs_2026_12_11_952_territories_taiwan_human_labor_force",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-952-territories-taiwan-human-labor-force.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 24.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 8.6,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 87.25,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 87.25
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_human_labor_force_2025_dgbas_2026_manpower_survey_o",
+          "region_id": "iso:TW",
+          "entity_id": "human.labor_force",
+          "breakdown": {},
+          "value": 12028000,
+          "uncertainty": {
+            "low": 12027500,
+            "high": 12028500,
+            "precision": "rounded_thousands"
+          },
+          "clocks": {
+            "counted_at_start": "2025-01-01",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-11-23",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "statistical_sample",
+            "how_summary": "DGBAS (Directorate-General of Budget, Accounting and Statistics) estimates the labor force from the monthly Manpower Survey of households; the value is the 2025 annual average.",
+            "coverage_notes": "Civilian labor force aged 15 and over (employed + unemployed), 2025 annual average in thousand persons x1000. Raw .txt is a dump of the DGBAS xlsx table. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+          },
+          "citation": {
+            "source_id": "src_dgbas_2026_manpower_survey_oct2026",
+            "locator": "Table 1, row \"AVE., 2025\", Labor Force Total (thousand persons)",
+            "verbatim_excerpt": "AVE., 2025 | 20238 | 12028 | 11626 | 403",
+            "direct_url": "https://eng.stat.gov.tw/News_Content.aspx?n=2317&s=236877"
+          },
+          "_changeset_id": "cs_2026_12_11_952_territories_taiwan_human_labor_force",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-952-territories-taiwan-human-labor-force.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 24.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 8.6,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 87.25,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 87.25
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::human.physician::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "human.physician",
+      "entity_name": "Active Physicians",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_human_physician_2025_mohw_2026_medical_care_utili",
+        "region_id": "iso:TW",
+        "entity_id": "human.physician",
+        "breakdown": {},
+        "value": 56337,
+        "uncertainty": {
+          "low": 56337,
+          "high": 56337,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-07-31",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "MOHW Department of Statistics counts practising health professionals registered at hospitals and clinics at year end.",
+          "coverage_notes": "Western-medicine physicians practising in hospitals and clinics (excludes 8,234 Chinese-medicine doctors and 16,968 dentists, listed separately). Column identified from table header order. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+        },
+        "citation": {
+          "source_id": "src_mohw_2026_medical_care_utilization_2025",
+          "locator": "Table 5 Health Professionals in Hospitals and Clinics, row 2025, Western Medicine Physicians",
+          "verbatim_excerpt": "民國114年 | 2025 | 23299132 | 299844 | 56337 | 8234 | 16968",
+          "direct_url": "https://www.mohw.gov.tw/cp-7597-87298-2.html"
+        },
+        "_changeset_id": "cs_2026_12_11_953_territories_taiwan_human_physician",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-953-territories-taiwan-human-physician.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_human_physician_2025_mohw_2026_medical_care_utili",
+          "region_id": "iso:TW",
+          "entity_id": "human.physician",
+          "breakdown": {},
+          "value": 56337,
+          "uncertainty": {
+            "low": 56337,
+            "high": 56337,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-07-31",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "MOHW Department of Statistics counts practising health professionals registered at hospitals and clinics at year end.",
+            "coverage_notes": "Western-medicine physicians practising in hospitals and clinics (excludes 8,234 Chinese-medicine doctors and 16,968 dentists, listed separately). Column identified from table header order. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+          },
+          "citation": {
+            "source_id": "src_mohw_2026_medical_care_utilization_2025",
+            "locator": "Table 5 Health Professionals in Hospitals and Clinics, row 2025, Western Medicine Physicians",
+            "verbatim_excerpt": "民國114年 | 2025 | 23299132 | 299844 | 56337 | 8234 | 16968",
+            "direct_url": "https://www.mohw.gov.tw/cp-7597-87298-2.html"
+          },
+          "_changeset_id": "cs_2026_12_11_953_territories_taiwan_human_physician",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-953-territories-taiwan-human-physician.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:TW::human.prison_population::total",
       "region_id": "iso:TW",
       "region_name": "Taiwan",
@@ -1188981,6 +1192559,248 @@
       ]
     },
     {
+      "cell_id": "iso:TW::human.student.primary::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "human.student.primary",
+      "entity_name": "Primary School Pupils",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_human_student_primary_2025_moe_2026_education_in_taiwan",
+        "region_id": "iso:TW",
+        "entity_id": "human.student.primary",
+        "breakdown": {},
+        "value": 1165258,
+        "uncertainty": {
+          "low": 1165258,
+          "high": 1165258,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-10-01",
+          "counted_at_end": "2025-10-01",
+          "reported_at": "2026-06-17",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Taiwan's Ministry of Education compiles enrollment from its annual school basic-information statistics reported by all schools; the 'Summary of Education at All Levels' table lists students by level for school year 2025-2026.",
+          "coverage_notes": "Primary school (grades 1-6) students, school year 2025-2026 (counted date is an approximate start of school year; the PDF gives SY only). Report creation date used as reported_at. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+        },
+        "citation": {
+          "source_id": "src_moe_2026_education_in_taiwan_2026_2027",
+          "locator": "\"Summary of Education at All Levels\", SY 2025-2026, row Primary School, No. of Students",
+          "verbatim_excerpt": "Primary School | 2,607 | 99,724 | 51,450 | 1,165,258 | 210,829 | 50.01",
+          "direct_url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf"
+        },
+        "_changeset_id": "cs_2026_12_11_954_territories_taiwan_human_student_primary",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-954-territories-taiwan-human-student-primary.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 0.9475,
+          "age_days": 436,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 86.84
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_human_student_primary_2025_moe_2026_education_in_taiwan",
+          "region_id": "iso:TW",
+          "entity_id": "human.student.primary",
+          "breakdown": {},
+          "value": 1165258,
+          "uncertainty": {
+            "low": 1165258,
+            "high": 1165258,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-10-01",
+            "counted_at_end": "2025-10-01",
+            "reported_at": "2026-06-17",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Taiwan's Ministry of Education compiles enrollment from its annual school basic-information statistics reported by all schools; the 'Summary of Education at All Levels' table lists students by level for school year 2025-2026.",
+            "coverage_notes": "Primary school (grades 1-6) students, school year 2025-2026 (counted date is an approximate start of school year; the PDF gives SY only). Report creation date used as reported_at. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+          },
+          "citation": {
+            "source_id": "src_moe_2026_education_in_taiwan_2026_2027",
+            "locator": "\"Summary of Education at All Levels\", SY 2025-2026, row Primary School, No. of Students",
+            "verbatim_excerpt": "Primary School | 2,607 | 99,724 | 51,450 | 1,165,258 | 210,829 | 50.01",
+            "direct_url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf"
+          },
+          "_changeset_id": "cs_2026_12_11_954_territories_taiwan_human_student_primary",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-954-territories-taiwan-human-student-primary.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 0.9475,
+            "age_days": 436,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 86.84
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::human.student.tertiary::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "human.student.tertiary",
+      "entity_name": "University and College Students",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_human_student_tertiary_2025_moe_2026_education_in_taiwan",
+        "region_id": "iso:TW",
+        "entity_id": "human.student.tertiary",
+        "breakdown": {},
+        "value": 1056844,
+        "uncertainty": {
+          "low": 1056844,
+          "high": 1056844,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-10-01",
+          "counted_at_end": "2025-10-01",
+          "reported_at": "2026-06-17",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Taiwan's Ministry of Education compiles enrollment from its annual school basic-information statistics reported by all schools; the 'Summary of Education at All Levels' table lists students by level for school year 2025-2026.",
+          "coverage_notes": "Students in universities, colleges and junior colleges (includes postgraduate), school year 2025-2026; MOE category may exclude some non-degree programs. Counted date approximate (school year start). Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+        },
+        "citation": {
+          "source_id": "src_moe_2026_education_in_taiwan_2026_2027",
+          "locator": "\"Summary of Education at All Levels\", SY 2025-2026, row Uni., College & Jr. College, No. of Students",
+          "verbatim_excerpt": "Uni., College & Jr. College | 139 | 41,572 | - | 1,056,844 | 258,522 | 45.36",
+          "direct_url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf"
+        },
+        "_changeset_id": "cs_2026_12_11_955_territories_taiwan_human_student_tertiary",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-955-territories-taiwan-human-student-tertiary.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 0.9475,
+          "age_days": 436,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 86.84
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_human_student_tertiary_2025_moe_2026_education_in_taiwan",
+          "region_id": "iso:TW",
+          "entity_id": "human.student.tertiary",
+          "breakdown": {},
+          "value": 1056844,
+          "uncertainty": {
+            "low": 1056844,
+            "high": 1056844,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-10-01",
+            "counted_at_end": "2025-10-01",
+            "reported_at": "2026-06-17",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Taiwan's Ministry of Education compiles enrollment from its annual school basic-information statistics reported by all schools; the 'Summary of Education at All Levels' table lists students by level for school year 2025-2026.",
+            "coverage_notes": "Students in universities, colleges and junior colleges (includes postgraduate), school year 2025-2026; MOE category may exclude some non-degree programs. Counted date approximate (school year start). Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+          },
+          "citation": {
+            "source_id": "src_moe_2026_education_in_taiwan_2026_2027",
+            "locator": "\"Summary of Education at All Levels\", SY 2025-2026, row Uni., College & Jr. College, No. of Students",
+            "verbatim_excerpt": "Uni., College & Jr. College | 139 | 41,572 | - | 1,056,844 | 258,522 | 45.36",
+            "direct_url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf"
+          },
+          "_changeset_id": "cs_2026_12_11_955_territories_taiwan_human_student_tertiary",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-955-territories-taiwan-human-student-tertiary.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 0.9475,
+            "age_days": 436,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 86.84
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:TW::infrastructure.airport::total",
       "region_id": "iso:TW",
       "region_name": "Taiwan",
@@ -1189081,6 +1192901,127 @@
             "task_id": "registries"
           },
           "_ledger_file": "ledger/2026/2026-12-11-453-registries-infrastructure-airport-2.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::institution.hospital::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "institution.hospital",
+      "entity_name": "Hospitals",
+      "unit": "hospitals",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_institution_hospital_2025_mohw_2026_medical_care_utili",
+        "region_id": "iso:TW",
+        "entity_id": "institution.hospital",
+        "breakdown": {},
+        "value": 460,
+        "uncertainty": {
+          "low": 460,
+          "high": 460,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-07-31",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "MOHW Department of Statistics counts licensed hospitals at year end from medical institution registration records.",
+          "coverage_notes": "All hospitals (public and non-public, including Chinese-medicine and dental hospitals); excludes clinics. Source file is an xlsx; raw/ .txt is a sheet-by-sheet text dump of Tables 1 and 5 for excerpt matching. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+        },
+        "citation": {
+          "source_id": "src_mohw_2026_medical_care_utilization_2025",
+          "locator": "Table 1 Number of Hospitals and Clinics by Ownership, row 2025, No. of Hospitals",
+          "verbatim_excerpt": "民國114年 | 2025 | 460 | 36 | 2 | 11 | 14 | 16 | 2 | 1 | 79 | 60",
+          "direct_url": "https://www.mohw.gov.tw/cp-7597-87298-2.html"
+        },
+        "_changeset_id": "cs_2026_12_11_956_territories_taiwan_institution_hospital",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-956-territories-taiwan-institution-hospital.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_institution_hospital_2025_mohw_2026_medical_care_utili",
+          "region_id": "iso:TW",
+          "entity_id": "institution.hospital",
+          "breakdown": {},
+          "value": 460,
+          "uncertainty": {
+            "low": 460,
+            "high": 460,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-07-31",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "MOHW Department of Statistics counts licensed hospitals at year end from medical institution registration records.",
+            "coverage_notes": "All hospitals (public and non-public, including Chinese-medicine and dental hospitals); excludes clinics. Source file is an xlsx; raw/ .txt is a sheet-by-sheet text dump of Tables 1 and 5 for excerpt matching. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+          },
+          "citation": {
+            "source_id": "src_mohw_2026_medical_care_utilization_2025",
+            "locator": "Table 1 Number of Hospitals and Clinics by Ownership, row 2025, No. of Hospitals",
+            "verbatim_excerpt": "民國114年 | 2025 | 460 | 36 | 2 | 11 | 14 | 16 | 2 | 1 | 79 | 60",
+            "direct_url": "https://www.mohw.gov.tw/cp-7597-87298-2.html"
+          },
+          "_changeset_id": "cs_2026_12_11_956_territories_taiwan_institution_hospital",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-956-territories-taiwan-institution-hospital.json",
           "is_inferred": false,
           "origin": "direct_observation",
           "lineage": null,
@@ -1189218,6 +1193159,127 @@
             "is_stale": true,
             "inference_discount": 1.0,
             "effective_score": 40.88
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:TW::telecom.mobile_subscription::total",
+      "region_id": "iso:TW",
+      "region_name": "Taiwan",
+      "region_level": "country",
+      "entity_id": "telecom.mobile_subscription",
+      "entity_name": "Mobile Phone Subscriptions",
+      "unit": "subscriptions",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_tw_telecom_mobile_subscription_2025_ncc_2026_mobile_market_stats",
+        "region_id": "iso:TW",
+        "entity_id": "telecom.mobile_subscription",
+        "breakdown": {},
+        "value": 28319000,
+        "uncertainty": {
+          "low": 28318500,
+          "high": 28319500,
+          "precision": "rounded_thousands"
+        },
+        "clocks": {
+          "counted_at_start": "2025-12-31",
+          "counted_at_end": "2025-12-31",
+          "reported_at": "2026-03-23",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "NCC compiles mobile subscriber numbers reported by the licensed telecom operators using a uniform standard, published quarterly.",
+          "coverage_notes": "Table unit is 萬戶 (10,000 subscribers): 2,831.9 = 28,319,000. Mobile subscriptions of all operators, excludes IoT numbers per NCC; Q4 figure counts the quarter-end month. reported_at is the PDF creation date (publication date not printed)."
+        },
+        "citation": {
+          "source_id": "src_ncc_2026_mobile_market_stats_2025q4",
+          "locator": "Section 1 (市場概況) first page, 行動通訊用戶數; Table 2 row 2025 Q4 shows 2,831.9 (unit 萬戶, 10,000 subscribers)",
+          "verbatim_excerpt": "行動通訊用戶數為 2,831.9 萬用戶，較前一季減少 24.3 萬用戶",
+          "direct_url": "https://api.ncc.gov.tw/chncc/app/data/doc?id=587&module=commonMessage587&detailNo=1486197007730085888&serno=2f0f3c29-8aa4-4bed-86cb-365e2a1e02c2&type=s&preview=undefined&aplistdn=undefined"
+        },
+        "_changeset_id": "cs_2026_12_11_957_territories_taiwan_telecom_mobile_subscription",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-957-territories-taiwan-telecom-mobile-subscription.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 8.6,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 90.25,
+          "freshness_factor": 1.0,
+          "age_days": 345,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 90.25
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_tw_telecom_mobile_subscription_2025_ncc_2026_mobile_market_stats",
+          "region_id": "iso:TW",
+          "entity_id": "telecom.mobile_subscription",
+          "breakdown": {},
+          "value": 28319000,
+          "uncertainty": {
+            "low": 28318500,
+            "high": 28319500,
+            "precision": "rounded_thousands"
+          },
+          "clocks": {
+            "counted_at_start": "2025-12-31",
+            "counted_at_end": "2025-12-31",
+            "reported_at": "2026-03-23",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "NCC compiles mobile subscriber numbers reported by the licensed telecom operators using a uniform standard, published quarterly.",
+            "coverage_notes": "Table unit is 萬戶 (10,000 subscribers): 2,831.9 = 28,319,000. Mobile subscriptions of all operators, excludes IoT numbers per NCC; Q4 figure counts the quarter-end month. reported_at is the PDF creation date (publication date not printed)."
+          },
+          "citation": {
+            "source_id": "src_ncc_2026_mobile_market_stats_2025q4",
+            "locator": "Section 1 (市場概況) first page, 行動通訊用戶數; Table 2 row 2025 Q4 shows 2,831.9 (unit 萬戶, 10,000 subscribers)",
+            "verbatim_excerpt": "行動通訊用戶數為 2,831.9 萬用戶，較前一季減少 24.3 萬用戶",
+            "direct_url": "https://api.ncc.gov.tw/chncc/app/data/doc?id=587&module=commonMessage587&detailNo=1486197007730085888&serno=2f0f3c29-8aa4-4bed-86cb-365e2a1e02c2&type=s&preview=undefined&aplistdn=undefined"
+          },
+          "_changeset_id": "cs_2026_12_11_957_territories_taiwan_telecom_mobile_subscription",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-957-territories-taiwan-telecom-mobile-subscription.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 8.6,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 90.25,
+            "freshness_factor": 1.0,
+            "age_days": 345,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 90.25
           }
         }
       ]
@@ -1336770,6 +1340832,192 @@
       "history": []
     },
     {
+      "cell_id": "iso:VA::human::total",
+      "region_id": "iso:VA",
+      "region_name": "Vatican",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_va_human_2024_vaticanstate_2026_population",
+        "region_id": "iso:VA",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 882,
+        "uncertainty": {
+          "low": 882,
+          "high": 882,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2024-12-31",
+          "counted_at_end": "2024-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "administrative_registry",
+          "how_summary": "Governorate of Vatican City State publishes statistical data on residents, updated to 31 December 2024.",
+          "coverage_notes": "Residents of Vatican City State, citizens plus non-citizens, at 31 Dec 2024. The page also states 673 citizens in total, 458 living inside the walls. Page undated, reported_at is the access date."
+        },
+        "citation": {
+          "source_id": "src_vaticanstate_2026_population",
+          "locator": "Population page, Statistical data (updated to 31 December 2024)",
+          "verbatim_excerpt": "Residents of the State (both citizens and non-citizens): 882",
+          "direct_url": "https://vaticanstate.va/en/state-and-government/general-informations/population.html"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 27.6,
+          "verifiability_pts": 14.0,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 91.65,
+          "freshness_factor": 1.0,
+          "age_days": 710,
+          "is_stale": false,
+          "inference_discount": 1.0,
+          "effective_score": 91.65
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_va_human_2024_vaticanstate_2026_population",
+          "region_id": "iso:VA",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 882,
+          "uncertainty": {
+            "low": 882,
+            "high": 882,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2024-12-31",
+            "counted_at_end": "2024-12-31",
+            "reported_at": "2026-12-11",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "administrative_registry",
+            "how_summary": "Governorate of Vatican City State publishes statistical data on residents, updated to 31 December 2024.",
+            "coverage_notes": "Residents of Vatican City State, citizens plus non-citizens, at 31 Dec 2024. The page also states 673 citizens in total, 458 living inside the walls. Page undated, reported_at is the access date."
+          },
+          "citation": {
+            "source_id": "src_vaticanstate_2026_population",
+            "locator": "Population page, Statistical data (updated to 31 December 2024)",
+            "verbatim_excerpt": "Residents of the State (both citizens and non-citizens): 882",
+            "direct_url": "https://vaticanstate.va/en/state-and-government/general-informations/population.html"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 27.6,
+            "verifiability_pts": 14.0,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 91.65,
+            "freshness_factor": 1.0,
+            "age_days": 710,
+            "is_stale": false,
+            "inference_discount": 1.0,
+            "effective_score": 91.65
+          }
+        }
+      ]
+    },
+    {
+      "cell_id": "iso:VA::vehicle.road::total",
+      "region_id": "iso:VA",
+      "region_name": "Vatican",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_VA_vehicle_road_via_human",
+        "region_id": "iso:VA",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 171,
+        "uncertainty": {
+          "low": 128,
+          "high": 214,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-12-31",
+          "reported_at": "2026-12-11",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:VA proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.1e-07,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_va_human_2024_vaticanstate_2026_population",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:VA.human(882) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 14.0,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 71.35,
+          "freshness_factor": 0.7695,
+          "age_days": 710,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 34.04
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
+    },
+    {
       "cell_id": "iso:VC::animal.cattle::total",
       "region_id": "iso:VC",
       "region_name": "Saint Vincent and the Grenadines",
@@ -1356723,6 +1360971,127 @@
       "history": []
     },
     {
+      "cell_id": "iso:WF::human::total",
+      "region_id": "iso:WF",
+      "region_name": "Wallis and Futuna Islands",
+      "region_level": "country",
+      "entity_id": "human",
+      "entity_name": "Human Population (Residents)",
+      "unit": "persons",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "obs_iso_wf_human_2023_insee_2024_wallis_futuna_202",
+        "region_id": "iso:WF",
+        "entity_id": "human",
+        "breakdown": {},
+        "value": 11151,
+        "uncertainty": {
+          "low": 11151,
+          "high": 11151,
+          "precision": "exact"
+        },
+        "clocks": {
+          "counted_at_start": "2023-01-01",
+          "counted_at_end": "2023-12-31",
+          "reported_at": "2024-01-29",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "census_complete",
+          "how_summary": "INSEE-run 2023 census of Wallis and Futuna, authenticated by decree no. 2023-1233 of 22 December 2023.",
+          "coverage_notes": "Population municipale (usual residents) of Wallis and Futuna; 469 additional people are counted separately, total 11,620 with double counts. Census conducted in 2023 (exact collection dates not on the page, so the whole year is used)."
+        },
+        "citation": {
+          "source_id": "src_insee_2024_wallis_futuna_2023",
+          "locator": "Table, Ensemble row, Population municipale",
+          "verbatim_excerpt": "Ensemble 11 151",
+          "direct_url": "https://www.insee.fr/fr/statistiques/7756933"
+        },
+        "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+        "_contributor": {
+          "actor_id": "agent:claude-sonnet",
+          "actor_type": "agent",
+          "task_id": "territories-taiwan"
+        },
+        "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+        "is_inferred": false,
+        "origin": "direct_observation",
+        "lineage": null,
+        "score": {
+          "authority_pts": 30.0,
+          "methodology_pts": 30.0,
+          "verifiability_pts": 12.5,
+          "precision_pts": 10.0,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 92.55,
+          "freshness_factor": 0.8769,
+          "age_days": 1076,
+          "is_stale": true,
+          "inference_discount": 1.0,
+          "effective_score": 81.16
+        }
+      },
+      "direct_observation_count": 1,
+      "history": [
+        {
+          "id": "obs_iso_wf_human_2023_insee_2024_wallis_futuna_202",
+          "region_id": "iso:WF",
+          "entity_id": "human",
+          "breakdown": {},
+          "value": 11151,
+          "uncertainty": {
+            "low": 11151,
+            "high": 11151,
+            "precision": "exact"
+          },
+          "clocks": {
+            "counted_at_start": "2023-01-01",
+            "counted_at_end": "2023-12-31",
+            "reported_at": "2024-01-29",
+            "discovered_at": "2026-12-11"
+          },
+          "methodology": {
+            "type": "census_complete",
+            "how_summary": "INSEE-run 2023 census of Wallis and Futuna, authenticated by decree no. 2023-1233 of 22 December 2023.",
+            "coverage_notes": "Population municipale (usual residents) of Wallis and Futuna; 469 additional people are counted separately, total 11,620 with double counts. Census conducted in 2023 (exact collection dates not on the page, so the whole year is used)."
+          },
+          "citation": {
+            "source_id": "src_insee_2024_wallis_futuna_2023",
+            "locator": "Table, Ensemble row, Population municipale",
+            "verbatim_excerpt": "Ensemble 11 151",
+            "direct_url": "https://www.insee.fr/fr/statistiques/7756933"
+          },
+          "_changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+          "_contributor": {
+            "actor_id": "agent:claude-sonnet",
+            "actor_type": "agent",
+            "task_id": "territories-taiwan"
+          },
+          "_ledger_file": "ledger/2026/2026-12-11-951-territories-taiwan-human.json",
+          "is_inferred": false,
+          "origin": "direct_observation",
+          "lineage": null,
+          "score": {
+            "authority_pts": 30.0,
+            "methodology_pts": 30.0,
+            "verifiability_pts": 12.5,
+            "precision_pts": 10.0,
+            "corroboration_pts": 10.05,
+            "corroboration_status": "neutral",
+            "intrinsic_score": 92.55,
+            "freshness_factor": 0.8769,
+            "age_days": 1076,
+            "is_stale": true,
+            "inference_discount": 1.0,
+            "effective_score": 81.16
+          }
+        }
+      ]
+    },
+    {
       "cell_id": "iso:WF::infrastructure.airport::total",
       "region_id": "iso:WF",
       "region_name": "Wallis and Futuna Islands",
@@ -1356963,6 +1361332,71 @@
           }
         }
       ]
+    },
+    {
+      "cell_id": "iso:WF::vehicle.road::total",
+      "region_id": "iso:WF",
+      "region_name": "Wallis and Futuna Islands",
+      "region_level": "country",
+      "entity_id": "vehicle.road",
+      "entity_name": "Registered Road Motor Vehicles",
+      "unit": "vehicles",
+      "breakdown": {},
+      "breakdown_key": "",
+      "has_conflict": false,
+      "best": {
+        "id": "inf_proxy_iso_WF_vehicle_road_via_human",
+        "region_id": "iso:WF",
+        "entity_id": "vehicle.road",
+        "breakdown": {},
+        "value": 2163,
+        "uncertainty": {
+          "low": 1622,
+          "high": 2703,
+          "precision": "range_estimate"
+        },
+        "clocks": {
+          "counted_at_start": "2020-12-31",
+          "counted_at_end": "2024-07-01",
+          "reported_at": "2025-10-16",
+          "discovered_at": "2026-12-11"
+        },
+        "methodology": {
+          "type": "inferred_proxy_disaggregation",
+          "how_summary": "Disaggregated earth vehicle.road (1,590,276,000) to iso:WF proportionally via 'human' share (0.000%)."
+        },
+        "citation": null,
+        "is_inferred": true,
+        "origin": "inferred_proxy_disaggregation",
+        "lineage": {
+          "operation": "inferred_proxy_disaggregation",
+          "ancestor_region_id": "earth",
+          "proxy_entity_id": "human",
+          "share_ratio": 1.36e-06,
+          "input_ids": [
+            "obs_earth_vehicle_road_2020_oica_2020_vehicles_in_use",
+            "obs_iso_wf_human_2023_insee_2024_wallis_futuna_202",
+            "obs_earth_human_2024_unwpp"
+          ],
+          "formula": "earth.vehicle.road(1,590,276,000) * [iso:WF.human(11,151) / earth.human(8,200,000,000)]"
+        },
+        "score": {
+          "authority_pts": 26.4,
+          "methodology_pts": 14.4,
+          "verifiability_pts": 13.5,
+          "precision_pts": 6.5,
+          "corroboration_pts": 10.05,
+          "corroboration_status": "neutral",
+          "intrinsic_score": 70.85,
+          "freshness_factor": 0.6696,
+          "age_days": 893,
+          "is_stale": true,
+          "inference_discount": 0.62,
+          "effective_score": 29.41
+        }
+      },
+      "direct_observation_count": 0,
+      "history": []
     },
     {
       "cell_id": "iso:WS::animal.beehive::total",

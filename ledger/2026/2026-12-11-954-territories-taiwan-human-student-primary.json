@@ -1,0 +1,41 @@
+{
+  "changeset_id": "cs_2026_12_11_954_territories_taiwan_human_student_primary",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "territories-taiwan"
+  },
+  "summary": "Taiwan official statistics (population, households, students, health, labor, telecom) and population of small territories (human.student.primary, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_tw_human_student_primary_2025_moe_2026_education_in_taiwan",
+      "region_id": "iso:TW",
+      "entity_id": "human.student.primary",
+      "breakdown": {},
+      "value": 1165258,
+      "uncertainty": {
+        "low": 1165258,
+        "high": 1165258,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-10-01",
+        "counted_at_end": "2025-10-01",
+        "reported_at": "2026-06-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Taiwan's Ministry of Education compiles enrollment from its annual school basic-information statistics reported by all schools; the 'Summary of Education at All Levels' table lists students by level for school year 2025-2026.",
+        "coverage_notes": "Primary school (grades 1-6) students, school year 2025-2026 (counted date is an approximate start of school year; the PDF gives SY only). Report creation date used as reported_at. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+      },
+      "citation": {
+        "source_id": "src_moe_2026_education_in_taiwan_2026_2027",
+        "locator": "\"Summary of Education at All Levels\", SY 2025-2026, row Primary School, No. of Students",
+        "verbatim_excerpt": "Primary School | 2,607 | 99,724 | 51,450 | 1,165,258 | 210,829 | 50.01",
+        "direct_url": "https://stats.moe.gov.tw/files/ebook/Education_in_Taiwan/2026-2027_Education_in_Taiwan.pdf"
+      }
+    }
+  ]
+}

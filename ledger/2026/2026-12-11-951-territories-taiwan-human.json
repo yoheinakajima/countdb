@@ -1,0 +1,508 @@
+{
+  "changeset_id": "cs_2026_12_11_951_territories_taiwan_human",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "territories-taiwan"
+  },
+  "summary": "Taiwan official statistics (population, households, students, health, labor, telecom) and population of small territories (human, 17 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_ai_human_2025_un_wpp_2024",
+      "region_id": "iso:AI",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 14728,
+      "uncertainty": {
+        "low": 14038,
+        "high": 15425,
+        "precision": "confidence_interval_95"
+      },
+      "clocks": {
+        "counted_at_start": "2025-07-01",
+        "counted_at_end": "2025-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11",
+        "is_forward_projection": true
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+        "coverage_notes": "UN WPP mid-year 2025 modelled Medium variant. The Anguilla census (2022, enumeration to Jan 2024) has only preliminary results (about 12,025 per press reports), so WPP differs from the census; treat as fallback. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_TotalPopulationBySex.csv, AIA, Time 2025, Variant Medium, PopTotal (thousands)",
+        "verbatim_excerpt": "241,660,19,AIA,AI,660,4,Country/Area,915,Anguilla,2,Medium,2025,2025.5,7.152,7.575,14.728,167.364",
+        "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+      }
+    },
+    {
+      "id": "obs_iso_ax_human_2025_stats_aland_2026_asub_faq",
+      "region_id": "iso:AX",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 30836,
+      "uncertainty": {
+        "low": 30836,
+        "high": 30836,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ÅSUB, Åland's official statistics office, reports the population register count at year-end.",
+        "coverage_notes": "Residents of Åland at 31 Dec 2025 (Mariehamn 11,957; rest of mainland 16,889; archipelago 1,990). FAQ page is undated, reported_at is the access date; the same figure appears in ÅSUB Åland in Figures 2026 (raw/aland_ALSIFF26_ENG.pdf)."
+      },
+      "citation": {
+        "source_id": "src_stats_aland_2026_asub_faq",
+        "locator": "FAQ \"How many people live in Åland?\"",
+        "verbatim_excerpt": "Åland had 30,836 residents as of December 31, 2025",
+        "direct_url": "https://asub.ax/en/aland-faq"
+      }
+    },
+    {
+      "id": "obs_iso_bl_human_2023_insee_2025_populations_com_2",
+      "region_id": "iso:BL",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 10660,
+      "uncertainty": {
+        "low": 10660,
+        "high": 10660,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2025-12-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+        "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_populations_com_2023",
+        "locator": "Table: Population municipale, 977 Saint-Barthélemy",
+        "verbatim_excerpt": "977 Saint-Barthélemy 10 660",
+        "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+      }
+    },
+    {
+      "id": "obs_iso_ck_human_2021_cookislands_2022_census_2021",
+      "region_id": "iso:CK",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 14987,
+      "uncertainty": {
+        "low": 14987,
+        "high": 14987,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-12-01",
+        "counted_at_end": "2021-12-01",
+        "reported_at": "2022-12-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "De facto census of all persons present on 1 December 2021, with the resident population defined as usual residents.",
+        "coverage_notes": "Resident population (usual residents, 7,369 males and 7,618 females); total enumerated de facto population was 15,040 including visitors. reported_at is the PDF creation date."
+      },
+      "citation": {
+        "source_id": "src_cookislands_2022_census_2021",
+        "locator": "Key results table, Resident population",
+        "verbatim_excerpt": "Resident population 14,987",
+        "direct_url": "https://stats.gov.ck/2021-census-of-population-and-dwellings/"
+      }
+    },
+    {
+      "id": "obs_iso_eh_human_2025_un_wpp_2024",
+      "region_id": "iso:EH",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 600904,
+      "uncertainty": {
+        "low": 591277,
+        "high": 610504,
+        "precision": "confidence_interval_95"
+      },
+      "clocks": {
+        "counted_at_start": "2025-07-01",
+        "counted_at_end": "2025-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11",
+        "is_forward_projection": true
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+        "coverage_notes": "Western Sahara (UN WPP location 732); mid-year 2025 modelled estimate with the Medium variant; fallback because no territory-level statistics office publishes a census. Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_TotalPopulationBySex.csv, ESH, Time 2025, Variant Medium, PopTotal (thousands)",
+        "verbatim_excerpt": "101,732,,ESH,EH,732,4,Country/Area,912,Western Sahara,2,Medium,2025,2025.5,330.686,270.217,600.904,2.259",
+        "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+      }
+    },
+    {
+      "id": "obs_iso_fk_human_2021_fi_2024_falklands_census_202",
+      "region_id": "iso:FK",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 3662,
+      "uncertainty": {
+        "low": 3662,
+        "high": 3662,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-10",
+        "counted_at_end": "2021-10-10",
+        "reported_at": "2024-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of all households on the night of Sunday 10 October 2021; the total adds usual residents overseas to those counted.",
+        "coverage_notes": "Estimated usually resident population (3,142 usually resident and present, plus about 520 usual residents overseas on census night); includes civilian Mount Pleasant Complex population; 3,541 people were physically counted including visitors. reported_at is the PDF creation date."
+      },
+      "citation": {
+        "source_id": "src_fi_2024_falklands_census_2021",
+        "locator": "Census Report 2021, Population change section",
+        "verbatim_excerpt": "reaching 3,662 persons in October 2021",
+        "direct_url": "https://www.gov.fk/policy/2021-census/"
+      }
+    },
+    {
+      "id": "obs_iso_gg_human_2023_gov_gg_2026_population",
+      "region_id": "iso:GG",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 64781,
+      "uncertainty": {
+        "low": 64781,
+        "high": 64781,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "States of Guernsey Data and Analysis estimates population from administrative records and the 2021 census base.",
+        "coverage_notes": "Latest published official estimate (end 2023); later bulletins were delayed and the States noted the data may be out by a margin of about 1,000. Page undated, reported_at is the access date. Guernsey island only (excludes Alderney, Sark)."
+      },
+      "citation": {
+        "source_id": "src_gov_gg_2026_population",
+        "locator": "Population page, latest information",
+        "verbatim_excerpt": "the population was 64,781 on 31st December 2023",
+        "direct_url": "https://gov.gg/population"
+      }
+    },
+    {
+      "id": "obs_iso_je_human_2023_statsjersey_2024_population",
+      "region_id": "iso:JE",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 103650,
+      "uncertainty": {
+        "low": 103650,
+        "high": 103650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "Statistics Jersey estimates year-end population from the 2021 census base plus births, deaths and registered migration.",
+        "coverage_notes": "Provisional end-2023 estimate; later provisional estimates (end-2024 about 104,540) were reported in the press but the official report could not be fetched. reported_at is the PDF creation date."
+      },
+      "citation": {
+        "source_id": "src_statsjersey_2024_population_migration_2023",
+        "locator": "Section 4.1 Population size",
+        "verbatim_excerpt": "The total population of Jersey at the end of 2023 is estimated to be 103,650.",
+        "direct_url": "https://www.gov.je/News/2024/Pages/Population-and-migration-statistics-2023-published.aspx"
+      }
+    },
+    {
+      "id": "obs_iso_ms_human_2023_montserrat_2024_census_2023",
+      "region_id": "iso:MS",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 4396,
+      "uncertainty": {
+        "low": 4396,
+        "high": 4396,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-09-12",
+        "counted_at_end": "2023-09-12",
+        "reported_at": "2024-08-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Montserrat 2023 Population and Housing Census, enumerated Sept 2023 to Jan 2024 with reference date 12 September 2023.",
+        "coverage_notes": "Final 2023 census total population (usual residents, includes non-private dwellings); supersedes the preliminary 4,386."
+      },
+      "citation": {
+        "source_id": "src_montserrat_2024_census_2023_final",
+        "locator": "Final census figures paragraph, final total population",
+        "verbatim_excerpt": "The final total population is now 4,396 people",
+        "direct_url": "https://www.gov.ms/2024/08/08/labour-force-indicators-and-final-census-figures-population-and-housing-census-2023/"
+      }
+    },
+    {
+      "id": "obs_iso_nf_human_2021_abs_2022_census2021_norfolk",
+      "region_id": "iso:NF",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 2188,
+      "uncertainty": {
+        "low": 2188,
+        "high": 2188,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census of Population and Housing, counted by place of usual residence on census night, 10 August 2021.",
+        "coverage_notes": "Usual resident population at 2021 Census. Page is a live ABS QuickStats page, reported_at is the access date."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_norfolk_island",
+        "locator": "QuickStats, Norfolk Island (SAL90004), People",
+        "verbatim_excerpt": "Suburbs and Localities Area code SAL90004 People 2,188",
+        "direct_url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL90004"
+      }
+    },
+    {
+      "id": "obs_iso_nu_human_2022_niue_2024_census_2022",
+      "region_id": "iso:NU",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 1564,
+      "uncertainty": {
+        "low": 1564,
+        "high": 1564,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-03-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "De facto census on 11 November 2022 in which residents who considered Niue their usual residence were separated from visitors.",
+        "coverage_notes": "Usual residents present on census night (1,564); census night total was 1,681 including 117 visitors, and 125 usual residents were overseas. reported_at is the PDF creation date."
+      },
+      "citation": {
+        "source_id": "src_niue_2024_census_2022",
+        "locator": "Report overview, census night population",
+        "verbatim_excerpt": "Of the 2022 census night population, 1,564",
+        "direct_url": "https://niuestatistics.nu/census/population-housing/"
+      }
+    },
+    {
+      "id": "obs_iso_pm_human_2023_insee_2025_populations_com_2",
+      "region_id": "iso:PM",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5790,
+      "uncertainty": {
+        "low": 5790,
+        "high": 5790,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2025-12-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE rolling census (recensement rénové) population de référence of the collectivity with statistical reference date 1 January 2023.",
+        "coverage_notes": "Population municipale (usual residents) at reference date 1 Jan 2023, valid from 1 Jan 2026."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_populations_com_2023",
+        "locator": "Table: Population municipale, 975 Saint-Pierre-et-Miquelon",
+        "verbatim_excerpt": "975 Saint-Pierre-et-Miquelon 5 790",
+        "direct_url": "https://www.insee.fr/fr/statistiques/8680667"
+      }
+    },
+    {
+      "id": "obs_iso_pn_human_2023_pitcairn_2026_life_on_pitcai",
+      "region_id": "iso:PN",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 35,
+      "uncertainty": {
+        "low": 35,
+        "high": 35,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Government of the Pitcairn Islands states the resident population in its official fact box.",
+        "coverage_notes": "Permanent residents, stated as 35 for 2023 (text on the same page: \"around 35 permanent residents\"); the 2021 census counted more (about 49 permanent residents plus expatriates). Exact count date not stated; page undated so reported_at is the access date."
+      },
+      "citation": {
+        "source_id": "src_pitcairn_2026_life_on_pitcairn",
+        "locator": "Fact box, Population",
+        "verbatim_excerpt": "Capital: Adamstown Population: 35 (2023)",
+        "direct_url": "https://www.government.pn/life-on-pitcairn"
+      }
+    },
+    {
+      "id": "obs_iso_sh_human_2025_un_wpp_2024",
+      "region_id": "iso:SH",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 5197,
+      "uncertainty": {
+        "low": 5131,
+        "high": 5256,
+        "precision": "confidence_interval_95"
+      },
+      "clocks": {
+        "counted_at_start": "2025-07-01",
+        "counted_at_end": "2025-07-01",
+        "reported_at": "2024-07-11",
+        "discovered_at": "2026-12-11",
+        "is_forward_projection": true
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "UN Population Division World Population Prospects 2024 estimates total population at 1 July by combining censuses, registers and demographic models.",
+        "coverage_notes": "UN WPP location \"Saint Helena\" covers Saint Helena, Ascension and Tristan da Cunha; mid-year 2025 modelled Medium variant (island of Saint Helena census 2021 counted 4,439 residents). Raw file is a row subset (2025; Medium, Lower and Upper 95 PI) of the unmodified WPP2024_TotalPopulationBySex.csv.gz, saved alongside. PopTotal is in thousands, multiplied by 1000."
+      },
+      "citation": {
+        "source_id": "src_un_wpp_2024",
+        "locator": "WPP2024_TotalPopulationBySex.csv, SHN, Time 2025, Variant Medium, PopTotal (thousands)",
+        "verbatim_excerpt": "122,654,4,SHN,SH,654,4,Country/Area,914,Saint Helena,2,Medium,2025,2025.5,2.577,2.619,5.197,13.324",
+        "direct_url": "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format"
+      }
+    },
+    {
+      "id": "obs_iso_tw_human_2025_moi_ris_2026_household_regis",
+      "region_id": "iso:TW",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 23299132,
+      "uncertainty": {
+        "low": 23299132,
+        "high": 23299132,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Taiwan's Ministry of the Interior Department of Household Registration counts registered residents and households from the household registration system at month end.",
+        "coverage_notes": "Registered population (household registration) of Taiwan region at end of December 2025; includes registered nationals only, per MOI household registration."
+      },
+      "citation": {
+        "source_id": "src_moi_ris_2026_household_registration_202512",
+        "locator": "RIS English news \"Household registration statistics data analysis in Dec 2025\", item 2",
+        "verbatim_excerpt": "By the end of Dec 2025, the total population was 23,299,132 with a decrease of 101,088",
+        "direct_url": "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250"
+      }
+    },
+    {
+      "id": "obs_iso_va_human_2024_vaticanstate_2026_population",
+      "region_id": "iso:VA",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 882,
+      "uncertainty": {
+        "low": 882,
+        "high": 882,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Governorate of Vatican City State publishes statistical data on residents, updated to 31 December 2024.",
+        "coverage_notes": "Residents of Vatican City State, citizens plus non-citizens, at 31 Dec 2024. The page also states 673 citizens in total, 458 living inside the walls. Page undated, reported_at is the access date."
+      },
+      "citation": {
+        "source_id": "src_vaticanstate_2026_population",
+        "locator": "Population page, Statistical data (updated to 31 December 2024)",
+        "verbatim_excerpt": "Residents of the State (both citizens and non-citizens): 882",
+        "direct_url": "https://vaticanstate.va/en/state-and-government/general-informations/population.html"
+      }
+    },
+    {
+      "id": "obs_iso_wf_human_2023_insee_2024_wallis_futuna_202",
+      "region_id": "iso:WF",
+      "entity_id": "human",
+      "breakdown": {},
+      "value": 11151,
+      "uncertainty": {
+        "low": 11151,
+        "high": 11151,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-29",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE-run 2023 census of Wallis and Futuna, authenticated by decree no. 2023-1233 of 22 December 2023.",
+        "coverage_notes": "Population municipale (usual residents) of Wallis and Futuna; 469 additional people are counted separately, total 11,620 with double counts. Census conducted in 2023 (exact collection dates not on the page, so the whole year is used)."
+      },
+      "citation": {
+        "source_id": "src_insee_2024_wallis_futuna_2023",
+        "locator": "Table, Ensemble row, Population municipale",
+        "verbatim_excerpt": "Ensemble 11 151",
+        "direct_url": "https://www.insee.fr/fr/statistiques/7756933"
+      }
+    }
+  ]
+}

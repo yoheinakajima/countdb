@@ -1,0 +1,41 @@
+{
+  "changeset_id": "cs_2026_12_11_952_territories_taiwan_human_labor_force",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "territories-taiwan"
+  },
+  "summary": "Taiwan official statistics (population, households, students, health, labor, telecom) and population of small territories (human.labor_force, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_tw_human_labor_force_2025_dgbas_2026_manpower_survey_o",
+      "region_id": "iso:TW",
+      "entity_id": "human.labor_force",
+      "breakdown": {},
+      "value": 12028000,
+      "uncertainty": {
+        "low": 12027500,
+        "high": 12028500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-11-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "DGBAS (Directorate-General of Budget, Accounting and Statistics) estimates the labor force from the monthly Manpower Survey of households; the value is the 2025 annual average.",
+        "coverage_notes": "Civilian labor force aged 15 and over (employed + unemployed), 2025 annual average in thousand persons x1000. Raw .txt is a dump of the DGBAS xlsx table. Disclosure: the excerpt quotes a ' | '-delimited text extraction of the source's spreadsheet or PDF table (one table row per line); the original file is kept with the batch."
+      },
+      "citation": {
+        "source_id": "src_dgbas_2026_manpower_survey_oct2026",
+        "locator": "Table 1, row \"AVE., 2025\", Labor Force Total (thousand persons)",
+        "verbatim_excerpt": "AVE., 2025 | 20238 | 12028 | 11626 | 403",
+        "direct_url": "https://eng.stat.gov.tw/News_Content.aspx?n=2317&s=236877"
+      }
+    }
+  ]
+}
