@@ -31,7 +31,7 @@ CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to 
 run=$(gh run list --repo <owner>/countdb --workflow ci.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
 gh run download "$run" --repo <owner>/countdb --dir build
 ```
-It holds the whole `site/` folder, ready to serve with `python3 -m http.server -d build/site` (the path may include the artifact's name).
+It unpacks to `build/countdb-build-<sha>/`, which holds `derived/`, `queue/` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
 
 ## GitHub Setup
 1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).
