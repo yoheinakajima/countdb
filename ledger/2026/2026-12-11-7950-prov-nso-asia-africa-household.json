@@ -1,0 +1,2383 @@
+{
+  "changeset_id": "cs_2026_12_11_7950_prov_nso_asia_africa_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "prov-nso-asia-africa"
+  },
+  "summary": "National statistics offices' census tables by first-level region (household, 83 observations)",
+  "sources": [
+    {
+      "id": "src_pbs_2024_census2023_tables",
+      "title": "Pakistan 7th Population and Housing Census 2023: census tables (Table 1 province-wise, Table 20 housing)",
+      "publisher": "Pakistan Bureau of Statistics",
+      "url": "https://www.pbs.gov.pk/census/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-01-22"
+    },
+    {
+      "id": "src_knbs_2023_census2019_county",
+      "title": "2019 Kenya Population and Housing Census: population, households, density by county",
+      "publisher": "Kenya National Bureau of Statistics",
+      "url": "https://www.knbs.or.ke/reports/kenya-census-2019/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-09-13"
+    },
+    {
+      "id": "src_nbs_2022_census2022_admin_units_mainland",
+      "title": "2022 Population and Housing Census: Administrative Units Population Distribution Report, Tanzania Mainland (Volume 1B)",
+      "publisher": "National Bureau of Statistics (Tanzania)",
+      "url": "https://www.nbs.go.tz/uploads/statistics/documents/sw-1705484561-Administrative_units_Population_Distribution_Report_Tanzania_Mainland_volume1b.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-12-31"
+    },
+    {
+      "id": "src_nso_2026_nphc2021_results",
+      "title": "National Population and Housing Census 2021: results dataset (Indv01 Population by Sex, households by province)",
+      "publisher": "National Statistics Office, Nepal",
+      "url": "https://censusresults.nsonepal.gov.np/downloads/census-dataset",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-03-04"
+    },
+    {
+      "id": "src_inei_2018_cpv2017_resumen",
+      "title": "Censos Nacionales 2017: Resumen de los centros poblados (Cuadro 3, poblacion censada por departamento)",
+      "publisher": "Instituto Nacional de Estadistica e Informatica (Peru)",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1541/resumen.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2018-10-04"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_ke_01_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-01",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 141877,
+      "uncertainty": {
+        "low": 141877,
+        "high": 141877,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"BARINGO\"",
+        "verbatim_excerpt": "BARINGO,666763,336322,330428,13,142518,141877,641,10984.62209,60.6996758319976,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_02_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-02",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 187230,
+      "uncertainty": {
+        "low": 187230,
+        "high": 187230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"BOMET\"",
+        "verbatim_excerpt": "BOMET,875689,434287,441379,23,187641,187230,411,2507.07622,349.2869474865826,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_03_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-03",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 357714,
+      "uncertainty": {
+        "low": 357714,
+        "high": 357714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"BUNGOMA\"",
+        "verbatim_excerpt": "BUNGOMA,1670570,812146,858389,35,358796,357714,1082,3023.93798,552.4484996216754,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_04_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-04",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 197944,
+      "uncertainty": {
+        "low": 197944,
+        "high": 197944,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"BUSIA\"",
+        "verbatim_excerpt": "BUSIA,893681,426252,467401,28,198152,197944,208,1699.78361,525.7616291523132,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_05_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-05",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 99119,
+      "uncertainty": {
+        "low": 99119,
+        "high": 99119,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"ELGEYO/MARAKWET\"",
+        "verbatim_excerpt": "ELGEYO/MARAKWET,454480,227317,227151,12,99861,99119,742,3032.05926,149.89152949471048,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_06_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-06",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 182427,
+      "uncertainty": {
+        "low": 182427,
+        "high": 182427,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"EMBU\"",
+        "verbatim_excerpt": "EMBU,608599,304208,304367,24,182743,182427,316,2820.67485,215.76361415779633,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_07_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-07",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 138940,
+      "uncertainty": {
+        "low": 138940,
+        "high": 138940,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"GARISSA\"",
+        "verbatim_excerpt": "GARISSA,841353,458975,382344,34,141394,138940,2454,44753.20037,18.79983985601162,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_08_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-08",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 260290,
+      "uncertainty": {
+        "low": 260290,
+        "high": 260290,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"HOMA BAY\"",
+        "verbatim_excerpt": "HOMA BAY,1131950,539560,592367,23,262036,260290,1746,3152.52616,359.06125518082933,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_09_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-09",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 53217,
+      "uncertainty": {
+        "low": 53217,
+        "high": 53217,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"ISIOLO\"",
+        "verbatim_excerpt": "ISIOLO,268002,139510,128483,9,58072,53217,4855,25349.18759,10.572409827671326,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_10_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-10",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 313218,
+      "uncertainty": {
+        "low": 313218,
+        "high": 313218,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KAJIADO\"",
+        "verbatim_excerpt": "KAJIADO,1117840,557098,560704,38,316179,313218,2961,21871.18482,51.110171177274154,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_11_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-11",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 432284,
+      "uncertainty": {
+        "low": 432284,
+        "high": 432284,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KAKAMEGA\"",
+        "verbatim_excerpt": "KAKAMEGA,1867579,897133,970406,40,433207,432284,923,3016.62375,619.0957689038946,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_12_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-12",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 205932,
+      "uncertainty": {
+        "low": 205932,
+        "high": 205932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KERICHO\"",
+        "verbatim_excerpt": "KERICHO,901777,450741,451008,28,206036,205932,104,2436.08845,370.17416177971694,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_13_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-13",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 792333,
+      "uncertainty": {
+        "low": 792333,
+        "high": 792333,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KIAMBU\"",
+        "verbatim_excerpt": "KIAMBU,2417735,1187146,1230454,135,795241,792333,2908,2538.69668,952.3528427192807,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_14_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-14",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 297990,
+      "uncertainty": {
+        "low": 297990,
+        "high": 297990,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KILIFI\"",
+        "verbatim_excerpt": "KILIFI,1453787,704089,749673,25,298472,297990,482,12553.26504,115.80947230601927,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_15_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-15",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 203576,
+      "uncertainty": {
+        "low": 203576,
+        "high": 203576,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KIRINYAGA\"",
+        "verbatim_excerpt": "KIRINYAGA,610411,302011,308369,31,204188,203576,612,1478.31076,412.9111527267785,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_16_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-16",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 307254,
+      "uncertainty": {
+        "low": 307254,
+        "high": 307254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KISII\"",
+        "verbatim_excerpt": "KISII,1266860,605784,661038,38,308054,307254,800,1323.27643,957.36610377017,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_17_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-17",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 296846,
+      "uncertainty": {
+        "low": 296846,
+        "high": 296846,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KISUMU\"",
+        "verbatim_excerpt": "KISUMU,1155574,560942,594609,23,300745,296846,3899,2085.43324,554.1169948935886,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_18_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-18",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 261814,
+      "uncertainty": {
+        "low": 261814,
+        "high": 261814,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KITUI\"",
+        "verbatim_excerpt": "KITUI,1136187,549003,587151,33,262942,261814,1128,30429.60586,37.3382095459057,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_19_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-19",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 172802,
+      "uncertainty": {
+        "low": 172802,
+        "high": 172802,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"KWALE\"",
+        "verbatim_excerpt": "KWALE,866820,425121,441681,18,173176,172802,374,8253.65541,105.02255751430748,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_20_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-20",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 145776,
+      "uncertainty": {
+        "low": 145776,
+        "high": 145776,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"LAIKIPIA\"",
+        "verbatim_excerpt": "LAIKIPIA,518560,259440,259102,18,149271,145776,3495,9507.64111,54.54139402197103,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_21_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-21",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34231,
+      "uncertainty": {
+        "low": 34231,
+        "high": 34231,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"LAMU\"",
+        "verbatim_excerpt": "LAMU,143920,76103,67813,4,37963,34231,3732,6283.02473,22.906164814665626,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_22_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-22",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 399523,
+      "uncertainty": {
+        "low": 399523,
+        "high": 399523,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MACHAKOS\"",
+        "verbatim_excerpt": "MACHAKOS,1421932,710707,711191,34,402466,399523,2943,6037.26955,235.5256773320648,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_23_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-23",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 243979,
+      "uncertainty": {
+        "low": 243979,
+        "high": 243979,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MAKUENI\"",
+        "verbatim_excerpt": "MAKUENI,987653,489691,497942,20,244669,243979,690,8176.66642,120.78920054561796,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_24_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-24",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 123954,
+      "uncertainty": {
+        "low": 123954,
+        "high": 123954,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MANDERA\"",
+        "verbatim_excerpt": "MANDERA,867457,434976,432444,37,125763,123954,1809,25942.15093,33.43812941111433,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_25_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-25",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 76689,
+      "uncertainty": {
+        "low": 76689,
+        "high": 76689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MARSABIT\"",
+        "verbatim_excerpt": "MARSABIT,459785,243548,216219,18,77495,76689,806,70944.26652,6.4809324636597845,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_26_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-26",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 423931,
+      "uncertainty": {
+        "low": 423931,
+        "high": 423931,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MERU\"",
+        "verbatim_excerpt": "MERU,1545714,767698,777975,41,426360,423931,2429,7013.94615,220.37722659162418,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_27_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-27",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 238133,
+      "uncertainty": {
+        "low": 238133,
+        "high": 238133,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MIGORI\"",
+        "verbatim_excerpt": "MIGORI,1116436,536187,580214,35,240168,238133,2035,2613.4842,427.182991961459,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_28_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-28",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 376295,
+      "uncertainty": {
+        "low": 376295,
+        "high": 376295,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MOMBASA\"",
+        "verbatim_excerpt": "MOMBASA,1208333,610257,598046,30,378422,376295,2127,219.89648,5495.008378487914,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_29_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-29",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 317496,
+      "uncertainty": {
+        "low": 317496,
+        "high": 317496,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"MURANG'A\"",
+        "verbatim_excerpt": "MURANG'A,1056640,523940,532669,31,318105,317496,609,2522.7671,418.8416758724973,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_30_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-30",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1494676,
+      "uncertainty": {
+        "low": 1494676,
+        "high": 1494676,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NAIROBI CITY\"",
+        "verbatim_excerpt": "NAIROBI CITY,4397073,2192452,2204376,245,1506888,1494676,12212,703.87005,6246.995450367579,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_31_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-31",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 598237,
+      "uncertainty": {
+        "low": 598237,
+        "high": 598237,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NAKURU\"",
+        "verbatim_excerpt": "NAKURU,2162202,1077272,1084835,95,616046,598237,17809,7504.90539,288.1051642411178,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_32_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-32",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 199040,
+      "uncertainty": {
+        "low": 199040,
+        "high": 199040,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NANDI\"",
+        "verbatim_excerpt": "NANDI,885711,441259,444430,22,199426,199040,386,2849.40171,310.84104318867696,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_33_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-33",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 238115,
+      "uncertainty": {
+        "low": 238115,
+        "high": 238115,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NAROK\"",
+        "verbatim_excerpt": "NAROK,1157873,579042,578805,26,241125,238115,3010,17931.68124,64.57135750423366,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_34_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-34",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 150499,
+      "uncertainty": {
+        "low": 150499,
+        "high": 150499,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NYAMIRA\"",
+        "verbatim_excerpt": "NYAMIRA,605576,290907,314656,13,150669,150499,170,897.32251,674.8699528333465,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_35_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-35",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 178224,
+      "uncertainty": {
+        "low": 178224,
+        "high": 178224,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NYANDARUA\"",
+        "verbatim_excerpt": "NYANDARUA,638289,315022,323247,20,179686,178224,1462,3285.75857,194.2592513728116,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_36_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-36",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 244564,
+      "uncertainty": {
+        "low": 244564,
+        "high": 244564,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"NYERI\"",
+        "verbatim_excerpt": "NYERI,759164,374288,384845,31,248050,244564,3486,3324.98164,228.3212607453676,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_37_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-37",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 63951,
+      "uncertainty": {
+        "low": 63951,
+        "high": 63951,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"SAMBURU\"",
+        "verbatim_excerpt": "SAMBURU,310327,156774,153546,7,65910,63951,1959,21089.68545,14.714633878050561,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_38_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-38",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 249341,
+      "uncertainty": {
+        "low": 249341,
+        "high": 249341,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"SIAYA\"",
+        "verbatim_excerpt": "SIAYA,993183,471669,521496,18,250698,249341,1357,2529.73596,392.6034241138747,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_39_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-39",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 94468,
+      "uncertainty": {
+        "low": 94468,
+        "high": 94468,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"TAITA/TAVETA\"",
+        "verbatim_excerpt": "TAITA/TAVETA,340671,173337,167327,7,96429,94468,1961,17152.00571,19.861875384135466,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_40_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-40",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66984,
+      "uncertainty": {
+        "low": 66984,
+        "high": 66984,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"TANA RIVER\"",
+        "verbatim_excerpt": "TANA RIVER,315943,158550,157391,2,68242,66984,1258,37903.62209,8.33543029871423,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_41_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-41",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 109450,
+      "uncertainty": {
+        "low": 109450,
+        "high": 109450,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"THARAKA-NITHI\"",
+        "verbatim_excerpt": "THARAKA-NITHI,393177,193764,199406,7,109860,109450,410,2564.35738,153.3237929574387,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_42_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-42",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 222989,
+      "uncertainty": {
+        "low": 222989,
+        "high": 222989,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"TRANS NZOIA\"",
+        "verbatim_excerpt": "TRANS NZOIA,990341,489107,501206,28,223808,222989,819,2495.17422,396.9025457468858,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_43_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-43",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 162627,
+      "uncertainty": {
+        "low": 162627,
+        "high": 162627,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"TURKANA\"",
+        "verbatim_excerpt": "TURKANA,926976,478087,448868,21,164519,162627,1892,68233.0758,13.585434763590122,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_44_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-44",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 301110,
+      "uncertainty": {
+        "low": 301110,
+        "high": 301110,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"UASIN GISHU\"",
+        "verbatim_excerpt": "UASIN GISHU,1163186,580269,582889,28,304943,301110,3833,3398.61337,342.25311130344903,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_45_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-45",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 143288,
+      "uncertainty": {
+        "low": 143288,
+        "high": 143288,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"VIHIGA\"",
+        "verbatim_excerpt": "VIHIGA,590013,283678,306323,12,143365,143288,77,563.75651,1046.5741672765782,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_46_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-46",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126878,
+      "uncertainty": {
+        "low": 126878,
+        "high": 126878,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"WAJIR\"",
+        "verbatim_excerpt": "WAJIR,781263,415374,365840,49,127932,126878,1054,56773.81413,13.760974350095157,,,"
+      }
+    },
+    {
+      "id": "obs_iso_ke_47_household_2019_knbs_2023_census2019_county",
+      "region_id": "iso:KE-47",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 115761,
+      "uncertainty": {
+        "low": 115761,
+        "high": 115761,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-08-24",
+        "counted_at_end": "2019-08-25",
+        "reported_at": "2023-09-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2019 Kenya Population and Housing Census (de facto, census night 24/25 Aug 2019) county results published by KNBS.",
+        "coverage_notes": "Conventional households (column 'Conventional'); excludes group quarters, which the 'Total' households column adds."
+      },
+      "citation": {
+        "source_id": "src_knbs_2023_census2019_county",
+        "locator": "Sheet \"Pop by Sex and County\", row \"WEST POKOT\"",
+        "verbatim_excerpt": "WEST POKOT,621241,307013,314213,15,116182,115761,421,9123.28014,68.09403969480651,,,"
+      }
+    },
+    {
+      "id": "obs_iso_np_p1_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P1",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1191556,
+      "uncertainty": {
+        "low": 1191556,
+        "high": 1191556,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"PROVINCE - 1\"",
+        "verbatim_excerpt": "1,0,0,PROVINCE - 1,PROVINCE - 1,PROVINCE - 1,1191556,4961412,2417328,2544084,4.16,95.02,0.86,191.52"
+      }
+    },
+    {
+      "id": "obs_iso_np_p2_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P2",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1156715,
+      "uncertainty": {
+        "low": 1156715,
+        "high": 1156715,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"MADHESH\"",
+        "verbatim_excerpt": "2,0,0,MADHESH,MADHESH,MADHESH,1156715,6114600,3065751,3048849,5.29,100.55,1.19,632.92"
+      }
+    },
+    {
+      "id": "obs_iso_np_p3_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P3",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1570927,
+      "uncertainty": {
+        "low": 1570927,
+        "high": 1570927,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"BAGMATI\"",
+        "verbatim_excerpt": "3,0,0,BAGMATI,BAGMATI,BAGMATI,1570927,6116866,3048684,3068182,3.89,99.36,0.97,301.32"
+      }
+    },
+    {
+      "id": "obs_iso_np_p4_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P4",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 662480,
+      "uncertainty": {
+        "low": 662480,
+        "high": 662480,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"GANDAKI\"",
+        "verbatim_excerpt": "4,0,0,GANDAKI,GANDAKI,GANDAKI,662480,2466427,1170833,1295594,3.72,90.37,0.25,114.7"
+      }
+    },
+    {
+      "id": "obs_iso_np_p5_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P5",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1141902,
+      "uncertainty": {
+        "low": 1141902,
+        "high": 1141902,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"LUMBINI\"",
+        "verbatim_excerpt": "5,0,0,LUMBINI,LUMBINI,LUMBINI,1141902,5122078,2454408,2667670,4.49,92.01,1.24,229.81"
+      }
+    },
+    {
+      "id": "obs_iso_np_p6_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P6",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 366255,
+      "uncertainty": {
+        "low": 366255,
+        "high": 366255,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"KARNALI\"",
+        "verbatim_excerpt": "6,0,0,KARNALI,KARNALI,KARNALI,366255,1688412,823761,864651,4.61,95.27,0.7,60.33"
+      }
+    },
+    {
+      "id": "obs_iso_np_p7_household_2021_nso_2026_nphc2021_results",
+      "region_id": "iso:NP-P7",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 577102,
+      "uncertainty": {
+        "low": 577102,
+        "high": 577102,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Population and Housing Census 2021 (reference date 25 Nov 2021) province results from the National Statistics Office Nepal results portal.",
+        "coverage_notes": "Provinces 1-7 (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim). reported_at is the CSV file's Last-Modified date; results were first released in 2022-23. Households = column nHhld."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex.csv, province row \"SUDURPASCHIM\"",
+        "verbatim_excerpt": "7,0,0,SUDURPASCHIM,SUDURPASCHIM,SUDURPASCHIM,577102,2694783,1272786,1421997,4.67,89.51,0.52,138"
+      }
+    },
+    {
+      "id": "obs_iso_pk_ba_household_2023_pbs_2024_census2023_tables",
+      "region_id": "iso:PK-BA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2317256,
+      "uncertainty": {
+        "low": 2317256,
+        "high": 2317256,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-03-01",
+        "counted_at_end": "2023-04-30",
+        "reported_at": "2025-01-22",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Households enumerated in the 2023 Population and Housing Census, from the type-of-housing-unit table.",
+        "coverage_notes": "Table 20 'Households' column (all localities); housing unit type table, province level."
+      },
+      "citation": {
+        "source_id": "src_pbs_2024_census2023_tables",
+        "locator": "Table 20, BALOCHISTAN, ALL LOCALITIES, Households",
+        "verbatim_excerpt": "ALL LOCALITIES | 2,317,256 | 455,128 | 388,785 | 1,473,343"
+      }
+    },
+    {
+      "id": "obs_iso_pk_is_household_2023_pbs_2024_census2023_tables",
+      "region_id": "iso:PK-IS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 410993,
+      "uncertainty": {
+        "low": 410993,
+        "high": 410993,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-03-01",
+        "counted_at_end": "2023-04-30",
+        "reported_at": "2025-01-22",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Households enumerated in the 2023 Population and Housing Census, from the type-of-housing-unit table.",
+        "coverage_notes": "Table 20 'Households' column (all localities); housing unit type table, province level."
+      },
+      "citation": {
+        "source_id": "src_pbs_2024_census2023_tables",
+        "locator": "Table 20, ISLAMABAD CAPITAL TERRITORY, ALL LOCALITIES, Households",
+        "verbatim_excerpt": "ALL LOCALITIES | 410,993 | 400,099 | 4,984 | 5,910"
+      }
+    },
+    {
+      "id": "obs_iso_pk_kp_household_2023_pbs_2024_census2023_tables",
+      "region_id": "iso:PK-KP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 5861457,
+      "uncertainty": {
+        "low": 5861457,
+        "high": 5861457,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-03-01",
+        "counted_at_end": "2023-04-30",
+        "reported_at": "2025-01-22",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Households enumerated in the 2023 Population and Housing Census, from the type-of-housing-unit table.",
+        "coverage_notes": "Table 20 'Households' column (all localities); housing unit type table, province level."
+      },
+      "citation": {
+        "source_id": "src_pbs_2024_census2023_tables",
+        "locator": "Table 20, KHYBER PAKHTUNKHWA, ALL LOCALITIES, Households",
+        "verbatim_excerpt": "ALL LOCALITIES | 5,861,457 | 3,257,498 | 1,147,514 | 1,456,445"
+      }
+    },
+    {
+      "id": "obs_iso_pk_pb_household_2023_pbs_2024_census2023_tables",
+      "region_id": "iso:PK-PB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 19839980,
+      "uncertainty": {
+        "low": 19839980,
+        "high": 19839980,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-03-01",
+        "counted_at_end": "2023-04-30",
+        "reported_at": "2025-01-22",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Households enumerated in the 2023 Population and Housing Census, from the type-of-housing-unit table.",
+        "coverage_notes": "Table 20 'Households' column (all localities); housing unit type table, province level."
+      },
+      "citation": {
+        "source_id": "src_pbs_2024_census2023_tables",
+        "locator": "Table 20, PUNJAB, ALL LOCALITIES, Households",
+        "verbatim_excerpt": "ALL LOCALITIES | 19,839,980 | 16,031,117 | 2,367,840 | 1,441,023"
+      }
+    },
+    {
+      "id": "obs_iso_pk_sd_household_2023_pbs_2024_census2023_tables",
+      "region_id": "iso:PK-SD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9862870,
+      "uncertainty": {
+        "low": 9862870,
+        "high": 9862870,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-03-01",
+        "counted_at_end": "2023-04-30",
+        "reported_at": "2025-01-22",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Households enumerated in the 2023 Population and Housing Census, from the type-of-housing-unit table.",
+        "coverage_notes": "Table 20 'Households' column (all localities); housing unit type table, province level."
+      },
+      "citation": {
+        "source_id": "src_pbs_2024_census2023_tables",
+        "locator": "Table 20, SINDH, ALL LOCALITIES, Households",
+        "verbatim_excerpt": "ALL LOCALITIES | 9,862,870 | 5,690,125 | 906,820 | 3,265,925"
+      }
+    },
+    {
+      "id": "obs_iso_tz_01_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-01",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 615182,
+      "uncertainty": {
+        "low": 615182,
+        "high": 615182,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Arusha\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Arusha | 2,356,255 | 1,125,616 | 1,230,639 | 92 | 615,182 | 3.8"
+      }
+    },
+    {
+      "id": "obs_iso_tz_02_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-02",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1550066,
+      "uncertainty": {
+        "low": 1550066,
+        "high": 1550066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Dar es Salaam\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Dar es Salaam | 5,383,728 | 2,600,018 | 2,783,710 | 94 | 1,550,066 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_tz_03_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-03",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 757821,
+      "uncertainty": {
+        "low": 757821,
+        "high": 757821,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Dodoma\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Dodoma | 3,085,625 | 1,512,760 | 1,572,865 | 97 | 757,821 | 4.1"
+      }
+    },
+    {
+      "id": "obs_iso_tz_04_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-04",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 321889,
+      "uncertainty": {
+        "low": 321889,
+        "high": 321889,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Iringa\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Iringa | 1,192,728 | 574,313 | 618,415 | 93 | 321,889 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_05_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-05",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 702412,
+      "uncertainty": {
+        "low": 702412,
+        "high": 702412,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Kagera\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Kagera | 2,989,299 | 1,459,280 | 1,530,019 | 96 | 702,412 | 4.3"
+      }
+    },
+    {
+      "id": "obs_iso_tz_08_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-08",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 479109,
+      "uncertainty": {
+        "low": 479109,
+        "high": 479109,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Kigoma\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Kigoma | 2,470,967 | 1,186,833 | 1,284,134 | 93 | 479,109 | 5.2"
+      }
+    },
+    {
+      "id": "obs_iso_tz_09_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-09",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 497850,
+      "uncertainty": {
+        "low": 497850,
+        "high": 497850,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Kilimanjaro\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Kilimanjaro | 1,861,934 | 907,636 | 954,298 | 96 | 497,850 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_12_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-12",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 347235,
+      "uncertainty": {
+        "low": 347235,
+        "high": 347235,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Lindi\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Lindi | 1,194,028 | 582,120 | 611,908 | 96 | 347,235 | 3.4"
+      }
+    },
+    {
+      "id": "obs_iso_tz_13_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-13",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 470883,
+      "uncertainty": {
+        "low": 470883,
+        "high": 470883,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Mara\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Mara | 2,372,015 | 1,139,511 | 1,232,504 | 93 | 470,883 | 5.0"
+      }
+    },
+    {
+      "id": "obs_iso_tz_16_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-16",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 829888,
+      "uncertainty": {
+        "low": 829888,
+        "high": 829888,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Morogoro\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Morogoro | 3,197,104 | 1,579,869 | 1,617,235 | 98 | 829,888 | 3.9"
+      }
+    },
+    {
+      "id": "obs_iso_tz_17_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-17",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 493094,
+      "uncertainty": {
+        "low": 493094,
+        "high": 493094,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Mtwara\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Mtwara | 1,634,947 | 776,782 | 858,165 | 91 | 493,094 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tz_18_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-18",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 751631,
+      "uncertainty": {
+        "low": 751631,
+        "high": 751631,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Mwanza\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Mwanza | 3,699,872 | 1,802,183 | 1,897,689 | 95 | 751,631 | 4.9"
+      }
+    },
+    {
+      "id": "obs_iso_tz_19_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-19",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 542919,
+      "uncertainty": {
+        "low": 542919,
+        "high": 542919,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Pwani\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Pwani | 2,024,947 | 998,616 | 1,026,331 | 98 | 542,919 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_20_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-20",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 330023,
+      "uncertainty": {
+        "low": 330023,
+        "high": 330023,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Rukwa\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Rukwa | 1,540,519 | 743,119 | 797,400 | 94 | 330,023 | 4.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_21_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-21",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 466823,
+      "uncertainty": {
+        "low": 466823,
+        "high": 466823,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Ruvuma\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Ruvuma | 1,848,794 | 902,298 | 946,496 | 96 | 466,823 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_tz_22_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-22",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 423373,
+      "uncertainty": {
+        "low": 423373,
+        "high": 423373,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Shinyanga\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Shinyanga | 2,241,299 | 1,102,879 | 1,138,420 | 97 | 423,373 | 5.3"
+      }
+    },
+    {
+      "id": "obs_iso_tz_23_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-23",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 395855,
+      "uncertainty": {
+        "low": 395855,
+        "high": 395855,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Singida\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Singida | 2,008,058 | 995,703 | 1,012,355 | 99 | 395,855 | 5.1"
+      }
+    },
+    {
+      "id": "obs_iso_tz_24_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-24",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 598659,
+      "uncertainty": {
+        "low": 598659,
+        "high": 598659,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Tabora\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Tabora | 3,391,679 | 1,661,171 | 1,730,508 | 96 | 598,659 | 5.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_25_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-25",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 635514,
+      "uncertainty": {
+        "low": 635514,
+        "high": 635514,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Tanga\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Tanga | 2,615,597 | 1,275,665 | 1,339,932 | 96 | 635,514 | 4.1"
+      }
+    },
+    {
+      "id": "obs_iso_tz_26_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-26",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 403468,
+      "uncertainty": {
+        "low": 403468,
+        "high": 403468,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Manyara\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Manyara | 1,892,502 | 954,879 | 937,623 | 102 | 403,468 | 4.7"
+      }
+    },
+    {
+      "id": "obs_iso_tz_27_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-27",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 561942,
+      "uncertainty": {
+        "low": 561942,
+        "high": 561942,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Geita\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Geita | 2,977,608 | 1,463,764 | 1,513,844 | 97 | 561,942 | 5.3"
+      }
+    },
+    {
+      "id": "obs_iso_tz_28_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-28",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 215981,
+      "uncertainty": {
+        "low": 215981,
+        "high": 215981,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Katavi\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Katavi | 1,152,958 | 569,902 | 583,056 | 98 | 215,981 | 5.3"
+      }
+    },
+    {
+      "id": "obs_iso_tz_29_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-29",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 246503,
+      "uncertainty": {
+        "low": 246503,
+        "high": 246503,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Njombe\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Njombe | 889,946 | 420,533 | 469,413 | 90 | 246,503 | 3.6"
+      }
+    },
+    {
+      "id": "obs_iso_tz_30_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "iso:TZ-30",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 317963,
+      "uncertainty": {
+        "low": 317963,
+        "high": 317963,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "2022 Tanzania Population and Housing Census (digital census, reference midnight 22/23 Aug 2022), Mainland regional results from NBS.",
+        "coverage_notes": "Tanzania Mainland regions only (Zanzibar volume not reachable). Mbeya skipped: Songwe was split from it in 2016 and is not registered."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Table 3, row \"Simiyu\" (2022 PHC, Population by Sex... by Region)",
+        "verbatim_excerpt": "Simiyu | 2,140,497 | 1,034,681 | 1,105,816 | 94 | 317,963 | 6.7"
+      }
+    }
+  ]
+}
