@@ -38,5 +38,6 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[
 
     out_path = state.root / "site" / "data" / "bundle.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Compact separators: the explorer downloads this whole file, and indentation alone was a third of it.
+    out_path.write_text(json.dumps(bundle, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     return bundle

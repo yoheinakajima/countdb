@@ -1,102 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CountDB — Hierarchically Reconciled Global Count Ledger</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CountDB atlas</title>
+<meta name="claude:search" content="An interactive globe for exploring CountDB, an open ledger of sourced counts of people, homes, animals, infrastructure and institutions by place. Pick a thing, then click continents, countries and states to fly down and compare them on a shaded map with ranked bars, sources and quality scores. Deep blue atlas style with a glowing globe; also called a choropleth map explorer or data atlas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>CountDB</h1>
-      <p class="subtitle">Sourced, Three-Clock, Hierarchically Reconciled Counts of Anything</p>
-    </div>
-    <div id="stats-bar" class="stats-bar"></div>
-  </header>
-
-  <main class="layout">
-    <aside class="filters">
-      <h2>Search &amp; Filter</h2>
-
-      <label>Semantic Entity Search
-        <input id="f-search" type="search" placeholder="e.g., puppies, skyscrapers, citizens..." />
-      </label>
-
-      <label>Region
-        <select id="f-region">
-          <option value="">All Regions</option>
-        </select>
-      </label>
-
-      <label class="checkbox">
-        <input id="f-descendants" type="checkbox" checked />
-        Include sub-regions (drill-down)
-      </label>
-
-      <label>Entity
-        <select id="f-entity">
-          <option value="">All Entities</option>
-        </select>
-      </label>
-
-      <label>Methodology ("How")
-        <select id="f-method">
-          <option value="">All Methodologies</option>
-        </select>
-      </label>
-
-      <label>Minimum Score: <span id="f-score-val">0</span>
-        <input id="f-score" type="range" min="0" max="100" value="0" />
-      </label>
-
-      <label class="checkbox">
-        <input id="f-inferred" type="checkbox" checked />
-        Include system-inferred counts
-      </label>
-
-      <label class="checkbox">
-        <input id="f-totals" type="checkbox" />
-        Totals only (hide breakdowns)
-      </label>
-
-      <label class="checkbox">
-        <input id="f-conflicts" type="checkbox" />
-        Conflicts only
-      </label>
-
-      <section class="panel-mini">
-        <h3>Agent Frontier Queue</h3>
-        <div id="frontier-list"></div>
-      </section>
-    </aside>
-
-    <section class="content">
-      <div id="conflicts-banner" class="conflicts-banner hidden"></div>
-      <div id="results-meta" class="results-meta"></div>
-      <div class="table-wrap">
-        <table id="counts-table">
-          <thead>
-            <tr>
-              <th>Region</th>
-              <th>Entity &amp; Breakdown</th>
-              <th class="num">Count</th>
-              <th>How (Methodology)</th>
-              <th>Three Clocks</th>
-              <th class="num">Score</th>
-            </tr>
-          </thead>
-          <tbody id="counts-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <aside id="inspector" class="inspector">
-      <h2>Provenance &amp; Lineage</h2>
-      <p class="muted">Click any row to inspect verbatim excerpts, Three Clocks, score breakdown, and up/down inference formulas.</p>
-    </aside>
-  </main>
-
-  <script src="app.js"></script>
+<header>
+  <p class="brand">Count<b>DB</b> <span>atlas</span></p>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search places and things" autocomplete="off" spellcheck="false" aria-label="Search places and things" aria-controls="results">
+    <div id="results" hidden></div>
+  </div>
+</header>
+<nav id="things" aria-label="What to map"></nav>
+<main>
+  <section id="map" aria-label="Map">
+    <canvas id="globe" role="img" aria-label="Globe"></canvas>
+    <p id="loading">Loading counts…</p>
+    <div id="tip" hidden></div>
+    <div id="legend"></div>
+    <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+  </section>
+  <aside id="panel">
+    <nav id="crumbs" aria-label="Where you are"></nav>
+    <h1 id="place">Earth</h1>
+    <p id="meta">The whole planet</p>
+    <section id="hero" aria-live="polite"></section>
+    <section id="rank"></section>
+    <section id="here"></section>
+    <section id="source"></section>
+    <section id="wanted"></section>
+    <p class="foot">Drag to turn the globe, scroll or pinch to zoom, click a place to fly in. Hatched places are estimated from another count's share; solid ones were reported by a source, or added up from reported counts. Shapes: Natural Earth and US Census (us-atlas).</p>
+  </aside>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
