@@ -435,6 +435,19 @@ def compile_site(
             group = _ancestor(r, by_id, "admin1")
             pack_of[r["id"]] = (country["id"], group["id"] if group else country["id"])
     region_index = {r["id"]: i for i, r in enumerate(core_regions_src)}
+    # First-level regions' figures are filed by continent (sub/<continent>.json) and fetched the first time
+    # a place in that continent is opened, so the front page does not carry every province on Earth. A
+    # region stays in the core for a thing its country has no total for: the world map then shows that
+    # country as the sum of its regions without waiting for the file.
+    sub_of: dict[str, str] = {}
+    for r in core_regions_src:
+        if r.get("level") == "admin1":
+            cont = _ancestor(r, by_id, "continent")
+            if cont is not None:
+                sub_of[r["id"]] = cont["id"]
+    country_totals = {(c["entity_id"], c["region_id"]) for c in rec["cells"]
+                      if not c.get("breakdown_key") and by_id.get(c["region_id"], {}).get("level") == "country"}
+    sub_rows: dict[str, dict[str, dict[str, list[list[Any]]]]] = {}  # continent -> entity -> breakdown key -> rows
 
     methods: list[str] = []
     method_index: dict[str, int] = {}
@@ -499,9 +512,15 @@ def compile_site(
             levels[region["level"]] = levels.get(region["level"], 0) + 1
             places_with_data.add(rid)
         where = pack_of[rid]
+        cont = sub_of.get(rid)
+        if cont is not None and (eid, region.get("parent_id")) not in country_totals:
+            cont = None
         if where is None:
             row[0] = region_index[rid]
-            core_rows.setdefault(eid, {}).setdefault(bk, []).append(row)
+            if cont is None:
+                core_rows.setdefault(eid, {}).setdefault(bk, []).append(row)
+            else:
+                sub_rows.setdefault(cont, {}).setdefault(eid, {}).setdefault(bk, []).append(row)
             if points and not bk:
                 span = series_span.setdefault(eid, [points[0][0], points[-1][0], 0])
                 span[0], span[1], span[2] = min(span[0], points[0][0]), max(span[1], points[-1][0]), span[2] + 1
@@ -547,11 +566,25 @@ def compile_site(
 
     # ---- Breakdowns and yearly series of the core regions, per thing ----
     parts_index: dict[str, list[str]] = {}
-    for eid, by_bk in core_rows.items():
-        broken = {bk: pack_rows(rows) for bk, rows in by_bk.items() if bk}
-        if broken:
-            parts_index[eid] = sorted({_dims_of(bk) for bk in broken})
+    sub_dims: dict[str, set[str]] = {}
+    for by_entity in sub_rows.values():
+        for eid, by_bk in by_entity.items():
+            sub_dims.setdefault(eid, set()).update(_dims_of(bk) for bk in by_bk if bk)
+    for eid in sorted(set(core_rows) | {e for e, d in sub_dims.items() if d}):
+        broken = {bk: pack_rows(rows) for bk, rows in core_rows.get(eid, {}).items() if bk}
+        dims = {_dims_of(bk) for bk in broken} | sub_dims.get(eid, set())
+        if dims:
+            # The dimensions list the regions' breakdowns too, so a thing broken down only below country level
+            # still offers them; its parts file may then be empty.
+            parts_index[eid] = sorted(dims)
             sink(f"parts/{eid}.json", {"entity_id": eid, "cells": broken})
+    sub_index: dict[str, str] = {}
+    for cont in sorted(sub_rows):
+        name = f"sub/{slug(cont.split(':')[-1])}.json"
+        sink(name, {"continent": cont, "cells": {eid: {bk: pack_rows(rows) for bk, rows in by_bk.items()}
+                                                 for eid, by_bk in sorted(sub_rows[cont].items())}})
+        sub_index[cont] = name
+    del sub_rows
     series_index: dict[str, dict[str, int]] = {}
     for eid, by_dims in core_series.items():
         srcs = series_sources[eid][1]
@@ -671,6 +704,7 @@ def compile_site(
         "parts": parts_index,
         "series": series_index,
         "packs": packs_index,
+        "sub": sub_index,
     })
 
     sink("sources.json", {
@@ -705,7 +739,7 @@ def compile_site(
 
 
 # Everything under site/data that the build owns (the map shapes in geo/ and geo.json are inputs).
-_OWNED_DIRS = ("detail", "cells", "parts", "series")
+_OWNED_DIRS = ("detail", "cells", "parts", "series", "sub")
 
 
 class SiteWriter:
