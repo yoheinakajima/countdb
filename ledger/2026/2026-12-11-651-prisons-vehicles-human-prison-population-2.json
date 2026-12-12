@@ -1,0 +1,70 @@
+{
+  "changeset_id": "cs_2026_12_11_651_prisons_vehicles_human_prison_population_2",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "prisons-vehicles"
+  },
+  "summary": "World Prison Brief prison populations by country and OICA vehicles in use by country (human.prison_population, 2 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_zm_human_prison_population_2024_wpb_2026_prison_population_t",
+      "region_id": "iso:ZM",
+      "entity_id": "human.prison_population",
+      "breakdown": {},
+      "value": 28225,
+      "uncertainty": {
+        "low": 28225,
+        "high": 28225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-05-24",
+        "counted_at_end": "2024-05-24",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "World Prison Brief compiles the latest available prison population total from the national prison administration or other official source named on the country page.",
+        "coverage_notes": "Date printed by WPB as \"24.5.2024\"; counted_at taken from it (month/year-only dates span the whole period; \"average\" figures span the averaging period). WPB reports varying reference dates by country. Includes pre-trial detainees/remand prisoners; page footnotes may state exclusions. reported_at is the page retrieval date (WPB prints no publication date)."
+      },
+      "citation": {
+        "source_id": "src_wpb_2026_prison_population_total",
+        "locator": "World Prison Brief country page \"Zambia\" (/country/zambia), Prison population data, \"Prison population total\"",
+        "verbatim_excerpt": "Prison population total (including pre-trial detainees / remand prisoners) 28,225 at 24.5.2024 (national prison administration)",
+        "direct_url": "https://www.prisonstudies.org/country/zambia"
+      }
+    },
+    {
+      "id": "obs_iso_zw_human_prison_population_2026_wpb_2026_prison_population_t",
+      "region_id": "iso:ZW",
+      "entity_id": "human.prison_population",
+      "breakdown": {},
+      "value": 25990,
+      "uncertainty": {
+        "low": 25990,
+        "high": 25990,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-30",
+        "counted_at_end": "2026-06-30",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "World Prison Brief compiles the latest available prison population total from the national prison administration or other official source named on the country page.",
+        "coverage_notes": "Date printed by WPB as \"30.6.2026\"; counted_at taken from it (month/year-only dates span the whole period; \"average\" figures span the averaging period). WPB reports varying reference dates by country. Includes pre-trial detainees/remand prisoners; page footnotes may state exclusions. reported_at is the page retrieval date (WPB prints no publication date)."
+      },
+      "citation": {
+        "source_id": "src_wpb_2026_prison_population_total",
+        "locator": "World Prison Brief country page \"Zimbabwe\" (/country/zimbabwe), Prison population data, \"Prison population total\"",
+        "verbatim_excerpt": "Prison population total (including pre-trial detainees / remand prisoners) 25,990 at 30.6.2026 (via ZimStats)",
+        "direct_url": "https://www.prisonstudies.org/country/zimbabwe"
+      }
+    }
+  ]
+}
