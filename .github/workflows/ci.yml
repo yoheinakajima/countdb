@@ -15,7 +15,28 @@ jobs:
           python-version: "3.11"
       - name: Install optional schema validator
         run: pip install jsonschema pyyaml
+      - name: Refuse committed build outputs
+        run: |
+          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json site/data | grep -vx 'site/data/geo.json' || true)
+          if [ -n "$tracked" ]; then
+            echo "::error::Build outputs are committed. They are built here instead; untrack them with 'git rm -r --cached <path>':"
+            echo "$tracked"
+            exit 1
+          fi
       - name: Validate repository schemas, DAG, and Three Clocks
         run: python3 -m countdb validate
+      - name: Build derived outputs, frontier queue, and site data
+        run: python3 -m countdb build-site
       - name: Run unit and reconciliation test suite
         run: python3 -m unittest discover -s tests -v
+      - name: Keep the build outputs as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: countdb-build-${{ github.sha }}
+          path: |
+            derived/
+            queue/frontier.jsonl
+            queue/summary.json
+            site/
+          retention-days: ${{ github.event_name == 'push' && 30 || 7 }}
+          if-no-files-found: error

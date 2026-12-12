@@ -7,4 +7,4 @@
 - [ ] `python3 -m countdb validate` passes with 0 errors
 - [ ] `counted_at_start <= counted_at_end <= reported_at <= discovered_at` verified
 - [ ] Every observation includes a verbatim excerpt and table/page locator
-- [ ] `derived/` and `queue/frontier.jsonl` were not hand-edited
+- [ ] No build outputs committed (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`); CI builds them

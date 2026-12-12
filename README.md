@@ -15,10 +15,23 @@ An event-sourced, agent-native ledger of **anything countable** across geographi
 
 ## Quickstart
 ```bash
-make all
+make all   # validate, build every output, run the tests
 python3 -m countdb search "puppies"
 python3 -m countdb query --region iso:US --descendants --min-score 60
 ```
+
+## Build Outputs Are Not Committed
+`make all` (`python3 -m countdb validate`, then `build-site`, then the tests) writes everything derived from the ledger:
+`derived/` (reconciled cells, inferred records, conflicts, scored observations, embeddings), `queue/frontier.jsonl`, `queue/summary.json` and the explorer's data under `site/data/`.
+These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
+Only `site/data/geo.json` (map shapes, built by `scripts/build_geo.sh`) is committed.
+
+CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps them as the workflow artifact `countdb-build-<sha>` (7 days for pull requests, 30 for `main`). To fetch the latest one from `main` into `build/` (git-ignored):
+```bash
+run=$(gh run list --repo <owner>/countdb --workflow ci.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
+gh run download "$run" --repo <owner>/countdb --dir build
+```
+It holds the whole `site/` folder, ready to serve with `python3 -m http.server -d build/site` (the path may include the artifact's name).
 
 ## GitHub Setup
 1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).

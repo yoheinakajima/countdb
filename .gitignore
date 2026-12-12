@@ -6,3 +6,13 @@ venv/
 dist/
 build/
 *.egg-info/
+
+# Build outputs: written by `make all` (python3 -m countdb build-site) and built
+# fresh in CI, which keeps them as a downloadable artifact. Never committed:
+# they are rewritten by every data change and outgrow GitHub's file-size limit.
+/derived/
+/queue/frontier.jsonl
+/queue/summary.json
+/site/data/*
+# The map shapes are an input (scripts/build_geo.sh needs Node and downloads), so they stay.
+!/site/data/geo.json

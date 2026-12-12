@@ -20,4 +20,7 @@ build-site:
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
-all: validate embed reconcile plan build-site test
+# build-site runs embed, reconcile and plan itself and writes every output
+# (derived/, queue/frontier.jsonl, queue/summary.json, site/data/), so `all`
+# runs each step once. None of those outputs are committed; see .gitignore.
+all: validate build-site test
