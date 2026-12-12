@@ -1,0 +1,99 @@
+{
+  "changeset_id": "cs_2026_12_11_969_uk_za_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "uk-za"
+  },
+  "summary": "Admin1 stocks for the four UK nations and South African provinces (household, 3 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_gb_eng_household_2025_ons_2026_households_by_regio",
+      "region_id": "iso:GB-ENG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 24329000,
+      "uncertainty": {
+        "low": 24170000,
+        "high": 24488000,
+        "precision": "confidence_interval_95"
+      },
+      "clocks": {
+        "counted_at_start": "2025-04-01",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2026-04-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Labour Force Survey household dataset, April to June 2025 quarter, grossed to households in England by ONS.",
+        "coverage_notes": "Households in private households, NHS accommodation and students in halls with UK parents; excludes communal establishments. Published in thousands with 95% confidence interval +/-159 thousand. LFS-based (ONS recommends it for comparing GB countries), not the DLUHC dwelling-based household count."
+      },
+      "citation": {
+        "source_id": "src_ons_2026_households_by_region_country_2025",
+        "locator": "Sheet \"England\", row \"All households\", column 2025 Estimate (thousands), CI +/- 159",
+        "verbatim_excerpt": "All households 24329 a 159 23957",
+        "direct_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/datasets/householdsbytypeofhouseholdandfamilyregionsofenglandandgbconstituentcountries"
+      }
+    },
+    {
+      "id": "obs_iso_gb_sct_household_2025_nrs_2026_households_dwelling",
+      "region_id": "iso:GB-SCT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2570799,
+      "uncertainty": {
+        "low": 2570799,
+        "high": 2570799,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2026-07-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "NRS counts occupied dwellings from council tax and small-area data and the Scottish Government council tax base return to estimate households at June 2025.",
+        "coverage_notes": "Households = occupied dwellings (a group of people living together in a dwelling), per National Records of Scotland; official Scottish household estimate. Table 1 date label is \"June 2025\"."
+      },
+      "citation": {
+        "source_id": "src_nrs_2026_households_dwellings_scotland_2025",
+        "locator": "Table1, row Scotland (S92000003), column 2025",
+        "verbatim_excerpt": "Scotland S92000003 Country 2194624 2211484 2230848 2251307 2274324 2295221 2318997 2337992 2351800 2364865 2376433 2383070 2393456 2405752 2417066 2430583 2445399 2457998 2473364 2481692 2498127 2515319 2535310 2552388 2570799 18411 0.7",
+        "direct_url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+      }
+    },
+    {
+      "id": "obs_iso_gb_wls_household_2024_gov_wales_2026_household_est",
+      "region_id": "iso:GB-WLS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1390000,
+      "uncertainty": {
+        "low": 1385000,
+        "high": 1395000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2024-07-01",
+        "counted_at_end": "2024-07-01",
+        "reported_at": "2026-01-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "Welsh Government applies household membership rates from the latest censuses to ONS mid-2024 population estimates.",
+        "coverage_notes": "Official Welsh Government household estimate for mid-2024 (latest published; mid-2025 not yet released), stated only as \"1.39 million\" in the release text; range is the rounding band."
+      },
+      "citation": {
+        "source_id": "src_gov_wales_2026_household_estimates_mid2024",
+        "locator": "Household estimates (mid-2024) Main results paragraph",
+        "verbatim_excerpt": "the estimated number of households increased by around 10,200 (0.7%) to 1.39 million",
+        "direct_url": "https://www.gov.wales/household-estimates-mid-2024-html"
+      }
+    }
+  ]
+}

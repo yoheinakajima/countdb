@@ -1,0 +1,202 @@
+{
+  "changeset_id": "cs_2026_12_11_965_uk_za_animal_cattle",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "uk-za"
+  },
+  "summary": "Admin1 stocks for the four UK nations and South African provinces (animal.cattle, 4 observations)",
+  "sources": [
+    {
+      "id": "src_defra_2026_livestock_populations_uk_june",
+      "title": "Livestock populations in the United Kingdom at 1 June 2026",
+      "publisher": "Department for Environment, Food and Rural Affairs (Defra)",
+      "url": "https://www.gov.uk/government/statistics/livestock-populations-in-the-united-kingdom",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-10"
+    },
+    {
+      "id": "src_defra_2026_agriculture_in_uk_2025_ch2",
+      "title": "Agriculture in the United Kingdom 2025, Chapter 2: Structure of industry",
+      "publisher": "Department for Environment, Food and Rural Affairs (Defra)",
+      "url": "https://www.gov.uk/government/statistics/agriculture-in-the-united-kingdom-2025/chapter-2-structure-of-industry",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-09-03"
+    },
+    {
+      "id": "src_dft_2026_veh0105_licensed_vehicles",
+      "title": "Vehicle licensing statistics table VEH0105: licensed vehicles by body type, fuel type, keepership and local authority",
+      "publisher": "Department for Transport (DfT)",
+      "url": "https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-09-23"
+    },
+    {
+      "id": "src_ons_2026_lfs_regional_headline_indicators",
+      "title": "Headline Labour Force Survey indicators for all regions (HI00)",
+      "publisher": "Office for National Statistics (UK)",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/headlinelabourforcesurveyindicatorsforallregionshi00",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-17"
+    },
+    {
+      "id": "src_ons_2026_households_by_region_country_2025",
+      "title": "Households by type of household and family, regions of England and GB constituent countries (2025)",
+      "publisher": "Office for National Statistics (UK)",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/datasets/householdsbytypeofhouseholdandfamilyregionsofenglandandgbconstituentcountries",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-04-17"
+    },
+    {
+      "id": "src_nrs_2026_households_dwellings_scotland_2025",
+      "title": "Households and Dwellings in Scotland 2025",
+      "publisher": "National Records of Scotland",
+      "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-07-30"
+    },
+    {
+      "id": "src_gov_wales_2026_household_estimates_mid2024",
+      "title": "Household estimates for Wales: mid-2024",
+      "publisher": "Welsh Government",
+      "url": "https://www.gov.wales/household-estimates-mid-2024-html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-01-28"
+    },
+    {
+      "id": "src_dbe_2026_school_realities_2025",
+      "title": "School Realities 2025 (Education Management Information Systems, published February 2026)",
+      "publisher": "Department of Basic Education (South Africa)",
+      "url": "https://www.education.gov.za/Portals/0/Documents/Publications/2026/School%20Realities%20February%202025.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-02-28"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_gb_eng_animal_cattle_2026_defra_2026_livestock_populat",
+      "region_id": "iso:GB-ENG",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 4839748,
+      "uncertainty": {
+        "low": 4839748,
+        "high": 4839748,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-01",
+        "counted_at_end": "2026-06-01",
+        "reported_at": "2026-12-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Cattle Tracing System (England, Wales, Scotland) and APHIS (Northern Ireland) registers of cattle, compiled by Defra at 1 June.",
+        "coverage_notes": "England figures cover commercial holdings only (e.g. >5 ha, >10 cattle, >20 sheep, >50 pigs); Scotland, Wales and Northern Ireland figures cover all holdings in their June survey/census."
+      },
+      "citation": {
+        "source_id": "src_defra_2026_livestock_populations_uk_june",
+        "locator": "Sheet Cattle_by_country, row \"Total cattle and calves\", 2026 block, column England",
+        "verbatim_excerpt": "4839748 1665091 1079950 1632823 9217612",
+        "direct_url": "https://assets.publishing.service.gov.uk/media/6b16c904ae6f3e4b9fd52f54/livestock-populations-uk-june26-10dec26.ods.ods"
+      }
+    },
+    {
+      "id": "obs_iso_gb_nir_animal_cattle_2026_defra_2026_livestock_populat",
+      "region_id": "iso:GB-NIR",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1632823,
+      "uncertainty": {
+        "low": 1632823,
+        "high": 1632823,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-01",
+        "counted_at_end": "2026-06-01",
+        "reported_at": "2026-12-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Cattle Tracing System (England, Wales, Scotland) and APHIS (Northern Ireland) registers of cattle, compiled by Defra at 1 June.",
+        "coverage_notes": "Northern Ireland June Farm Census; all holdings."
+      },
+      "citation": {
+        "source_id": "src_defra_2026_livestock_populations_uk_june",
+        "locator": "Sheet Cattle_by_country, row \"Total cattle and calves\", 2026 block, column Northern Ireland",
+        "verbatim_excerpt": "4839748 1665091 1079950 1632823 9217612",
+        "direct_url": "https://assets.publishing.service.gov.uk/media/6b16c904ae6f3e4b9fd52f54/livestock-populations-uk-june26-10dec26.ods.ods"
+      }
+    },
+    {
+      "id": "obs_iso_gb_sct_animal_cattle_2026_defra_2026_livestock_populat",
+      "region_id": "iso:GB-SCT",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1665091,
+      "uncertainty": {
+        "low": 1665091,
+        "high": 1665091,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-01",
+        "counted_at_end": "2026-06-01",
+        "reported_at": "2026-12-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Cattle Tracing System (England, Wales, Scotland) and APHIS (Northern Ireland) registers of cattle, compiled by Defra at 1 June.",
+        "coverage_notes": "Scottish June Agricultural Census; all holdings."
+      },
+      "citation": {
+        "source_id": "src_defra_2026_livestock_populations_uk_june",
+        "locator": "Sheet Cattle_by_country, row \"Total cattle and calves\", 2026 block, column Scotland",
+        "verbatim_excerpt": "4839748 1665091 1079950 1632823 9217612",
+        "direct_url": "https://assets.publishing.service.gov.uk/media/6b16c904ae6f3e4b9fd52f54/livestock-populations-uk-june26-10dec26.ods.ods"
+      }
+    },
+    {
+      "id": "obs_iso_gb_wls_animal_cattle_2026_defra_2026_livestock_populat",
+      "region_id": "iso:GB-WLS",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1079950,
+      "uncertainty": {
+        "low": 1079950,
+        "high": 1079950,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-06-01",
+        "counted_at_end": "2026-06-01",
+        "reported_at": "2026-12-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Cattle Tracing System (England, Wales, Scotland) and APHIS (Northern Ireland) registers of cattle, compiled by Defra at 1 June.",
+        "coverage_notes": "Welsh figures; 2026 Welsh cattle count comes from the Cattle Tracing System administrative data."
+      },
+      "citation": {
+        "source_id": "src_defra_2026_livestock_populations_uk_june",
+        "locator": "Sheet Cattle_by_country, row \"Total cattle and calves\", 2026 block, column Wales",
+        "verbatim_excerpt": "4839748 1665091 1079950 1632823 9217612",
+        "direct_url": "https://assets.publishing.service.gov.uk/media/6b16c904ae6f3e4b9fd52f54/livestock-populations-uk-june26-10dec26.ods.ods"
+      }
+    }
+  ]
+}
