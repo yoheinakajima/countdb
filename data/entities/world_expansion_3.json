@@ -23,7 +23,56 @@
       "country",
       "admin1",
       "admin2"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      },
+      "sector_broad": {
+        "label": "Sector (broad)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "agriculture",
+          "industry",
+          "services"
+        ]
+      },
+      "nace_section": {
+        "label": "Industry (NACE section)",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "a_agriculture_forestry_fishing",
+          "b_mining_quarrying",
+          "c_manufacturing",
+          "d_electricity_gas_steam",
+          "e_water_supply_waste",
+          "f_construction",
+          "g_wholesale_retail_trade",
+          "h_transportation_storage",
+          "i_accommodation_food",
+          "j_information_communication",
+          "k_financial_insurance",
+          "l_real_estate",
+          "m_professional_scientific_technical",
+          "n_administrative_support",
+          "o_public_administration_defence",
+          "p_education",
+          "q_health_social_work",
+          "r_arts_entertainment_recreation",
+          "s_other_services",
+          "t_households_as_employers",
+          "u_extraterritorial"
+        ]
+      }
+    }
   },
   {
     "id": "human.unemployed",
@@ -46,7 +95,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.child.out_of_school",
@@ -284,7 +344,19 @@
       "country",
       "admin1",
       "admin2"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "accommodation_type": {
+        "label": "Type",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "hotels_similar",
+          "holiday_short_stay",
+          "campsites"
+        ]
+      }
+    }
   },
   {
     "id": "tourism.bed_place",
@@ -306,7 +378,19 @@
       "country",
       "admin1",
       "admin2"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "accommodation_type": {
+        "label": "Type",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "hotels_similar",
+          "holiday_short_stay",
+          "campsites"
+        ]
+      }
+    }
   },
   {
     "id": "institution.hospital_bed",
@@ -351,7 +435,25 @@
       "country",
       "admin1",
       "admin2"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "fuel_type": {
+        "label": "Fuel type",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "petrol",
+          "diesel",
+          "battery_electric",
+          "plug_in_hybrid",
+          "hybrid_electric",
+          "lpg",
+          "natural_gas",
+          "hydrogen_fuel_cell",
+          "other"
+        ]
+      }
+    }
   },
   {
     "id": "vehicle.motorcycle",
