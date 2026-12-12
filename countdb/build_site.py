@@ -41,6 +41,7 @@ so the build never holds more than one provenance file at a time.
 
 from __future__ import annotations
 
+import gc
 import json
 import re
 import shutil
@@ -449,10 +450,17 @@ def compile_site(
     conflicts: dict[tuple[str, str, str], dict[str, Any]] = {}
     for c in rec.get("conflicts") or []:
         bk = canonical_breakdown_key(c.get("breakdown"))
-        conflicts[(c.get("entity_id"), c.get("region_id"), bk)] = {
+        # One conflict per cell and pair of sources: the page shows the widest and says how many.
+        key = (c.get("entity_id"), c.get("region_id"), bk)
+        seen = conflicts.get(key)
+        item = {
             "entity_id": c.get("entity_id"), "region_id": c.get("region_id"), "bk": bk,
             "divergence": c.get("relative_divergence"), "values": [_num(v) for v in c.get("values") or []],
         }
+        if seen is not None:
+            item = max(seen, item, key=lambda x: x.get("divergence") or 0)
+            item["pairs"] = seen.get("pairs", 1) + 1
+        conflicts[key] = item
 
     detail_order: list[tuple[str, str, str, str, int]] = []
     cells = rec["cells"]
@@ -736,6 +744,10 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[
     emb = build_entity_embeddings(state, write_disk=True)
     rec = reconcile_repository(state, as_of=as_of_date, write_disk=True)
     plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=True)
+    # The site lists only the first tasks; the rest are on disk (queue/frontier.jsonl) and need not
+    # stay in memory while the site files are built.
+    del plan["tasks"][FRONTIER_TASK_LIMIT:]
+    gc.collect()
 
     writer = SiteWriter(state.root / "site" / "data")
     compile_site(state, rec, plan, emb, as_of_date, sink=writer)

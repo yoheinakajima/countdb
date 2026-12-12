@@ -243,6 +243,26 @@ class TestBuildSite(unittest.TestCase):
         self.assertGreater(len(packs), 6)
         # Full-ledger budgets (150 MB, 600 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
 
+    def test_budget_script_measures_a_built_site(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("check_site_budget", REPO_ROOT / "scripts" / "check_site_budget.py")
+        budget = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(budget)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site" / "data"
+            sizes = write_site(self.files, out)
+            (out / "geo").mkdir()
+            (out / "geo" / "big-shapes.json").write_text("x" * 2_000_000, encoding="utf-8")
+            m = budget.measure(out)
+            self.assertEqual(m["files"], len(sizes) + 1)
+            self.assertEqual(m["core"], sizes["core.json"])
+            self.assertEqual(m["total"], sum(sizes.values()) + 2_000_000)
+            # Map shape files are exempt from the per-file limit, so the largest file is never one.
+            self.assertFalse(m["largest"][0].startswith("geo/"))
+            self.assertLess(m["largest"][1], budget.FILE_MAX)
+            self.assertLess(m["core"], budget.CORE_MAX)
+
     def test_write_site_replaces_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

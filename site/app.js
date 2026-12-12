@@ -1707,7 +1707,7 @@ function start(B, G, GEO2) {
       ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
       ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
-      ${conflict ? html`<p class="warn">Sources disagree by ${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}.</p>` : ''}
+      ${conflict ? html`<p class="warn">Sources disagree by ${conflict.pairs > 1 ? 'up to ' : ''}${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}${conflict.pairs > 1 ? ` (the widest of ${conflict.pairs} pairs of sources)` : ''}.</p>` : ''}
       <dl class="facts">
         ${b.locator ? html`<dt>Found in</dt><dd>${b.locator}</dd>` : ''}
         <dt>How</dt><dd>${b.how || methodName(c)}</dd>
