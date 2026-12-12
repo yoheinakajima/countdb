@@ -134,6 +134,28 @@
           "public_social_services"
         ],
         "description": "ILO's aggregate economic activities: agriculture; manufacturing; construction; mining, quarrying and utilities; trade, transport, accommodation, food and business services; public administration, community, social and other services."
+      },
+      "education_aggregate": {
+        "label": "Education level (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "less_than_basic",
+          "basic",
+          "intermediate",
+          "advanced",
+          "level_not_stated"
+        ],
+        "description": "ILO's aggregate education levels (ISCED-11: less than basic = no schooling or below primary; basic = primary and lower secondary; intermediate = upper and post-secondary non-tertiary; advanced = tertiary)."
+      },
+      "urbanization": {
+        "label": "Urban or rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
+        ]
       }
     }
   },
@@ -187,6 +209,40 @@
           "age_65_plus"
         ],
         "description": "Five-year age groups from 15, as ILO labour statistics publish them."
+      },
+      "education_aggregate": {
+        "label": "Education level (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "less_than_basic",
+          "basic",
+          "intermediate",
+          "advanced",
+          "level_not_stated"
+        ],
+        "description": "ILO's aggregate education levels (ISCED-11: less than basic = no schooling or below primary; basic = primary and lower secondary; intermediate = upper and post-secondary non-tertiary; advanced = tertiary)."
+      },
+      "unemployment_duration": {
+        "label": "Duration of unemployment",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "months_00_06",
+          "months_06_12",
+          "months_12_plus",
+          "duration_not_stated"
+        ],
+        "description": "ILO's aggregate durations: under 6 months, 6 to under 12 months, 12 months or more (long-term), not stated."
+      },
+      "urbanization": {
+        "label": "Urban or rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
+        ]
       }
     }
   },
@@ -210,7 +266,18 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.undernourished",
