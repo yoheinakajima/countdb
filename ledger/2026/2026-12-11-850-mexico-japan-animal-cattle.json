@@ -1,0 +1,977 @@
+{
+  "changeset_id": "cs_2026_12_11_850_mexico_japan_animal_cattle",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-japan"
+  },
+  "summary": "Mexico states (INEGI census 2020, VMRC vehicles, SIAP livestock) and Japan prefectures (Statistics Bureau of Japan, Japan Statistical Yearbook): households, vehicles, livestock, physicians, students, hospitals (animal.cattle, 32 observations)",
+  "sources": [
+    {
+      "id": "src_inegi_2021_censo_2020_iter",
+      "title": "Censo de Población y Vivienda 2020, Principales resultados por localidad (ITER), state totals (TOTHOG)",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/ccpv/2020/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-05-19"
+    },
+    {
+      "id": "src_inegi_2024_vmrc_anual",
+      "title": "Vehículos de Motor Registrados en Circulación (VMRC) 1980-2023, información anual, cifras definitivas (open data, municipal)",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/vehiculosmotor/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-09-30"
+    },
+    {
+      "id": "src_siap_poblacion_ganadera",
+      "title": "Población ganadera (inventory of livestock by state), 2014-2023P",
+      "publisher": "Servicio de Información Agroalimentaria y Pesquera (SIAP), Secretaría de Agricultura y Desarrollo Rural",
+      "url": "https://nube.agricultura.gob.mx/poblacion_ganadera/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_stat_japan_2027_yearbook_76",
+      "title": "Japan Statistical Yearbook 2027 (76th edition), Table 2-15 Households and Household Members by Type of Household and Prefecture (2020 Census)",
+      "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications",
+      "url": "https://www.stat.go.jp/english/data/nenkan/76nenkan/1431-02.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-16"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 174414,
+      "uncertainty": {
+        "low": 174414,
+        "high": 174414,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Aguascalientes\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Aguascalientes;133,096;136,429;146,339;154,459;157,920;160,022;163,609;167,301;171,158;174,414",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 307818,
+      "uncertainty": {
+        "low": 307818,
+        "high": 307818,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Baja California\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California;243,478;239,584;246,048;248,769;258,855;279,255;291,897;298,116;304,800;307,818",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 160199,
+      "uncertainty": {
+        "low": 160199,
+        "high": 160199,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Baja California Sur\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California Sur;160,215;159,396;163,569;167,572;168,206;165,160;162,874;157,960;159,021;160,199",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 683227,
+      "uncertainty": {
+        "low": 683227,
+        "high": 683227,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Campeche\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Campeche;643,443;664,866;642,907;659,178;668,237;664,464;668,465;674,094;679,605;683,227",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 2563108,
+      "uncertainty": {
+        "low": 2563108,
+        "high": 2563108,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Chihuahua\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chihuahua;1,978,363;2,080,550;2,329,919;2,388,411;2,469,946;2,504,286;2,521,501;2,541,241;2,555,480;2,563,108",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 2666521,
+      "uncertainty": {
+        "low": 2666521,
+        "high": 2666521,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Chiapas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chiapas;2,653,408;2,670,563;2,575,615;2,544,219;2,572,877;2,594,339;2,611,432;2,627,827;2,644,644;2,666,521",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 6772,
+      "uncertainty": {
+        "low": 6772,
+        "high": 6772,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Ciudad de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Ciudad de México;7,486;7,475;7,429;7,621;7,216;7,068;7,037;6,964;6,761;6,772",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COA",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 749226,
+      "uncertainty": {
+        "low": 749226,
+        "high": 749226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Coahuila\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Coahuila;636,183;669,481;668,958;639,736;662,104;677,780;723,137;731,511;739,532;749,226",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COL",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 199289,
+      "uncertainty": {
+        "low": 199289,
+        "high": 199289,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Colima\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Colima;166,331;164,598;173,638;170,928;175,006;181,195;185,614;189,811;195,600;199,289",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1713712,
+      "uncertainty": {
+        "low": 1713712,
+        "high": 1713712,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Durango\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Durango;1,274,663;1,463,766;1,465,609;1,549,571;1,580,364;1,598,253;1,616,290;1,662,467;1,689,293;1,713,712",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1334600,
+      "uncertainty": {
+        "low": 1334600,
+        "high": 1334600,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Guerrero\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guerrero;1,405,017;1,396,535;1,305,128;1,320,156;1,323,716;1,327,029;1,322,002;1,326,964;1,331,125;1,334,600",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1010418,
+      "uncertainty": {
+        "low": 1010418,
+        "high": 1010418,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Guanajuato\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guanajuato;964,710;954,364;944,883;950,366;925,264;943,312;962,007;977,056;994,147;1,010,418",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-HID",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 671722,
+      "uncertainty": {
+        "low": 671722,
+        "high": 671722,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Hidalgo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Hidalgo;633,950;634,896;638,366;637,667;642,126;647,429;650,098;652,157;661,311;671,722",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 3517941,
+      "uncertainty": {
+        "low": 3517941,
+        "high": 3517941,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Jalisco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Jalisco;3,043,172;3,036,818;3,140,602;3,206,495;3,290,786;3,326,573;3,370,866;3,430,721;3,477,710;3,517,941",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 687110,
+      "uncertainty": {
+        "low": 687110,
+        "high": 687110,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Estado de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Estado de México;628,727;642,342;649,224;649,628;644,456;652,303;659,969;666,980;676,696;687,110",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 2061797,
+      "uncertainty": {
+        "low": 2061797,
+        "high": 2061797,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Michoacán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Michoacán;1,899,026;1,890,279;1,925,787;1,886,326;1,947,667;2,005,272;2,036,503;2,045,972;2,054,323;2,061,797",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 142364,
+      "uncertainty": {
+        "low": 142364,
+        "high": 142364,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Morelos\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Morelos;116,171;130,866;136,445;133,888;135,204;137,479;138,404;139,475;140,881;142,364",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 670644,
+      "uncertainty": {
+        "low": 670644,
+        "high": 670644,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Nayarit\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nayarit;693,415;681,510;700,841;731,880;658,407;662,396;666,143;669,485;669,952;670,644",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 602254,
+      "uncertainty": {
+        "low": 602254,
+        "high": 602254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Nuevo León\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nuevo León;489,415;514,332;507,324;524,883;547,955;574,027;581,288;586,979;596,313;602,254",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1844891,
+      "uncertainty": {
+        "low": 1844891,
+        "high": 1844891,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Oaxaca\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Oaxaca;1,673,581;1,674,593;1,698,450;1,741,741;1,785,211;1,813,434;1,826,633;1,835,040;1,840,349;1,844,891",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 751229,
+      "uncertainty": {
+        "low": 751229,
+        "high": 751229,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Puebla\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Puebla;672,489;693,675;684,178;684,937;697,786;701,159;720,359;727,915;739,075;751,229",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 359995,
+      "uncertainty": {
+        "low": 359995,
+        "high": 359995,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Querétaro\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Querétaro;335,691;324,823;336,673;329,129;340,439;341,260;345,862;351,188;355,978;359,995",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 123747,
+      "uncertainty": {
+        "low": 123747,
+        "high": 123747,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Quintana Roo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Quintana Roo;118,033;117,220;107,365;121,495;122,814;124,952;121,274;122,193;123,014;123,747",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1665988,
+      "uncertainty": {
+        "low": 1665988,
+        "high": 1665988,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Sinaloa\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sinaloa;1,562,600;1,544,978;1,522,879;1,609,408;1,611,182;1,614,256;1,635,441;1,640,396;1,653,036;1,665,988",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1057139,
+      "uncertainty": {
+        "low": 1057139,
+        "high": 1057139,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"San Luis Potosí\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "San Luis Potosí;783,712;793,216;857,750;916,998;998,420;1,003,821;1,022,499;1,038,724;1,048,908;1,057,139",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SON",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1655136,
+      "uncertainty": {
+        "low": 1655136,
+        "high": 1655136,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Sonora\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sonora;1,428,881;1,524,925;1,577,257;1,632,154;1,709,366;1,651,361;1,663,392;1,648,703;1,652,209;1,655,136",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1720826,
+      "uncertainty": {
+        "low": 1720826,
+        "high": 1720826,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Tabasco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tabasco;1,583,656;1,593,976;1,625,223;1,659,680;1,660,146;1,682,798;1,692,442;1,699,099;1,711,069;1,720,826",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1220235,
+      "uncertainty": {
+        "low": 1220235,
+        "high": 1220235,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Tamaulipas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tamaulipas;1,366,488;1,362,953;1,187,993;1,207,514;1,177,440;1,192,275;1,199,122;1,210,025;1,216,670;1,220,235",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 46922,
+      "uncertainty": {
+        "low": 46922,
+        "high": 46922,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Tlaxcala\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tlaxcala;53,751;50,345;47,402;45,877;46,591;45,303;45,239;45,303;46,089;46,922",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-VER",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 4634761,
+      "uncertainty": {
+        "low": 4634761,
+        "high": 4634761,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Veracruz\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Veracruz;4,150,377;4,233,896;4,273,827;4,302,814;4,306,215;4,386,162;4,470,648;4,549,067;4,602,595;4,634,761",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 605536,
+      "uncertainty": {
+        "low": 605536,
+        "high": 605536,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Yucatán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Yucatán;558,729;538,917;569,258;519,353;565,787;578,240;582,318;584,512;596,540;605,536",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_animal_cattle_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "animal.cattle",
+      "breakdown": {},
+      "value": 1010051,
+      "uncertainty": {
+        "low": 1010051,
+        "high": 1010051,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Bovinos carne y leche', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: cattle (bovinos for meat and milk). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Bovinos carne y leche\" (12100), row \"Zacatecas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Zacatecas;881,272;910,456;922,404;935,015;962,562;982,297;989,254;993,639;1,006,000;1,010,051",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    }
+  ]
+}

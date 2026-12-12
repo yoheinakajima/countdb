@@ -1,0 +1,940 @@
+{
+  "changeset_id": "cs_2026_12_11_852_mexico_japan_animal_goat",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-japan"
+  },
+  "summary": "Mexico states (INEGI census 2020, VMRC vehicles, SIAP livestock) and Japan prefectures (Statistics Bureau of Japan, Japan Statistical Yearbook): households, vehicles, livestock, physicians, students, hospitals (animal.goat, 32 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 39170,
+      "uncertainty": {
+        "low": 39170,
+        "high": 39170,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Aguascalientes\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Aguascalientes;32,982;32,567;35,194;38,740;37,802;42,561;41,661;40,457;39,632;39,170",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 32730,
+      "uncertainty": {
+        "low": 32730,
+        "high": 32730,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Baja California\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California;26,938;26,982;28,815;27,808;30,605;31,861;31,900;32,598;33,050;32,730",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 115381,
+      "uncertainty": {
+        "low": 115381,
+        "high": 115381,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Baja California Sur\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California Sur;123,904;124,103;123,972;120,177;110,878;113,709;112,699;113,978;115,217;115,381",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 8943,
+      "uncertainty": {
+        "low": 8943,
+        "high": 8943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Campeche\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Campeche;6,472;7,054;7,551;7,747;8,185;8,439;8,565;8,804;8,915;8,943",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 157150,
+      "uncertainty": {
+        "low": 157150,
+        "high": 157150,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Chihuahua\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chihuahua;153,900;152,375;151,601;149,840;152,014;154,167;154,344;155,859;157,560;157,150",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 0,
+      "uncertainty": {
+        "low": 0,
+        "high": 0,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Chiapas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chiapas;0;0;0;0;0;0;0;0;0;0",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 0,
+      "uncertainty": {
+        "low": 0,
+        "high": 0,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Ciudad de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Ciudad de México;0;0;0;0;0;0;0;0;0;0",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COA",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 708156,
+      "uncertainty": {
+        "low": 708156,
+        "high": 708156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Coahuila\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Coahuila;646,009;645,903;646,388;667,100;666,219;671,857;679,018;702,947;707,697;708,156",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COL",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 14433,
+      "uncertainty": {
+        "low": 14433,
+        "high": 14433,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Colima\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Colima;13,911;13,245;13,056;14,971;13,053;13,317;13,752;13,992;14,380;14,433",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 275436,
+      "uncertainty": {
+        "low": 275436,
+        "high": 275436,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Durango\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Durango;310,854;309,905;311,982;304,201;299,661;283,652;279,360;279,880;279,122;275,436",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 695666,
+      "uncertainty": {
+        "low": 695666,
+        "high": 695666,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Guerrero\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guerrero;673,732;655,055;652,223;640,092;666,661;671,204;665,586;684,234;690,145;695,666",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 454932,
+      "uncertainty": {
+        "low": 454932,
+        "high": 454932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Guanajuato\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guanajuato;572,849;572,057;571,274;554,003;450,085;440,637;442,116;448,761;449,529;454,932",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-HID",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 171565,
+      "uncertainty": {
+        "low": 171565,
+        "high": 171565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Hidalgo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Hidalgo;199,462;193,555;189,927;180,769;175,027;173,428;171,590;170,908;171,137;171,565",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 345350,
+      "uncertainty": {
+        "low": 345350,
+        "high": 345350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Jalisco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Jalisco;217,358;218,011;219,832;235,051;303,871;312,222;329,075;340,183;343,100;345,350",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 119639,
+      "uncertainty": {
+        "low": 119639,
+        "high": 119639,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Estado de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Estado de México;124,993;121,525;122,620;123,541;118,058;121,586;118,091;119,250;119,815;119,639",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 499456,
+      "uncertainty": {
+        "low": 499456,
+        "high": 499456,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Michoacán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Michoacán;461,522;462,933;463,101;469,735;471,251;480,564;483,900;491,725;496,870;499,456",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 86905,
+      "uncertainty": {
+        "low": 86905,
+        "high": 86905,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Morelos\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Morelos;56,853;56,398;57,084;61,413;72,991;76,964;79,765;83,638;85,790;86,905",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 90580,
+      "uncertainty": {
+        "low": 90580,
+        "high": 90580,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Nayarit\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nayarit;122,922;123,544;122,668;120,932;109,031;105,476;105,916;90,241;90,358;90,580",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 418739,
+      "uncertainty": {
+        "low": 418739,
+        "high": 418739,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Nuevo León\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nuevo León;408,238;409,056;411,370;407,575;400,994;412,249;413,453;414,790;418,353;418,739",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 1101965,
+      "uncertainty": {
+        "low": 1101965,
+        "high": 1101965,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Oaxaca\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Oaxaca;1,251,122;1,250,869;1,251,734;1,212,108;1,188,343;1,197,097;1,185,895;1,098,522;1,099,863;1,101,965",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 1120443,
+      "uncertainty": {
+        "low": 1120443,
+        "high": 1120443,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Puebla\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Puebla;1,219,910;1,280,607;1,295,231;1,266,664;1,195,568;1,190,799;1,186,305;1,118,150;1,118,730;1,120,443",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 90084,
+      "uncertainty": {
+        "low": 90084,
+        "high": 90084,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Querétaro\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Querétaro;98,560;99,408;99,021;102,033;98,124;101,993;98,999;88,848;88,921;90,084",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 4276,
+      "uncertainty": {
+        "low": 4276,
+        "high": 4276,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Quintana Roo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Quintana Roo;3,561;3,743;4,144;3,658;4,205;4,323;4,224;4,352;4,290;4,276",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 192833,
+      "uncertainty": {
+        "low": 192833,
+        "high": 192833,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Sinaloa\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sinaloa;165,837;166,234;167,812;165,471;180,159;180,510;183,427;190,045;192,522;192,833",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 768900,
+      "uncertainty": {
+        "low": 768900,
+        "high": 768900,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"San Luis Potosí\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "San Luis Potosí;616,749;617,514;619,987;665,616;700,995;716,600;748,226;772,075;769,530;768,900",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SON",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 34990,
+      "uncertainty": {
+        "low": 34990,
+        "high": 34990,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Sonora\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sonora;30,375;29,412;30,074;31,607;35,992;33,148;33,334;33,901;34,540;34,990",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 0,
+      "uncertainty": {
+        "low": 0,
+        "high": 0,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Tabasco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tabasco;0;0;0;0;0;0;0;0;0;0",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 280600,
+      "uncertainty": {
+        "low": 280600,
+        "high": 280600,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Tamaulipas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tamaulipas;266,741;274,365;275,634;262,490;270,990;265,954;270,414;275,563;278,450;280,600",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 92520,
+      "uncertainty": {
+        "low": 92520,
+        "high": 92520,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Tlaxcala\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tlaxcala;115,114;117,412;119,688;125,217;120,983;119,106;113,653;99,926;97,830;92,520",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-VER",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 164873,
+      "uncertainty": {
+        "low": 164873,
+        "high": 164873,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Veracruz\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Veracruz;149,745;151,458;152,289;154,891;150,008;154,907;159,527;160,625;164,190;164,873",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 952,
+      "uncertainty": {
+        "low": 952,
+        "high": 952,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Yucatán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Yucatán;0;426;475;794;852;879;888;900;925;952",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_animal_goat_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 753800,
+      "uncertainty": {
+        "low": 753800,
+        "high": 753800,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Caprino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: goats. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Caprino\" (1220010), row \"Zacatecas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Zacatecas;617,201;609,230;610,457;610,928;716,984;712,685;715,037;750,875;754,203;753,800",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    }
+  ]
+}

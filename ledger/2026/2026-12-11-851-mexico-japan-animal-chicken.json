@@ -1,0 +1,940 @@
+{
+  "changeset_id": "cs_2026_12_11_851_mexico_japan_animal_chicken",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-japan"
+  },
+  "summary": "Mexico states (INEGI census 2020, VMRC vehicles, SIAP livestock) and Japan prefectures (Statistics Bureau of Japan, Japan Statistical Yearbook): households, vehicles, livestock, physicians, students, hospitals (animal.chicken, 32 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 47217708,
+      "uncertainty": {
+        "low": 47217708,
+        "high": 47217708,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Aguascalientes\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Aguascalientes;30,812,485;32,704,843;38,300,033;39,298,075;43,114,846;44,742,379;45,641,184;46,631,990;46,596,588;47,217,708",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2369674,
+      "uncertainty": {
+        "low": 2369674,
+        "high": 2369674,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Baja California\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California;1,834,836;1,773,488;1,725,571;1,748,043;1,766,172;1,851,445;1,984,850;1,998,604;2,329,087;2,369,674",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 146307,
+      "uncertainty": {
+        "low": 146307,
+        "high": 146307,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Baja California Sur\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California Sur;85,120;85,628;99,873;111,018;111,184;111,949;124,968;128,535;149,083;146,307",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 3131886,
+      "uncertainty": {
+        "low": 3131886,
+        "high": 3131886,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Campeche\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Campeche;2,509,913;2,542,099;2,560,285;2,675,452;2,722,073;2,750,448;2,784,810;2,866,514;3,132,123;3,131,886",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1003597,
+      "uncertainty": {
+        "low": 1003597,
+        "high": 1003597,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Chihuahua\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chihuahua;926,530;997,887;1,058,541;1,045,125;1,008,982;1,053,960;1,103,043;1,021,858;990,987;1,003,597",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 28884960,
+      "uncertainty": {
+        "low": 28884960,
+        "high": 28884960,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Chiapas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chiapas;19,815,870;20,503,426;23,303,067;23,706,536;24,593,151;26,192,770;26,837,795;28,012,967;28,031,217;28,884,960",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 13858,
+      "uncertainty": {
+        "low": 13858,
+        "high": 13858,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Ciudad de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Ciudad de México;19,841;20,818;23,092;22,270;21,359;16,309;16,489;16,674;14,200;13,858",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COA",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 14830717,
+      "uncertainty": {
+        "low": 14830717,
+        "high": 14830717,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Coahuila\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Coahuila;15,713,636;16,175,525;13,980,446;14,486,208;14,746,215;15,259,932;15,938,663;15,977,599;14,660,730;14,830,717",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COL",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1317643,
+      "uncertainty": {
+        "low": 1317643,
+        "high": 1317643,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Colima\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Colima;1,255,334;1,280,834;1,084,966;1,087,959;1,113,180;1,128,293;1,165,965;1,240,470;1,301,378;1,317,643",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 32030459,
+      "uncertainty": {
+        "low": 32030459,
+        "high": 32030459,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Durango\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Durango;36,599,391;36,232,779;30,942,757;29,412,104;29,670,378;30,337,996;29,670,007;30,275,677;32,458,772;32,030,459",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 2300794,
+      "uncertainty": {
+        "low": 2300794,
+        "high": 2300794,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Guerrero\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guerrero;2,552,279;2,500,621;2,486,493;2,494,072;2,513,328;2,528,774;2,495,181;2,512,039;2,313,633;2,300,794",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 23637575,
+      "uncertainty": {
+        "low": 23637575,
+        "high": 23637575,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Guanajuato\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guanajuato;23,475,098;24,065,195;22,250,656;22,567,822;23,074,944;22,759,902;22,816,266;23,282,344;23,794,404;23,637,575",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-HID",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 14338864,
+      "uncertainty": {
+        "low": 14338864,
+        "high": 14338864,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Hidalgo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Hidalgo;10,974,545;11,410,658;12,470,522;12,740,646;13,179,425;13,330,991;13,614,839;14,532,570;14,482,860;14,338,864",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 138317255,
+      "uncertainty": {
+        "low": 138317255,
+        "high": 138317255,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Jalisco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Jalisco;127,895,636;129,346,517;129,354,428;124,676,896;127,925,610;130,208,611;131,210,547;133,262,194;134,980,255;138,317,255",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 14601404,
+      "uncertainty": {
+        "low": 14601404,
+        "high": 14601404,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Estado de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Estado de México;15,026,858;14,549,531;14,992,030;14,324,014;13,882,258;14,175,757;14,452,635;14,461,014;14,369,616;14,601,404",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 10847458,
+      "uncertainty": {
+        "low": 10847458,
+        "high": 10847458,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Michoacán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Michoacán;9,229,773;9,112,881;9,175,262;9,229,135;9,040,690;9,516,009;10,246,827;10,712,511;10,794,714;10,847,458",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 8752331,
+      "uncertainty": {
+        "low": 8752331,
+        "high": 8752331,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Morelos\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Morelos;6,603,233;7,154,187;7,499,670;7,511,153;7,492,361;7,534,753;8,235,549;8,421,560;8,492,277;8,752,331",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 7473236,
+      "uncertainty": {
+        "low": 7473236,
+        "high": 7473236,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Nayarit\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nayarit;6,632,270;6,163,452;6,626,062;6,286,222;7,058,170;7,164,056;7,436,184;7,430,584;7,596,150;7,473,236",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 15556571,
+      "uncertainty": {
+        "low": 15556571,
+        "high": 15556571,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Nuevo León\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nuevo León;16,037,860;15,516,026;15,772,271;14,652,023;14,562,915;14,619,358;14,760,391;15,228,929;14,805,423;15,556,571",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 3337774,
+      "uncertainty": {
+        "low": 3337774,
+        "high": 3337774,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Oaxaca\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Oaxaca;3,493,984;3,351,438;3,332,828;3,315,435;3,359,758;3,401,675;3,465,691;3,524,231;3,290,633;3,337,774",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 54243824,
+      "uncertainty": {
+        "low": 54243824,
+        "high": 54243824,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Puebla\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Puebla;55,611,833;56,092,002;54,725,267;55,207,510;53,373,539;53,860,047;54,029,252;53,262,074;53,262,808;54,243,824",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 44287547,
+      "uncertainty": {
+        "low": 44287547,
+        "high": 44287547,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Querétaro\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Querétaro;33,216,859;33,672,728;36,778,319;42,928,638;41,905,092;42,500,274;43,362,311;44,000,470;43,923,348;44,287,547",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 821186,
+      "uncertainty": {
+        "low": 821186,
+        "high": 821186,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Quintana Roo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Quintana Roo;616,936;621,113;607,089;607,650;726,152;888,346;883,232;880,243;804,676;821,186",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 23630146,
+      "uncertainty": {
+        "low": 23630146,
+        "high": 23630146,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Sinaloa\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sinaloa;21,196,863;21,636,727;21,032,965;20,574,377;21,227,826;21,531,608;21,448,685;22,066,959;23,174,747;23,630,146",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 19301788,
+      "uncertainty": {
+        "low": 19301788,
+        "high": 19301788,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"San Luis Potosí\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "San Luis Potosí;10,352,212;10,719,079;10,877,218;14,754,726;17,173,335;17,873,725;18,427,498;18,432,132;19,425,285;19,301,788",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SON",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 15350426,
+      "uncertainty": {
+        "low": 15350426,
+        "high": 15350426,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Sonora\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sonora;12,615,758;12,573,508;12,468,700;12,817,883;13,415,072;13,582,965;14,317,965;15,114,558;15,220,716;15,350,426",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 3757172,
+      "uncertainty": {
+        "low": 3757172,
+        "high": 3757172,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Tabasco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tabasco;3,768,549;3,958,855;4,076,023;4,001,451;3,924,649;3,833,511;3,957,066;3,875,757;3,872,582;3,757,172",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 216715,
+      "uncertainty": {
+        "low": 216715,
+        "high": 216715,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Tamaulipas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tamaulipas;148,166;166,546;200,567;213,229;211,747;203,576;219,671;228,784;209,453;216,715",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 270532,
+      "uncertainty": {
+        "low": 270532,
+        "high": 270532,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Tlaxcala\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tlaxcala;331,116;355,092;340,720;353,870;314,924;308,041;306,113;307,941;264,329;270,532",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-VER",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 55665036,
+      "uncertainty": {
+        "low": 55665036,
+        "high": 55665036,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Veracruz\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Veracruz;35,539,054;36,480,434;42,593,993;44,312,236;45,191,135;46,373,536;48,405,551;52,064,062;51,906,657;55,665,036",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 32179255,
+      "uncertainty": {
+        "low": 32179255,
+        "high": 32179255,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Yucatán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Yucatán;20,622,854;21,531,709;27,061,877;27,579,689;28,539,938;29,818,384;30,864,858;31,548,138;31,648,025;32,179,255",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_animal_chicken_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "animal.chicken",
+      "breakdown": {},
+      "value": 1238156,
+      "uncertainty": {
+        "low": 1238156,
+        "high": 1238156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Aves carne y huevo', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: poultry fowl for meat and eggs (broilers + layers; turkeys are a separate SIAP line). reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Aves carne y huevo\" (10100), row \"Zacatecas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Zacatecas;1,327,899;1,396,984;1,429,182;1,386,555;1,411,603;1,369,509;1,371,840;1,362,175;1,209,286;1,238,156",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    }
+  ]
+}

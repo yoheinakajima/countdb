@@ -1,0 +1,940 @@
+{
+  "changeset_id": "cs_2026_12_11_854_mexico_japan_animal_sheep",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-japan"
+  },
+  "summary": "Mexico states (INEGI census 2020, VMRC vehicles, SIAP livestock) and Japan prefectures (Statistics Bureau of Japan, Japan Statistical Yearbook): households, vehicles, livestock, physicians, students, hospitals (animal.sheep, 32 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 90984,
+      "uncertainty": {
+        "low": 90984,
+        "high": 90984,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Aguascalientes\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Aguascalientes;55,071;54,213;56,426;66,171;75,171;90,689;88,089;89,575;90,384;90,984",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 33075,
+      "uncertainty": {
+        "low": 33075,
+        "high": 33075,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Baja California\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California;33,221;33,541;32,717;31,305;33,161;32,463;33,068;33,499;32,975;33,075",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 26393,
+      "uncertainty": {
+        "low": 26393,
+        "high": 26393,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Baja California Sur\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California Sur;24,802;25,524;27,004;26,476;25,754;28,092;26,942;26,215;26,266;26,393",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 198227,
+      "uncertainty": {
+        "low": 198227,
+        "high": 198227,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Campeche\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Campeche;159,835;176,250;178,005;179,892;184,714;188,336;193,501;196,838;197,627;198,227",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 184423,
+      "uncertainty": {
+        "low": 184423,
+        "high": 184423,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Chihuahua\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chihuahua;190,154;185,902;185,741;187,575;188,748;179,813;180,988;181,263;183,368;184,423",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 321446,
+      "uncertainty": {
+        "low": 321446,
+        "high": 321446,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Chiapas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chiapas;301,821;322,087;323,030;331,743;304,111;306,348;310,401;316,049;319,411;321,446",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 25804,
+      "uncertainty": {
+        "low": 25804,
+        "high": 25804,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Ciudad de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Ciudad de México;31,081;31,959;30,755;32,085;30,021;27,425;27,117;27,184;26,404;25,804",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COA",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 81499,
+      "uncertainty": {
+        "low": 81499,
+        "high": 81499,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Coahuila\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Coahuila;110,586;110,875;110,699;118,870;104,555;78,996;80,128;80,885;81,208;81,499",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COL",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 18287,
+      "uncertainty": {
+        "low": 18287,
+        "high": 18287,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Colima\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Colima;21,256;21,405;21,442;22,370;18,576;17,335;17,528;17,887;18,087;18,287",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 64280,
+      "uncertainty": {
+        "low": 64280,
+        "high": 64280,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Durango\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Durango;74,990;75,311;75,461;77,683;73,577;61,323;62,554;63,344;63,852;64,280",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 168601,
+      "uncertainty": {
+        "low": 168601,
+        "high": 168601,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Guerrero\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guerrero;138,423;140,663;141,011;142,387;150,263;165,054;166,077;169,280;168,011;168,601",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 322524,
+      "uncertainty": {
+        "low": 322524,
+        "high": 322524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Guanajuato\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guanajuato;401,651;402,555;401,869;389,755;350,233;316,111;317,986;319,311;321,520;322,524",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-HID",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 1107406,
+      "uncertainty": {
+        "low": 1107406,
+        "high": 1107406,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Hidalgo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Hidalgo;1,185,294;1,206,673;1,226,435;1,215,342;1,161,183;1,131,718;1,128,198;1,103,235;1,105,275;1,107,406",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 442569,
+      "uncertainty": {
+        "low": 442569,
+        "high": 442569,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Jalisco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Jalisco;358,522;360,940;369,856;384,474;409,764;416,526;424,661;434,344;439,553;442,569",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 1365021,
+      "uncertainty": {
+        "low": 1365021,
+        "high": 1365021,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Estado de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Estado de México;1,398,954;1,410,238;1,429,818;1,450,098;1,371,356;1,379,974;1,355,113;1,365,816;1,362,453;1,365,021",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 267129,
+      "uncertainty": {
+        "low": 267129,
+        "high": 267129,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Michoacán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Michoacán;253,652;254,663;248,726;244,056;238,298;250,477;252,886;260,901;265,098;267,129",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 77902,
+      "uncertainty": {
+        "low": 77902,
+        "high": 77902,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Morelos\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Morelos;54,917;55,897;56,779;63,063;73,245;76,160;76,960;77,526;77,673;77,902",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 37835,
+      "uncertainty": {
+        "low": 37835,
+        "high": 37835,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Nayarit\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nayarit;38,426;38,572;37,964;39,987;40,003;35,950;37,045;37,023;37,430;37,835",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 177417,
+      "uncertainty": {
+        "low": 177417,
+        "high": 177417,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Nuevo León\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nuevo León;100,813;145,461;147,941;150,025;162,999;166,003;168,518;170,190;175,435;177,417",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 402126,
+      "uncertainty": {
+        "low": 402126,
+        "high": 402126,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Oaxaca\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Oaxaca;519,003;521,458;522,314;521,869;423,802;393,901;394,301;397,840;400,366;402,126",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 552912,
+      "uncertainty": {
+        "low": 552912,
+        "high": 552912,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Puebla\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Puebla;500,819;503,384;504,523;505,401;527,759;547,109;549,169;550,434;551,838;552,912",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 150616,
+      "uncertainty": {
+        "low": 150616,
+        "high": 150616,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Querétaro\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Querétaro;159,778;158,185;154,576;158,726;145,908;152,570;151,921;149,441;150,035;150,616",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 66386,
+      "uncertainty": {
+        "low": 66386,
+        "high": 66386,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Quintana Roo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Quintana Roo;56,758;57,614;57,185;57,472;60,666;65,671;66,051;66,725;66,306;66,386",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 159980,
+      "uncertainty": {
+        "low": 159980,
+        "high": 159980,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Sinaloa\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sinaloa;197,842;196,698;196,505;186,222;170,898;168,149;163,082;162,993;161,514;159,980",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 431280,
+      "uncertainty": {
+        "low": 431280,
+        "high": 431280,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"San Luis Potosí\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "San Luis Potosí;364,372;365,488;373,585;400,782;404,726;416,141;427,549;433,450;430,905;431,280",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SON",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 70611,
+      "uncertainty": {
+        "low": 70611,
+        "high": 70611,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Sonora\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sonora;81,636;74,494;74,051;73,539;75,416;68,626;69,325;71,037;71,199;70,611",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 79565,
+      "uncertainty": {
+        "low": 79565,
+        "high": 79565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Tabasco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tabasco;77,602;79,194;80,110;80,763;75,420;76,038;76,993;77,347;78,560;79,565",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 219044,
+      "uncertainty": {
+        "low": 219044,
+        "high": 219044,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Tamaulipas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tamaulipas;255,169;253,152;251,692;237,724;225,216;211,954;217,788;218,090;218,483;219,044",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 289862,
+      "uncertainty": {
+        "low": 289862,
+        "high": 289862,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Tlaxcala\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tlaxcala;228,099;236,968;240,625;248,130;265,852;284,037;286,991;282,134;286,268;289,862",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-VER",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 740362,
+      "uncertainty": {
+        "low": 740362,
+        "high": 740362,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Veracruz\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Veracruz;664,532;666,805;670,954;695,507;698,520;708,853;714,021;730,015;736,952;740,362",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 158491,
+      "uncertainty": {
+        "low": 158491,
+        "high": 158491,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Yucatán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Yucatán;136,502;137,805;139,500;155,879;160,061;156,913;155,659;156,320;157,433;158,491",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_animal_sheep_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "animal.sheep",
+      "breakdown": {},
+      "value": 504673,
+      "uncertainty": {
+        "low": 504673,
+        "high": 504673,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Ovino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: sheep. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Ovino\" (1230010), row \"Zacatecas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Zacatecas;400,327;406,807;425,364;427,080;453,859;509,491;505,272;500,487;503,317;504,673",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    }
+  ]
+}

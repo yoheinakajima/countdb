@@ -1,0 +1,940 @@
+{
+  "changeset_id": "cs_2026_12_11_853_mexico_japan_animal_pig",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-japan"
+  },
+  "summary": "Mexico states (INEGI census 2020, VMRC vehicles, SIAP livestock) and Japan prefectures (Statistics Bureau of Japan, Japan Statistical Yearbook): households, vehicles, livestock, physicians, students, hospitals (animal.pig, 32 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 145653,
+      "uncertainty": {
+        "low": 145653,
+        "high": 145653,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Aguascalientes\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Aguascalientes;114,950;123,265;118,495;118,339;125,078;132,503;138,569;140,478;144,153;145,653",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 18000,
+      "uncertainty": {
+        "low": 18000,
+        "high": 18000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Baja California\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California;14,358;14,317;14,499;15,022;17,340;18,108;17,589;17,370;17,600;18,000",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 20635,
+      "uncertainty": {
+        "low": 20635,
+        "high": 20635,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Baja California Sur\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Baja California Sur;19,449;19,535;22,837;23,298;24,954;25,970;22,041;21,248;20,720;20,635",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 121450,
+      "uncertainty": {
+        "low": 121450,
+        "high": 121450,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Campeche\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Campeche;100,139;112,591;110,572;117,746;121,864;112,077;116,364;117,006;119,750;121,450",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 170615,
+      "uncertainty": {
+        "low": 170615,
+        "high": 170615,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Chihuahua\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chihuahua;148,293;155,439;147,650;152,806;155,178;159,964;163,053;164,147;167,415;170,615",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 827956,
+      "uncertainty": {
+        "low": 827956,
+        "high": 827956,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Chiapas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Chiapas;751,593;765,116;754,362;797,438;812,287;812,034;799,836;791,726;812,956;827,956",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 18901,
+      "uncertainty": {
+        "low": 18901,
+        "high": 18901,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Ciudad de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Ciudad de México;23,184;22,500;20,894;21,392;21,370;20,875;20,377;20,454;19,619;18,901",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COA",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 85325,
+      "uncertainty": {
+        "low": 85325,
+        "high": 85325,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Coahuila\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Coahuila;76,686;74,579;67,679;74,476;77,035;78,820;85,196;85,295;84,728;85,325",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-COL",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 59000,
+      "uncertainty": {
+        "low": 59000,
+        "high": 59000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Colima\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Colima;49,001;50,800;51,136;50,512;54,739;55,622;56,616;56,500;57,900;59,000",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 139409,
+      "uncertainty": {
+        "low": 139409,
+        "high": 139409,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Durango\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Durango;140,167;137,707;129,948;143,854;138,242;146,564;148,162;142,013;140,759;139,409",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 709999,
+      "uncertainty": {
+        "low": 709999,
+        "high": 709999,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Guerrero\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guerrero;743,154;744,065;731,806;712,231;715,330;714,084;718,083;719,082;710,100;709,999",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1123932,
+      "uncertainty": {
+        "low": 1123932,
+        "high": 1123932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Guanajuato\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Guanajuato;935,149;936,718;944,519;958,328;986,251;1,024,596;1,065,923;1,085,132;1,108,932;1,123,932",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-HID",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 286306,
+      "uncertainty": {
+        "low": 286306,
+        "high": 286306,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Hidalgo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Hidalgo;273,636;275,034;284,506;287,005;278,707;296,839;295,094;297,758;288,784;286,306",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 4255238,
+      "uncertainty": {
+        "low": 4255238,
+        "high": 4255238,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Jalisco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Jalisco;2,772,762;2,900,523;3,095,668;3,305,214;3,538,574;3,719,870;3,898,760;3,992,549;4,144,248;4,255,238",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 388622,
+      "uncertainty": {
+        "low": 388622,
+        "high": 388622,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Estado de México\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Estado de México;426,986;429,341;408,085;391,917;393,344;392,210;385,135;386,246;386,943;388,622",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 969474,
+      "uncertainty": {
+        "low": 969474,
+        "high": 969474,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Michoacán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Michoacán;729,654;740,708;867,753;864,178;870,402;898,237;926,530;926,840;950,474;969,474",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 79488,
+      "uncertainty": {
+        "low": 79488,
+        "high": 79488,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Morelos\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Morelos;57,171;59,057;71,402;73,089;75,453;76,868;77,594;78,483;78,702;79,488",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 69774,
+      "uncertainty": {
+        "low": 69774,
+        "high": 69774,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Nayarit\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nayarit;54,073;60,677;60,872;61,934;64,770;66,189;68,558;66,457;68,622;69,774",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 230814,
+      "uncertainty": {
+        "low": 230814,
+        "high": 230814,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Nuevo León\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Nuevo León;223,156;217,164;215,459;212,321;205,236;220,795;223,073;223,182;228,027;230,814",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 642609,
+      "uncertainty": {
+        "low": 642609,
+        "high": 642609,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Oaxaca\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Oaxaca;639,278;627,344;627,255;628,933;633,499;641,598;655,939;656,849;643,143;642,609",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1988251,
+      "uncertainty": {
+        "low": 1988251,
+        "high": 1988251,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Puebla\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Puebla;1,628,686;1,676,985;1,810,372;1,839,131;1,859,134;1,892,780;1,923,724;1,944,613;1,950,394;1,988,251",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 357512,
+      "uncertainty": {
+        "low": 357512,
+        "high": 357512,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Querétaro\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Querétaro;322,324;311,699;308,458;319,260;341,193;351,540;354,319;354,428;355,284;357,512",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 46610,
+      "uncertainty": {
+        "low": 46610,
+        "high": 46610,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Quintana Roo\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Quintana Roo;63,139;61,876;47,689;49,059;55,154;48,496;46,188;46,276;46,402;46,610",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 384916,
+      "uncertainty": {
+        "low": 384916,
+        "high": 384916,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Sinaloa\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sinaloa;362,217;375,154;360,829;389,942;393,169;395,090;396,181;390,070;383,597;384,916",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 239032,
+      "uncertainty": {
+        "low": 239032,
+        "high": 239032,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"San Luis Potosí\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "San Luis Potosí;223,908;217,685;202,488;222,754;227,579;247,368;247,500;238,131;238,482;239,032",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-SON",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 2081272,
+      "uncertainty": {
+        "low": 2081272,
+        "high": 2081272,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Sonora\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Sonora;1,734,754;1,769,788;1,735,692;1,816,960;1,943,647;2,043,624;2,049,454;2,059,942;2,067,799;2,081,272",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 273364,
+      "uncertainty": {
+        "low": 273364,
+        "high": 273364,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Tabasco\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tabasco;259,710;257,863;258,126;255,973;260,828;259,848;265,565;261,454;269,983;273,364",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 210535,
+      "uncertainty": {
+        "low": 210535,
+        "high": 210535,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Tamaulipas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tamaulipas;290,578;250,299;229,157;221,654;201,280;198,761;206,412;206,523;208,435;210,535",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 221173,
+      "uncertainty": {
+        "low": 221173,
+        "high": 221173,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Tlaxcala\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Tlaxcala;188,458;191,942;194,238;192,232;199,549;204,577;205,365;218,222;218,694;221,173",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-VER",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1908638,
+      "uncertainty": {
+        "low": 1908638,
+        "high": 1908638,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Veracruz\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Veracruz;1,543,006;1,544,381;1,525,573;1,589,695;1,695,904;1,751,183;1,820,193;1,825,204;1,867,137;1,908,638",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 1227118,
+      "uncertainty": {
+        "low": 1227118,
+        "high": 1227118,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Yucatán\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Yucatán;956,554;1,005,654;1,048,185;1,071,571;1,116,272;1,135,190;1,160,091;1,164,247;1,195,118;1,227,118",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_animal_pig_2023_siap_poblacion_ganadera",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "animal.pig",
+      "breakdown": {},
+      "value": 231233,
+      "uncertainty": {
+        "low": 231233,
+        "high": 231233,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "SIAP (Mexico Ministry of Agriculture) Población ganadera inventory by state, product 'Porcino', 2023 preliminary figure, heads.",
+        "coverage_notes": "Latest year shown is 2023 (P = preliminary). SIAP product: pigs. reported_at is the access date because the page does not state a publication date. Response saved from the site's xajax muestraInventario call (.json), decoded to .html, and the 32 state rows extracted to a semicolon CSV (the quoted excerpt; values as printed with thousands commas)."
+      },
+      "citation": {
+        "source_id": "src_siap_poblacion_ganadera",
+        "locator": "SIAP Población ganadera, producto \"Porcino\" (1260010), row \"Zacatecas\", column 2023 P (cifras preliminares)",
+        "verbatim_excerpt": "Zacatecas;232,507;234,653;222,024;232,005;235,538;223,009;230,518;230,629;231,098;231,233",
+        "direct_url": "https://nube.agricultura.gob.mx/poblacion_ganadera/"
+      }
+    }
+  ]
+}
