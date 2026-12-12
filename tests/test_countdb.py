@@ -274,5 +274,38 @@ class TestCountDB(unittest.TestCase):
         other = variant("obs_t_other_source", "src_t_other", base["clocks"]["counted_at_end"], round(base["value"] * 1.08))
         self.assertEqual(len(shoreline_conflicts([other])), 1)
 
+    def test_13_two_sources_series_compare_year_by_year_and_report_once(self) -> None:
+        base = self.state.observations["obs_shoreline_human_2020"]
+        v0 = base["value"]
+
+        def variant(oid, source_id, year, value):
+            o = copy.deepcopy(base)
+            end = f"{year}-07-01"
+            o.update(id=oid, value=value, uncertainty={"low": value, "high": value, "precision": "exact"})
+            o["clocks"] = dict(o["clocks"], counted_at_start=end, counted_at_end=end)
+            o["citation"] = dict(o["citation"], source_id=source_id)
+            o.pop("supersedes_observation_id", None)
+            return o
+
+        def conflicts(extra):
+            mod_state = copy.copy(self.state)
+            observations = {k: o for k, o in self.state.observations.items() if k != base["id"]}
+            mod_state.observations = dict(observations, **{o["id"]: o for o in extra})
+            rec2 = reconcile_repository(mod_state, write_disk=False)
+            return [c for c in rec2["conflicts"] if c.get("region_id") == "place:us-wa-shoreline"]
+
+        growing = {y: round(v0 * 1.08 ** (y - 2018)) for y in range(2018, 2023)}
+        # Two sources that agree year by year: growth between neighbouring years is not a conflict.
+        agree = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items()]
+        agree += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.01)) for y, v in growing.items()]
+        self.assertEqual(conflicts(agree), [])
+        # A second source 20% higher every year: one conflict for the pair, not one per year.
+        high = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items()]
+        high += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items()]
+        found = conflicts(high)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["comparisons"], 5)
+        self.assertIn("2018-2022", found[0]["summary"])
+
 if __name__ == "__main__":
     unittest.main()

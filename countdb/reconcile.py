@@ -57,46 +57,83 @@ def reconcile_repository(
     obs_corr_status: dict[str, str] = {}
     cell_has_conflict: set[tuple[str, str, str]] = set()
 
+    def comparable_pairs(items: list[dict[str, Any]]):
+        """Pairs of figures for one cell that ought to agree.
+
+        One source's figures under ~10 months apart (a revision, a second table) are compared;
+        a year or more apart they are a time series. Across sources, each figure is set against
+        the other source's figure closest in time, so two long yearly series are compared year by
+        year rather than every year against its neighbours, where growth alone looks like
+        disagreement.
+        """
+        by_src: dict[str, list[dict[str, Any]]] = {}
+        for o in items:
+            by_src.setdefault(o["citation"]["source_id"], []).append(o)
+        seen: set[tuple[str, str]] = set()
+        for src_items in by_src.values():
+            for i in range(len(src_items)):
+                for j in range(i + 1, len(src_items)):
+                    o1, o2 = src_items[i], src_items[j]
+                    if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
+                        yield o1, o2
+        srcs = sorted(by_src)
+        for a in range(len(srcs)):
+            for b in range(a + 1, len(srcs)):
+                for xs, ys in ((by_src[srcs[a]], by_src[srcs[b]]), (by_src[srcs[b]], by_src[srcs[a]])):
+                    for o1 in xs:
+                        end1 = o1["clocks"]["counted_at_end"]
+                        o2 = min(ys, key=lambda o: _days_between(end1, o["clocks"]["counted_at_end"]))
+                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > 545:
+                            continue
+                        pair = (o1["id"], o2["id"]) if o1["id"] < o2["id"] else (o2["id"], o1["id"])
+                        if pair not in seen:
+                            seen.add(pair)
+                            yield o1, o2
+
     for cell, items in cell_raw.items():
-        if len(items) > 1:
-            for i in range(len(items)):
-                for j in range(i + 1, len(items)):
-                    o1, o2 = items[i], items[j]
-                    gap = _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"])
-                    # One source's yearly (or rarer) figures are a time series, not a disagreement.
-                    if gap >= 300 and o1["citation"]["source_id"] == o2["citation"]["source_id"]:
-                        continue
-                    if gap <= 545:
-                        u1, u2 = o1["uncertainty"], o2["uncertainty"]
-                        v1, v2 = float(o1["value"]), float(o2["value"])
-                        rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
-                        overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
-                        if not overlap and rel_diff > tol:
-                            obs_corr_status[o1["id"]] = "conflicted"
-                            obs_corr_status[o2["id"]] = "conflicted"
-                            cell_has_conflict.add(cell)
-                            add_conflict(
-                                "cross_source_divergence",
-                                f"{o1['id']}_vs_{o2['id']}",
-                                {
-                                    "region_id": cell[0],
-                                    "entity_id": cell[1],
-                                    "breakdown": parse_breakdown_key(cell[2]),
-                                    "relative_divergence": round(rel_diff, 4),
-                                    "observation_ids": [o1["id"], o2["id"]],
-                                    "values": [v1, v2],
-                                    "summary": (
-                                        f"Contemporaneous counts for {cell[0]} / {cell[1]} "
-                                        f"({cell[2] or 'total'}) diverge by {rel_diff*100:.1f}%: "
-                                        f"{o1['id']}={v1:,.0f} vs {o2['id']}={v2:,.0f}."
-                                    ),
-                                },
-                            )
-                        elif o1["citation"]["source_id"] != o2["citation"]["source_id"]:
-                            if obs_corr_status.get(o1["id"]) != "conflicted":
-                                obs_corr_status[o1["id"]] = "corroborated"
-                            if obs_corr_status.get(o2["id"]) != "conflicted":
-                                obs_corr_status[o2["id"]] = "corroborated"
+        if len(items) < 2:
+            continue
+        # One conflict per cell and pair of sources, however many of their years disagree.
+        groups: dict[tuple[str, str], list[tuple[float, dict[str, Any], dict[str, Any]]]] = {}
+        for o1, o2 in comparable_pairs(items):
+            u1, u2 = o1["uncertainty"], o2["uncertainty"]
+            v1, v2 = float(o1["value"]), float(o2["value"])
+            rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+            overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
+            s1, s2 = o1["citation"]["source_id"], o2["citation"]["source_id"]
+            if not overlap and rel_diff > tol:
+                obs_corr_status[o1["id"]] = "conflicted"
+                obs_corr_status[o2["id"]] = "conflicted"
+                groups.setdefault((min(s1, s2), max(s1, s2)), []).append((rel_diff, o1, o2))
+            elif s1 != s2:
+                if obs_corr_status.get(o1["id"]) != "conflicted":
+                    obs_corr_status[o1["id"]] = "corroborated"
+                if obs_corr_status.get(o2["id"]) != "conflicted":
+                    obs_corr_status[o2["id"]] = "corroborated"
+        for (s1, s2), diffs in groups.items():
+            cell_has_conflict.add(cell)
+            rel_diff, o1, o2 = max(diffs, key=lambda t: t[0])
+            v1, v2 = float(o1["value"]), float(o2["value"])
+            years = sorted({o["clocks"]["counted_at_end"][:4] for _, a, b in diffs for o in (a, b)})
+            span = f" They disagree in {len(diffs)} comparisons, {years[0]}-{years[-1]}." if len(diffs) > 1 else ""
+            add_conflict(
+                "cross_source_divergence",
+                f"{cell[0]}|{cell[1]}|{cell[2]}|{s1}|{s2}",
+                {
+                    "region_id": cell[0],
+                    "entity_id": cell[1],
+                    "breakdown": parse_breakdown_key(cell[2]),
+                    "relative_divergence": round(rel_diff, 4),
+                    "observation_ids": [o1["id"], o2["id"]],
+                    "values": [v1, v2],
+                    "comparisons": len(diffs),
+                    "summary": (
+                        f"Contemporaneous counts for {cell[0]} / {cell[1]} "
+                        f"({cell[2] or 'total'}) diverge by {rel_diff*100:.1f}%: "
+                        f"{o1['id']}={v1:,.0f} vs {o2['id']}={v2:,.0f}.{span}"
+                    ),
+                },
+            )
 
     scored_raw_by_id: dict[str, dict[str, Any]] = {}
     # Score records are never edited in place (re-scoring assigns a new one), so identical ones
