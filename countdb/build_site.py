@@ -445,6 +445,7 @@ def compile_site(
     by_level: dict[str, dict[str, int]] = {}
     places_with_data: set[str] = set()
     series_point_count = 0
+    series_span: dict[str, list[int]] = {}  # entity -> [first year, last year, core regions with a series]
     conflicts: dict[tuple[str, str, str], dict[str, Any]] = {}
     for c in rec.get("conflicts") or []:
         bk = canonical_breakdown_key(c.get("breakdown"))
@@ -493,6 +494,9 @@ def compile_site(
         if where is None:
             row[0] = region_index[rid]
             core_rows.setdefault(eid, {}).setdefault(bk, []).append(row)
+            if points and not bk:
+                span = series_span.setdefault(eid, [points[0][0], points[-1][0], 0])
+                span[0], span[1], span[2] = min(span[0], points[0][0]), max(span[1], points[-1][0]), span[2] + 1
             if points:
                 idx, srcs = series_sources.setdefault(eid, ({}, []))
                 core_series.setdefault(eid, {}).setdefault(_dims_of(bk), {}).setdefault(bk, []).extend(
@@ -507,6 +511,14 @@ def compile_site(
                 group["series"].setdefault(eid, {}).setdefault(bk, []).extend(
                     series_runs(points, local, group["source_index"], group["sources"]))
         detail_order.append((eid, detail_bucket(region, by_id), rid, bk, i))
+
+    # Places nobody has counted yet still belong to their group, so a state's map shows every county.
+    for r in by_id.values():
+        where = pack_of[r["id"]]
+        if where is not None:
+            group = packs.setdefault(where[0], {}).setdefault(
+                where[1], {"regions": {}, "cells": {}, "series": {}, "sources": [], "source_index": {}})
+            group["regions"].setdefault(r["id"], len(group["regions"]))
 
     # ---- Provenance, one file at a time ----
     detail_order.sort()
@@ -536,7 +548,7 @@ def compile_site(
     for eid, by_dims in core_series.items():
         srcs = series_sources[eid][1]
         for dims, rows in by_dims.items():
-            name = f"series/{eid}" + (f"~{dims}" if dims else "")
+            name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "")
             chunks = _chunked(name, {"entity_id": eid, "dims": dims, "sources": srcs, "rows": rows}, "rows", lim["series"])
             for file_name, payload in chunks:
                 sink(file_name, payload)
@@ -611,6 +623,13 @@ def compile_site(
         })
         for e in state.entities.values()
     ]
+    # Breakdown dimensions by name: a label and the registry's order of buckets (age groups read
+    # youngest first, not largest first).
+    dimensions: dict[str, dict[str, Any]] = {}
+    for e in state.entities.values():
+        for dim, spec in (e.get("breakdown_dimensions") or {}).items():
+            d = dimensions.setdefault(dim, {"label": spec.get("label") or dim, "buckets": []})
+            d["buckets"].extend(b for b in spec.get("buckets") or [] if b not in d["buckets"])
     rec_summary = rec["summary"]
     plan_summary = plan["summary"]
     level_counts: dict[str, int] = {}
@@ -638,6 +657,8 @@ def compile_site(
         "regions": core_regions,
         "region_levels": level_counts,
         "by_level": by_level,
+        "dimensions": dimensions,
+        "series_span": series_span,
         "cells": {eid: pack_rows(by_bk[""]) for eid, by_bk in core_rows.items() if by_bk.get("")},
         "parts": parts_index,
         "series": series_index,

@@ -87,6 +87,8 @@ class TestBuildSite(unittest.TestCase):
         rows = self.all_rows()
         cells = {(c["region_id"], c["entity_id"], c["breakdown_key"]): c for c in self.rec["cells"]}
         self.assertEqual(set(rows), set(cells))
+        self.assertEqual(sum(info["places"] for info in core["packs"].values()),
+                         sum(1 for r in self.state.regions.values() if r["level"] in FINE_LEVELS))
         self.assertEqual(sum(info["cells"] for info in core["packs"].values()),
                          sum(1 for rid, _, _ in rows if self.state.regions[rid]["level"] in FINE_LEVELS))
         # The core lists no second-level place or town, and holds no breakdown rows.
@@ -104,6 +106,11 @@ class TestBuildSite(unittest.TestCase):
                 level = self.state.regions[rid]["level"]
                 by_level.setdefault(eid, {})[level] = by_level.setdefault(eid, {}).get(level, 0) + 1
         self.assertEqual(core["by_level"], by_level)
+        self.assertEqual(core["dimensions"]["sex"]["buckets"][:2], ["female", "male"])
+        for eid, (first, last, n) in core["series_span"].items():
+            self.assertLess(first, last)
+            self.assertGreater(n, 0)
+            self.assertIn("", core["series"][eid])
 
     def test_row_packing_round_trips(self) -> None:
         rows = [[3, 10, 0, 0, 1, 2020, 50, 0], [1, 20, 1990, 5, 1, 2020, 50, 0], [2, 30, 0, 0, 2, 2019, 40, 1]]
@@ -169,7 +176,7 @@ class TestBuildSite(unittest.TestCase):
         for eid, by_dims in core["series"].items():
             for dims, chunks in by_dims.items():
                 for n in range(1, chunks + 1):
-                    name = f"series/{eid}" + (f"~{dims}" if dims else "") + ("" if n == 1 else f".{n}") + ".json"
+                    name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "") + ("" if n == 1 else f".{n}") + ".json"
                     f = self.files[name]
                     self.assertLess(size_of(f), 4 * SMALL["series"] + 2_000)
                     for bk, rows in f["rows"].items():
@@ -230,7 +237,10 @@ class TestBuildSite(unittest.TestCase):
         # About 600 bytes a cell at seed scale (little is shared between 1,500 cells from dozens of sources).
         self.assertLess(sum(detail.values()), 600 * cells)
         packs = {n: s for n, s in sizes.items() if n.startswith("cells/")}
-        self.assertLess(max(packs.values()), 60_000, max(packs, key=packs.get))
+        # A first-level region's places are never split: the largest seed group is a US state with
+        # every county and town listed.
+        self.assertLess(max(packs.values()), 150_000, max(packs, key=packs.get))
+        self.assertGreater(len(packs), 6)
         # Full-ledger budgets (150 MB, 600 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
 
     def test_write_site_replaces_stale_files(self) -> None:
