@@ -1,3 +1,42 @@
+# Atlas: design notes
+
+## Atlas v3: counties, composition, 3x data (latest)
+
+Written for ~40,000 counts, ~5,000 places and ~100 things; sized for 50,000 and 6,000.
+
+- **Second-level drill-down.** Opening a first-level region of a country that has a pack (US, DE, FR, IT,
+  ES, PL) fetches `data/geo/admin2-<cc>.json` and `data/cells/admin2-<cc>.json` once, then draws that
+  region's counties or districts with the usual choropleth, hover, click and ranking. The panel shows
+  "Loading…" until both arrive. A country view never draws counties (only the opened region's are
+  painted: at most 254 shapes, Texas). A shape's parent always comes from the region table; shapes the
+  table does not list are ignored below country level. A click beside the open region lands on the
+  neighbouring region, not the whole country. Counties are drawn even when none has the selected thing,
+  so they stay clickable.
+- **Composition** (`compositionOf`, `compsHtml`). Breakdown keys are `dimension=value`. For each
+  dimension a place publishes, the hero shows a segmented bar and legend (sex, age, urban/rural, fuel,
+  kind ...), driven by whatever cells exist. Shares are of the published parts; if they do not add up to
+  the headline figure (beyond 0.5%) the component says so. A lone part (battery-electric vehicles) is set
+  against the headline figure and labelled as such. Parts are buttons: clicking one maps it, and
+  "Share of total" (a fourth measure, only for parts) maps its share: `#earth--human--share--age-group-broad-age-65-plus`.
+  Colours: five categorical steps checked on the navy surface (adjacent CVD ΔE >= 12), a sixth-plus part
+  folds into grey "Other"; ordered parts (age) use one hue, light to dark; colour follows the part, not
+  its rank. This replaces the old row of breakdown pills.
+- **Front page.** Four totals count up under the headline (counts, places, kinds of things, sources).
+  The featured card adds the same composition component: up to two breakdowns of the Earth figure plus
+  "Where in the world" (the three largest countries' shares). Below, "The world, in counts" puts every
+  worldwide figure on one ladder, a rung per three orders of magnitude, each a button.
+- **Place pages lead with the place.** A row of tiles under the name: things counted here (of all),
+  people and rank, parts and how many have figures, area and density. A place without the selected thing
+  says so, points to the nearest figure above and shows "What X does have" as figure cards. A place with
+  nothing at all (most US counties until they are counted) gets "An open spot in the ledger": what it is,
+  a button to the nearest place with figures, and neighbours that have some.
+- **Search.** Header search and the picker (Ctrl/⌘+K) both find places, including all counties and
+  districts, ignoring case and accents ("munchen"). One folded key per place, built on first use; ranked
+  by where the match falls, then by level. Results say where a place is ("County in Texas, United States").
+- **Data split** (see the table below): county and district cells left the core; big provenance files
+  are split. Measured at 26,210 cells: core 1,282 KB -> 1,124 KB (233 -> 199 KB gzipped); largest
+  provenance file 9,164 KB (`detail/human.json`) -> 433 KB; detail files 85 -> 163.
+
 # Atlas v2: design notes
 
 Scope: `site/**`, `countdb/build_site.py`, `tests/test_build_site.py`. Supersedes the screen layout in the
@@ -82,11 +121,13 @@ count-up, cross-fade, auto-rotation and fly animation; the front page lets the p
 
 | File | Loaded | Contents |
 | --- | --- | --- |
-| `data/core.json` | at start | entities, regions, one short row per cell |
+| `data/core.json` | at start | entities, every region, one short row per cell except second-level places; `packs` and `detail_split` indexes |
+| `data/cells/admin2-<cc>.json` | when one of that country's regions is opened | short rows for the country's counties or districts: `{country, regions: [ids], cells}` with rows indexing `regions` |
 | `data/geo.json` | at start | TopoJSON: countries, continents, first-level regions, city points (owned by `scripts/build_geo.sh`) |
 | `data/geo/admin2-<cc>.json` | when that country is opened | second-level shapes of one country; `data/geo/index.json` lists them |
 | `data/search.json` | when idle or on first search | concept axes and entity vectors |
-| `data/detail/<entity_id>.json` | when one of that thing's figures is opened | provenance for its cells |
+| `data/detail/<entity_id>.json` | when one of that thing's figures is opened | provenance for its cells (things under 250 KB of provenance) |
+| `data/detail/<entity_id>/<n>.json` | when a figure in that group of places is opened | provenance for larger things: cells grouped with their siblings (group = slug of the parent region id, `top` for Earth), neighbouring groups packed to about 200 KB; `core.detail_split[entity][group]` gives `n`. Repeated long strings sit once in `strings` |
 | `data/sources.json` | with the first detail file | source registry |
 | `data/frontier.json` | on entering the explorer | queue summary and the top 1,500 tasks |
 
