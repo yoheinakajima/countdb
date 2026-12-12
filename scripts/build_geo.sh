@@ -6,7 +6,9 @@
 #   scripts/build_geo.sh [cache-dir]
 #
 # Sources (all public domain or ISC):
-#   Natural Earth v5.1.2  admin-0 countries 50m, admin-1 states/provinces 50m and 10m (Mexico)
+#   Natural Earth v5.1.2  admin-0 countries 50m, admin-1 states/provinces 50m (US, Canada, China)
+#                         and 10m (Mexico and 14 more countries; France, Italy, Spain and the UK are
+#                         dissolved from departments/provinces/counties via scripts/admin1_groups.csv)
 #   us-atlas 3.0.1        Washington counties (Census 2017 cartographic boundaries)
 #   scripts/places.csv    city points (approximate city-center coordinates)
 set -euo pipefail
@@ -46,6 +48,18 @@ done
   -simplify 1.5% weighted keep-shapes \
   -o admin1_mx.geojson format=geojson
 
+# First-level divisions of 14 more countries from the 10m layer. Codes map straight to region ids, except
+# France, Italy, Spain and the UK, whose regions/nations are dissolved from smaller units (admin1_groups.csv).
+"${MS[@]}" -i ne_10m_admin_1_states_provinces.geojson \
+  -filter '["BRA","ARG","ZAF","IND","AUS","JPN","KOR","DEU","POL","TUR","FRA","ITA","ESP","GBR"].indexOf(adm0_a3) > -1 && iso_3166_2.indexOf("~") < 0' \
+  -join "$ROOT/scripts/admin1_groups.csv" keys=iso_3166_2,ne_code string-fields=ne_code,region_id \
+  -each 'id = region_id ? region_id : "iso:" + iso_3166_2, name = name_en || name' \
+  -filter '["FRA","ITA","ESP","GBR"].indexOf(adm0_a3) < 0 || !!region_id' \
+  -filter-fields id,name \
+  -dissolve id copy-fields=name \
+  -simplify 2.2% weighted keep-shapes \
+  -o admin1_world.geojson format=geojson
+
 # Washington's 39 counties (King County is fips:53033).
 "${MS[@]}" -i counties-10m.json id-field=fips \
   -target counties -filter 'fips.indexOf("53") == 0' \
@@ -56,7 +70,7 @@ done
 # City points: CountDB regions have no coordinates, so localities are listed in scripts/places.csv.
 "${MS[@]}" -i "$ROOT/scripts/places.csv" -points x=lon y=lat -filter-fields id,name -o places.geojson format=geojson
 
-"${MS[@]}" -i admin1_50m.geojson admin1_mx.geojson combine-files -merge-layers name=admin1 -o admin1.geojson format=geojson
+"${MS[@]}" -i admin1_50m.geojson admin1_mx.geojson admin1_world.geojson combine-files -merge-layers name=admin1 -o admin1.geojson format=geojson
 "${MS[@]}" -i countries.geojson continents.geojson admin1.geojson counties_wa.geojson places.geojson combine-files \
   -o "$OUT" format=topojson quantization=100000 id-field=id
 echo "wrote $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes)"

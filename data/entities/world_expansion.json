@@ -1,0 +1,998 @@
+[
+  {
+    "id": "human.refugee",
+    "name": "Refugees Hosted",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People recognized as refugees or in refugee-like situations, counted in their country of asylum.",
+    "inclusion_criteria": "UNHCR-mandate refugees; excludes Palestine refugees under UNRWA unless the source says otherwise (state it in coverage_notes).",
+    "aliases": [
+      "refugees",
+      "asylum population",
+      "displaced people abroad"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.international_migrant",
+    "name": "International Migrants",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People living in a country other than the one they were born in (UN DESA international migrant stock).",
+    "inclusion_criteria": "Foreign-born residents; where the source uses citizenship instead of birthplace, say so in coverage_notes.",
+    "aliases": [
+      "immigrants",
+      "foreign-born residents",
+      "migrant stock"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.labor_force",
+    "name": "Labor Force",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People aged 15 and older who are employed or unemployed and looking for work (ILO definition).",
+    "aliases": [
+      "workforce",
+      "labour force",
+      "workers",
+      "economically active population"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.armed_forces",
+    "name": "Active Armed Forces Personnel",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Active-duty military personnel, including paramilitary forces trained and equipped like regular forces.",
+    "aliases": [
+      "soldiers",
+      "troops",
+      "military personnel",
+      "armed forces"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.student.primary",
+    "name": "Primary School Pupils",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Pupils enrolled in primary education (ISCED level 1) in public and private schools, regardless of age.",
+    "aliases": [
+      "primary pupils",
+      "elementary school students",
+      "schoolchildren"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.student.secondary",
+    "name": "Secondary School Students",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Students enrolled in lower and upper secondary education (ISCED levels 2 and 3), public and private.",
+    "aliases": [
+      "high school students",
+      "secondary pupils",
+      "teenage students"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.student.tertiary",
+    "name": "University and College Students",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Students enrolled in tertiary education (ISCED levels 5 to 8): universities, colleges and short-cycle programmes.",
+    "aliases": [
+      "university students",
+      "college students",
+      "higher education students",
+      "undergraduates"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.teacher.primary",
+    "name": "Primary School Teachers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Teachers in primary education (ISCED 1), full- and part-time, public and private.",
+    "aliases": [
+      "elementary teachers",
+      "primary teachers",
+      "schoolteachers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.teacher.secondary",
+    "name": "Secondary School Teachers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Teachers in secondary education (ISCED 2 and 3), full- and part-time, public and private.",
+    "aliases": [
+      "high school teachers",
+      "secondary teachers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.nurse_midwife",
+    "name": "Nurses and Midwives",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Nursing and midwifery personnel as reported to WHO's National Health Workforce Accounts.",
+    "aliases": [
+      "nurses",
+      "midwives",
+      "nursing personnel"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.dentist",
+    "name": "Dentists",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Dentists (dental practitioners) as reported to WHO's National Health Workforce Accounts.",
+    "aliases": [
+      "dentists",
+      "dental surgeons",
+      "dental practitioners"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.pharmacist",
+    "name": "Pharmacists",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Pharmacists as reported to WHO's National Health Workforce Accounts.",
+    "aliases": [
+      "pharmacists",
+      "chemists",
+      "druggists"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.hiv",
+    "name": "People Living with HIV",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People of all ages living with HIV (UNAIDS/WHO modelled estimates, with published uncertainty bounds).",
+    "aliases": [
+      "HIV positive people",
+      "people with HIV",
+      "HIV prevalence count"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.billionaire",
+    "name": "Billionaires",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People with a net worth of at least US$1 billion on the Forbes World's Billionaires list, counted by country of citizenship.",
+    "aliases": [
+      "billionaires",
+      "the ultra rich",
+      "richest people"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "human.prison_population",
+    "name": "People in Prison",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People held in penal institutions, including pre-trial detainees and remand prisoners (World Prison Brief definition).",
+    "aliases": [
+      "prisoners",
+      "inmates",
+      "incarcerated people",
+      "prison population"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.buffalo",
+    "name": "Buffaloes",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "head",
+    "description": "Domestic water buffaloes and other domestic buffaloes kept as livestock (FAO item 'Buffalo').",
+    "aliases": [
+      "water buffalo",
+      "carabao",
+      "domestic buffalo"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.camel",
+    "name": "Camels",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "head",
+    "description": "Domestic camels (dromedaries and Bactrian camels) kept as livestock (FAO item 'Camels').",
+    "aliases": [
+      "dromedaries",
+      "bactrian camels",
+      "camels"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.donkey",
+    "name": "Donkeys",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "head",
+    "description": "Domestic donkeys (FAO item 'Asses').",
+    "aliases": [
+      "asses",
+      "burros",
+      "donkeys"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.duck",
+    "name": "Ducks",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "birds",
+    "description": "Domestic ducks kept as poultry (FAO item 'Ducks').",
+    "aliases": [
+      "ducks",
+      "domestic ducks",
+      "poultry ducks"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.turkey",
+    "name": "Turkeys (Poultry)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "birds",
+    "description": "Domestic turkeys kept as poultry (FAO item 'Turkeys').",
+    "aliases": [
+      "turkeys",
+      "domestic turkeys",
+      "gobblers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.goose",
+    "name": "Geese",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "birds",
+    "description": "Domestic geese (and guinea fowl where FAO combines them) kept as poultry.",
+    "inclusion_criteria": "FAO item 'Geese' (formerly 'Geese and guinea fowls'); note the item name in coverage_notes.",
+    "aliases": [
+      "geese",
+      "domestic geese",
+      "goose"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.beehive",
+    "name": "Beehives",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "hives",
+    "description": "Managed honeybee colonies (FAO item 'Beehives').",
+    "aliases": [
+      "bee colonies",
+      "honeybees",
+      "apiaries",
+      "hives"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.lion.wild",
+    "name": "Lions (Wild)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Free-ranging wild African and Asiatic lions (excludes captive animals).",
+    "aliases": [
+      "lions",
+      "wild lions",
+      "african lions"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.rhino.wild",
+    "name": "Rhinoceroses (Wild)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Wild rhinoceroses of all five living species.",
+    "aliases": [
+      "rhinos",
+      "rhinoceros",
+      "wild rhinos"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ],
+    "breakdown_dimensions": {
+      "species": {
+        "label": "Species",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "white",
+          "black",
+          "greater_one_horned",
+          "sumatran",
+          "javan"
+        ]
+      }
+    }
+  },
+  {
+    "id": "animal.gorilla.mountain.wild",
+    "name": "Mountain Gorillas (Wild)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Wild mountain gorillas (Gorilla beringei beringei) in the Virunga Massif and Bwindi-Sarambwe.",
+    "aliases": [
+      "mountain gorillas",
+      "gorillas",
+      "great apes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.orangutan.wild",
+    "name": "Orangutans (Wild)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Wild orangutans of all three species (Bornean, Sumatran and Tapanuli).",
+    "aliases": [
+      "orangutans",
+      "orang-utans",
+      "great apes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.snow_leopard.wild",
+    "name": "Snow Leopards (Wild)",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Wild snow leopards (Panthera uncia) across their twelve range countries.",
+    "aliases": [
+      "snow leopards",
+      "ounce",
+      "big cats"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.bird.wild",
+    "name": "Wild Birds",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "birds",
+    "description": "Individual wild birds of all species alive at one time (global abundance estimate).",
+    "aliases": [
+      "birds",
+      "wild birds",
+      "avian population"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 4,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "global"
+    ]
+  },
+  {
+    "id": "animal.ant",
+    "name": "Ants",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "ants",
+    "description": "Individual ants alive at one time on Earth (global abundance estimate).",
+    "aliases": [
+      "ants",
+      "ant population",
+      "formicidae"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 4,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "global"
+    ]
+  },
+  {
+    "id": "geo.volcano",
+    "name": "Volcanoes (Active in the Last 12,000 Years)",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "volcanoes",
+    "description": "Volcanoes with eruptions or evidence of unrest in the Holocene, per the Smithsonian Global Volcanism Program, each assigned to one country.",
+    "aliases": [
+      "volcanoes",
+      "active volcanoes",
+      "holocene volcanoes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "geo.lake",
+    "name": "Lakes (10 Hectares or Larger)",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "lakes",
+    "description": "Natural lakes and reservoirs with a surface area of at least 10 hectares (0.1 km²).",
+    "aliases": [
+      "lakes",
+      "ponds and lakes",
+      "freshwater lakes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "geo.glacier",
+    "name": "Glaciers",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "glaciers",
+    "description": "Individual glaciers outside the Greenland and Antarctic ice sheets (Randolph Glacier Inventory).",
+    "aliases": [
+      "glaciers",
+      "ice fields",
+      "mountain glaciers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "telecom.mobile_subscription",
+    "name": "Mobile Phone Subscriptions",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "subscriptions",
+    "description": "Active subscriptions to a public mobile telephone service using cellular technology (ITU definition).",
+    "aliases": [
+      "cell phones",
+      "mobile phones",
+      "SIM cards",
+      "cellular subscriptions"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "telecom.fixed_broadband",
+    "name": "Fixed Broadband Subscriptions",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "subscriptions",
+    "description": "Fixed (wired) subscriptions to high-speed public internet access of at least 256 kbit/s (ITU definition).",
+    "aliases": [
+      "home internet",
+      "broadband connections",
+      "fibre and DSL lines"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "telecom.fixed_telephone_line",
+    "name": "Fixed Telephone Lines",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "lines",
+    "description": "Active fixed telephone lines, including VoIP and fixed wireless subscriptions (ITU definition).",
+    "aliases": [
+      "landlines",
+      "telephone lines",
+      "home phones"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "tech.secure_internet_server",
+    "name": "Secure Internet Servers",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "servers",
+    "description": "Distinct publicly trusted TLS/SSL certificates found by Netcraft's web server survey, by the server's country.",
+    "aliases": [
+      "web servers",
+      "https servers",
+      "secure servers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "tech.satellite.active",
+    "name": "Active Satellites",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "satellites",
+    "description": "Operational satellites in Earth orbit, attributed to the country of their operator or owner.",
+    "aliases": [
+      "satellites",
+      "operational satellites",
+      "spacecraft in orbit"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "economy.listed_company",
+    "name": "Listed Domestic Companies",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "companies",
+    "description": "Domestically incorporated companies listed on a country's stock exchanges at the end of the year.",
+    "aliases": [
+      "public companies",
+      "listed firms",
+      "stock market companies"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "economy.atm",
+    "name": "ATMs",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "machines",
+    "description": "Automated teller machines (cash machines) of all providers (IMF Financial Access Survey).",
+    "aliases": [
+      "cash machines",
+      "cashpoints",
+      "ATMs",
+      "automated teller machines"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "economy.bank_branch",
+    "name": "Commercial Bank Branches",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "branches",
+    "description": "Branches of commercial banks (IMF Financial Access Survey).",
+    "aliases": [
+      "bank branches",
+      "banks",
+      "branch offices"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "economy.restaurant.mcdonalds",
+    "name": "McDonald's Restaurants",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "restaurants",
+    "description": "McDonald's restaurants open worldwide, company-operated and franchised.",
+    "aliases": [
+      "McDonald's",
+      "golden arches",
+      "fast food restaurants"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "economy.store.starbucks",
+    "name": "Starbucks Stores",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "stores",
+    "description": "Starbucks stores open, company-operated and licensed, from Starbucks' annual report.",
+    "aliases": [
+      "Starbucks",
+      "coffee shops",
+      "cafes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 3,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "transport.ship.merchant",
+    "name": "Merchant Ships",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "ships",
+    "description": "Seagoing propelled merchant ships of 100 gross tons and above, by flag of registration (UNCTAD).",
+    "aliases": [
+      "merchant fleet",
+      "cargo ships",
+      "commercial vessels",
+      "ships"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "built.nuclear_reactor",
+    "name": "Nuclear Power Reactors (Operating)",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "reactors",
+    "description": "Nuclear power reactors in operation, per the IAEA Power Reactor Information System (PRIS).",
+    "aliases": [
+      "nuclear plants",
+      "nuclear reactors",
+      "atomic power stations"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  }
+]
