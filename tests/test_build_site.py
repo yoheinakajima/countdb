@@ -67,6 +67,17 @@ class TestBuildSite(unittest.TestCase):
             for bk, block in part["cells"].items():
                 for row in unpack_rows(block):
                     take(core["regions"][row[0]]["id"], eid, bk, row)
+        for continent, name in core["sub"].items():
+            sub = self.files[name]
+            self.assertEqual(sub["continent"], continent)
+            for eid, by_bk in sub["cells"].items():
+                for bk, block in by_bk.items():
+                    for row in unpack_rows(block):
+                        region = core["regions"][row[0]]
+                        # Only first-level regions, of countries that have their own total for the thing.
+                        self.assertEqual(region["level"], "admin1")
+                        self.assertIn((region["parent_id"], eid), self.country_totals())
+                        take(region["id"], eid, bk, row)
         for country_id, info in core["packs"].items():
             seen_groups = set()
             for n in range(1, info["files"] + 1):
@@ -81,6 +92,21 @@ class TestBuildSite(unittest.TestCase):
                                 take(group["regions"][row[0]][0], eid, bk, row)
             self.assertEqual(seen_groups, set(info["groups"]))
         return out
+
+    def country_totals(self) -> set[tuple[str, str]]:
+        return {(c["region_id"], c["entity_id"]) for c in self.rec["cells"]
+                if not c["breakdown_key"] and self.state.regions[c["region_id"]]["level"] == "country"}
+
+    def test_regions_figures_wait_in_continent_files(self) -> None:
+        core = self.core
+        self.assertTrue(core["sub"], "the seed has first-level regions with figures")
+        totals = self.country_totals()
+        for eid, block in core["cells"].items():
+            for row in unpack_rows(block):
+                region = core["regions"][row[0]]
+                if region["level"] == "admin1" and region["parent_id"] in {r["id"] for r in core["regions"] if r["level"] == "country"}:
+                    # A region stays in the core only while its country has no total of its own.
+                    self.assertNotIn((region["parent_id"], eid), totals)
 
     def test_every_cell_has_exactly_one_row(self) -> None:
         core = self.core

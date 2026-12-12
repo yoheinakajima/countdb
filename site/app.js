@@ -4,9 +4,9 @@
 // Front page: every thing counted, with its figure for Earth, over a globe that maps one of them.
 // Explorer: one "what" (a thing) and one "where" (a place) drive the whole screen. The globe shows the
 // place's parts shaded by the thing; the panel shows the place in full.
-// Data: data/core.json has one short row per total for everything down to first-level regions. Everything
-// else is fetched when a view needs it: a thing's breakdowns (parts/) and yearly values (series/), a
-// region's counties, districts and towns (cells/ and geo/), the list of every small place (places.json),
+// Data: data/core.json has every place down to first-level regions and one short row per total down to
+// countries. Everything else is fetched when a view needs it: a continent's regions' figures (sub/), a
+// thing's breakdowns (parts/) and yearly values (series/), a region's counties, districts and towns (cells/ and geo/), the list of every small place (places.json),
 // provenance (detail/), sources, search vectors and the work queue (see docs/SITE_DESIGN.md).
 
 const $ = s => document.querySelector(s);
@@ -123,6 +123,11 @@ const SHORT = {
   'human.police_officer': 'Police officers', 'human.undernourished': 'Undernourished people', 'human.farm_producer': 'Farmers',
   'device.ct_scanner': 'CT scanners', 'device.mri_unit': 'MRI scanners', 'device.pet_scanner': 'PET scanners', 'device.mammograph': 'Mammography machines',
   'device.radiotherapy_unit': 'Radiotherapy machines', 'built.golf_course': 'Golf courses', 'institution.university': 'Universities',
+  'place.city.over_100k': 'Cities over 100,000', 'place.city.over_1m': 'Cities over a million', 'geo.weather_station': 'Weather stations',
+  'infrastructure.heliport': 'Heliports', 'geo.meteorite': 'Meteorites found', 'culture.language': 'Languages',
+  'human.nobel_laureate': 'Nobel laureates', 'sport.stadium': 'Stadiums', 'culture.zoo': 'Zoos', 'culture.botanical_garden': 'Botanical gardens',
+  'geo.waterfall': 'Waterfalls', 'culture.castle': 'Castles', 'transport.lighthouse': 'Lighthouses', 'sport.ski_resort': 'Ski resorts',
+  'culture.national_park': 'National parks', 'geo.cave': 'Caves', 'culture.amusement_park': 'Amusement parks', 'culture.cathedral': 'Cathedrals',
 };
 const METHOD = {
   census_complete: 'Census', administrative_registry: 'Official registry', remote_sensing_cv: 'Satellite imagery',
@@ -451,6 +456,19 @@ function start(B, G, GEO2) {
       if (d?.rows && !dotAt.has(d.rows[0]?.[0])) for (const [id, lon, lat] of d.rows) dotAt.set(id, [lon, lat]);
     }));
   }
+  // ---------- First-level regions' figures: one file per continent ----------
+  // The core keeps every region's name and outline but not its figures (except where its country has no
+  // total of its own). A continent's file is fetched the first time a country or region in it is opened.
+  const SUB = B.sub || {};
+  const continentOf = id => lineage(id).find(x => x.level === 'continent')?.id || null;
+  // The continent whose regions' figures this place still needs, or null.
+  function subNeeded(id) {
+    const lv = R.get(id)?.level;
+    if (!lv || lv === 'global' || lv === 'continent' || lv === 'macro_group') return null;
+    const c = continentOf(id);
+    return c && SUB[c] && fetched.get(`sub/${c}`) !== 'ready' ? c : null;
+  }
+  const loadSub = c => once(`sub/${c}`, () => lazy(`data/${SUB[c]}`).promise.then(d => { if (d?.cells) addCells(d.cells, i => B.regions[i].id); }));
   const plural = (n, [one, many]) => (n === 1 ? one : many);
 
   // Largest polygons of a shape, for fitting views and placing labels (drops far-flung islands).
@@ -896,7 +914,9 @@ function start(B, G, GEO2) {
   }
   function focusOf0(id) {
     // Counties and districts arrive with their country's pack; until then there is nothing honest to draw.
-    if (packNeeded(id)) return { ids: [], parent: R.get(id).fine ? R.get(id).parent_id : id, leaf: false, pending: true };
+    if (packNeeded(id)) return { ids: [], parent: R.get(id).fine ? R.get(id).parent_id : id, leaf: false, pending: 'pack' };
+    // A country's or region's map is coloured by its regions' figures: wait for them rather than draw it blank.
+    if (subNeeded(id)) return { ids: [], parent: R.get(id).level === 'country' ? id : countryOf(id) || id, leaf: false, pending: 'sub' };
     const c = partsOf(id, state.earthBy);
     // If none of the parts has this thing, a map of them would be blank: show the place among its peers instead.
     // (Counties and districts are drawn regardless: someone who opened a state came to see them, and can click through.)
@@ -1229,6 +1249,8 @@ function start(B, G, GEO2) {
   // ---------- Refresh ----------
   let flyAfterLoad = null;
   function refresh(crossfade, light) {
+    const sub = subNeeded(state.place);
+    if (sub) loadSub(sub);
     const need = packNeeded(state.place);
     if (need) { flyAfterLoad = state.place; loadPack(need); }
     else if (flyAfterLoad) { const to = flyAfterLoad; flyAfterLoad = null; if (to === state.place && !state.home) setTimeout(() => flyTo(targetFor(to)), 0); }
@@ -1290,7 +1312,8 @@ function start(B, G, GEO2) {
     const el = $('#mapnote');
     let text = '';
     if (!state.home && focus.pending) {
-      text = `Loading the ${ADMIN2[countryOf(state.place)]?.[1] || LEVEL.admin2[1]} of ${R.get(focus.parent)?.name || 'this place'}…`;
+      text = focus.pending === 'sub' ? `Loading the figures for the ${(ADMIN1[countryOf(state.place)] || LEVEL.admin1)[1]} of ${R.get(focus.parent)?.name || 'this place'}…`
+        : `Loading the ${ADMIN2[countryOf(state.place)]?.[1] || LEVEL.admin2[1]} of ${R.get(focus.parent)?.name || 'this place'}…`;
     } else if (!state.home && focus.blank) {
       text = `No ${nounOf(focus.blank[0])[0]} in ${R.get(state.place).name} has a figure for ${lower(thingName(state.entity))} yet, so the map shows ${R.get(state.place).name} among its neighbours.`;
     } else if (!state.home && focus.ids.length) {
@@ -1375,7 +1398,7 @@ function start(B, G, GEO2) {
     if (focus.pending) {
       // The place's counties and their figures are on their way; a half-filled panel would mislead.
       setHtml($('#glance'), html``);
-      setHtml($('#hero'), html`<p class="what">${thingName(state.entity)} in ${r.name}</p><p class="big none">Loading…</p><p class="sub">Fetching the ${ADMIN2[countryOf(r.id)]?.[1] || LEVEL.admin2[1]} of ${R.get(countryOf(r.id))?.name || 'this country'} and their figures.</p>`);
+      setHtml($('#hero'), html`<p class="what">${thingName(state.entity)} in ${r.name}</p><p class="big none">Loading…</p><p class="sub">${focus.pending === 'sub' ? `Fetching the figures for the ${(ADMIN1[countryOf(r.id)] || LEVEL.admin1)[1]} of ${R.get(R.get(r.id).level === 'country' ? r.id : countryOf(r.id))?.name || 'this country'}.` : `Fetching the ${ADMIN2[countryOf(r.id)]?.[1] || LEVEL.admin2[1]} of ${R.get(countryOf(r.id))?.name || 'this country'} and their figures.`}</p>`);
       for (const s of ['#rank', '#standout', '#here', '#source', '#wanted']) setHtml($(s), html``);
       return;
     }

@@ -15,6 +15,14 @@ def _days_between(d1: str, d2: str) -> int:
     return abs((date.fromisoformat(d1) - date.fromisoformat(d2)).days)
 
 
+def _neighbours(end: str, items: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """The latest of items counted before `end` and the earliest after it, each within 545 days, or None."""
+    before = [o for o in items if o["clocks"]["counted_at_end"] < end and _days_between(end, o["clocks"]["counted_at_end"]) <= 545]
+    after = [o for o in items if o["clocks"]["counted_at_end"] > end and _days_between(end, o["clocks"]["counted_at_end"]) <= 545]
+    return (max(before, key=lambda o: o["clocks"]["counted_at_end"]) if before else None,
+            min(after, key=lambda o: o["clocks"]["counted_at_end"]) if after else None)
+
+
 def _intervals_overlap(low1: float, high1: float, low2: float, high2: float) -> bool:
     return max(low1, low2) <= min(high1, high2)
 
@@ -64,18 +72,19 @@ def reconcile_repository(
         a year or more apart they are a time series. Across sources, each figure is set against
         the other source's figure closest in time, so two long yearly series are compared year by
         year rather than every year against its neighbours, where growth alone looks like
-        disagreement.
+        disagreement. A figure in a year the other series skips is set against the years on both
+        sides of it (the third item: those two figures, else None).
         """
         by_src: dict[str, list[dict[str, Any]]] = {}
         for o in items:
             by_src.setdefault(o["citation"]["source_id"], []).append(o)
-        seen: set[tuple[str, str]] = set()
+        seen: set[tuple[str, ...]] = set()
         for src_items in by_src.values():
             for i in range(len(src_items)):
                 for j in range(i + 1, len(src_items)):
                     o1, o2 = src_items[i], src_items[j]
                     if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
-                        yield o1, o2
+                        yield o1, o2, None
         srcs = sorted(by_src)
         span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
                 for s, v in by_src.items()}
@@ -90,23 +99,51 @@ def reconcile_repository(
                     for o1 in xs:
                         end1 = o1["clocks"]["counted_at_end"]
                         o2 = min(ys, key=lambda o: _days_between(end1, o["clocks"]["counted_at_end"]))
-                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > 545:
+                        gap = _days_between(end1, o2["clocks"]["counted_at_end"])
+                        if gap > 545:
                             continue
+                        # A figure for a year the other series skips (one before it and one after, none
+                        # within six months) is set against both neighbours, not against one of them:
+                        # a year's growth alone would otherwise look like disagreement.
+                        if gap > 180:
+                            ob, oa = _neighbours(end1, ys)
+                            if ob and oa:
+                                key = (o1["id"], ob["id"], oa["id"])
+                                if key not in seen:
+                                    seen.add(key)
+                                    yield o1, o2, (ob, oa)
+                                continue
+                            # The other way round: o2 sits in a year o1's series skips, or nearer another
+                            # of its figures; that comparison is made from o2's side.
+                            end2 = o2["clocks"]["counted_at_end"]
+                            if all(_neighbours(end2, xs)) or min(_days_between(end2, x["clocks"]["counted_at_end"]) for x in xs) < gap:
+                                continue
                         pair = (o1["id"], o2["id"]) if o1["id"] < o2["id"] else (o2["id"], o1["id"])
                         if pair not in seen:
                             seen.add(pair)
-                            yield o1, o2
+                            yield o1, o2, None
 
     for cell, items in cell_raw.items():
         if len(items) < 2:
             continue
         # One conflict per cell and pair of sources, however many of their years disagree.
         groups: dict[tuple[str, str], list[tuple[float, dict[str, Any], dict[str, Any]]]] = {}
-        for o1, o2 in comparable_pairs(items):
+        for o1, o2, bracket in comparable_pairs(items):
             u1, u2 = o1["uncertainty"], o2["uncertainty"]
             v1, v2 = float(o1["value"]), float(o2["value"])
-            rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
-            overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
+            if bracket:
+                # Consistent when it lies between the neighbours; otherwise as far off as the nearer bound.
+                lo = min(float(o["value"]) for o in bracket)
+                hi = max(float(o["value"]) for o in bracket)
+                v2 = min(max(v1, lo), hi)
+                # Report it against the neighbour it is nearer to, so the two figures shown give the percentage.
+                o2 = min(bracket, key=lambda o: abs(float(o["value"]) - v1))
+                rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+                overlap = _intervals_overlap(u1["low"], u1["high"], min(float(o["uncertainty"]["low"]) for o in bracket),
+                                             max(float(o["uncertainty"]["high"]) for o in bracket))
+            else:
+                rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+                overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
             s1, s2 = o1["citation"]["source_id"], o2["citation"]["source_id"]
             if not overlap and rel_diff > tol:
                 obs_corr_status[o1["id"]] = "conflicted"

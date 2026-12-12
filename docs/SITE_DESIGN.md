@@ -33,8 +33,9 @@ the page as it was; where they name data files, this section wins.
 
 | File | Loaded | Contents |
 | --- | --- | --- |
-| `data/core.json` | at start | things, places above county level, the latest total of every cell there, and indexes: `parts`, `series`, `series_span`, `packs`, `dimensions`, `by_level` |
-| `data/parts/<thing>.json` | when that thing is mapped | its breakdown cells (sex, age, sector ...) for the places in the core |
+| `data/core.json` | at start | things, places above county level, the latest total of every cell down to countries, and indexes: `parts`, `series`, `series_span`, `packs`, `sub`, `dimensions`, `by_level` |
+| `data/sub/<continent>.json` | when a country or region in that continent is opened | the first-level regions' figures there, totals and breakdowns, as rows indexed into the core's regions. A region's rows stay in the core (and `parts/`) for a thing its country has no total of its own, so the world map can still show that country as the sum of its regions. `core.sub` maps each continent to its file |
+| `data/parts/<thing>.json` | when that thing is mapped | its breakdown cells (sex, age, sector ...) for the places in the core, regions aside (see `sub/`); `core.parts[thing]` lists the dimensions of both |
 | `data/series/<thing>.json`, `series/<thing>~<dimension>[.n].json` | with the thing, or when a part is opened | yearly values: runs of `[place, source, first year, [values]]` |
 | `data/cells/<cc>-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
 | `data/places.json` | on first search | every county, district and town: id, name, parent, whether it has figures |

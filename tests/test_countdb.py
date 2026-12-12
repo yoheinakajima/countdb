@@ -310,6 +310,10 @@ class TestCountDB(unittest.TestCase):
         handover = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y <= 2020]
         handover += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items() if y > 2020]
         self.assertEqual(conflicts(handover), [])
+        # A figure for a year the other series skips is compared with the years on both sides of it.
+        gap = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y != 2020]
+        self.assertEqual(conflicts(gap + [variant("obs_b_2020", "src_t_b", 2020, growing[2020])]), [])
+        self.assertEqual(len(conflicts(gap + [variant("obs_b_2020", "src_t_b", 2020, round(growing[2022] * 1.2))])), 1)
 
 if __name__ == "__main__":
     unittest.main()

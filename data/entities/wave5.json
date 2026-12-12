@@ -1,0 +1,407 @@
+[
+  {
+    "id": "place.city.over_100k",
+    "name": "Cities with 100,000+ People",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "cities",
+    "description": "Cities and towns whose population is at least 100,000, as listed in a gazetteer (GeoNames) with each place's latest recorded population.",
+    "aliases": [
+      "big cities",
+      "cities over 100k",
+      "large cities"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "place.city.over_1m",
+    "name": "Cities with 1 Million+ People",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "cities",
+    "description": "Cities whose population is at least 1,000,000, as listed in a gazetteer (GeoNames) with each place's latest recorded population.",
+    "aliases": [
+      "million-plus cities",
+      "megacities",
+      "cities over a million"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "geo.weather_station",
+    "name": "Weather Stations",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "stations",
+    "description": "Land weather stations in NOAA's Global Historical Climatology Network (GHCN-Daily) station list, active or historical.",
+    "aliases": [
+      "weather stations",
+      "meteorological stations",
+      "climate stations"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "infrastructure.heliport",
+    "name": "Heliports",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "heliports",
+    "description": "Open heliports (helicopter landing sites) in the OurAirports list.",
+    "aliases": [
+      "helipads",
+      "heliports"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "geo.meteorite",
+    "name": "Meteorites Found",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "meteorites",
+    "description": "Meteorites recovered and officially named, from the Meteoritical Society's Meteoritical Bulletin (NASA's open copy), counted where they fell or were found.",
+    "aliases": [
+      "meteorites",
+      "meteorite finds",
+      "meteorite falls"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.language",
+    "name": "Languages Spoken",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "languages",
+    "description": "Languages (not dialects) that Glottolog lists as spoken in the country.",
+    "aliases": [
+      "languages",
+      "living languages",
+      "native languages"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "human.nobel_laureate",
+    "name": "Nobel Laureates (by Birthplace)",
+    "category": "demographics",
+    "parent_entity_id": null,
+    "unit": "persons",
+    "description": "People awarded a Nobel Prize (or the economics prize), counted by the present-day country of their birthplace.",
+    "aliases": [
+      "nobel prize winners",
+      "nobel laureates"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "sport.stadium",
+    "name": "Stadiums",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "stadiums",
+    "description": "Stadiums (sports venues with spectator stands). Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "stadiums",
+      "sports stadiums",
+      "arenas"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.zoo",
+    "name": "Zoos",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "zoos",
+    "description": "Zoos and wildlife parks open to the public. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "zoos",
+      "zoological gardens"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.botanical_garden",
+    "name": "Botanical Gardens",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "gardens",
+    "description": "Botanical gardens. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "botanical gardens",
+      "botanic gardens",
+      "arboretums"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "geo.waterfall",
+    "name": "Waterfalls",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "waterfalls",
+    "description": "Named waterfalls. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "waterfalls",
+      "falls",
+      "cascades"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.castle",
+    "name": "Castles",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "castles",
+    "description": "Castles, standing or ruined. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "castles",
+      "fortresses",
+      "chateaux"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "transport.lighthouse",
+    "name": "Lighthouses",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "lighthouses",
+    "description": "Lighthouses, active or historic. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "lighthouses",
+      "light towers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "sport.ski_resort",
+    "name": "Ski Resorts",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "resorts",
+    "description": "Ski resorts and ski areas. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "ski resorts",
+      "ski areas"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.national_park",
+    "name": "National Parks",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "parks",
+    "description": "Protected areas designated as national parks (definitions differ by country). Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "national parks",
+      "parks"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "geo.cave",
+    "name": "Caves",
+    "category": "natural_features",
+    "parent_entity_id": null,
+    "unit": "caves",
+    "description": "Named natural caves. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "caves",
+      "caverns",
+      "grottoes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.amusement_park",
+    "name": "Amusement Parks",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "parks",
+    "description": "Amusement and theme parks. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "amusement parks",
+      "theme parks",
+      "fun fairs"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "culture.cathedral",
+    "name": "Cathedrals",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "cathedrals",
+    "description": "Cathedrals (churches that are the seat of a bishop), of any denomination. Counted from Wikidata, a crowdsourced knowledge base: items recorded there, not a complete official inventory; coverage is better in Europe, North America and Japan than elsewhere.",
+    "aliases": [
+      "cathedrals",
+      "minsters",
+      "duomos"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 1826,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  }
+]
