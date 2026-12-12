@@ -1,0 +1,444 @@
+[
+  {
+    "id": "human.employed",
+    "name": "Employed People",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People who did any work for pay or profit in the reference week, or had a job they were temporarily absent from (ILO definition).",
+    "inclusion_criteria": "ILO/LFS employment, usually ages 15+; if the source uses another age band (e.g. 15-74), say so in coverage_notes.",
+    "aliases": [
+      "workers",
+      "people in work",
+      "employment",
+      "jobs held"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "human.unemployed",
+    "name": "Unemployed People",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People without work who are available for and actively looking for work (ILO definition).",
+    "aliases": [
+      "jobless",
+      "unemployment",
+      "job seekers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.child.out_of_school",
+    "name": "Out-of-School Children",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Children of official primary-school age who are not enrolled in primary or secondary school (UNESCO UIS).",
+    "aliases": [
+      "children not in school",
+      "out of school children",
+      "unschooled children"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.undernourished",
+    "name": "Undernourished People",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People whose habitual food consumption is insufficient for an active, healthy life (FAO prevalence of undernourishment applied to population).",
+    "inclusion_criteria": "FAO three-year averages; record the three-year window as the counted period.",
+    "aliases": [
+      "hungry people",
+      "undernourishment",
+      "people facing hunger",
+      "chronic hunger"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "biosphere.species.threatened.mammal",
+    "name": "Threatened Mammal Species",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "species",
+    "description": "Native mammal species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
+    "aliases": [
+      "endangered mammals",
+      "threatened mammals",
+      "mammal species at risk"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "biosphere.species.threatened.bird",
+    "name": "Threatened Bird Species",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "species",
+    "description": "Native bird species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
+    "aliases": [
+      "endangered birds",
+      "threatened birds",
+      "bird species at risk"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "biosphere.species.threatened.fish",
+    "name": "Threatened Fish Species",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "species",
+    "description": "Native fish species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
+    "aliases": [
+      "endangered fish",
+      "threatened fish",
+      "fish species at risk"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "biosphere.species.threatened.plant",
+    "name": "Threatened Plant Species",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "species",
+    "description": "Native higher-plant species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
+    "aliases": [
+      "endangered plants",
+      "threatened plants",
+      "plant species at risk"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "built.power_plant",
+    "name": "Power Plants",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "power plants",
+    "description": "Grid-connected electricity generating plants of roughly 1 MW or more, as listed in a plant-level database.",
+    "inclusion_criteria": "Count of listed plants (e.g. WRI Global Power Plant Database); state the database's size threshold and year in coverage_notes.",
+    "aliases": [
+      "power stations",
+      "electricity plants",
+      "generating stations"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ],
+    "breakdown_dimensions": {
+      "fuel": {
+        "label": "Primary Fuel",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "coal",
+          "gas",
+          "oil",
+          "hydro",
+          "nuclear",
+          "solar",
+          "wind",
+          "biomass",
+          "geothermal",
+          "waste",
+          "storage",
+          "cogeneration",
+          "petcoke",
+          "wave_and_tidal",
+          "other"
+        ],
+        "description": "The plant's primary fuel, as classified by the source database."
+      }
+    }
+  },
+  {
+    "id": "culture.world_heritage_site",
+    "name": "World Heritage Sites",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "sites",
+    "description": "Properties inscribed on UNESCO's World Heritage List.",
+    "inclusion_criteria": "A site spanning several countries counts once in each country (so country figures do not add up to the world total).",
+    "aliases": [
+      "UNESCO sites",
+      "heritage sites",
+      "world heritage"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ],
+    "breakdown_dimensions": {
+      "category": {
+        "label": "Category",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "cultural",
+          "natural",
+          "mixed"
+        ],
+        "description": "UNESCO's classification of the property."
+      }
+    }
+  },
+  {
+    "id": "tourism.accommodation_establishment",
+    "name": "Tourist Accommodation Establishments",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "establishments",
+    "description": "Hotels, holiday dwellings, campsites and other establishments that provide overnight accommodation to tourists.",
+    "aliases": [
+      "hotels",
+      "guesthouses",
+      "places to stay",
+      "tourist accommodation"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "tourism.bed_place",
+    "name": "Tourist Bed Places",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "bed places",
+    "description": "Beds available to guests in tourist accommodation establishments (a double bed counts as two).",
+    "aliases": [
+      "hotel beds",
+      "tourist beds",
+      "bed places"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.hospital_bed",
+    "name": "Hospital Beds",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "beds",
+    "description": "Beds available for inpatient care in hospitals (public and private).",
+    "aliases": [
+      "hospital beds",
+      "inpatient beds",
+      "beds in hospitals"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "vehicle.car",
+    "name": "Passenger Cars",
+    "category": "transport_infrastructure",
+    "parent_entity_id": "vehicle.road",
+    "unit": "vehicles",
+    "description": "Registered passenger cars (road motor vehicles designed to seat no more than nine people).",
+    "aliases": [
+      "cars",
+      "automobiles",
+      "private cars"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 1.0,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "vehicle.motorcycle",
+    "name": "Motorcycles",
+    "category": "transport_infrastructure",
+    "parent_entity_id": "vehicle.road",
+    "unit": "vehicles",
+    "description": "Registered two- and three-wheeled road motor vehicles.",
+    "aliases": [
+      "motorbikes",
+      "scooters",
+      "two-wheelers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "vehicle.bus",
+    "name": "Buses and Coaches",
+    "category": "transport_infrastructure",
+    "parent_entity_id": "vehicle.road",
+    "unit": "vehicles",
+    "description": "Registered buses, coaches and trolleybuses (road vehicles seating more than nine people).",
+    "aliases": [
+      "buses",
+      "coaches",
+      "trolleybuses"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "vehicle.truck",
+    "name": "Trucks and Lorries",
+    "category": "transport_infrastructure",
+    "parent_entity_id": "vehicle.road",
+    "unit": "vehicles",
+    "description": "Registered lorries and other road motor vehicles designed to carry goods.",
+    "aliases": [
+      "lorries",
+      "goods vehicles",
+      "freight trucks"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "infrastructure.ev_charger",
+    "name": "Public EV Charging Points",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "charging points",
+    "description": "Publicly accessible charging points for electric vehicles (slow and fast).",
+    "aliases": [
+      "EV chargers",
+      "charging stations",
+      "electric car chargers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  }
+]
