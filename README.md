@@ -26,12 +26,12 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
-CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps them as the workflow artifact `countdb-build-<sha>` (7 days for pull requests, 30 for `main`). To fetch the latest one from `main` into `build/` (git-ignored):
+CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps the explorer site from them as the workflow artifact `countdb-build-<sha>` (3 days for pull requests, 14 for `main`). `derived/` and `queue/frontier.jsonl` are not kept (they run to gigabytes); rebuild them locally with `make all`. To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
 run=$(gh run list --repo <owner>/countdb --workflow ci.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
 gh run download "$run" --repo <owner>/countdb --dir build
 ```
-It unpacks to `build/countdb-build-<sha>/`, which holds `derived/`, `queue/` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
+It unpacks to `build/countdb-build-<sha>/`, which holds `queue/summary.json` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
 
 ## GitHub Setup
 1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).

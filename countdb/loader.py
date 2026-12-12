@@ -22,6 +22,28 @@ def load_structured_file(path: Path) -> Any:
     raise ValueError(f"Unsupported structured file extension: {path}")
 
 
+def dump_json_compact(obj: Any, f: Any, depth: int = 2) -> None:
+    """Writes the same bytes as json.dumps(obj, separators=(",", ":"), ensure_ascii=False), one
+    piece at a time down to `depth` levels, so a gigabyte output never sits in memory as one
+    string and each piece still goes through the fast C encoder."""
+    t = type(obj)
+    if depth > 0 and t is dict and obj and all(type(k) is str for k in obj):
+        f.write("{")
+        for i, (k, v) in enumerate(obj.items()):
+            f.write(("," if i else "") + json.dumps(k, ensure_ascii=False) + ":")
+            dump_json_compact(v, f, depth - 1)
+        f.write("}")
+    elif depth > 0 and t is list and obj:
+        f.write("[")
+        for i, v in enumerate(obj):
+            if i:
+                f.write(",")
+            dump_json_compact(v, f, depth - 1)
+        f.write("]")
+    else:
+        f.write(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
+
+
 def canonical_breakdown_key(breakdown: dict[str, str] | None) -> str:
     if not breakdown:
         return ""
@@ -51,6 +73,7 @@ class RepositoryState:
     superseded_by: dict[str, str] = field(default_factory=dict)
     raw_files: list[tuple[str, Path, Any]] = field(default_factory=list)
     duplicate_ids: list[str] = field(default_factory=list)
+    raw_changesets_kept: bool = True
 
     def children_of(self, region_id: str) -> list[str]:
         return sorted(
@@ -105,7 +128,30 @@ def iter_data_files(directory: Path) -> list[Path]:
     return sorted(files)
 
 
-def load_repository(root: Path | str | None = None) -> RepositoryState:
+# Keys whose values are (nearly) unique per observation: not worth a slot in the shared-string table.
+_UNIQUE_KEYS = frozenset({"id", "verbatim_excerpt"})
+# Small nested records that many observations share verbatim (same source, year and method).
+_SHARED_RECORDS = ("clocks", "uncertainty", "breakdown", "methodology")
+
+
+def _share_strings(d: dict[str, Any], table: dict[str, str]) -> None:
+    """Replaces repeated string values with one shared object. At a million observations the
+    same dates, source ids and method notes otherwise cost gigabytes as separate copies."""
+    for k, v in d.items():
+        t = type(v)
+        if t is str:
+            if k not in _UNIQUE_KEYS and len(v) <= 400:
+                d[k] = table.setdefault(v, v)
+        elif t is dict:
+            _share_strings(v, table)
+        elif t is list and v and type(v[0]) is str:
+            d[k] = [table.setdefault(x, x) if type(x) is str else x for x in v]
+
+
+def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> RepositoryState:
+    """keep_raw=True keeps every file's raw payload so `validate` can schema-check it. The build
+    commands pass False: observations are then enriched in place (no second copy) and identical
+    small nested records are shared, which the build never edits in place."""
     repo_root = Path(root) if root is not None else Path.cwd()
     policy = load_structured_file(repo_root / "policy" / "scoring_policy.json")
 
@@ -113,7 +159,9 @@ def load_repository(root: Path | str | None = None) -> RepositoryState:
     for sp in iter_data_files(repo_root / "schemas"):
         schemas[sp.name.split(".")[0]] = load_structured_file(sp)
 
-    state = RepositoryState(root=repo_root, policy=policy, schemas=schemas)
+    state = RepositoryState(root=repo_root, policy=policy, schemas=schemas, raw_changesets_kept=keep_raw)
+    strings: dict[str, str] = {}
+    records: dict[tuple, dict[str, Any]] = {}
 
     for fp in iter_data_files(repo_root / "data" / "regions"):
         items = load_structured_file(fp)
@@ -145,13 +193,15 @@ def load_repository(root: Path | str | None = None) -> RepositoryState:
     seen_cs: set[str] = set()
     for fp in iter_data_files(repo_root / "ledger"):
         cs = load_structured_file(fp)
-        state.raw_files.append(("changeset", fp, cs))
+        rel_file = strings.setdefault(str(fp.relative_to(repo_root)), str(fp.relative_to(repo_root)))
+        if keep_raw:
+            state.raw_files.append(("changeset", fp, cs))
         cs_id = cs["changeset_id"]
         if cs_id in seen_cs:
             state.duplicate_ids.append(f"changeset:{cs_id} in {fp}")
         seen_cs.add(cs_id)
-        cs_copy = dict(cs)
-        cs_copy["_file"] = str(fp.relative_to(repo_root))
+        cs_copy = {k: v for k, v in cs.items() if k != "observations"}
+        cs_copy["_file"] = rel_file
         state.changesets.append(cs_copy)
 
         for r in cs.get("regions", []):
@@ -169,14 +219,26 @@ def load_repository(root: Path | str | None = None) -> RepositoryState:
                 state.duplicate_ids.append(f"source:{s['id']} in {fp}")
             state.sources[s["id"]] = s
 
+        contributor = cs.get("contributor", {})
         for obs in cs.get("observations", []):
             oid = obs["id"]
             if oid in state.observations:
                 state.duplicate_ids.append(f"observation:{oid} in {fp}")
-            enriched = dict(obs)
+            enriched = dict(obs) if keep_raw else obs
+            _share_strings(enriched, strings)
+            if not keep_raw:
+                for key in _SHARED_RECORDS:
+                    sub = enriched.get(key)
+                    if type(sub) is dict:
+                        try:
+                            # Types too: 1 == 1.0 == True, but they print differently in the outputs.
+                            sig = (key, tuple((k, v.__class__, v) for k, v in sub.items()))
+                            enriched[key] = records.setdefault(sig, sub)
+                        except TypeError:  # an unhashable value (nested list or dict): keep its own copy
+                            pass
             enriched["_changeset_id"] = cs_id
-            enriched["_contributor"] = cs.get("contributor", {})
-            enriched["_ledger_file"] = str(fp.relative_to(repo_root))
+            enriched["_contributor"] = contributor
+            enriched["_ledger_file"] = rel_file
             state.observations[oid] = enriched
             sup = obs.get("supersedes_observation_id")
             if sup:

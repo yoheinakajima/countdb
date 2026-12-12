@@ -12,6 +12,7 @@ from countdb.embed import build_entity_embeddings
 from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
+from test_countdb import seed_state
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -19,7 +20,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 class TestBuildSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.state = load_repository(REPO_ROOT)
+        # The seed changesets with today's registries: the build step already compiles the full
+        # ledger, so running it again here would only double the time and memory a check needs.
+        cls.state = seed_state(load_repository(REPO_ROOT))
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
         cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)

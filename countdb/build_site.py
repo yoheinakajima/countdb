@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from countdb.embed import build_entity_embeddings
-from countdb.loader import RepositoryState
+from countdb.loader import RepositoryState, dump_json_compact
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
@@ -316,9 +316,10 @@ def write_site(files: dict[str, Any], out_dir: Path) -> dict[str, int]:
     for name, obj in files.items():
         path = out_dir / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(obj, separators=(",", ":"), ensure_ascii=False) + "\n"
-        path.write_text(text, encoding="utf-8")
-        sizes[name] = len(text.encode("utf-8"))
+        with path.open("w", encoding="utf-8") as f:
+            dump_json_compact(obj, f, depth=2)
+            f.write("\n")
+        sizes[name] = path.stat().st_size
     return sizes
 
 

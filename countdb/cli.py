@@ -63,7 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    state = load_repository(Path(args.root))
+    # Only validate schema-checks raw files; the other commands load lean (see load_repository).
+    state = load_repository(Path(args.root), keep_raw=args.cmd == "validate")
 
     if args.cmd == "validate":
         report = validate_repository(state)

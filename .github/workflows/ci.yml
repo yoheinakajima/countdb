@@ -29,14 +29,14 @@ jobs:
         run: python3 -m countdb build-site
       - name: Run unit and reconciliation test suite
         run: python3 -m unittest discover -s tests -v
-      - name: Keep the build outputs as a downloadable artifact
+      - name: Keep the explorer site as a downloadable artifact
+        # derived/ (gigabytes at a million observations) is not kept: GitHub's free artifact
+        # storage is 500 MB. Rebuild it locally with `make all`.
         uses: actions/upload-artifact@v4
         with:
           name: countdb-build-${{ github.sha }}
           path: |
-            derived/
-            queue/frontier.jsonl
             queue/summary.json
             site/
-          retention-days: ${{ github.event_name == 'push' && 30 || 7 }}
+          retention-days: ${{ github.event_name == 'push' && 14 || 3 }}
           if-no-files-found: error

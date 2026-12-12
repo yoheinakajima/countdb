@@ -7,7 +7,7 @@ import json
 from datetime import date
 from typing import Any
 
-from countdb.loader import RepositoryState, canonical_breakdown_key, parse_breakdown_key
+from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact, parse_breakdown_key
 from countdb.scoring import score_observation
 
 
@@ -99,6 +99,12 @@ def reconcile_repository(
                                 obs_corr_status[o2["id"]] = "corroborated"
 
     scored_raw_by_id: dict[str, dict[str, Any]] = {}
+    # Score records are never edited in place (re-scoring assigns a new one), so identical ones
+    # are shared: most observations of one source and year score the same.
+    score_table: dict[tuple, dict[str, Any]] = {}
+
+    def shared_score(sc: dict[str, Any]) -> dict[str, Any]:
+        return score_table.setdefault(tuple((k, v.__class__, v) for k, v in sc.items()), sc)
     best_cells: dict[tuple[str, str, str], dict[str, Any]] = {}
     cell_history: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
 
@@ -106,14 +112,13 @@ def reconcile_repository(
         enriched_list: list[dict[str, Any]] = []
         for obs in items:
             c_state = obs_corr_status.get(obs["id"], "neutral")
-            sc = score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state)
-            rec = {
-                **obs,
-                "is_inferred": False,
-                "origin": "direct_observation",
-                "lineage": None,
-                "score": sc,
-            }
+            sc = shared_score(score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state))
+            # Scored in place: a scored copy of every observation doubled the memory the build needs.
+            obs["is_inferred"] = False
+            obs["origin"] = "direct_observation"
+            obs["lineage"] = None
+            obs["score"] = sc
+            rec = obs
             scored_raw_by_id[obs["id"]] = rec
             enriched_list.append(rec)
 
@@ -146,7 +151,7 @@ def reconcile_repository(
                     "_inherited_authority_pts": rec["score"]["authority_pts"],
                     "_inherited_verifiability_pts": rec["score"]["verifiability_pts"],
                 }
-            rec["score"] = score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated")
+            rec["score"] = shared_score(score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated"))
             if not rec["is_inferred"] and rec["id"] in scored_raw_by_id:
                 scored_raw_by_id[rec["id"]]["score"] = rec["score"]
 
@@ -196,7 +201,7 @@ def reconcile_repository(
             "origin": mtype,
             "lineage": lineage,
         }
-        obs_like["score"] = score_observation(state, obs_like, as_of=as_of_date, corroboration_state="neutral")
+        obs_like["score"] = shared_score(score_observation(state, obs_like, as_of=as_of_date, corroboration_state="neutral"))
         obs_like.pop("_inherited_authority_pts", None)
         obs_like.pop("_inherited_verifiability_pts", None)
         return obs_like
@@ -728,8 +733,7 @@ def reconcile_repository(
         derived_dir.mkdir(parents=True, exist_ok=True)
         # Streamed and compact: at 100k+ observations an indented one-shot dump needs gigabytes.
         with (derived_dir / "reconciled.json").open("w", encoding="utf-8") as f:
-            json.dump({"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells},
-                      f, ensure_ascii=False, separators=(",", ":"))
+            dump_json_compact({"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells}, f, depth=2)
             f.write("\n")
         for name, rows in (("inferred.jsonl", inferred_records), ("conflicts.jsonl", conflicts),
                            ("observations_scored.jsonl", scored_raw_by_id.values())):
