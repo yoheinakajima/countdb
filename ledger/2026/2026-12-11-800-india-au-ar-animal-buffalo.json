@@ -1,0 +1,991 @@
+{
+  "changeset_id": "cs_2026_12_11_800_india_au_ar_animal_buffalo",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "india-au-ar"
+  },
+  "summary": "Official state/province counts for India, Australia and Argentina: livestock, vehicles, households (animal.buffalo, 32 observations)",
+  "sources": [
+    {
+      "id": "src_dahd_2023_bahs2023_table47",
+      "title": "Basic Animal Husbandry Statistics 2023, Table 47 (20th Livestock Census 2019, state-wise)",
+      "publisher": "Department of Animal Husbandry & Dairying, Government of India",
+      "url": "https://megahvt.gov.in/notification/BASIC%20ANIMAL%20HUSBANDRY%20STATISTICS-2023.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-28"
+    },
+    {
+      "id": "src_abs_2026_ag_livestock_cattle_herd",
+      "title": "Australian Agriculture: Livestock 2024-25 - Cattle herd experimental estimates by state and territory",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/industry/agriculture/australian-agriculture-livestock/2024-25",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-04-28"
+    },
+    {
+      "id": "src_abs_2026_ag_livestock_sheep_flock",
+      "title": "Australian Agriculture: Livestock 2024-25 - Sheep flock experimental estimates by state and territory",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/industry/agriculture/australian-agriculture-livestock/2024-25",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-08-31"
+    },
+    {
+      "id": "src_abs_2022_agcomm_2020_21",
+      "title": "Agricultural Commodities, Australia 2020-21 (ASGS data cube)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/industry/agriculture/agricultural-commodities-australia/2020-21",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-07-26"
+    },
+    {
+      "id": "src_abs_2021_motor_vehicle_census",
+      "title": "Motor Vehicle Census, Australia, 31 January 2021",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/industry/tourism-and-transport/motor-vehicle-census-australia/latest-release",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-06-30"
+    },
+    {
+      "id": "src_abs_2022_census2021_gcp_g35",
+      "title": "Census 2021 General Community Profile G35 Household composition by number of persons usually resident (ABS Data API C21_G35_SA2)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://data.api.abs.gov.au/rest/data/C21_G35_SA2",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-28"
+    },
+    {
+      "id": "src_senasa_2026_stock_bovino_provincia",
+      "title": "Existencias de bovinos al 31 de diciembre de 2025, serie por provincia (SIGSA-SENASA, Dirección Nacional de Producción Ganadera)",
+      "publisher": "SENASA / Secretaría de Agricultura, Ganadería y Pesca (Argentina)",
+      "url": "https://www.magyp.gob.ar/sitio/areas/bovinos/informacion_interes/informes/index.php",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-04-06"
+    },
+    {
+      "id": "src_indec_2024_censo2022_hogares",
+      "title": "Censo Nacional de Población, Hogares y Viviendas 2022: resultados definitivos, cuadros por provincia (viviendas y hogares)",
+      "publisher": "Instituto Nacional de Estadística y Censos (INDEC)",
+      "url": "https://www.indec.gob.ar/Nivel4/Tema/2/41/165",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-09-27"
+    },
+    {
+      "id": "src_morth_2023_rtyb_2019_20",
+      "title": "Road Transport Year Book 2019-20",
+      "publisher": "Ministry of Road Transport & Highways, Transport Research Wing, Government of India",
+      "url": "https://morth.nic.in/sites/default/files/RTYB_Publication_2019_20%20(1).pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-04-13"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_in_an_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-AN",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 3700,
+      "uncertainty": {
+        "low": 3700,
+        "high": 3700,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"A & N Islands\", column Buffalo",
+        "verbatim_excerpt": "A & N Islands 36438 3700 5 64761 40488"
+      }
+    },
+    {
+      "id": "obs_iso_in_ap_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-AP",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 6219499,
+      "uncertainty": {
+        "low": 6219499,
+        "high": 6219499,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Andhra Pradesh\", column Buffalo",
+        "verbatim_excerpt": "Andhra Pradesh 4600087 6219499 17626971 5522133 91958"
+      }
+    },
+    {
+      "id": "obs_iso_in_ar_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-AR",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 6379,
+      "uncertainty": {
+        "low": 6379,
+        "high": 6379,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Arunachal Pradesh\", column Buffalo",
+        "verbatim_excerpt": "Arunachal Pradesh 339221 6379 7345 159740 271463"
+      }
+    },
+    {
+      "id": "obs_iso_in_as_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-AS",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 421715,
+      "uncertainty": {
+        "low": 421715,
+        "high": 421715,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Assam\", column Buffalo",
+        "verbatim_excerpt": "Assam 10909239 421715 332100 4315173 2099000"
+      }
+    },
+    {
+      "id": "obs_iso_in_br_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-BR",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 7719794,
+      "uncertainty": {
+        "low": 7719794,
+        "high": 7719794,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Bihar\", column Buffalo",
+        "verbatim_excerpt": "Bihar 15397980 7719794 213377 12821216 343434"
+      }
+    },
+    {
+      "id": "obs_iso_in_ch_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-CH",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 12177,
+      "uncertainty": {
+        "low": 12177,
+        "high": 12177,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Chandigarh\", column Buffalo",
+        "verbatim_excerpt": "Chandigarh 13440 12177 0 998 138"
+      }
+    },
+    {
+      "id": "obs_iso_in_ct_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-CT",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 1174722,
+      "uncertainty": {
+        "low": 1174722,
+        "high": 1174722,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Chhattisgarh\", column Buffalo",
+        "verbatim_excerpt": "Chhattisgarh 9983954 1174722 180229 4005657 526901"
+      }
+    },
+    {
+      "id": "obs_iso_in_ga_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-GA",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 27207,
+      "uncertainty": {
+        "low": 27207,
+        "high": 27207,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Goa\", column Buffalo",
+        "verbatim_excerpt": "Goa 60247 27207 8 9446 35480"
+      }
+    },
+    {
+      "id": "obs_iso_in_gj_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-GJ",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 10543250,
+      "uncertainty": {
+        "low": 10543250,
+        "high": 10543250,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Gujarat\", column Buffalo",
+        "verbatim_excerpt": "Gujarat 9633637 10543250 1787263 4867744 658"
+      }
+    },
+    {
+      "id": "obs_iso_in_hp_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-HP",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 646565,
+      "uncertainty": {
+        "low": 646565,
+        "high": 646565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Himachal Pradesh\", column Buffalo",
+        "verbatim_excerpt": "Himachal Pradesh 1828017 646565 791345 1108413 2477"
+      }
+    },
+    {
+      "id": "obs_iso_in_hr_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-HR",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 4368023,
+      "uncertainty": {
+        "low": 4368023,
+        "high": 4368023,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Haryana\", column Buffalo",
+        "verbatim_excerpt": "Haryana 1928682 4368023 288370 334640 108240"
+      }
+    },
+    {
+      "id": "obs_iso_in_jh_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-JH",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 1350313,
+      "uncertainty": {
+        "low": 1350313,
+        "high": 1350313,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Jharkhand\", column Buffalo",
+        "verbatim_excerpt": "Jharkhand 11223052 1350313 641183 9121173 1276973"
+      }
+    },
+    {
+      "id": "obs_iso_in_ka_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-KA",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 2984560,
+      "uncertainty": {
+        "low": 2984560,
+        "high": 2984560,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Karnataka\", column Buffalo",
+        "verbatim_excerpt": "Karnataka 8469004 2984560 11050728 6169392 323836"
+      }
+    },
+    {
+      "id": "obs_iso_in_kl_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-KL",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 101504,
+      "uncertainty": {
+        "low": 101504,
+        "high": 101504,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Kerala\", column Buffalo",
+        "verbatim_excerpt": "Kerala 1341996 101504 1482 1359161 103863"
+      }
+    },
+    {
+      "id": "obs_iso_in_ld_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-LD",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 16,
+      "uncertainty": {
+        "low": 16,
+        "high": 16,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Lakshadweep\", column Buffalo",
+        "verbatim_excerpt": "Lakshadweep 2493 16 0 43188 0"
+      }
+    },
+    {
+      "id": "obs_iso_in_mh_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-MH",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 5603692,
+      "uncertainty": {
+        "low": 5603692,
+        "high": 5603692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Maharashtra\", column Buffalo",
+        "verbatim_excerpt": "Maharashtra 13992304 5603692 2680329 10604883 161000"
+      }
+    },
+    {
+      "id": "obs_iso_in_ml_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-ML",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 15714,
+      "uncertainty": {
+        "low": 15714,
+        "high": 15714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Meghalaya\", column Buffalo",
+        "verbatim_excerpt": "Meghalaya 903570 15714 15679 397503 706364"
+      }
+    },
+    {
+      "id": "obs_iso_in_mn_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-MN",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 36230,
+      "uncertainty": {
+        "low": 36230,
+        "high": 36230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Manipur\", column Buffalo",
+        "verbatim_excerpt": "Manipur 224472 36230 5921 38697 235255"
+      }
+    },
+    {
+      "id": "obs_iso_in_mp_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-MP",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 10307131,
+      "uncertainty": {
+        "low": 10307131,
+        "high": 10307131,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Madhya Pradesh\", column Buffalo",
+        "verbatim_excerpt": "Madhya Pradesh 18750828 10307131 324585 11064524 164616"
+      }
+    },
+    {
+      "id": "obs_iso_in_mz_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-MZ",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 2109,
+      "uncertainty": {
+        "low": 2109,
+        "high": 2109,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Mizoram\", column Buffalo",
+        "verbatim_excerpt": "Mizoram 45701 2109 485 14820 292465"
+      }
+    },
+    {
+      "id": "obs_iso_in_nl_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-NL",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 15654,
+      "uncertainty": {
+        "low": 15654,
+        "high": 15654,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Nagaland\", column Buffalo",
+        "verbatim_excerpt": "Nagaland 78296 15654 361 31602 404695"
+      }
+    },
+    {
+      "id": "obs_iso_in_or_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-OR",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 458324,
+      "uncertainty": {
+        "low": 458324,
+        "high": 458324,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Odisha\", column Buffalo",
+        "verbatim_excerpt": "Odisha 9903970 458324 1279149 6393452 135162"
+      }
+    },
+    {
+      "id": "obs_iso_in_pb_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-PB",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 4015947,
+      "uncertainty": {
+        "low": 4015947,
+        "high": 4015947,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Punjab\", column Buffalo",
+        "verbatim_excerpt": "Punjab 2531460 4015947 85560 347949 52961"
+      }
+    },
+    {
+      "id": "obs_iso_in_py_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-PY",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 2395,
+      "uncertainty": {
+        "low": 2395,
+        "high": 2395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Puducherry\", column Buffalo",
+        "verbatim_excerpt": "Puducherry 71984 2395 2445 73630 880"
+      }
+    },
+    {
+      "id": "obs_iso_in_rj_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-RJ",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 13693316,
+      "uncertainty": {
+        "low": 13693316,
+        "high": 13693316,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Rajasthan\", column Buffalo",
+        "verbatim_excerpt": "Rajasthan 13937630 13693316 7903857 20840203 154808"
+      }
+    },
+    {
+      "id": "obs_iso_in_sk_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-SK",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 1144,
+      "uncertainty": {
+        "low": 1144,
+        "high": 1144,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Sikkim\", column Buffalo",
+        "verbatim_excerpt": "Sikkim 148010 1144 2016 90506 27320"
+      }
+    },
+    {
+      "id": "obs_iso_in_tg_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-TG",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 4226306,
+      "uncertainty": {
+        "low": 4226306,
+        "high": 4226306,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Telangana\", column Buffalo",
+        "verbatim_excerpt": "Telangana 4232539 4226306 19063058 4934673 177992"
+      }
+    },
+    {
+      "id": "obs_iso_in_tn_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-TN",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 518795,
+      "uncertainty": {
+        "low": 518795,
+        "high": 518795,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Tamil Nadu\", column Buffalo",
+        "verbatim_excerpt": "Tamil Nadu 9518660 518795 4500491 9888746 66772"
+      }
+    },
+    {
+      "id": "obs_iso_in_tr_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-TR",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 7131,
+      "uncertainty": {
+        "low": 7131,
+        "high": 7131,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Tripura\", column Buffalo",
+        "verbatim_excerpt": "Tripura 739031 7131 5460 360204 206035"
+      }
+    },
+    {
+      "id": "obs_iso_in_up_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-UP",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 33016785,
+      "uncertainty": {
+        "low": 33016785,
+        "high": 33016785,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Uttar Pradesh\", column Buffalo",
+        "verbatim_excerpt": "Uttar Pradesh 19019641 33016785 984725 14480025 408678"
+      }
+    },
+    {
+      "id": "obs_iso_in_ut_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-UT",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 866318,
+      "uncertainty": {
+        "low": 866318,
+        "high": 866318,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"Uttarakhand\", column Buffalo",
+        "verbatim_excerpt": "Uttarakhand 1852123 866318 284615 1371971 17659"
+      }
+    },
+    {
+      "id": "obs_iso_in_wb_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-WB",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 630921,
+      "uncertainty": {
+        "low": 630921,
+        "high": 630921,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). 21st Livestock Census (2024-25) state results not published at time of research. Chickens not published separately (only total poultry), so animal.chicken skipped. Disclosure: dahd.gov.in refused automated downloads, so the DAHD Basic Animal Husbandry Statistics 2023 PDF was taken from a copy hosted on a Meghalaya state government site (megahvt.gov.in); the figures are the 20th Livestock Census (2019)."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, page 101, row \"West Bengal\", column Buffalo",
+        "verbatim_excerpt": "West Bengal 19077916 630921 952886 16279340 540356"
+      }
+    }
+  ]
+}
