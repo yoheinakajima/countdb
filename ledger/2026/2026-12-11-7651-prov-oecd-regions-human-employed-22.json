@@ -1,0 +1,70 @@
+{
+  "changeset_id": "cs_2026_12_11_7651_prov_oecd_regions_human_employed_22",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "prov-oecd-regions"
+  },
+  "summary": "OECD Regional Statistics for first-level regions outside Europe's NUTS countries and the US (population, labour, health care, vehicles) (human.employed, 2 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_za_wc_human_employed_2013_oecd_2026_reg_lab_levels",
+      "region_id": "iso:ZA-WC",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 2140650,
+      "uncertainty": {
+        "low": 2140650,
+        "high": 2140650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2013-01-01",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "OECD Regional Statistics: labour force survey estimates by region of residence (annual average), compiled from national statistical offices.",
+        "coverage_notes": "OECD dataflow DSD_REG_LAB@DF_LEVELS v2.4; MEASURE EMP (Employment), AGE Y_GT15, SEX _T, unit PS; TL2 region ZA09 'Western Cape' mapped to iso:ZA-WC; OBS_STATUS A (Normal value); original producer: national statistical sources of South Africa. Age 15 and over; by region of residence."
+      },
+      "citation": {
+        "source_id": "src_oecd_2026_reg_lab_levels",
+        "locator": "DSD_REG_LAB@DF_LEVELS v2.4, REF_AREA ZA09 (Western Cape), MEASURE EMP, AGE Y_GT15, SEX _T, TIME_PERIOD 2013",
+        "verbatim_excerpt": "TL2,TL2,ZA09,Western Cape,_Z,Not applicable,EMP,Employment,Y_GT15,Over 15 years,_T,Total,PS,Persons,2013,,2140650",
+        "direct_url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_LEVELS,2.4/all?format=csvfilewithlabels"
+      }
+    },
+    {
+      "id": "obs_iso_za_wc_human_employed_2014_oecd_2026_reg_lab_levels",
+      "region_id": "iso:ZA-WC",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 2195170,
+      "uncertainty": {
+        "low": 2195170,
+        "high": 2195170,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-01-01",
+        "counted_at_end": "2014-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "OECD Regional Statistics: labour force survey estimates by region of residence (annual average), compiled from national statistical offices.",
+        "coverage_notes": "OECD dataflow DSD_REG_LAB@DF_LEVELS v2.4; MEASURE EMP (Employment), AGE Y_GT15, SEX _T, unit PS; TL2 region ZA09 'Western Cape' mapped to iso:ZA-WC; OBS_STATUS A (Normal value); original producer: national statistical sources of South Africa. Age 15 and over; by region of residence."
+      },
+      "citation": {
+        "source_id": "src_oecd_2026_reg_lab_levels",
+        "locator": "DSD_REG_LAB@DF_LEVELS v2.4, REF_AREA ZA09 (Western Cape), MEASURE EMP, AGE Y_GT15, SEX _T, TIME_PERIOD 2014",
+        "verbatim_excerpt": "TL2,TL2,ZA09,Western Cape,_Z,Not applicable,EMP,Employment,Y_GT15,Over 15 years,_T,Total,PS,Persons,2014,,2195170",
+        "direct_url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_LAB@DF_LEVELS,2.4/all?format=csvfilewithlabels"
+      }
+    }
+  ]
+}
