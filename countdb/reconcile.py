@@ -94,8 +94,9 @@ def reconcile_repository(
     def comparable_pairs(items: list[dict[str, Any]]):
         """Pairs of figures for one cell that ought to agree.
 
-        One source's figures under ~10 months apart (a revision, a second table) are compared;
-        a year or more apart they are a time series. Across sources, each figure is set against
+        One source's figures for the same date (a revision, a second table) are compared; for
+        different dates they are a time series, however close (IOM displacement rounds come weeks
+        apart). Across sources, each figure is set against
         the other source's figure closest in time, so two long yearly series are compared year by
         year rather than every year against its neighbours, where growth alone looks like
         disagreement. A figure in a year the other series skips is set against the years on both
@@ -109,7 +110,7 @@ def reconcile_repository(
             for i in range(len(src_items)):
                 for j in range(i + 1, len(src_items)):
                     o1, o2 = src_items[i], src_items[j]
-                    if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
+                    if o1["clocks"]["counted_at_end"] == o2["clocks"]["counted_at_end"]:
                         yield o1, o2, None
         srcs = sorted(by_src)
         span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
