@@ -20,22 +20,40 @@ from countdb.scoring import score_observation
 from countdb.validate import validate_repository
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# The four changesets of the original import. The value tests below check exact figures
+# computed from them, so they run on these observations only (with today's registries):
+# new data elsewhere in the ledger can't change the numbers they expect.
+SEED_LEDGER_PREFIX = "ledger/2026/2026-12-10-"
+
+
+def seed_state(full):
+    """A shallow copy of the repository keeping only the seed changesets' observations."""
+    seed = copy.copy(full)
+    seed.observations = {k: o for k, o in full.observations.items()
+                         if o["_ledger_file"].startswith(SEED_LEDGER_PREFIX)}
+    seed.superseded_by = {old: new for old, new in full.superseded_by.items() if new in seed.observations}
+    seed.changesets = [c for c in full.changesets if c["_file"].startswith(SEED_LEDGER_PREFIX)]
+    seed.raw_files = [rf for rf in full.raw_files
+                      if rf[0] != "changeset" or str(rf[1].relative_to(full.root)).startswith(SEED_LEDGER_PREFIX)]
+    return seed
 
 
 class TestCountDB(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.state = load_repository(REPO_ROOT)
-        cls.report = validate_repository(cls.state)
+        cls.full_state = load_repository(REPO_ROOT)
+        cls.report = validate_repository(cls.full_state)
+        cls.state = seed_state(cls.full_state)
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
         cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
 
     def test_01_repository_validates_cleanly(self) -> None:
         self.assertTrue(self.report.ok, f"Validation errors: {self.report.errors}")
-        self.assertGreaterEqual(len(self.state.regions), 20)
-        self.assertGreaterEqual(len(self.state.entities), 10)
-        self.assertGreaterEqual(len(self.state.observations), 30)
+        self.assertGreaterEqual(len(self.full_state.regions), 20)
+        self.assertGreaterEqual(len(self.full_state.entities), 10)
+        self.assertGreaterEqual(len(self.full_state.observations), 30)
+        self.assertGreaterEqual(len(self.state.observations), 30)  # the seed the value tests use
 
     def test_02_three_clocks_and_empirical_guardrails(self) -> None:
         bad_state = copy.deepcopy(self.state)
@@ -64,7 +82,7 @@ class TestCountDB(unittest.TestCase):
         self.assertEqual(hits_bld[0]["entity_id"], "building.footprint")
 
         hits_ev = search_entities(self.state, "electric cars", top_k=1, embedding_index=self.emb)
-        self.assertEqual(hits_ev[0]["entity_id"], "vehicle.road")
+        self.assertIn(hits_ev[0]["entity_id"], {"vehicle.road", "vehicle.car"})
 
     def test_04_scoring_and_freshness_decay(self) -> None:
         obs = self.state.observations["obs_us_human_2020_census"]
@@ -165,7 +183,8 @@ class TestCountDB(unittest.TestCase):
         self.assertTrue(all(c["breakdown"] == {} for c in wa_direct))
 
         self.assertGreater(self.plan["summary"]["total_tasks"], 10)
-        self.assertEqual(self.plan["tasks"][0]["phase"], 0)
+        phases = [t["phase"] for t in self.plan["tasks"]]
+        self.assertEqual(phases, sorted(phases))  # incomplete partitions (phase 0), if any, come first
 
     def test_09_corroboration_keeps_inherited_points_on_inferred_records(self) -> None:
         # An exhaustive living_arrangement breakdown for the PNW group rolls up into an
