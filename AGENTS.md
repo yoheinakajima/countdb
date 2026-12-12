@@ -4,7 +4,7 @@ CountDB is an event-sourced, hierarchically reconciled ledger of anything counta
 
 ## 1. Golden Rules
 1. **Append-Only Ledger:** Never overwrite or delete prior observations. Submit one new JSON changeset file per PR at `ledger/YYYY/YYYY-MM-DD-<slug>.json`.
-2. **Never Hand-Edit or Commit Build Outputs:** All scores, embeddings, roll-ups, residuals, proxy estimates, conflicts, frontier rankings and site data (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`) are deterministically compiled by `make all`. They are git-ignored: build them locally, or download the `countdb-build-<sha>` artifact that CI keeps for every run. CI fails if any of them is committed.
+2. **Never Hand-Edit or Commit Build Outputs:** All scores, embeddings, roll-ups, residuals, proxy estimates, conflicts, frontier rankings and site data (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`) are deterministically compiled by `make all`. They are git-ignored: build them locally with `make all`, or download the site from the `countdb-build-<sha>` artifact that CI keeps for every run. CI fails if any of them is committed.
 3. **Empirical Methods Only:** Raw observations must use an empirical `methodology.type` (`census_complete`, `administrative_registry`, `remote_sensing_cv`, `statistical_sample`, `sensor_telemetry`, `hybrid_synthesis`, `model_projection`, `crowdsourced_audit`, `expert_estimate`). `inferred_*` types are reserved for `countdb reconcile`.
 4. **Deduplicate Entities via Embeddings First:** Before registering a new entity in `data/entities/`, run `python3 -m countdb search "<concept>"` to check whether a canonical entity or `breakdown_dimension` already covers it.
 

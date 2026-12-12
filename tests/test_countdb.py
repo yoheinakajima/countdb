@@ -6,6 +6,8 @@ import contextlib
 import copy
 import io
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -220,14 +222,24 @@ class TestCountDB(unittest.TestCase):
         self.assertGreater(len(query_cells(self.state, exclude_stale=True)), 0)
         self.assertEqual(query_cells(self.state, as_of="2040-01-01", exclude_stale=True), [])
 
+        # The command line on a copy holding only the seed changesets: on the full ledger this
+        # would reconcile every observation again just to check one flag is passed through.
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            code = cli_main([
-                "--root", str(REPO_ROOT), "--as-of", "2040-01-01",
-                "query", "--exclude-stale", "--json",
-            ])
-        self.assertEqual(code, 0)
-        self.assertEqual(json.loads(buf.getvalue()), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("schemas", "policy", "data"):
+                shutil.copytree(REPO_ROOT / name, root / name)
+            (root / "ledger" / "2026").mkdir(parents=True)
+            for fp in sorted(REPO_ROOT.glob(SEED_LEDGER_PREFIX + "*")):
+                shutil.copy(fp, root / "ledger" / "2026" / fp.name)
+            with contextlib.redirect_stdout(buf):
+                code = cli_main(["--root", tmp, "--as-of", "2040-01-01", "query", "--exclude-stale", "--json"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(buf.getvalue()), [])
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli_main(["--root", tmp, "query", "--exclude-stale", "--json"])
+            self.assertGreater(len(json.loads(buf.getvalue())), 0)
 
     def test_11_short_words_do_not_activate_concept_axes(self) -> None:
         for word in ("a", "in", "of", "to", "the"):

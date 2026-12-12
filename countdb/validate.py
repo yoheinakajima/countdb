@@ -33,6 +33,8 @@ def _validate_with_jsonschema(state: RepositoryState, report: ValidationReport) 
         report.warnings.append("jsonschema package not installed; skipped JSON Schema pass.")
         return
 
+    if not state.raw_changesets_kept:
+        raise ValueError("validate needs the raw changesets: load the repository with keep_raw=True")
     validators = {
         name: Draft202012Validator(schema)
         for name, schema in state.schemas.items()
