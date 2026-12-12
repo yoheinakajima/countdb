@@ -1,0 +1,40 @@
+{
+  "changeset_id": "cs_2026_12_11_509_wonders_geo_lake",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wonders"
+  },
+  "summary": "Headline wildlife, nature and corporate counts from primary sources (wonders batch) (geo.lake, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_geo_lake_2016_messager_2016_natcomms_hydro",
+      "region_id": "earth",
+      "entity_id": "geo.lake",
+      "breakdown": {},
+      "value": 1430000,
+      "uncertainty": {
+        "low": 1425000,
+        "high": 1435000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2000-01-01",
+        "counted_at_end": "2016-12-15",
+        "reported_at": "2016-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "remote_sensing_cv",
+        "how_summary": "HydroLAKES compiles and unifies near-global shoreline datasets (chiefly SRTM Water Body Data and CanVec) into polygons of lakes and reservoirs of at least 10 ha.",
+        "coverage_notes": "Published as '1.43 million' polygons (so +/-5,000 rounding); includes natural lakes and human-made reservoirs >=10 ha. Elsewhere the paper states 1.42 million natural-lake polygons. Counted_at spans the source datasets (circa 2000 radar data to 2016 compilation); exact dates not printed."
+      },
+      "citation": {
+        "source_id": "src_messager_2016_natcomms_hydrolakes",
+        "locator": "Results, Global lake abundance and characteristics, Nature Communications 7:13603",
+        "verbatim_excerpt": "HydroLAKES distinguishes 1.43 million individual polygons of natural lakes and human-made reservoirs with a surface area of at least 10 ha."
+      }
+    }
+  ]
+}

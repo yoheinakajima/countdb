@@ -1,0 +1,117 @@
+{
+  "changeset_id": "cs_2026_12_11_500_wonders_animal_ant",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wonders"
+  },
+  "summary": "Headline wildlife, nature and corporate counts from primary sources (wonders batch) (animal.ant, 1 observations)",
+  "sources": [
+    {
+      "id": "src_callaghan_2021_pnas_bird_abundance",
+      "title": "Global abundance estimates for 9,700 bird species",
+      "publisher": "Proceedings of the National Academy of Sciences (Callaghan et al.)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166167/",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2021-05-17",
+      "license": "CC BY-NC-ND 4.0"
+    },
+    {
+      "id": "src_schultheiss_2022_pnas_ants",
+      "title": "The abundance, biomass, and distribution of ants on Earth",
+      "publisher": "Proceedings of the National Academy of Sciences (Schultheiss et al.)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634/",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2022-09-19",
+      "license": "CC BY-NC-ND 4.0"
+    },
+    {
+      "id": "src_messager_2016_natcomms_hydrolakes",
+      "title": "Estimating the volume and age of water stored in global lakes using a geo-statistical approach",
+      "publisher": "Nature Communications (Messager et al.)",
+      "url": "https://www.nature.com/articles/ncomms13603",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2016-12-15",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_rgi_consortium_2023_rgi7",
+      "title": "Randolph Glacier Inventory - A Dataset of Global Glacier Outlines, Version 7.0 (User Guide: Global statistics)",
+      "publisher": "RGI Consortium / NSIDC",
+      "url": "https://rgidata.org/user_guide/06_dataset_summary.html",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2023-09-19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_iucn_2025_rhino_status_press_release",
+      "title": "Poaching of African rhinos down - but drought and other threats drive losses globally (press release on the IUCN SSC/TRAFFIC report African and Asian Rhinoceroses - Status, Conservation and Trade)",
+      "publisher": "IUCN",
+      "url": "https://iucn.org/press-release/202508/poaching-african-rhinos-down-drought-and-other-threats-drive-losses-globally",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2025-08-07"
+    },
+    {
+      "id": "src_igcp_mountain_gorillas",
+      "title": "Mountain Gorillas",
+      "publisher": "International Gorilla Conservation Programme (IGCP)",
+      "url": "https://www.igcp.org/mountain-gorillas/",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true
+    },
+    {
+      "id": "src_mcdonalds_2026_form10k_fy2025",
+      "title": "McDonald's Corporation Form 10-K for fiscal year ended December 31, 2025",
+      "publisher": "McDonald's Corporation (SEC EDGAR)",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-02-24"
+    },
+    {
+      "id": "src_starbucks_2026_form10k_fy2026",
+      "title": "Starbucks Corporation Form 10-K for fiscal year ended September 27, 2026",
+      "publisher": "Starbucks Corporation (SEC EDGAR)",
+      "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-11-12"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_earth_animal_ant_2020_schultheiss_2022_pnas_ants",
+      "region_id": "earth",
+      "entity_id": "animal.ant",
+      "breakdown": {},
+      "value": 19800000000000000,
+      "uncertainty": {
+        "low": 14800000000000000,
+        "high": 24800000000000000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2020-02-28",
+        "counted_at_end": "2020-02-28",
+        "reported_at": "2022-09-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Schultheiss et al. pooled 489 field studies of ground-dwelling and arboreal ants across all continents and extrapolated to a global abundance by biome.",
+        "coverage_notes": "Mean 19.8 x 10^15 (+/-5 x 10^15, presented as mean +/- SEM, so low/high are +/-1 SEM not a 95% CI); abstract headline is a conservative ~20 quadrillion. Count date is the literature-search cut-off (28 Feb 2020) for the compiled studies, which span several decades."
+      },
+      "citation": {
+        "source_id": "src_schultheiss_2022_pnas_ants",
+        "locator": "Results, Global ant abundance (Fig. 2B), PNAS 119(40) e2201550119",
+        "verbatim_excerpt": "we estimate the number of all ants on Earth at any given time to be 19.8 × 10 15 (±5 × 10 15 ), i.e., ∼20 quadrillion, individuals"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "changeset_id": "cs_2026_12_11_506_wonders_economy_restaurant_mcdonalds",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wonders"
+  },
+  "summary": "Headline wildlife, nature and corporate counts from primary sources (wonders batch) (economy.restaurant.mcdonalds, 2 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_economy_restaurant_mcdonalds_2025_mcdonalds_2026_form10k_fy202",
+      "region_id": "earth",
+      "entity_id": "economy.restaurant.mcdonalds",
+      "breakdown": {},
+      "value": 45356,
+      "uncertainty": {
+        "low": 45356,
+        "high": 45356,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "McDonald's reports the number of systemwide restaurants (franchised plus company-operated) at year end in its Form 10-K.",
+        "coverage_notes": "Company-operated plus franchised and licensed restaurants worldwide at 31 Dec 2025 (10-K FY2025)."
+      },
+      "citation": {
+        "source_id": "src_mcdonalds_2026_form10k_fy2025",
+        "locator": "Item 1, Description of the Business (also Total Systemwide restaurants 45,356 in the franchise note)",
+        "verbatim_excerpt": "Of the 45,356 McDonald's restaurants at year-end 2025, approximately 95% were franchised."
+      }
+    },
+    {
+      "id": "obs_iso_us_economy_restaurant_mcdonalds_2025_mcdonalds_2026_form10k_fy202",
+      "region_id": "iso:US",
+      "entity_id": "economy.restaurant.mcdonalds",
+      "breakdown": {},
+      "value": 13706,
+      "uncertainty": {
+        "low": 13706,
+        "high": 13706,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "McDonald's reports the number of systemwide restaurants (franchised plus company-operated) at year end in its Form 10-K.",
+        "coverage_notes": "U.S. segment systemwide restaurants at 31 Dec 2025. The 10-K prints only the U.S. and segment totals, not other individual countries."
+      },
+      "citation": {
+        "source_id": "src_mcdonalds_2026_form10k_fy2025",
+        "locator": "Item 1, 'Systemwide restaurants at year end' table, row U.S.",
+        "verbatim_excerpt": "Systemwide restaurants at year end 2025 2024 2023 U.S. 13,706"
+      }
+    }
+  ]
+}

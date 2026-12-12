@@ -1,0 +1,40 @@
+{
+  "changeset_id": "cs_2026_12_11_501_wonders_animal_bird_wild",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wonders"
+  },
+  "summary": "Headline wildlife, nature and corporate counts from primary sources (wonders batch) (animal.bird.wild, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_animal_bird_wild_2019_callaghan_2021_pnas_bird_abu",
+      "region_id": "earth",
+      "entity_id": "animal.bird.wild",
+      "breakdown": {},
+      "value": 50000000000,
+      "uncertainty": {
+        "low": 50000000000,
+        "high": 50000000000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-01-01",
+        "counted_at_end": "2019-05-31",
+        "reported_at": "2021-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "Callaghan et al. integrated eBird occurrence data and well-studied species counts with missing-data theory to estimate abundance of ~9,700 bird species and summed them.",
+        "coverage_notes": "Median of the aggregated abundance distribution for ~9,700 species (~92% of extant species); paper notes considerable uncertainty (mean of aggregate ~428 billion) but prints no numeric interval for the ~50 billion headline, so low=high=value here. eBird data aggregated Jan 2010 - May 2019. Includes domestic-free wild bird species only as modelled."
+      },
+      "citation": {
+        "source_id": "src_callaghan_2021_pnas_bird_abundance",
+        "locator": "Results, Global abundance of birds, PNAS 118(21) e2023170118",
+        "verbatim_excerpt": "We calculate that there are likely to be ∼50 billion individual birds in the world at present: about six birds for every human on the planet."
+      }
+    }
+  ]
+}
