@@ -359,7 +359,7 @@ function start(B, G) {
     const r = v / worldPop;
     if (e.unit === 'persons') return r < 1 ? `1 in every ${cf.format(Math.round(1 / r))} people` : '';
     if (r >= 0.95) return `${sf.format(r >= 10 ? Math.round(r) : r)} for every person`;
-    return `1 for every ${r > 0.1 ? pf.format(1 / r) : cf.format(Number(pf.format(1 / r)))} people`;
+    return `1 for every ${r > 0.1 ? pf.format(1 / r) : cf.format(Number((1 / r).toPrecision(2)))} people`;
   }
 
   // Ranks among peers: countries against all countries, anything else against its siblings.
@@ -792,8 +792,11 @@ function start(B, G) {
     setHtml($('#crumbs'), html`<a href="#">Front page</a>${trail.map(x => html`<span aria-hidden="true">›</span><button type="button" data-place="${x.id}">${x.id === 'earth' ? 'Earth' : x.name}</button>`)}`);
     $('#place').textContent = r.id === 'earth' ? 'Earth' : r.name;
     const k = coverage(r.id);
-    $('#meta').textContent = r.id === 'earth' ? `The whole planet · ${k.direct + k.est} things counted` :
-      `${levelNoun(r)} in ${R.get(r.parent_id)?.name || ''}${r.virtual ? ' · not in CountDB yet' : ` · ${k.direct + k.est} things counted`}`;
+    // Places with few figures of their own (North America has none) still add up many things from their parts.
+    const parts = r.virtual ? [] : things.map(e => (cell(r.id, e.id) ? null : sumParts(r.id, e.id))).filter(Boolean);
+    const partText = parts.length ? ` · ${parts.length} more added up from its ${plural(2, parts[0].noun)}` : '';
+    $('#meta').textContent = r.id === 'earth' ? `The whole planet · ${k.direct + k.est} things counted${partText}` :
+      `${levelNoun(r)} in ${R.get(r.parent_id)?.name || ''}${r.virtual ? ' · not in CountDB yet' : ` · ${k.direct + k.est} things counted${partText}`}`;
     renderHero(r); renderRank(); renderStandout(r); renderHere(r); renderSource(r); renderWanted(r);
   }
 
