@@ -1,0 +1,2935 @@
+{
+  "changeset_id": "cs_2026_12_11_550_admin1_a_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "admin1-a"
+  },
+  "summary": "Admin-1 population (and households where same table) from national statistics offices: BR, AR, ZA, IN, AU, CN, JP, KR (household, 99 observations)",
+  "sources": [
+    {
+      "id": "src_ibge_2022_censo2022_sidra",
+      "title": "Censo Demográfico 2022 - SIDRA tables 4714 (resident population) and 4712 (occupied permanent private dwellings), by Unidade da Federação",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/4714",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_indec_2023_censo2022_resultados_definitivos",
+      "title": "Censo Nacional de Población, Hogares y Viviendas 2022: resultados definitivos, total del país (Cuadro resumen; Cuadro 2 viviendas)",
+      "publisher": "Instituto Nacional de Estadística y Censos (INDEC)",
+      "url": "https://censo.gob.ar/index.php/datos_definitivos_total_pais/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-21"
+    },
+    {
+      "id": "src_orgi_2011_census_pca_state_district",
+      "title": "Census of India 2011 - Primary Census Abstract (PCA SD): India & States/UTs, state and district level (DDW_PCA0000_2011_Indiastatedist.xlsx)",
+      "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI)",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/6191",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_nbs_china_2025_statistical_yearbook",
+      "title": "China Statistical Yearbook 2025, table 2-5 Population at Year-end by Region",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2025/indexeh.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_stat_japan_2026_kijun_jinko_2025census",
+      "title": "Population Estimates: base population by prefecture, age (5-year groups) and sex, based on the 2025 Census (as of 1 October 2025), table 2",
+      "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications",
+      "url": "https://www.stat.go.jp/data/jinsui/11.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-20"
+    },
+    {
+      "id": "src_mois_2026_resident_registration_stat",
+      "title": "Resident registration population and household statistics by administrative district, monthly (December 2025)",
+      "publisher": "Ministry of the Interior and Safety (Republic of Korea), Resident Registration Population Statistics",
+      "url": "https://jumin.mois.go.kr/statMonth.do",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_ar_a_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-A",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 418430,
+      "uncertainty": {
+        "low": 418430,
+        "high": 418430,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Salta\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "66;Salta;404504;418430",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_b_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-B",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6051550,
+      "uncertainty": {
+        "low": 6051550,
+        "high": 6051550,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Buenos Aires\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "06;Buenos Aires;5970702;6051550",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_c_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-C",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1406735,
+      "uncertainty": {
+        "low": 1406735,
+        "high": 1406735,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Ciudad Autónoma de Buenos Aires\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "02;Ciudad Autónoma de Buenos Aires;1391258;1406735",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_d_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-D",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 185549,
+      "uncertainty": {
+        "low": 185549,
+        "high": 185549,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"San Luis\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "74;San Luis;182886;185549",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_e_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-E",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 500660,
+      "uncertainty": {
+        "low": 500660,
+        "high": 500660,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Entre Ríos\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "30;Entre Ríos;494473;500660",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_f_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-F",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126256,
+      "uncertainty": {
+        "low": 126256,
+        "high": 126256,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"La Rioja\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "46;La Rioja;124149;126256",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_g_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-G",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 316992,
+      "uncertainty": {
+        "low": 316992,
+        "high": 316992,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Santiago del Estero\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "86;Santiago del Estero;311361;316992",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_h_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-H",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 374487,
+      "uncertainty": {
+        "low": 374487,
+        "high": 374487,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Chaco\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "22;Chaco;368728;374487",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_j_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-J",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 247094,
+      "uncertainty": {
+        "low": 247094,
+        "high": 247094,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"San Juan\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "70;San Juan;241436;247094",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_k_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-K",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 135153,
+      "uncertainty": {
+        "low": 135153,
+        "high": 135153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Catamarca\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "10;Catamarca;131978;135153",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_l_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-L",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 141573,
+      "uncertainty": {
+        "low": 141573,
+        "high": 141573,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"La Pampa\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "42;La Pampa;140879;141573",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_m_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-M",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 652184,
+      "uncertainty": {
+        "low": 652184,
+        "high": 652184,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Mendoza\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "50;Mendoza;639467;652184",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_n_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-N",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 425667,
+      "uncertainty": {
+        "low": 425667,
+        "high": 425667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Misiones\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "54;Misiones;420101;425667",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_p_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-P",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 198206,
+      "uncertainty": {
+        "low": 198206,
+        "high": 198206,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Formosa\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "34;Formosa;194689;198206",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_q_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-Q",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 257381,
+      "uncertainty": {
+        "low": 257381,
+        "high": 257381,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Neuquén\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "58;Neuquén;254545;257381",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_r_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-R",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 278935,
+      "uncertainty": {
+        "low": 278935,
+        "high": 278935,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Río Negro\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "62;Río Negro;276371;278935",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_s_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-S",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1289967,
+      "uncertainty": {
+        "low": 1289967,
+        "high": 1289967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Santa Fe\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "82;Santa Fe;1273460;1289967",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_t_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-T",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 505542,
+      "uncertainty": {
+        "low": 505542,
+        "high": 505542,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Tucumán\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "90;Tucumán;493794;505542",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_u_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-U",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 215257,
+      "uncertainty": {
+        "low": 215257,
+        "high": 215257,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Chubut\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "26;Chubut;213317;215257",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_v_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-V",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66187,
+      "uncertainty": {
+        "low": 66187,
+        "high": 66187,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Tierra del Fuego, Antártida e Islas del Atlántico Sur(²)\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "94;Tierra del Fuego, Antártida e Islas del Atlántico Sur(²);65535;66187",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_w_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-W",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 379129,
+      "uncertainty": {
+        "low": 379129,
+        "high": 379129,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Corrientes\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "18;Corrientes;370958;379129",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_x_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-X",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1394400,
+      "uncertainty": {
+        "low": 1394400,
+        "high": 1394400,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Córdoba\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "14;Córdoba;1378237;1394400",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_y_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-Y",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 245706,
+      "uncertainty": {
+        "low": 245706,
+        "high": 245706,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Jujuy\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "38;Jujuy;238141;245706",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_ar_z_household_2022_indec_2023_censo2022_resulta",
+      "region_id": "iso:AR-Z",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 119262,
+      "uncertainty": {
+        "low": 119262,
+        "high": 119262,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-09-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC Censo 2022 definitive results: complete enumeration, total households (hogares) by jurisdiction.",
+        "coverage_notes": "Hogares (households) in occupied private dwellings (excludes households censused in the street); file replaced by INDEC on 27/9/2024 with values from the definitive databases (used here); a dwelling can contain more than one hogar. The CSV line shows code, jurisdiction, occupied private dwellings, then hogares."
+      },
+      "citation": {
+        "source_id": "src_indec_2023_censo2022_resultados_definitivos",
+        "locator": "Cuadro 2 (c2022_tp_vivienda_c2), row \"Santa Cruz\", column \"Total - Hogares(¹)\"",
+        "verbatim_excerpt": "78;Santa Cruz;118047;119262",
+        "direct_url": "https://censo.gob.ar/wp-content/uploads/2023/11/c2022_tp_vivienda_c2.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_br_ac_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-AC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 261001,
+      "uncertainty": {
+        "low": 261001,
+        "high": 261001,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 12 Acre, year 2022",
+        "verbatim_excerpt": "\"V\":\"261001\",\"D1C\":\"12\",\"D1N\":\"Acre\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_al_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-AL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1041552,
+      "uncertainty": {
+        "low": 1041552,
+        "high": 1041552,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 27 Alagoas, year 2022",
+        "verbatim_excerpt": "\"V\":\"1041552\",\"D1C\":\"27\",\"D1N\":\"Alagoas\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_am_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-AM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1079880,
+      "uncertainty": {
+        "low": 1079880,
+        "high": 1079880,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 13 Amazonas, year 2022",
+        "verbatim_excerpt": "\"V\":\"1079880\",\"D1C\":\"13\",\"D1N\":\"Amazonas\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ap_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-AP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 201021,
+      "uncertainty": {
+        "low": 201021,
+        "high": 201021,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 16 Amapá, year 2022",
+        "verbatim_excerpt": "\"V\":\"201021\",\"D1C\":\"16\",\"D1N\":\"Amapá\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ba_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-BA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 5088635,
+      "uncertainty": {
+        "low": 5088635,
+        "high": 5088635,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 29 Bahia, year 2022",
+        "verbatim_excerpt": "\"V\":\"5088635\",\"D1C\":\"29\",\"D1N\":\"Bahia\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ce_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-CE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3020374,
+      "uncertainty": {
+        "low": 3020374,
+        "high": 3020374,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 23 Ceará, year 2022",
+        "verbatim_excerpt": "\"V\":\"3020374\",\"D1C\":\"23\",\"D1N\":\"Ceará\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_df_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-DF",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 988191,
+      "uncertainty": {
+        "low": 988191,
+        "high": 988191,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 53 Distrito Federal, year 2022",
+        "verbatim_excerpt": "\"V\":\"988191\",\"D1C\":\"53\",\"D1N\":\"Distrito Federal\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_es_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-ES",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1428739,
+      "uncertainty": {
+        "low": 1428739,
+        "high": 1428739,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 32 Espírito Santo, year 2022",
+        "verbatim_excerpt": "\"V\":\"1428739\",\"D1C\":\"32\",\"D1N\":\"Espírito Santo\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_go_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-GO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2572930,
+      "uncertainty": {
+        "low": 2572930,
+        "high": 2572930,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 52 Goiás, year 2022",
+        "verbatim_excerpt": "\"V\":\"2572930\",\"D1C\":\"52\",\"D1N\":\"Goiás\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ma_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-MA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2091583,
+      "uncertainty": {
+        "low": 2091583,
+        "high": 2091583,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 21 Maranhão, year 2022",
+        "verbatim_excerpt": "\"V\":\"2091583\",\"D1C\":\"21\",\"D1N\":\"Maranhão\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_mg_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-MG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 7533434,
+      "uncertainty": {
+        "low": 7533434,
+        "high": 7533434,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 31 Minas Gerais, year 2022",
+        "verbatim_excerpt": "\"V\":\"7533434\",\"D1C\":\"31\",\"D1N\":\"Minas Gerais\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ms_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-MS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 979669,
+      "uncertainty": {
+        "low": 979669,
+        "high": 979669,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 50 Mato Grosso do Sul, year 2022",
+        "verbatim_excerpt": "\"V\":\"979669\",\"D1C\":\"50\",\"D1N\":\"Mato Grosso do Sul\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_mt_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-MT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1278142,
+      "uncertainty": {
+        "low": 1278142,
+        "high": 1278142,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 51 Mato Grosso, year 2022",
+        "verbatim_excerpt": "\"V\":\"1278142\",\"D1C\":\"51\",\"D1N\":\"Mato Grosso\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_pa_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-PA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2444319,
+      "uncertainty": {
+        "low": 2444319,
+        "high": 2444319,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 15 Pará, year 2022",
+        "verbatim_excerpt": "\"V\":\"2444319\",\"D1C\":\"15\",\"D1N\":\"Pará\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_pb_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-PB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1372108,
+      "uncertainty": {
+        "low": 1372108,
+        "high": 1372108,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 25 Paraíba, year 2022",
+        "verbatim_excerpt": "\"V\":\"1372108\",\"D1C\":\"25\",\"D1N\":\"Paraíba\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_pe_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-PE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3184223,
+      "uncertainty": {
+        "low": 3184223,
+        "high": 3184223,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 26 Pernambuco, year 2022",
+        "verbatim_excerpt": "\"V\":\"3184223\",\"D1C\":\"26\",\"D1N\":\"Pernambuco\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_pi_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-PI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1071549,
+      "uncertainty": {
+        "low": 1071549,
+        "high": 1071549,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 22 Piauí, year 2022",
+        "verbatim_excerpt": "\"V\":\"1071549\",\"D1C\":\"22\",\"D1N\":\"Piauí\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_pr_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-PR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4209432,
+      "uncertainty": {
+        "low": 4209432,
+        "high": 4209432,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 41 Paraná, year 2022",
+        "verbatim_excerpt": "\"V\":\"4209432\",\"D1C\":\"41\",\"D1N\":\"Paraná\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_rj_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-RJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6152051,
+      "uncertainty": {
+        "low": 6152051,
+        "high": 6152051,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 33 Rio de Janeiro, year 2022",
+        "verbatim_excerpt": "\"V\":\"6152051\",\"D1C\":\"33\",\"D1N\":\"Rio de Janeiro\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_rn_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-RN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1141873,
+      "uncertainty": {
+        "low": 1141873,
+        "high": 1141873,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 24 Rio Grande do Norte, year 2022",
+        "verbatim_excerpt": "\"V\":\"1141873\",\"D1C\":\"24\",\"D1N\":\"Rio Grande do Norte\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_ro_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-RO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 555099,
+      "uncertainty": {
+        "low": 555099,
+        "high": 555099,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 11 Rondônia, year 2022",
+        "verbatim_excerpt": "\"V\":\"555099\",\"D1C\":\"11\",\"D1N\":\"Rondônia\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_rr_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-RR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 177418,
+      "uncertainty": {
+        "low": 177418,
+        "high": 177418,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 14 Roraima, year 2022",
+        "verbatim_excerpt": "\"V\":\"177418\",\"D1C\":\"14\",\"D1N\":\"Roraima\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_rs_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-RS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4256082,
+      "uncertainty": {
+        "low": 4256082,
+        "high": 4256082,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 43 Rio Grande do Sul, year 2022",
+        "verbatim_excerpt": "\"V\":\"4256082\",\"D1C\":\"43\",\"D1N\":\"Rio Grande do Sul\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_sc_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-SC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2806100,
+      "uncertainty": {
+        "low": 2806100,
+        "high": 2806100,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 42 Santa Catarina, year 2022",
+        "verbatim_excerpt": "\"V\":\"2806100\",\"D1C\":\"42\",\"D1N\":\"Santa Catarina\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_se_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-SE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 782919,
+      "uncertainty": {
+        "low": 782919,
+        "high": 782919,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 28 Sergipe, year 2022",
+        "verbatim_excerpt": "\"V\":\"782919\",\"D1C\":\"28\",\"D1N\":\"Sergipe\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_sp_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-SP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16224248,
+      "uncertainty": {
+        "low": 16224248,
+        "high": 16224248,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 35 São Paulo, year 2022",
+        "verbatim_excerpt": "\"V\":\"16224248\",\"D1C\":\"35\",\"D1N\":\"São Paulo\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_br_to_household_2022_ibge_2022_censo2022_sidra",
+      "region_id": "iso:BR-TO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 513796,
+      "uncertainty": {
+        "low": 513796,
+        "high": 513796,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Demográfico 2022 complete enumeration; occupied permanent private dwellings by Unidade da Federação (SIDRA table 4712).",
+        "coverage_notes": "Counts occupied permanent private dwellings (domicílios particulares permanentes ocupados); excludes collective and improvised dwellings and vacant units."
+      },
+      "citation": {
+        "source_id": "src_ibge_2022_censo2022_sidra",
+        "locator": "SIDRA table 4712, variable 381 (Domicílios particulares permanentes ocupados), UF 17 Tocantins, year 2022",
+        "verbatim_excerpt": "\"V\":\"513796\",\"D1C\":\"17\",\"D1N\":\"Tocantins\",\"D2C\":\"381\",\"D2N\":\"Domicílios particulares permanentes ocupados\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/4712/n3/all/v/381/p/2022?formato=json"
+      }
+    },
+    {
+      "id": "obs_iso_in_an_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-AN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 94551,
+      "uncertainty": {
+        "low": 94551,
+        "high": 94551,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"ANDAMAN & NICOBAR ISLANDS\", TRU Total, column No_HH",
+        "verbatim_excerpt": "35;000;00000;000000;0000;000000;STATE;ANDAMAN & NICOBAR ISLANDS;Total;94551;380581",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ar_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-AR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 270577,
+      "uncertainty": {
+        "low": 270577,
+        "high": 270577,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"ARUNACHAL PRADESH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "12;000;00000;000000;0000;000000;STATE;ARUNACHAL PRADESH;Total;270577;1383727",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_as_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-AS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6406471,
+      "uncertainty": {
+        "low": 6406471,
+        "high": 6406471,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"ASSAM\", TRU Total, column No_HH",
+        "verbatim_excerpt": "18;000;00000;000000;0000;000000;STATE;ASSAM;Total;6406471;31205576",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_br_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-BR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18913565,
+      "uncertainty": {
+        "low": 18913565,
+        "high": 18913565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"BIHAR\", TRU Total, column No_HH",
+        "verbatim_excerpt": "10;000;00000;000000;0000;000000;STATE;BIHAR;Total;18913565;104099452",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ch_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-CH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 241173,
+      "uncertainty": {
+        "low": 241173,
+        "high": 241173,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"CHANDIGARH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "04;000;00000;000000;0000;000000;STATE;CHANDIGARH;Total;241173;1055450",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ct_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-CT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 5650724,
+      "uncertainty": {
+        "low": 5650724,
+        "high": 5650724,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"CHHATTISGARH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "22;000;00000;000000;0000;000000;STATE;CHHATTISGARH;Total;5650724;25545198",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_dl_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-DL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3435999,
+      "uncertainty": {
+        "low": 3435999,
+        "high": 3435999,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"NCT OF DELHI\", TRU Total, column No_HH",
+        "verbatim_excerpt": "07;000;00000;000000;0000;000000;STATE;NCT OF DELHI;Total;3435999;16787941",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ga_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-GA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 343611,
+      "uncertainty": {
+        "low": 343611,
+        "high": 343611,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"GOA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "30;000;00000;000000;0000;000000;STATE;GOA;Total;343611;1458545",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_gj_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-GJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12248428,
+      "uncertainty": {
+        "low": 12248428,
+        "high": 12248428,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"GUJARAT\", TRU Total, column No_HH",
+        "verbatim_excerpt": "24;000;00000;000000;0000;000000;STATE;GUJARAT;Total;12248428;60439692",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_hp_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-HP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1483280,
+      "uncertainty": {
+        "low": 1483280,
+        "high": 1483280,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"HIMACHAL PRADESH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "02;000;00000;000000;0000;000000;STATE;HIMACHAL PRADESH;Total;1483280;6864602",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_hr_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-HR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4857524,
+      "uncertainty": {
+        "low": 4857524,
+        "high": 4857524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"HARYANA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "06;000;00000;000000;0000;000000;STATE;HARYANA;Total;4857524;25351462",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_jh_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-JH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6254781,
+      "uncertainty": {
+        "low": 6254781,
+        "high": 6254781,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"JHARKHAND\", TRU Total, column No_HH",
+        "verbatim_excerpt": "20;000;00000;000000;0000;000000;STATE;JHARKHAND;Total;6254781;32988134",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ka_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-KA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 13357027,
+      "uncertainty": {
+        "low": 13357027,
+        "high": 13357027,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"KARNATAKA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "29;000;00000;000000;0000;000000;STATE;KARNATAKA;Total;13357027;61095297",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_kl_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-KL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 7853754,
+      "uncertainty": {
+        "low": 7853754,
+        "high": 7853754,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"KERALA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "32;000;00000;000000;0000;000000;STATE;KERALA;Total;7853754;33406061",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ld_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-LD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 11574,
+      "uncertainty": {
+        "low": 11574,
+        "high": 11574,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"LAKSHADWEEP\", TRU Total, column No_HH",
+        "verbatim_excerpt": "31;000;00000;000000;0000;000000;STATE;LAKSHADWEEP;Total;11574;64473",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_mh_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-MH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 24421519,
+      "uncertainty": {
+        "low": 24421519,
+        "high": 24421519,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"MAHARASHTRA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "27;000;00000;000000;0000;000000;STATE;MAHARASHTRA;Total;24421519;112374333",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ml_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-ML",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 548059,
+      "uncertainty": {
+        "low": 548059,
+        "high": 548059,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"MEGHALAYA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "17;000;00000;000000;0000;000000;STATE;MEGHALAYA;Total;548059;2966889",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_mn_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-MN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 557859,
+      "uncertainty": {
+        "low": 557859,
+        "high": 557859,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"MANIPUR\", TRU Total, column No_HH",
+        "verbatim_excerpt": "14;000;00000;000000;0000;000000;STATE;MANIPUR;Total;557859;2855794",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_mp_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-MP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 15093256,
+      "uncertainty": {
+        "low": 15093256,
+        "high": 15093256,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"MADHYA PRADESH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "23;000;00000;000000;0000;000000;STATE;MADHYA PRADESH;Total;15093256;72626809",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_mz_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-MZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 222853,
+      "uncertainty": {
+        "low": 222853,
+        "high": 222853,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"MIZORAM\", TRU Total, column No_HH",
+        "verbatim_excerpt": "15;000;00000;000000;0000;000000;STATE;MIZORAM;Total;222853;1097206",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_nl_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-NL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 396002,
+      "uncertainty": {
+        "low": 396002,
+        "high": 396002,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"NAGALAND\", TRU Total, column No_HH",
+        "verbatim_excerpt": "13;000;00000;000000;0000;000000;STATE;NAGALAND;Total;396002;1978502",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_or_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-OR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9637820,
+      "uncertainty": {
+        "low": 9637820,
+        "high": 9637820,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"ODISHA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "21;000;00000;000000;0000;000000;STATE;ODISHA;Total;9637820;41974218",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_pb_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-PB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 5513071,
+      "uncertainty": {
+        "low": 5513071,
+        "high": 5513071,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"PUNJAB\", TRU Total, column No_HH",
+        "verbatim_excerpt": "03;000;00000;000000;0000;000000;STATE;PUNJAB;Total;5513071;27743338",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_py_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-PY",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 302450,
+      "uncertainty": {
+        "low": 302450,
+        "high": 302450,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"PUDUCHERRY\", TRU Total, column No_HH",
+        "verbatim_excerpt": "34;000;00000;000000;0000;000000;STATE;PUDUCHERRY;Total;302450;1247953",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_rj_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-RJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12711146,
+      "uncertainty": {
+        "low": 12711146,
+        "high": 12711146,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"RAJASTHAN\", TRU Total, column No_HH",
+        "verbatim_excerpt": "08;000;00000;000000;0000;000000;STATE;RAJASTHAN;Total;12711146;68548437",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_sk_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-SK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 129006,
+      "uncertainty": {
+        "low": 129006,
+        "high": 129006,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"SIKKIM\", TRU Total, column No_HH",
+        "verbatim_excerpt": "11;000;00000;000000;0000;000000;STATE;SIKKIM;Total;129006;610577",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_tn_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-TN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18524982,
+      "uncertainty": {
+        "low": 18524982,
+        "high": 18524982,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"TAMIL NADU\", TRU Total, column No_HH",
+        "verbatim_excerpt": "33;000;00000;000000;0000;000000;STATE;TAMIL NADU;Total;18524982;72147030",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_tr_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-TR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 855556,
+      "uncertainty": {
+        "low": 855556,
+        "high": 855556,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"TRIPURA\", TRU Total, column No_HH",
+        "verbatim_excerpt": "16;000;00000;000000;0000;000000;STATE;TRIPURA;Total;855556;3673917",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_up_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-UP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 33448035,
+      "uncertainty": {
+        "low": 33448035,
+        "high": 33448035,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"UTTAR PRADESH\", TRU Total, column No_HH",
+        "verbatim_excerpt": "09;000;00000;000000;0000;000000;STATE;UTTAR PRADESH;Total;33448035;199812341",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_ut_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-UT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2056975,
+      "uncertainty": {
+        "low": 2056975,
+        "high": 2056975,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"UTTARAKHAND\", TRU Total, column No_HH",
+        "verbatim_excerpt": "05;000;00000;000000;0000;000000;STATE;UTTARAKHAND;Total;2056975;10086292",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_in_wb_household_2011_orgi_2011_census_pca_state_d",
+      "region_id": "iso:IN-WB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20380315,
+      "uncertainty": {
+        "low": 20380315,
+        "high": 20380315,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-01",
+        "counted_at_end": "2011-03-01",
+        "reported_at": "2021-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census of India 2011 Primary Census Abstract: complete enumeration, number of households (No_HH) in the state/UT, TRU=Total.",
+        "coverage_notes": "Census 2011 'No_HH' = number of households (includes normal, institutional and houseless households as in the PCA). 2011 boundaries; unchanged units only."
+      },
+      "citation": {
+        "source_id": "src_orgi_2011_census_pca_state_district",
+        "locator": "DDW_PCA0000_2011_Indiastatedist.xlsx, Level STATE, row \"WEST BENGAL\", TRU Total, column No_HH",
+        "verbatim_excerpt": "19;000;00000;000000;0000;000000;STATE;WEST BENGAL;Total;20380315;91276115",
+        "direct_url": "https://censusindia.gov.in/nada/index.php/catalog/6191"
+      }
+    },
+    {
+      "id": "obs_iso_kr_11_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-11",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4501031,
+      "uncertainty": {
+        "low": 4501031,
+        "high": 4501031,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"서울특별시\" (code 1), 세대수",
+        "verbatim_excerpt": "1;서울특별시;9,299,548;4,501,031",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_26_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-26",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1573996,
+      "uncertainty": {
+        "low": 1573996,
+        "high": 1573996,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"부산광역시\" (code 2), 세대수",
+        "verbatim_excerpt": "2;부산광역시;3,241,600;1,573,996",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_27_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-27",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1112508,
+      "uncertainty": {
+        "low": 1112508,
+        "high": 1112508,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"대구광역시\" (code 3), 세대수",
+        "verbatim_excerpt": "3;대구광역시;2,353,032;1,112,508",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_28_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-28",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1400788,
+      "uncertainty": {
+        "low": 1400788,
+        "high": 1400788,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"인천광역시\" (code 4), 세대수",
+        "verbatim_excerpt": "4;인천광역시;3,051,961;1,400,788",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_29_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-29",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 658450,
+      "uncertainty": {
+        "low": 658450,
+        "high": 658450,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"광주광역시\" (code 5), 세대수",
+        "verbatim_excerpt": "5;광주광역시;1,392,013;658,450",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_30_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-30",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 697348,
+      "uncertainty": {
+        "low": 697348,
+        "high": 697348,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"대전광역시\" (code 6), 세대수",
+        "verbatim_excerpt": "6;대전광역시;1,440,729;697,348",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_31_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-31",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 499304,
+      "uncertainty": {
+        "low": 499304,
+        "high": 499304,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"울산광역시\" (code 7), 세대수",
+        "verbatim_excerpt": "7;울산광역시;1,091,948;499,304",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_41_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-41",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6121301,
+      "uncertainty": {
+        "low": 6121301,
+        "high": 6121301,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"경기도\" (code 9), 세대수",
+        "verbatim_excerpt": "9;경기도;13,730,135;6,121,301",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_42_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-42",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 768900,
+      "uncertainty": {
+        "low": 768900,
+        "high": 768900,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"강원특별자치도\" (code 10), 세대수",
+        "verbatim_excerpt": "10;강원특별자치도;1,508,500;768,900",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_43_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-43",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 797797,
+      "uncertainty": {
+        "low": 797797,
+        "high": 797797,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"충청북도\" (code 11), 세대수",
+        "verbatim_excerpt": "11;충청북도;1,596,502;797,797",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_44_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-44",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1062282,
+      "uncertainty": {
+        "low": 1062282,
+        "high": 1062282,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"충청남도\" (code 12), 세대수",
+        "verbatim_excerpt": "12;충청남도;2,136,753;1,062,282",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_45_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-45",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 868116,
+      "uncertainty": {
+        "low": 868116,
+        "high": 868116,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"전북특별자치도\" (code 13), 세대수",
+        "verbatim_excerpt": "13;전북특별자치도;1,724,856;868,116",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_46_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-46",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 913284,
+      "uncertainty": {
+        "low": 913284,
+        "high": 913284,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"전라남도\" (code 14), 세대수",
+        "verbatim_excerpt": "14;전라남도;1,779,135;913,284",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_47_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-47",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1295685,
+      "uncertainty": {
+        "low": 1295685,
+        "high": 1295685,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"경상북도\" (code 15), 세대수",
+        "verbatim_excerpt": "15;경상북도;2,506,526;1,295,685",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_48_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-48",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1548615,
+      "uncertainty": {
+        "low": 1548615,
+        "high": 1548615,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"경상남도\" (code 16), 세대수",
+        "verbatim_excerpt": "16;경상남도;3,207,383;1,548,615",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_49_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-49",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 315462,
+      "uncertainty": {
+        "low": 315462,
+        "high": 315462,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"제주특별자치도\" (code 17), 세대수",
+        "verbatim_excerpt": "17;제주특별자치도;664,792;315,462",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    },
+    {
+      "id": "obs_iso_kr_50_household_2025_mois_2026_resident_registrat",
+      "region_id": "iso:KR-50",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 165220,
+      "uncertainty": {
+        "low": 165220,
+        "high": 165220,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Ministry of the Interior and Safety resident registration: number of registered households (sedae) by si/do at month end, December 2025.",
+        "coverage_notes": "Registered households (sedaesu) in the resident register, same basis as the registered population (excludes foreigner households). Month-end Dec 2025."
+      },
+      "citation": {
+        "source_id": "src_mois_2026_resident_registration_stat",
+        "locator": "jumin.mois.go.kr statMonth.do, December 2025, row \"세종특별자치시\" (code 8), 세대수",
+        "verbatim_excerpt": "8;세종특별자치시;391,965;165,220",
+        "direct_url": "https://jumin.mois.go.kr/statMonth.do"
+      }
+    }
+  ]
+}
