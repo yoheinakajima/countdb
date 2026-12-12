@@ -1,0 +1,2158 @@
+{
+  "changeset_id": "cs_2026_12_11_454_registries_tech_satellite_active",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "registries"
+  },
+  "summary": "Registry-based counts per country plus Earth: IAEA PRIS reactors, CIA Factbook airports, UNCTAD merchant fleet, Smithsonian GVP Holocene volcanoes, UCS/ESA active satellites (tech.satellite.active, 74 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_tech_satellite_active_2026_esa_2026_space_environment_r",
+      "region_id": "earth",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 11300,
+      "uncertainty": {
+        "low": 11250,
+        "high": 11350,
+        "precision": "rounded_hundreds"
+      },
+      "clocks": {
+        "counted_at_start": "2026-02-01",
+        "counted_at_end": "2026-02-01",
+        "reported_at": "2026-09-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "ESA's MASTER debris and meteoroid model estimates the space-object population at reference epoch 1 Feb 2026, including approximately 11,300 active payloads.",
+        "coverage_notes": "'Active payloads' (operational satellites) from ESA's MASTER model at reference epoch 1 February 2026, printed as 'approximately 11,300', so treated as rounded to hundreds. Model-based figure covering objects >10 cm, not a registry count; UCS's 2023 database listed 7,560 operational satellites."
+      },
+      "citation": {
+        "source_id": "src_esa_2026_space_environment_report",
+        "locator": "ESA Annual Space Environment Report, Issue 10.1 (8 Sep 2026), Section 2.4 'Non-catalogued and modelled objects'",
+        "verbatim_excerpt": "68,450 space objects greater than 10 cm (including approximately 11,300 active payloads)",
+        "direct_url": "https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_latest.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_ae_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"United Arab Emirates\"",
+        "verbatim_excerpt": "Al Yah-3\tAl Yah-3\tBrazil\tUnited Arab Emirates",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ao_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AO",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Angola\"",
+        "verbatim_excerpt": "Angosat-2\tAngosat-2\tNR (12/22)\tAngola",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ar_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 47,
+      "uncertainty": {
+        "low": 47,
+        "high": 47,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Argentina\"",
+        "verbatim_excerpt": "AprizeSat 1 (LatinSat-C)\tAprizeSat 1\tUSA\tArgentina",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_at_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AT",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Austria\"",
+        "verbatim_excerpt": "ADLER-2\tADLER-2\tNR (9/23)\tAustria",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_au_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AU",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 23,
+      "uncertainty": {
+        "low": 23,
+        "high": 23,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Australia\"",
+        "verbatim_excerpt": "Buccaneer RMM\tBuccaneer RMM\tAustralia\tAustralia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_az_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:AZ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Azerbaijan\"",
+        "verbatim_excerpt": "Azerspace 1/Africasat-1a\tAzerspace 1/Africasat-1a\tAzerbaijan\tAzerbaijan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_bd_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BD",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Bangladesh\"",
+        "verbatim_excerpt": "Bangabandhu 1 \tBangabandhu 1\tNR\tBangladesh",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_be_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Belgium\"",
+        "verbatim_excerpt": "Arthur\tArthur\tBelgium\tBelgium",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_bg_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BG",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Bulgaria\"",
+        "verbatim_excerpt": "BulgariaSat-1\tBulgariaSat-1\tNR\tBulgaria",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_bo_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BO",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Bolivia\"",
+        "verbatim_excerpt": "TKSat-1 (T�pac Katari Satellite 1)\tTKSat-1\tBolivia\tBolivia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_br_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Brazil\"",
+        "verbatim_excerpt": "Alfa Crux\tAlfa Crux\tBrazil\tBrazil",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_by_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:BY",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Belarus\"",
+        "verbatim_excerpt": "Belintersat-1\tBelintersat-1\tBelarus\tBelarus",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ca_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 60,
+      "uncertainty": {
+        "low": 60,
+        "high": 60,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Canada\"",
+        "verbatim_excerpt": "Anik F1 \tAnik F1\tCanada\tCanada",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ch_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CH",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Switzerland\"",
+        "verbatim_excerpt": "Astrocast-0101\tAstrocast-0101 \tNR (1/22)\tSwitzerland",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_cl_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CL",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Chile\"",
+        "verbatim_excerpt": "PlantSat\tPlantSat\tNR (4/22)\tChile",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_cn_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CN",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 618,
+      "uncertainty": {
+        "low": 618,
+        "high": 618,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"China\"",
+        "verbatim_excerpt": "Apstar 6C\tApstar 6C\tChina\tChina",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_co_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CO",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Colombia\"",
+        "verbatim_excerpt": "FACSAT-1 \tFACSAT-1\tColombia\tColombia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_cz_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:CZ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Czech Republic\"",
+        "verbatim_excerpt": "BDSAT (CZE-BDSAT)\tBDSAT\tNR (4/22)\tCzech Republic",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_de_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:DE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 47,
+      "uncertainty": {
+        "low": 47,
+        "high": 47,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Germany\"",
+        "verbatim_excerpt": "Beesat-5 (Berlin Experimental and Educational Satellite-5)\tBeesat-5\tGermany\tGermany",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_dk_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:DK",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Denmark\"",
+        "verbatim_excerpt": "AAt-4\tAAt-4\tDenmark\tDenmark",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_dz_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:DZ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Algeria\"",
+        "verbatim_excerpt": "Alcomsat (Algerian Communications Satellite)\tAlcomsat\tAlgeria\tAlgeria",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ec_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:EC",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Ecuador\"",
+        "verbatim_excerpt": "Ecuador-UTE\tEcuador-UTE\tNR \tEcuador",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ee_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:EE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Estonia\"",
+        "verbatim_excerpt": "TTU100 (H�marik)\tTTU100\tNR (12/20)\tEstonia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_eg_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:EG",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Egypt\"",
+        "verbatim_excerpt": "EgyptSat-A \tEgyptSat-A\tNR\tEgypt",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_es_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:ES",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 24,
+      "uncertainty": {
+        "low": 24,
+        "high": 24,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Spain\"",
+        "verbatim_excerpt": "AISTechSat-2\tAISTechSat-2\tSpain\tSpain",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_et_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:ET",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Ethiopia\"",
+        "verbatim_excerpt": "ET-SMART-RSS (Zhixing-1A)\tET-SMART-RSS\tChina\tEthiopia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_fi_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:FI",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 25,
+      "uncertainty": {
+        "low": 25,
+        "high": 25,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Finland\"",
+        "verbatim_excerpt": "Aalto-1 \tAalto-1\tFinland\tFinland",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_fr_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:FR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 33,
+      "uncertainty": {
+        "low": 33,
+        "high": 33,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"France\"",
+        "verbatim_excerpt": "BRO-1\tBRO-1\tFrance\tFrance",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_gb_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:GB",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 651,
+      "uncertainty": {
+        "low": 651,
+        "high": 651,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"United Kingdom\"",
+        "verbatim_excerpt": "AAC AIS-Sat1 (Kelpie 1)\tAAC AIS-Sat1�(Kelpie 1)\tUnited Kingdom\tUnited Kingdom",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_gr_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:GR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Greece\"",
+        "verbatim_excerpt": "\"Hellas-Sat 2 (Intelsat K-TV, NSS K-TV)\"\tHellasSat-2\tGreece\tGreece",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_hu_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:HU",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Hungary\"",
+        "verbatim_excerpt": "RadCube\tRadCube\tNR (9/21)\tHungary",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_id_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:ID",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Indonesia\"",
+        "verbatim_excerpt": "BRISat\tBRISat\tIndonesia\tIndonesia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_il_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:IL",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Israel\"",
+        "verbatim_excerpt": "Adelis-Sampson 1\tAdelis-Sampson 1\tNR\tIsrael",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_in_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:IN",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 59,
+      "uncertainty": {
+        "low": 59,
+        "high": 59,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"India\"",
+        "verbatim_excerpt": "Astrosat\tAstrosat\tIndia\tIndia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_iq_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:IQ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Iraq\"",
+        "verbatim_excerpt": "TIGRISat\tTIGRISat\tIraq\tIraq",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ir_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:IR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Iran\"",
+        "verbatim_excerpt": "Khayyam\tKhayyam\tNR (12/22)\tIran",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_it_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:IT",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Italy\"",
+        "verbatim_excerpt": "COSMO-Skymed 1 (Constellation of small Satellites for Mediterranean basin Observation)\tCOSMO-Skymed 1\tItaly\tItaly",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_jo_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:JO",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Jordan\"",
+        "verbatim_excerpt": "JYISat (JO 97)\tJYISat\tNR\tJordan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_jp_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:JP",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 87,
+      "uncertainty": {
+        "low": 87,
+        "high": 87,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Japan\"",
+        "verbatim_excerpt": "ALE-2 (Astro Live Experiences-2)\tALE-2\tNR\tJapan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ke_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:KE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Kenya\"",
+        "verbatim_excerpt": "Taifa-1\tTaifa-1\tNR (9/23)\tKenya",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_kr_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:KR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 21,
+      "uncertainty": {
+        "low": 21,
+        "high": 21,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"South Korea\"",
+        "verbatim_excerpt": "\"ANASIS-II (Army, Navy Air Force Satellite Information System 2, KMilSatCom 1)\"\tANASIS-II\tSouth Korea\tSouth Korea",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_kw_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:KW",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Kuwait\"",
+        "verbatim_excerpt": "KuwaitSat-1\tKuwaitSat-1\tNR (9/23)\tKuwait",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_kz_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:KZ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Kazakhstan\"",
+        "verbatim_excerpt": "Al-Farabi-2\tAl-Farabi-2\tNR\tKazakhstan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_la_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:LA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Laos\"",
+        "verbatim_excerpt": "LaoSat-1\tLaoSat-1\tLaos\tLaos",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_lt_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:LT",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Lithuania\"",
+        "verbatim_excerpt": "AII-Bravo\tAII-Bravo\tLithuania\tLithuania",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_lu_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:LU",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 57,
+      "uncertainty": {
+        "low": 57,
+        "high": 57,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Luxembourg\"",
+        "verbatim_excerpt": "Astra 1G \tAstra 1G\tLuxembourg\tLuxembourg",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ma_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:MA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Morocco\"",
+        "verbatim_excerpt": "Mohammed VI-A \tMohammed VI-A\tNR\tMorocco",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_mc_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:MC",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Monaco\"",
+        "verbatim_excerpt": "RoseyCubesat-1   \tRoseyCubesat-1   \tNR (9/23)\tMonaco",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:MX",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Mexico\"",
+        "verbatim_excerpt": "D2/AtlaCom-1 \tD2/AtlaCom-1 \tLithuania\tMexico",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_my_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:MY",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Malaysia\"",
+        "verbatim_excerpt": "INNOSat-2 (Innovation Satellite-2)\tINNOSat-2\tNR\tMalaysia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ng_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:NG",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Nigeria\"",
+        "verbatim_excerpt": "NigComSat-1R\tNigComSat-1R\tChina\tNigeria",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_nl_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:NL",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Netherlands\"",
+        "verbatim_excerpt": "Brik-II\tBrik-II\tNetherlands\tNetherlands",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_no_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:NO",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Norway\"",
+        "verbatim_excerpt": "AISSat-1 (Automatic Identification System Satellite-1)\tAISSat-1\tNorway\tNorway",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_np_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:NP",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Nepal\"",
+        "verbatim_excerpt": "Sanosat-1\tSanosat-1\tNR (4/22)\tNepal",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_nz_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:NZ",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"New Zealand\"",
+        "verbatim_excerpt": "Photon Pathstone\tPhoton Pathstone\tUSA\tNew Zealand",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_pe_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:PE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Peru\"",
+        "verbatim_excerpt": "Pert-1\tPert-1\tPeru\tPeru",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_pk_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:PK",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Pakistan\"",
+        "verbatim_excerpt": "Paksat-1R \tPaksat-1R\tPakistan\tPakistan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_pl_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:PL",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Poland\"",
+        "verbatim_excerpt": "STORK-1\tSTORK-1\tNR (4/22)\tPoland",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ru_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:RU",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 181,
+      "uncertainty": {
+        "low": 181,
+        "high": 181,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Russia\"",
+        "verbatim_excerpt": "AmGU-1 (AmurSat-1)\tAmGU-1\tRussia\tRussia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_sa_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:SA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Saudi Arabia\"",
+        "verbatim_excerpt": "KSU Cubesat\tKSU Cubesat\tNR (5/21)\tSaudi Arabia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_sd_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:SD",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Sudan\"",
+        "verbatim_excerpt": "SRSS-1 (Sudan Remote Sensing Satellite 1)\tSRSS-1\tChina\tSudan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_se_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:SE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Sweden\"",
+        "verbatim_excerpt": "Odin \tOdin\tSweden\tSweden",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_sg_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:SG",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'. Includes 1 row whose country is misspelled 'Sinapore' in the UCS file."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Singapore\"",
+        "verbatim_excerpt": "Athenoxat-1 (Athene Noctua Experimental Satellite) \tAthenoxat-1\tNR\tSingapore",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_si_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:SI",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Slovenia\"",
+        "verbatim_excerpt": "NEMO-HD\tNEMO-HD\tNR (12/20)\tSlovenia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_th_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:TH",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Thailand\"",
+        "verbatim_excerpt": "JAISAT-1\tJAISAT-1\tNR\tThailand",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_tn_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:TN",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Tunisia\"",
+        "verbatim_excerpt": "Challenge One\tChallenge One\tRussia\tTunisia",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_tr_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:TR",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Turkey\"",
+        "verbatim_excerpt": "ASELSAT\tASELSAT\tNR\tTurkey",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_tw_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:TW",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Taiwan\"",
+        "verbatim_excerpt": "\"COSMIC 2-1 (COSMIC FM-1, Formosat 7A)\"\tCOSMIC 2-1\tNR\tTaiwan",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ua_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:UA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Ukraine\"",
+        "verbatim_excerpt": "PolyITAN-1\tPolyITAN-1\tNR\tUkraine",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_us_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:US",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 5165,
+      "uncertainty": {
+        "low": 5165,
+        "high": 5165,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"USA\"",
+        "verbatim_excerpt": "1HOPSAT-TD (1st-generation High Optical Performance Satellite)\t1HOPSAT-TD\tNR\tUSA",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_ve_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:VE",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Venezuela\"",
+        "verbatim_excerpt": "\"VRSS-1 (Venezuelan Remote Sensing Satellite, Francisco Miranda)\"\tVRSS-1\tVenezuela\tVenezuela",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_vn_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:VN",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"Vietnam\"",
+        "verbatim_excerpt": "MicroDragon\tMicroDragon\tNR\tVietnam",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    },
+    {
+      "id": "obs_iso_za_tech_satellite_active_2023_ucs_2023_satellite_database",
+      "region_id": "iso:ZA",
+      "entity_id": "tech.satellite.active",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-05-01",
+        "counted_at_end": "2023-05-01",
+        "reported_at": "2024-01-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Tally of rows in the UCS Satellite Database (one row per operational satellite) whose 'Country of Operator/Owner' column matches this country.",
+        "coverage_notes": "UCS Satellite Database (text file, 'Data current through: 5/1/23' per the UCS page; UCS has paused updates, so this is the latest edition). Tally of satellite rows whose 'Country of Operator/Owner' equals this country. Satellites with several operator countries (e.g. 'USA/Japan'), 'Multinational', 'ESA' and blank entries are not attributed to any country. Counts are of operational satellites as of 1 May 2023, so they are older than other 2026 figures; UCS rows total 7,560 satellites (the file has 7,562 data rows incl. 2 blank-country rows) and its USA figure by this column differs slightly from the page's 'quick facts'."
+      },
+      "citation": {
+        "source_id": "src_ucs_2023_satellite_database",
+        "locator": "UCS Satellite Database, column \"Country of Operator/Owner\" = \"South Africa\"",
+        "verbatim_excerpt": "MDASat-1A (Maritime Domain Awareness Satellite)\tMDASat-1A\tNR (4/22)\tSouth Africa",
+        "direct_url": "https://www.ucs.org/media/11493"
+      }
+    }
+  ]
+}

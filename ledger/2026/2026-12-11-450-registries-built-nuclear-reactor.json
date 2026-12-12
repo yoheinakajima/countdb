@@ -1,0 +1,997 @@
+{
+  "changeset_id": "cs_2026_12_11_450_registries_built_nuclear_reactor",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "registries"
+  },
+  "summary": "Registry-based counts per country plus Earth: IAEA PRIS reactors, CIA Factbook airports, UNCTAD merchant fleet, Smithsonian GVP Holocene volcanoes, UCS/ESA active satellites (built.nuclear_reactor, 32 observations)",
+  "sources": [
+    {
+      "id": "src_iaea_2026_pris_operational_reactors",
+      "title": "Power Reactor Information System (PRIS): In Operation reactors by country (world and country statistics)",
+      "publisher": "International Atomic Energy Agency (IAEA)",
+      "url": "https://pris.iaea.org/PRIS/WorldStatistics/OperationalReactorsByCountry.aspx",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_cia_2026_world_factbook_airports",
+      "title": "The World Factbook, Transportation: Airports (factbook.json public-domain mirror)",
+      "publisher": "U.S. Central Intelligence Agency",
+      "url": "https://github.com/factbook/factbook.json",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-09-11",
+      "license": "Public domain (CIA World Factbook)"
+    },
+    {
+      "id": "src_unctad_2026_merchant_fleet",
+      "title": "UNCTADstat US.MerchantFleet: Merchant fleet, world fleet by flag of registration and ship type (number of ships)",
+      "publisher": "UN Trade and Development (UNCTAD)",
+      "url": "https://unctadstat.unctad.org/datacentre/dataviewer/US.MerchantFleet",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-11-23"
+    },
+    {
+      "id": "src_smithsonian_gvp_2026_holocene_volcanoes",
+      "title": "Volcanoes of the World (VOTW) Holocene volcano list, GVP web service (GVP-VOTW:E3WebApp_HoloceneVolcanoes)",
+      "publisher": "Smithsonian Institution, Global Volcanism Program",
+      "url": "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/wfs",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_ucs_2023_satellite_database",
+      "title": "UCS Satellite Database (text format, data current through 5/1/23)",
+      "publisher": "Union of Concerned Scientists",
+      "url": "https://www.ucs.org/resources/satellite-database",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2023-05-01"
+    },
+    {
+      "id": "src_esa_2026_space_environment_report",
+      "title": "ESA's Annual Space Environment Report, Issue 10.1 (8 September 2026)",
+      "publisher": "European Space Agency, Space Debris Office",
+      "url": "https://www.sdo.esoc.esa.int/environment_report/Space_Environment_Report_latest.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-09-08"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_earth_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "earth",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 419,
+      "uncertainty": {
+        "low": 419,
+        "high": 419,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "World total of PRIS reactors 'In Operation'. Count as of the fetch date 2026-12-11."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS world-statistics API, statisticType InOperation (\"In Operation\")",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"section1\":\"419 reactors\",\"section2\":\"31 countries\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ae_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:AE",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode AE",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"AE\",\"numberOfReactors\":\"4 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_am_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:AM",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode AM",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"AM\",\"numberOfReactors\":\"1 reactor\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ar_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:AR",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode AR",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"AR\",\"numberOfReactors\":\"3 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_be_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:BE",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode BE",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"BE\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_bg_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:BG",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode BG",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"BG\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_br_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:BR",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode BR",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"BR\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_by_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:BY",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode BY",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"BY\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ca_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:CA",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 17,
+      "uncertainty": {
+        "low": 17,
+        "high": 17,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode CA",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"CA\",\"numberOfReactors\":\"17 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ch_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:CH",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode CH",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"CH\",\"numberOfReactors\":\"4 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_cn_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:CN",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 61,
+      "uncertainty": {
+        "low": 61,
+        "high": 61,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode CN",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"CN\",\"numberOfReactors\":\"61 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_cz_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:CZ",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode CZ",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"CZ\",\"numberOfReactors\":\"6 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_es_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:ES",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode ES",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"ES\",\"numberOfReactors\":\"7 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_fi_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:FI",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode FI",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"FI\",\"numberOfReactors\":\"5 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_fr_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:FR",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 57,
+      "uncertainty": {
+        "low": 57,
+        "high": 57,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode FR",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"FR\",\"numberOfReactors\":\"57 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_gb_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:GB",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode GB",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"GB\",\"numberOfReactors\":\"9 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_hu_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:HU",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode HU",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"HU\",\"numberOfReactors\":\"4 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_in_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:IN",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 23,
+      "uncertainty": {
+        "low": 23,
+        "high": 23,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode IN",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"IN\",\"numberOfReactors\":\"23 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ir_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:IR",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode IR",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"IR\",\"numberOfReactors\":\"1 reactor\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_jp_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:JP",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode JP",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"JP\",\"numberOfReactors\":\"14 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_kr_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:KR",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 26,
+      "uncertainty": {
+        "low": 26,
+        "high": 26,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode KR",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"KR\",\"numberOfReactors\":\"26 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_mx_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:MX",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode MX",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"MX\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_nl_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:NL",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode NL",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"NL\",\"numberOfReactors\":\"1 reactor\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_pk_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:PK",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode PK",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"PK\",\"numberOfReactors\":\"6 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ro_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:RO",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode RO",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"RO\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ru_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:RU",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 34,
+      "uncertainty": {
+        "low": 34,
+        "high": 34,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode RU",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"RU\",\"numberOfReactors\":\"34 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_se_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:SE",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode SE",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"SE\",\"numberOfReactors\":\"6 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_si_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:SI",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode SI",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"SI\",\"numberOfReactors\":\"1 reactor\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_sk_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:SK",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode SK",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"SK\",\"numberOfReactors\":\"6 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_ua_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:UA",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode UA",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"UA\",\"numberOfReactors\":\"15 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_us_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:US",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 94,
+      "uncertainty": {
+        "low": 94,
+        "high": 94,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode US",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"US\",\"numberOfReactors\":\"94 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    },
+    {
+      "id": "obs_iso_za_built_nuclear_reactor_2026_iaea_2026_pris_operational_r",
+      "region_id": "iso:ZA",
+      "entity_id": "built.nuclear_reactor",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "IAEA PRIS, the agency's registry of nuclear power reactors, lists reactors with status 'In Operation' per country as reported by member-state operators.",
+        "coverage_notes": "Power reactors with PRIS status 'In Operation' (excludes suspended operation, under construction and permanently shut down). Count as of the API fetch date 2026-12-11; PRIS shows no separate as-of date."
+      },
+      "citation": {
+        "source_id": "src_iaea_2026_pris_operational_reactors",
+        "locator": "PRIS country-statistics API (feeds \"Operational reactors by country\"), statisticType InOperation, countryCode ZA",
+        "verbatim_excerpt": "\"statisticType\":\"InOperation\",\"countryCode\":\"ZA\",\"numberOfReactors\":\"2 reactors\"",
+        "direct_url": "https://pris-stats.iaea.org/countrystatistics/country-statistics/"
+      }
+    }
+  ]
+}
