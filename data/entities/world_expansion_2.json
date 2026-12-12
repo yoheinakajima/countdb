@@ -1,0 +1,157 @@
+[
+  {
+    "id": "military.nuclear_warhead",
+    "name": "Nuclear Warheads",
+    "category": "defense_security",
+    "parent_entity_id": null,
+    "unit": "warheads",
+    "description": "Nuclear warheads in a state's total inventory: deployed, held in reserve, and retired awaiting dismantlement.",
+    "inclusion_criteria": "Total inventory as estimated by independent researchers (e.g. FAS, SIPRI); if a source gives only the military stockpile, say so in coverage_notes.",
+    "aliases": [
+      "nukes",
+      "nuclear weapons",
+      "atomic bombs"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.9,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country"
+    ]
+  },
+  {
+    "id": "human.millionaire",
+    "name": "Millionaires (US Dollar)",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Adults whose net worth (assets minus debts) is at least one million US dollars.",
+    "inclusion_criteria": "Wealth-report estimates in nominal US dollars; name the report year and exchange-rate basis in coverage_notes.",
+    "aliases": [
+      "dollar millionaires",
+      "high net worth individuals"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.police_officer",
+    "name": "Police Officers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Personnel of public police agencies whose main duties are preventing and detecting crime and maintaining public order.",
+    "inclusion_criteria": "UNODC/national definitions of police personnel; exclude civilian staff where the source separates them, and say which in coverage_notes.",
+    "aliases": [
+      "police",
+      "police personnel",
+      "law enforcement officers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "built.golf_course",
+    "name": "Golf Courses",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "courses",
+    "description": "Golf courses (9 holes or more) operating in a place, as counted by golf's governing bodies.",
+    "inclusion_criteria": "Facilities counted by The R&A / national federations; 9- and 18-hole courses each count once per facility as the source does.",
+    "aliases": [
+      "golf clubs",
+      "golf facilities"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "institution.university",
+    "name": "Universities",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "institutions",
+    "description": "Degree-granting higher-education institutions (universities and equivalent colleges).",
+    "inclusion_criteria": "Institutions listed by the source as awarding bachelor's degrees or higher; name the directory in coverage_notes.",
+    "aliases": [
+      "universities",
+      "colleges",
+      "higher education institutions"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "transport.aircraft.commercial",
+    "name": "Commercial Airliners in Service",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "aircraft",
+    "description": "Passenger and freight jet and turboprop airliners in active commercial service worldwide.",
+    "inclusion_criteria": "Active fleet counts from aviation fleet databases (excludes parked/stored aircraft unless the source includes them; say which).",
+    "aliases": [
+      "airliners",
+      "commercial aircraft",
+      "airline fleet"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global"
+    ]
+  },
+  {
+    "id": "telecom.submarine_cable",
+    "name": "Submarine Communications Cables",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "cables",
+    "description": "Active and planned-for-service fibre-optic communications cable systems laid on the sea floor.",
+    "inclusion_criteria": "Systems counted by TeleGeography's Submarine Cable Map; global only because cables connect several countries.",
+    "aliases": [
+      "undersea cables",
+      "subsea cables",
+      "submarine internet cables"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global"
+    ]
+  }
+]
