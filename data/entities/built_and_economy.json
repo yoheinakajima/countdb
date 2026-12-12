@@ -154,6 +154,36 @@
       "admin1",
       "admin2",
       "locality"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "naics_sector": {
+        "label": "Industry (NAICS sector)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "agriculture_forestry_fishing",
+          "mining_oil_gas",
+          "utilities",
+          "construction",
+          "manufacturing",
+          "wholesale_trade",
+          "retail_trade",
+          "transportation_warehousing",
+          "information",
+          "finance_insurance",
+          "real_estate_rental_leasing",
+          "professional_scientific_technical",
+          "management_of_companies",
+          "administrative_support_waste_management",
+          "educational_services",
+          "health_care_social_assistance",
+          "arts_entertainment_recreation",
+          "accommodation_food_services",
+          "other_services",
+          "industries_not_classified"
+        ],
+        "description": "Two-digit sector of the North American Industry Classification System (2022): 11 agriculture forestry fishing; 21 mining oil gas; 22 utilities; 23 construction; 31-33 manufacturing; 42 wholesale trade; 44-45 retail trade; 48-49 transportation warehousing; 51 information; 52 finance insurance; 53 real estate rental leasing; 54 professional scientific technical; 55 management of companies; 56 administrative support waste management; 61 educational services; 62 health care social assistance; 71 arts entertainment recreation; 72 accommodation food services; 81 other services; 99 industries not classified."
+      }
+    }
   }
 ]

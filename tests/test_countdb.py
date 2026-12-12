@@ -238,5 +238,29 @@ class TestCountDB(unittest.TestCase):
         self.assertIn(hits[0]["entity_id"], {"animal.dog", "animal.dog.pet"})
 
 
+    def test_12_one_sources_yearly_series_is_not_a_conflict(self) -> None:
+        base = self.state.observations["obs_shoreline_human_2020"]
+
+        def variant(oid, source_id, end, value):
+            o = copy.deepcopy(base)
+            o.update(id=oid, value=value, uncertainty={"low": value, "high": value, "precision": "exact"})
+            o["clocks"] = dict(o["clocks"], counted_at_start=end, counted_at_end=end)
+            o["citation"] = dict(o["citation"], source_id=source_id)
+            o.pop("supersedes_observation_id", None)
+            return o
+
+        def shoreline_conflicts(extra):
+            mod_state = copy.copy(self.state)
+            mod_state.observations = dict(self.state.observations, **{o["id"]: o for o in extra})
+            rec2 = reconcile_repository(mod_state, write_disk=False)
+            return [c for c in rec2["conflicts"] if c.get("region_id") == "place:us-wa-shoreline"]
+
+        src = base["citation"]["source_id"]
+        # The same publisher's figure 15 months later, 8% higher: a time series, not a disagreement.
+        self.assertEqual(shoreline_conflicts([variant("obs_t_next_year", src, "2021-07-01", round(base["value"] * 1.08))]), [])
+        # The same figure from a different source counts as a disagreement, as before.
+        other = variant("obs_t_other_source", "src_t_other", base["clocks"]["counted_at_end"], round(base["value"] * 1.08))
+        self.assertEqual(len(shoreline_conflicts([other])), 1)
+
 if __name__ == "__main__":
     unittest.main()

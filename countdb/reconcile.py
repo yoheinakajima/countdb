@@ -51,7 +51,8 @@ def reconcile_repository(
     for obs in active_obs:
         bkey = canonical_breakdown_key(obs.get("breakdown"))
         cell = (obs["region_id"], obs["entity_id"], bkey)
-        cell_raw.setdefault(cell, []).append(copy.deepcopy(obs))
+        # No copy: scoring builds a new record per observation and replaces, never edits, nested fields.
+        cell_raw.setdefault(cell, []).append(obs)
 
     obs_corr_status: dict[str, str] = {}
     cell_has_conflict: set[tuple[str, str, str]] = set()
@@ -62,6 +63,9 @@ def reconcile_repository(
                 for j in range(i + 1, len(items)):
                     o1, o2 = items[i], items[j]
                     gap = _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"])
+                    # One source's yearly (or rarer) figures are a time series, not a disagreement.
+                    if gap >= 300 and o1["citation"]["source_id"] == o2["citation"]["source_id"]:
+                        continue
                     if gap <= 545:
                         u1, u2 = o1["uncertainty"], o2["uncertainty"]
                         v1, v2 = float(o1["value"]), float(o2["value"])
@@ -125,7 +129,7 @@ def reconcile_repository(
             if _days_between(r["clocks"]["counted_at_end"], newest_date) <= 365
         ]
         candidates.sort(key=lambda r: (r["score"]["effective_score"], r["clocks"]["counted_at_end"]), reverse=True)
-        best_cells[cell] = copy.deepcopy(candidates[0])
+        best_cells[cell] = dict(candidates[0])
 
     inferred_records: list[dict[str, Any]] = []
 
@@ -722,25 +726,14 @@ def reconcile_repository(
     if write_disk:
         derived_dir = state.root / "derived"
         derived_dir.mkdir(parents=True, exist_ok=True)
-        (derived_dir / "reconciled.json").write_text(
-            json.dumps(
-                {"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells},
-                indent=2,
-                ensure_ascii=False,
-            ) + "\n",
-            encoding="utf-8",
-        )
-        (derived_dir / "inferred.jsonl").write_text(
-            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in inferred_records),
-            encoding="utf-8",
-        )
-        (derived_dir / "conflicts.jsonl").write_text(
-            "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in conflicts),
-            encoding="utf-8",
-        )
-        (derived_dir / "observations_scored.jsonl").write_text(
-            "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in scored_raw_by_id.values()),
-            encoding="utf-8",
-        )
+        # Streamed and compact: at 100k+ observations an indented one-shot dump needs gigabytes.
+        with (derived_dir / "reconciled.json").open("w", encoding="utf-8") as f:
+            json.dump({"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells},
+                      f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        for name, rows in (("inferred.jsonl", inferred_records), ("conflicts.jsonl", conflicts),
+                           ("observations_scored.jsonl", scored_raw_by_id.values())):
+            with (derived_dir / name).open("w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
     return result
