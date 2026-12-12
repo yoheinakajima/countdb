@@ -4,9 +4,10 @@
 // Front page: every thing counted, with its figure for Earth, over a globe that maps one of them.
 // Explorer: one "what" (a thing) and one "where" (a place) drive the whole screen. The globe shows the
 // place's parts shaded by the thing; the panel shows the place in full.
-// Data: data/core.json has one short row per cell for everything down to first-level regions. Counties and
-// districts (shapes and cells) come one country at a time, when one of its regions is opened; provenance,
-// sources, search vectors and the work queue are fetched only when needed (see docs/SITE_DESIGN.md).
+// Data: data/core.json has one short row per total for everything down to first-level regions. Everything
+// else is fetched when a view needs it: a thing's breakdowns (parts/) and yearly values (series/), a
+// region's counties, districts and towns (cells/ and geo/), the list of every small place (places.json),
+// provenance (detail/), sources, search vectors and the work queue (see docs/SITE_DESIGN.md).
 
 const $ = s => document.querySelector(s);
 
@@ -107,6 +108,21 @@ const SHORT = {
   'infrastructure.ev_charger': 'EV charging points', 'transport.aircraft.commercial': 'Airliners', 'telecom.submarine_cable': 'Submarine cables',
   'vehicle.car': 'Cars', 'vehicle.truck': 'Trucks', 'vehicle.bus': 'Buses', 'economy.atm': 'ATMs', 'built.power_plant': 'Power plants',
   'animal.buffalo': 'Buffaloes', 'military.nuclear_warhead': 'Nuclear warheads',
+  'economy.nonemployer_business': 'One-person businesses', 'economy.enterprise': 'Enterprises', 'human.refugee_abroad': 'Refugees who fled from here',
+  'human.asylum_seeker': 'Asylum seekers', 'human.internally_displaced': 'Internally displaced people', 'human.stateless': 'Stateless people',
+  'human.international_migrant': 'International migrants', 'human.student.pre_primary': 'Pre-primary pupils', 'human.teacher.pre_primary': 'Pre-primary teachers',
+  'human.teacher.tertiary': 'University teachers', 'human.judge': 'Judges', 'human.nurse_midwife': 'Nurses and midwives',
+  'institution.postsecondary': 'Colleges', 'institution.school.private': 'Private schools', 'institution.community_health_center': 'Community health centres',
+  'institution.dialysis_facility': 'Dialysis centres', 'institution.home_health_agency': 'Home health agencies', 'institution.hospital_bed': 'Hospital beds',
+  'culture.historic_place': 'Historic places', 'culture.biosphere_reserve': 'Biosphere reserves', 'geo.ramsar_site': 'Ramsar wetlands', 'geo.glacier': 'Glaciers',
+  'tourism.bedroom': 'Tourist bedrooms', 'animal.mule': 'Mules', 'animal.rabbit': 'Farmed rabbits', 'animal.camelid_other': 'Llamas and alpacas',
+  'animal.camel': 'Camels', 'animal.donkey': 'Donkeys', 'animal.duck': 'Ducks', 'animal.goose': 'Geese', 'animal.beehive': 'Beehives', 'animal.ant': 'Ants',
+  'machine.tractor': 'Tractors', 'machine.combine_harvester': 'Combine harvesters', 'rail.locomotive': 'Locomotives', 'rail.passenger_car': 'Railway carriages',
+  'rail.freight_wagon': 'Freight wagons', 'transport.aircraft.registered': 'Registered aircraft', 'transport.ship.merchant': 'Merchant ships',
+  'infrastructure.communication_tower': 'Antenna towers', 'vehicle.motorcycle': 'Motorcycles', 'human.billionaire': 'Billionaires',
+  'human.police_officer': 'Police officers', 'human.undernourished': 'Undernourished people', 'human.farm_producer': 'Farmers',
+  'device.ct_scanner': 'CT scanners', 'device.mri_unit': 'MRI scanners', 'device.pet_scanner': 'PET scanners', 'device.mammograph': 'Mammography machines',
+  'device.radiotherapy_unit': 'Radiotherapy machines', 'built.golf_course': 'Golf courses', 'institution.university': 'Universities',
 };
 const METHOD = {
   census_complete: 'Census', administrative_registry: 'Official registry', remote_sensing_cv: 'Satellite imagery',
@@ -130,6 +146,22 @@ const BUCKET = {
   single_family: 'Single-family', multifamily: 'Multi-family', mobile_or_special: 'Mobile or other',
   coal: 'Coal', gas: 'Gas', oil: 'Oil', hydro: 'Hydro', nuclear: 'Nuclear', solar: 'Solar', wind: 'Wind', biomass: 'Biomass',
   geothermal: 'Geothermal', waste: 'Waste', storage: 'Storage', cogeneration: 'Cogeneration', petcoke: 'Petroleum coke', wave_and_tidal: 'Wave and tidal',
+  agriculture: 'Agriculture', industry: 'Industry', services: 'Services', petrol: 'Petrol', diesel: 'Diesel', battery_electric: 'Battery-electric',
+  plug_in_hybrid: 'Plug-in hybrid', hybrid_electric: 'Hybrid', lpg: 'LPG', natural_gas: 'Natural gas', hydrogen_fuel_cell: 'Hydrogen fuel cell',
+  hotels_similar: 'Hotels', holiday_short_stay: 'Holiday lets and hostels', campsites: 'Campsites', cat_owning: 'Cat-owning', any_pet_owning: 'Any pet',
+  // Industries: NAICS sectors (US) and NACE sections (Europe, keyed without their letter).
+  agriculture_forestry_fishing: 'Farming, forestry and fishing', mining_oil_gas: 'Mining, oil and gas', mining_quarrying: 'Mining and quarrying',
+  utilities: 'Utilities', electricity_gas_steam: 'Electricity and gas', water_supply_waste: 'Water and waste', construction: 'Construction',
+  manufacturing: 'Manufacturing', wholesale_trade: 'Wholesale', retail_trade: 'Retail', wholesale_retail_trade: 'Wholesale and retail',
+  transportation_warehousing: 'Transport and warehousing', transportation_storage: 'Transport and storage', information: 'Information',
+  information_communication: 'Information and communication', finance_insurance: 'Finance and insurance', financial_insurance: 'Finance and insurance',
+  real_estate_rental_leasing: 'Real estate and rental', real_estate: 'Real estate', professional_scientific_technical: 'Professional and technical services',
+  management_of_companies: 'Company management', administrative_support_waste_management: 'Administrative and support services',
+  administrative_support: 'Administrative and support services', public_administration_defence: 'Public administration and defence',
+  educational_services: 'Education', education: 'Education', health_care_social_assistance: 'Health care and social assistance',
+  health_social_work: 'Health and social work', arts_entertainment_recreation: 'Arts and recreation', accommodation_food_services: 'Hotels and restaurants',
+  accommodation_food: 'Hotels and restaurants', other_services: 'Other services', industries_not_classified: 'Not classified',
+  households_as_employers: 'Households as employers', extraterritorial: 'International bodies',
 };
 // How a breakdown is introduced, and the order its parts read in. Anything not listed is named from its key
 // and ordered by size.
@@ -137,12 +169,14 @@ const DIM = {
   sex: 'By sex', age_group_broad: 'By age', age_bracket: 'By age', urbanization: 'Urban and rural', settlement_type: 'By settlement',
   fuel: 'By fuel', primary_fuel: 'By fuel', category: 'By kind', powertrain: 'By powertrain', occupancy_status: 'By occupancy',
   structure_type: 'By building type', living_arrangement: 'By living arrangement', species: 'By species', pet_ownership: 'By pet ownership',
+  naics_sector: 'By industry', nace_section: 'By industry', sector_broad: 'By sector', age_group_5yr: 'By age', fuel_type: 'By fuel',
+  accommodation_type: 'By kind of place', primary_use: 'By use',
 };
 const DIM_ORDER = {
   sex: ['female', 'male'], age_group_broad: ['age_0_14', 'age_15_64', 'age_65_plus'], urbanization: ['urban', 'rural'],
   settlement_type: ['urbanized_area', 'urban_cluster', 'rural'], category: ['cultural', 'natural', 'mixed'],
 };
-const DIM_FIRST = ['sex', 'age_group_broad', 'urbanization', 'fuel', 'category', 'powertrain'];
+const DIM_FIRST = ['sex', 'age_group_broad', 'urbanization', 'sector_broad', 'fuel_type', 'fuel', 'category', 'powertrain', 'accommodation_type', 'age_group_5yr', 'naics_sector', 'nace_section'];
 const ORDINAL = new Set(['age_group_broad', 'age_bracket']); // ordered parts get one hue, light to dark
 const MODES = [['total', 'Total'], ['per1k', 'Per 1,000 people'], ['perkm2', 'Per km²'], ['share', 'Share of total']];
 // What a country calls its first-level parts: [one, many].
@@ -190,8 +224,16 @@ function span(a, b) {
   return `${day(a)} – ${day(b)}`;
 }
 const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return nf.format(n) + (s[(v - 20) % 10] || s[v] || s[0]); };
-const partLabel = v => BUCKET[v] || String(v).replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase());
-const bkLabel = bk => bk.split(',').map(p => partLabel(p.split('=')[1] || p)).join(', ');
+function partLabel(v) {
+  const k = String(v);
+  if (BUCKET[k]) return BUCKET[k];
+  const age = /^age_(\d+)_(\d+|plus)$/.exec(k);
+  if (age) return age[2] === 'plus' ? `${+age[1]} and over` : `${+age[1]} to ${+age[2]}`;
+  const nace = /^[a-u]_(.+)$/.exec(k);
+  if (nace && BUCKET[nace[1]]) return BUCKET[nace[1]];
+  return k.replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase());
+}
+const bkLabel = bk => bk.split('&').map(p => partLabel(p.split('=')[1] || p)).join(', ');
 const dimLabel = d => DIM[d] || `By ${d.replace(/_/g, ' ')}`;
 // Search ignores case and accents: "munchen" finds München.
 const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -212,36 +254,91 @@ function start(B, G, GEO2) {
   const R = new Map(B.regions.map(r => [r.id, { ...r }]));
   const E = new Map(B.entities.map(e => [e.id, e]));
   if (R.has('earth')) { const er = R.get('earth'); er.aliases = [...(er.aliases || []), er.name]; er.name = 'Earth'; }
-  // cells: entity -> breakdown key -> region -> { value, method, year, score, flags }
-  const cellsOf = new Map(), allRows = [];
-  // Rows come from the core (region index into its region table) and later from country packs (their own list).
-  function addCells(cells, regionId, keep) {
+  // cells: entity -> breakdown key -> region -> { value, y0, v0, method, year, score, flags }
+  // (y0 and v0 are the first year and value of the cell's yearly series, 0 when it has one count only).
+  const cellsOf = new Map();
+  // A block is { d: [method, year, score, flags], r: rows }; a row that matches d is cut to [region, value]
+  // or [region, value, first year, first value]. Regions are indexes into the list the block came with.
+  function addCells(cells, regionId) {
     for (const [eid, byBk] of Object.entries(cells || {})) {
       if (!E.has(eid)) continue;
       const m = cellsOf.get(eid) || cellsOf.set(eid, new Map()).get(eid);
-      for (const [bk, rows] of Object.entries(byBk)) {
+      for (const [bk, block] of Object.entries(byBk)) {
         const rm = m.get(bk) || m.set(bk, new Map()).get(bk);
-        for (const row of rows) {
+        const d = block.d;
+        for (const row of block.r) {
           const rid = regionId(row[0]);
           if (!R.has(rid)) continue;
-          const c = { region_id: rid, entity_id: eid, bk, value: row[1], method: B.methods[row[2]], year: row[3], score: row[4], flags: row[5] };
-          rm.set(rid, c);
-          if (keep && !bk) allRows.push(c);
+          const full = row.length === 8;
+          rm.set(rid, { region_id: rid, entity_id: eid, bk, value: row[1], y0: row[2] || 0, v0: row[3] || 0, method: B.methods[full ? row[4] : d[0]], year: full ? row[5] : d[1], score: full ? row[6] : d[2], flags: full ? row[7] : d[3] });
         }
       }
     }
   }
-  addCells(B.cells, i => B.regions[i].id, true);
+  addCells(Object.fromEntries(Object.entries(B.cells).map(([eid, block]) => [eid, { '': block }])), i => B.regions[i].id);
   const PACKS = B.packs || {};
-  const packCount = eid => Object.values(PACKS).reduce((s, p) => s + (p.by_entity?.[eid] || 0), 0);
+  const levelCounts = new Map(Object.entries(B.by_level || {}));
   const cell = (rid, eid, bk = '') => cellsOf.get(eid)?.get(bk)?.get(rid);
-  const nCells = eid => (cellsOf.get(eid)?.get('')?.size || 0) + (E.has(eid) ? packCount(eid) : 0);
+  const nCells = eid => Object.values(B.by_level?.[eid] || {}).reduce((a, b) => a + b, 0);
+  const dimsOf = bk => (bk ? bk.split('&').map(p => p.split('=')[0]).join('&') : '');
+
+  // ---------- Data that arrives later ----------
+  // Yearly values: `${entity}|${breakdown key}` -> region -> [[year, value, source id], ...], oldest first.
+  const seriesOf = new Map();
+  function addSeries(byEntity, regionId, sources) {
+    for (const [eid, byBk] of Object.entries(byEntity || {})) {
+      for (const [bk, runs] of Object.entries(byBk)) {
+        const key = `${eid}|${bk}`, m = seriesOf.get(key) || seriesOf.set(key, new Map()).get(key);
+        const touched = new Set();
+        for (const [ri, si, y0, vals] of runs) {
+          const rid = regionId(ri), pts = m.get(rid) || m.set(rid, []).get(rid);
+          vals.forEach((v, i) => { if (v != null) pts.push([y0 + i, v, sources[si]]); });
+          touched.add(rid);
+        }
+        for (const rid of touched) m.get(rid).sort((a, b) => a[0] - b[0]);
+      }
+    }
+  }
+  const pointsOf = (rid, eid, bk = '') => seriesOf.get(`${eid}|${bk}`)?.get(rid) || null;
+  // Whatever arrives may change sums, ranks and what there is to draw: forget what was worked out and redraw once.
+  let arrivedTimer = 0;
+  function dataArrived() {
+    sumCache.clear(); rankCache.clear(); coverageCache.clear(); areas.clear(); partOrder.clear(); domainCache.clear();
+    clearTimeout(arrivedTimer);
+    arrivedTimer = setTimeout(() => {
+      if (pendingHash) { pendingHash = false; applyHash(false); }
+      else refresh();
+      if (state.home) { renderFeat(false); renderOverTime(); }
+      if (!resEl.hidden) renderResults();
+      if (picker.open && pq.value.trim()) renderPicker();
+    }, 0);
+  }
+  const fetched = new Map(); // what has been asked for: 'loading' | 'ready'
+  function once(key, start) {
+    const st = fetched.get(key);
+    if (st) return st === 'ready';
+    fetched.set(key, 'loading');
+    start().catch(err => console.error(err)).then(() => { fetched.set(key, 'ready'); dataArrived(); });
+    return false;
+  }
+  // A thing's breakdown rows for countries and regions. True when there is nothing (more) to wait for.
+  const ensureParts = eid => !B.parts?.[eid] || once(`parts/${eid}`, () => lazy(`data/parts/${eid}.json`).promise.then(d => { if (d?.cells) addCells({ [eid]: d.cells }, i => B.regions[i].id); }));
+  // A thing's yearly values for countries and regions: the totals (dims '') or one breakdown dimension.
+  function ensureSeries(eid, dims = '') {
+    const n = B.series?.[eid]?.[dims];
+    if (!n) return true;
+    const base = `data/series/${eid}${dims ? '~' + dims.replace(/&/g, '~') : ''}`;
+    return once(`series/${eid}~${dims}`, () => Promise.all(Array.from({ length: n }, (_, i) => lazy(`${base}${i ? `.${i + 1}` : ''}.json`).promise))
+      .then(files => { for (const f of files) if (f?.rows) addSeries({ [eid]: f.rows }, i => B.regions[i].id, f.sources || []); }));
+  }
+  const seriesReady = (eid, dims = '') => !B.series?.[eid]?.[dims] || fetched.get(`series/${eid}~${dims}`) === 'ready';
+
   // A category the page has never heard of still gets its own family, named from its id.
   for (const e of B.entities) if (!FAMILIES.some(f => f[0] === e.category)) FAMILIES.push([e.category, tidyName(String(e.category).replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase()))]);
   const famIndex = Object.fromEntries(FAMILIES.map(([c], i) => [c, i]));
   const famOf = e => e.category;
   const things = B.entities.filter(e => nCells(e.id))
-    .sort((a, b) => (famIndex[famOf(a)] - famIndex[famOf(b)]) || nCells(b.id) - nCells(a.id));
+    .sort((a, b) => (famIndex[famOf(a)] - famIndex[famOf(b)]) || (b.priority_weight || 0) - (a.priority_weight || 0) || nCells(b.id) - nCells(a.id));
   const uncounted = B.entities.filter(e => !nCells(e.id));
   const thingName = id => (id === COVERAGE ? 'Things counted' : SHORT[id] || tidyName(E.get(id).name));
   const unitName = e => (e.unit === 'persons' ? 'people' : e.unit);
@@ -268,15 +365,36 @@ function start(B, G, GEO2) {
     else if (f.layer !== 'countries') shapes.delete(id);
   }
 
+  const bySlug = new Map([[COVERAGE, COVERAGE]]);
+  for (const id of R.keys()) bySlug.set(slug(id), id);
+  for (const e of B.entities) bySlug.set(slug(e.id), e.id);
+  let placeKeys = null;
   const kids = new Map(), groupsOf = new Map(), members = new Map();
   for (const r of R.values()) {
     if (r.level === 'macro_group') push(groupsOf, r.parent_id, r.id);
     else if (r.parent_id) push(kids, r.parent_id, r.id);
     for (const g of r.member_of || []) if (R.get(g)?.level === 'macro_group') push(members, g, r.id);
   }
+  // Counties, districts and towns are not in the core: they are added when their pack or the list of every
+  // place (places.json) arrives.
+  function addRegion(id, name, level, parent_id, has) {
+    if (R.has(id)) return;
+    R.set(id, { id, name, level, parent_id, fine: true, has });
+    push(kids, parent_id, id);
+    bySlug.set(slug(id), id);
+    placeKeys = null;
+  }
+  const allPlaces = () => once('places', () => lazy('data/places.json').promise.then(d => {
+    if (!d?.rows) return;
+    const parent = ref => (ref >= 0 ? B.regions[ref]?.id : d.rows[-2 - ref]?.[0]);
+    d.rows.forEach((row, i) => addRegion(row[0], row[1], i < d.admin2 ? 'admin2' : 'locality', parent(row[2]), !!row[3]));
+  }));
   const allCountries = [...R.values()].filter(r => r.level === 'country').map(r => r.id);
   const continents = (kids.get('earth') || []).filter(id => R.get(id).level === 'continent');
-  const mappable = id => shapes.has(id) || points.has(id);
+  // Towns are drawn as dots: id -> [lon, lat], from a country's places file (and the few points in geo.json).
+  const dotAt = new Map();
+  for (const [id, f] of points) dotAt.set(id, f.geometry.coordinates);
+  const mappable = id => shapes.has(id) || dotAt.has(id);
   // The parts a place is compared across. Earth's are countries (continents rarely have their own figures).
   function partsOf(id, by) {
     if (id === 'earth') return by === 'continent' ? continents : allCountries;
@@ -292,38 +410,46 @@ function start(B, G, GEO2) {
     if (!countryCache.has(id)) countryCache.set(id, lineage(id).find(x => x.level === 'country')?.id || null);
     return countryCache.get(id);
   }
-  const nounOf = id => { const r = R.get(id); return (r?.level === 'admin1' && ADMIN1[r.parent_id]) || (r?.level === 'admin2' && ADMIN2[countryOf(id)]) || LEVEL[r?.level] || ['place', 'places']; };
+  const nounOf = id => { const r = R.get(id); return (r?.level === 'admin1' && ADMIN1[r.parent_id]) || (r?.level === 'admin2' && ADMIN2[countryOf(id)]) || (r?.level === 'locality' && countryOf(id) === 'iso:US' && ['city or town', 'cities and towns']) || LEVEL[r?.level] || ['place', 'places']; };
   // "Los Angeles County, CA" and "München, Kreisfreie Stadt" are long for a map label or a ranked row.
-  const shortName = r => (r.level === 'admin2' ? r.name.replace(/ County, [A-Z]{2}$|, [A-Z]{2}$|, (Kreisfreie Stadt|Landkreis|Stadtkreis|Stadt)$/, '') : r.name);
+  const shortName = r => (r.level === 'admin2' ? r.name.replace(/ County, [A-Z]{2}$|, [A-Z]{2}$|, (Kreisfreie Stadt|Landkreis|Stadtkreis|Stadt)$/, '') : r.level === 'locality' ? r.name.replace(/, [A-Z]{2}$/, '') : r.name);
 
-  // ---------- Country packs: second-level shapes and cells, one country at a time ----------
-  // A pack is fetched the first time one of the country's regions (or counties) is opened, then kept.
-  const packs = new Map();
-  const hasPack = cid => !!cid && (!!PACKS[cid] || !!GEO2[cid]);
-  // The country whose pack this place still needs, or null.
-  function packNeeded(id) {
+  // ---------- Packs: a region's counties, districts and towns, with their figures ----------
+  // A country's fine places are filed by first-level region and packed into a few files. The file holding
+  // a region is fetched (with the country's outlines and town coordinates) the first time it is opened.
+  const DOTS = { 'iso:US': 'places-us.json' };
+  const geoFeatures = new Map();
+  // [country, group, file number] for a place whose counties (or which itself) live in a pack, or null.
+  function groupOf(id) {
     const r = R.get(id);
-    if (!r || (r.level !== 'admin2' && !(r.level === 'admin1' && (kids.get(id) || []).some(k => R.get(k).level === 'admin2')))) return null;
-    const cid = countryOf(id);
-    return hasPack(cid) && packs.get(cid)?.state !== 'ready' ? cid : null;
+    if (!r) return null;
+    const cid = countryOf(id), P = PACKS[cid];
+    if (!P) return null;
+    const gid = r.level === 'admin2' || r.level === 'locality' ? lineage(id).find(x => x.level === 'admin1')?.id || cid : r.level === 'admin1' || r.level === 'country' ? id : null;
+    return gid && P.groups[gid] ? [cid, gid, P.groups[gid]] : null;
   }
-  function loadPack(cid) {
-    let p = packs.get(cid);
-    if (p) return p.promise;
-    p = { state: 'loading', promise: null };
-    packs.set(cid, p);
-    const geo = GEO2[cid] ? lazy(`data/geo/${GEO2[cid]}`).promise : Promise.resolve(null);
-    const cells = PACKS[cid] ? lazy(`data/${PACKS[cid].file}`).promise : Promise.resolve(null);
-    p.promise = Promise.all([geo, cells]).then(([g, c]) => {
-      try {
-        if (g?.objects?.admin2) for (const f of topojson.feature(g, g.objects.admin2).features) if (R.has(f.id)) { f.layer = 'admin2'; shapes.set(f.id, f); }
-        if (c?.cells && Array.isArray(c.regions)) addCells(c.cells, i => c.regions[i]);
-      } catch (err) { console.error(err); }
-      // Sums, ranks and coverage of the country's places may all have changed.
-      sumCache.clear(); rankCache.clear(); coverageCache.clear(); areas.clear(); partOrder.clear();
-      p.state = 'ready';
-    });
-    return p.promise;
+  // The pack this place still needs, or null.
+  function packNeeded(id) {
+    const g = groupOf(id);
+    return g && fetched.get(`pack/${g[0]}/${g[2]}`) !== 'ready' ? g : null;
+  }
+  function loadPack([cid, , n]) {
+    return once(`pack/${cid}/${n}`, () => Promise.all([
+      lazy(`data/${PACKS[cid].prefix}${n}.json`).promise,
+      GEO2[cid] ? lazy(`data/geo/${GEO2[cid]}`).promise : null,
+      DOTS[cid] ? lazy(`data/geo/${DOTS[cid]}`).promise : null,
+    ]).then(([c, g, d]) => {
+      for (const grp of Object.values(c?.groups || {})) {
+        const ids = grp.regions.map(row => { addRegion(row[0], row[1], row[2], row[3]); return row[0]; });
+        addCells(grp.cells, i => ids[i]);
+        addSeries(grp.series, i => ids[i], grp.sources || []);
+      }
+      if (g?.objects?.admin2) {
+        if (!geoFeatures.has(cid)) geoFeatures.set(cid, topojson.feature(g, g.objects.admin2).features);
+        for (const f of geoFeatures.get(cid)) if (R.has(f.id) && !shapes.has(f.id)) { f.layer = 'admin2'; shapes.set(f.id, f); }
+      }
+      if (d?.rows && !dotAt.has(d.rows[0]?.[0])) for (const [id, lon, lat] of d.rows) dotAt.set(id, [lon, lat]);
+    }));
   }
   const plural = (n, [one, many]) => (n === 1 ? one : many);
 
@@ -417,18 +543,13 @@ function start(B, G, GEO2) {
     worldCache.set(eid, out);
     return out;
   }
-  const levelCounts = new Map();
-  for (const c of allRows) {
-    const lv = R.get(c.region_id).level;
-    const m = levelCounts.get(c.entity_id) || levelCounts.set(c.entity_id, {}).get(c.entity_id);
-    m[lv] = (m[lv] || 0) + 1;
-  }
   function reachText(eid) {
     const m = levelCounts.get(eid) || {}, out = [];
     if (m.country) out.push(`${nf.format(m.country)} ${plural(m.country, LEVEL.country)}`);
-    const sub = (m.admin1 || 0) + (m.locality || 0), fine = (m.admin2 || 0) + packCount(eid);
+    const sub = m.admin1 || 0, fine = m.admin2 || 0, towns = m.locality || 0;
     if (sub) out.push(`${nf.format(sub)} ${sub === 1 ? 'region' : 'regions'}`);
     if (fine) out.push(`${nf.format(fine)} ${fine === 1 ? 'county or district' : 'counties and districts'}`);
+    if (towns) out.push(`${nf.format(towns)} ${towns === 1 ? 'town' : 'cities and towns'}`);
     if (!out.length && m.continent) out.push(`${m.continent} ${plural(m.continent, LEVEL.continent)}`);
     return out.join(' · ') || 'Earth only';
   }
@@ -449,14 +570,14 @@ function start(B, G, GEO2) {
     if (partOrder.has(eid)) return partOrder.get(eid);
     const dims = new Map();
     for (const [bk, rm] of cellsOf.get(eid) || []) {
-      if (!bk || bk.includes(',') || !bk.includes('=')) continue;
+      if (!bk || bk.includes('&') || !bk.includes('=')) continue;
       const [dim, val] = bk.split('=');
       let sum = 0;
       for (const c of rm.values()) sum += c.value;
       push(dims, dim, { bk, val, sum });
     }
     for (const [dim, list] of dims) {
-      const fixed = DIM_ORDER[dim] || [];
+      const fixed = DIM_ORDER[dim] || B.dimensions?.[dim]?.buckets || [];
       const at = x => { const i = fixed.indexOf(x.val); return i < 0 ? fixed.length : i; };
       list.sort((a, b) => at(a) - at(b) || b.sum - a.sum || a.val.localeCompare(b.val));
     }
@@ -477,6 +598,15 @@ function start(B, G, GEO2) {
       if (lone && !(total?.value > 0 && total.value >= got[0].c.value)) continue;
       const base = lone ? total.value : sum;
       if (!(base > 0)) continue;
+      const yrs = [...new Set(got.map(p => p.c.year).filter(Boolean))];
+      const drift = !lone && total?.value > 0 && Math.abs(sum - total.value) / total.value > 0.005 ? (100 * sum) / total.value : 0;
+      // Long breakdowns are not a stacked bar: ages read as a profile, industries as ranked bars.
+      const long = dim === 'age_group_5yr' ? 'profile' : list.length > 6 ? 'ranked' : '';
+      if (long && !lone) {
+        out.push({ dim, kind: long, lone: false, sum, year: yrs.length === 1 ? yrs[0] : 0, off: drift,
+          parts: got.map(p => ({ bk: p.bk, val: p.val, label: partLabel(p.val), v: p.c.value, share: (100 * p.c.value) / base, cls: 'c0', est: isEstimate(p.c) })) });
+        continue;
+      }
       // More parts than colours: the smallest here fold into "Other".
       const MAXP = 5;
       let parts = got.map(p => ({ bk: p.bk, label: partLabel(p.val), v: p.c.value, share: (100 * p.c.value) / base, cls: ORDINAL.has(dim) ? `o${Math.min(p.i, 4)}` : p.i < MAXP ? `c${p.i}` : 'cx', est: isEstimate(p.c) }));
@@ -486,8 +616,7 @@ function start(B, G, GEO2) {
         parts = [...parts.filter(p => p.cls !== 'cx'), { bk: null, label: `Other (${tail.length} kinds)`, v, share: (100 * v) / base, cls: 'cx' }];
       }
       if (lone) parts.push({ bk: null, label: 'Everything else', v: base - got[0].c.value, share: 100 - parts[0].share, cls: 'rest' });
-      const years = [...new Set(got.map(p => p.c.year).filter(Boolean))];
-      out.push({ dim, parts, lone, sum, year: years.length === 1 ? years[0] : 0, off: !lone && total?.value > 0 && Math.abs(sum - total.value) / total.value > 0.005 ? (100 * sum) / total.value : 0 });
+      out.push({ dim, parts, lone, sum, year: yrs.length === 1 ? yrs[0] : 0, off: drift });
     }
     return out;
   }
@@ -513,23 +642,139 @@ function start(B, G, GEO2) {
   }
   // One component for every composition: a segmented bar and its legend. A part that can be mapped (a
   // breakdown) or visited (a place) is a button; text stays in text colours, the swatch carries identity.
-  function compsHtml(dims, eid) {
+  function compsHtml(dims, eid, rid) {
     if (!dims.length) return '';
     const e = E.get(eid);
     const attrs = p => (p.bk ? html` data-bk="${p.bk}"` : html` data-place="${p.place}"`);
     const tipOf = p => `${p.label}: ${nf.format(Math.round(p.v))} ${unitName(e)}, ${pct(p.share)}`;
-    return html`<div class="comps">${dims.map(d => html`<div class="comp">
-      <p class="ct">${d.title || dimLabel(d.dim)}${d.year ? html` <small>${d.year}</small>` : ''}</p>
+    const note = d => (d.lone ? html`<p class="cnote">Share of the headline figure; the other parts aren't published here.</p>` : d.off ? html`<p class="cnote">Shares of the published parts: they add up to ${cf.format(d.sum)}, ${sf.format(d.off)}% of the headline figure.</p>` : '');
+    const head = (d, hint) => html`<p class="ct">${d.title || dimLabel(d.dim)}${d.year ? html` <small>${d.year}</small>` : ''}${hint ? html`<span class="pick">${hint}</span>` : ''}</p>`;
+    const stack = d => html`<div class="comp">${head(d)}
       <div class="stack">${d.parts.map(p => (p.bk || p.place
         ? html`<button type="button" class="sg ${p.cls}${p.bk && state.bk === p.bk ? ' on' : ''}"${attrs(p)} data-w="${Math.max(0.6, p.share).toFixed(2)}" title="${tipOf(p)}" aria-label="${p.label}, ${pct(p.share)}"></button>`
         : html`<i class="sg ${p.cls}" data-w="${Math.max(0.6, p.share).toFixed(2)}" title="${tipOf(p)}"></i>`))}</div>
       <ul class="cl">${d.parts.filter(p => p.cls !== 'rest').map(p => html`<li>${p.bk || p.place
         ? html`<button type="button"${attrs(p)}${p.bk ? html` aria-pressed="${state.bk === p.bk}"` : ''} title="${p.bk ? `Map ${p.label.toLowerCase()}` : `Go to ${p.label}`}"><i class="cs ${p.cls}"></i><span class="n">${p.label}</span><b>${pct(p.share)}</b><span class="v">${cf.format(p.v)}</span></button>`
         : html`<span class="row0"><i class="cs ${p.cls}"></i><span class="n">${p.label}</span><b>${pct(p.share)}</b><span class="v">${cf.format(p.v)}</span></span>`}</li>`)}</ul>
-      ${d.lone ? html`<p class="cnote">Share of the headline figure; the other parts aren't published here.</p>` : d.off ? html`<p class="cnote">Shares of the published parts: they add up to ${cf.format(d.sum)}, ${sf.format(d.off)}% of the headline figure.</p>` : ''}
-    </div>`)}</div>`;
+      ${rid ? shareTrendHtml(rid, eid, d) : ''}${note(d)}</div>`;
+    // Many parts (industries, fuels): ranked bars, largest first. Each one maps that part.
+    const ranked = d => {
+      const parts = [...d.parts].sort((a, b) => b.v - a.v), max = parts[0]?.v || 1;
+      const li = p => html`<li><button type="button" data-bk="${p.bk}" aria-pressed="${state.bk === p.bk}" title="Map ${p.label.toLowerCase()}: ${tipOf(p)}"><span class="n">${p.label}</span><span class="bar"><i data-w="${Math.max(1, (100 * p.v) / max).toFixed(1)}"></i></span><b>${pct(p.share)}</b><span class="v">${cf.format(p.v)}</span></button></li>`;
+      const top = parts.slice(0, 8), rest = parts.slice(8);
+      return html`<div class="comp wide">${head(d, 'Pick one to map it')}<ol class="bars">${top.map(li)}</ol>
+        ${rest.length ? html`<details${rest.some(p => p.bk === state.bk) ? html` open` : ''}><summary>${rest.length} more</summary><ol class="bars">${rest.map(li)}</ol></details>` : ''}${note(d)}</div>`;
+    };
+    // Five-year age groups, oldest at the top. With both sexes published it is a pyramid; otherwise a profile.
+    const profile = d => {
+      const both = rid && d.parts.every(p => cell(rid, eid, `${p.bk}&sex=female`) && cell(rid, eid, `${p.bk}&sex=male`));
+      const rows = [...d.parts].reverse();
+      const startAge = p => Number(/^age_(\d+)/.exec(p.val)?.[1] ?? NaN);
+      const young = d.parts.filter(p => startAge(p) < 15).reduce((t, p) => t + p.share, 0), old = d.parts.filter(p => startAge(p) >= 65).reduce((t, p) => t + p.share, 0);
+      const peak = d.parts.reduce((a, p) => (p.v > a.v ? p : a));
+      const lab = p => partLabel(p.val).replace(' to ', '–').replace(' and over', '+');
+      let body;
+      if (both) {
+        const f = p => cell(rid, eid, `${p.bk}&sex=female`).value, m = p => cell(rid, eid, `${p.bk}&sex=male`).value;
+        const max = Math.max(...rows.map(p => Math.max(f(p), m(p)))) || 1;
+        body = html`<p class="pyrk"><span>Male</span><span>Female</span></p><ol class="pyr two">${rows.map(p => html`<li><button type="button" data-bk="${p.bk}" aria-pressed="${state.bk === p.bk}" title="${tipOf(p)}"><span class="bar l"><i data-w="${((100 * m(p)) / max).toFixed(1)}"></i></span><span class="n">${lab(p)}</span><span class="bar"><i class="f" data-w="${((100 * f(p)) / max).toFixed(1)}"></i></span></button></li>`)}</ol>`;
+      } else {
+        const max = Math.max(...rows.map(p => p.v)) || 1;
+        body = html`<ol class="pyr">${rows.map(p => html`<li><button type="button" data-bk="${p.bk}" aria-pressed="${state.bk === p.bk}" title="Map ages ${lab(p)}: ${tipOf(p)}"><span class="n">${lab(p)}</span><span class="bar"><i class="${startAge(p) < 15 ? 'y' : startAge(p) >= 65 ? 'o' : ''}" data-w="${Math.max(1, (100 * p.v) / max).toFixed(1)}"></i></span><b>${pct(p.share)}</b></button></li>`)}</ol>`;
+      }
+      return html`<div class="comp wide">${head(d, 'Pick an age group to map it')}
+        <p class="pyrs"><span><b>${pct(young)}</b> under 15</span><span><b>${pct(Math.max(0, 100 - young - old))}</b> 15 to 64</span><span><b>${pct(old)}</b> 65 and over</span><span>largest group: <b>${lab(peak)}</b></span></p>
+        ${body}${note(d)}</div>`;
+    };
+    return html`<div class="comps">${dims.map(d => (d.kind === 'ranked' ? ranked(d) : d.kind === 'profile' ? profile(d) : stack(d)))}</div>`;
   }
-  const compositionHtml = (rid, eid, max = 9) => compsHtml(compositionOf(rid, eid).slice(0, max), eid);
+  // How a breakdown's shares have moved: a 100% stacked area over the years every part was published.
+  function shareTrendHtml(rid, eid, d) {
+    const parts = d.parts.filter(p => p.bk);
+    if (d.lone || parts.length < 2 || parts.length !== d.parts.length) return '';
+    if (!ensureSeries(eid, d.dim)) return '';
+    const maps = parts.map(p => new Map((pointsOf(rid, eid, p.bk) || []).map(q => [q[0], q[1]])));
+    const years = [...maps[0].keys()].filter(y => maps.every(m => m.get(y) >= 0)).sort((a, b) => a - b);
+    if (years.length < 3) return '';
+    const SW = 240, SH = 46, y0 = years[0], y1 = years[years.length - 1];
+    const X = y => ((y - y0) / (y1 - y0)) * SW;
+    const shares = years.map(y => { const vs = maps.map(m => m.get(y)), t = vs.reduce((a, b) => a + b, 0) || 1; return vs.map(v => v / t); });
+    const polys = parts.map((p, k) => {
+      const top = years.map((y, i) => `${X(y).toFixed(1)},${(SH * shares[i].slice(0, k).reduce((a, b) => a + b, 0)).toFixed(1)}`);
+      const bottom = years.map((y, i) => `${X(y).toFixed(1)},${(SH * shares[i].slice(0, k + 1).reduce((a, b) => a + b, 0)).toFixed(1)}`).reverse();
+      return html`<polygon class="sa ${p.cls}" points="${[...top, ...bottom].join(' ')}"/>`;
+    });
+    const move = parts.map((p, k) => ({ p, a: shares[0][k] * 100, b: shares[shares.length - 1][k] * 100 })).sort((u, v) => Math.abs(v.b - v.a) - Math.abs(u.b - u.a))[0];
+    return html`<figure class="strend"><svg viewBox="0 0 ${SW} ${SH}" preserveAspectRatio="none" role="img" aria-label="Shares from ${y0} to ${y1}">${polys}</svg>
+      <figcaption><span>${y0}</span><span class="mv">${move.p.label} ${pct(move.a)} → ${pct(move.b)}</span><span>${y1}</span></figcaption></figure>`;
+  }
+  const compositionHtml = (rid, eid, max = 9) => compsHtml(compositionOf(rid, eid).slice(0, max), eid, rid);
+
+  // ---------- Time: one figure over the years ----------
+  let sourceMap = null;
+  const sourcesFile = () => lazy('data/sources.json');
+  function sourceOf(id) {
+    const d = sourcesFile().data;
+    if (!d) return null;
+    sourceMap = sourceMap || new Map((d.sources || []).map(x => [x.id, x]));
+    return sourceMap.get(id) || null;
+  }
+  function changeOf(v0, v1) {
+    if (!(v0 > 0) || !(v1 >= 0)) return null;
+    const r = v1 / v0;
+    return { r, flat: Math.abs(r - 1) < 0.005, text: Math.abs(r - 1) < 0.005 ? 'no change' : r >= 2 ? `${sf.format(r)}×` : r >= 1 ? `+${pf.format((r - 1) * 100)}%` : `−${pf.format((1 - r) * 100)}%` };
+  }
+  const arrow = ch => (ch.flat ? '→' : ch.r > 1 ? '▲' : '▼');
+  let trend = null; // the chart now in the hero, for hovering and clicking
+  function trendHtml(rid, eid, bk) {
+    trend = null;
+    const c = cell(rid, eid, bk);
+    if (!c?.y0) return '';
+    const pts = pointsOf(rid, eid, bk);
+    if (!pts || pts.length < 2) return html`<p class="cnote">Counted in more than one year since ${c.y0}: loading the series…</p>`;
+    if (sourcesFile().data === undefined) { const place = state.place; sourcesFile().promise.then(() => { if (!state.home && state.place === place) renderHero(R.get(place)); }); }
+    const TW = 520, TH = 124, L = 6, RM = 8, T = 16, BM = 20;
+    const y0 = pts[0][0], y1 = pts[pts.length - 1][0], vmax = d3.max(pts, q => q[1]), vmin = d3.min(pts, q => q[1]);
+    // Counts start at zero unless the whole series moves within a quarter of its peak; then the axis says so.
+    const zero = vmin >= 0 && (vmax - vmin) / (vmax || 1) >= 0.25;
+    const lo = zero ? 0 : vmin - (vmax - vmin) * 0.2, hi = vmax + (vmax - lo) * 0.06 || 1;
+    const X = y => L + ((y - y0) / Math.max(1, y1 - y0)) * (TW - L - RM), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (TH - T - BM);
+    const line = pts.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join('');
+    const first = pts[0], last = pts[pts.length - 1], ch = changeOf(first[1], last[1]);
+    const peak = pts.reduce((a, q) => (q[1] > a[1] ? q : a));
+    const sel = state.year ? atYear(rid, eid, bk, state.year) : null;
+    const span = y1 - y0, step = span > 80 ? 20 : span > 30 ? 10 : span > 12 ? 5 : span > 6 ? 2 : 1, ticks = [];
+    for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) if (y - y0 >= step * 0.7 && y1 - y >= step * 0.7) ticks.push(y);
+    const unit = unitName(E.get(eid));
+    const summary = `${ch ? `${arrow(ch)} ${ch.text} since ${y0}` : `Since ${y0}`}${peak !== last && peak[1] > last[1] * 1.05 ? ` · peaked in ${peak[0]} at ${cf.format(peak[1])}` : ''} · ${pts.length} yearly figures`;
+    trend = { pts, X, Y, TW, unit, summary };
+    return html`<figure class="trendbox">
+      <svg class="trend" viewBox="0 0 ${TW} ${TH}" role="img" aria-label="${thingName(eid)} from ${y0} to ${y1}: ${cf.format(first[1])} to ${cf.format(last[1])}. Click a year to map it.">
+        ${ticks.map(y => html`<line class="tick" x1="${X(y).toFixed(1)}" x2="${X(y).toFixed(1)}" y1="${T}" y2="${TH - BM}"/><text class="tl" x="${X(y).toFixed(1)}" y="${TH - 5}" text-anchor="middle">${y}</text>`)}
+        <line class="base" x1="${L}" x2="${TW - RM}" y1="${TH - BM}" y2="${TH - BM}"/>
+        ${zero ? html`<path class="area" d="${line}L${X(y1).toFixed(1)},${TH - BM}L${X(y0).toFixed(1)},${TH - BM}Z"/>` : ''}
+        <path class="line" d="${line}"/>
+        <text class="tl" x="${L}" y="${TH - 5}">${y0}</text><text class="tl" x="${TW - RM}" y="${TH - 5}" text-anchor="end">${y1}</text>
+        <text class="tv" x="${L}" y="11">${cf.format(vmax)} at most${zero ? '' : ` · axis starts at ${cf.format(lo)}`}</text>
+        <circle class="end" cx="${X(y1).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="3.5"/>
+        ${sel ? html`<line class="selx" x1="${X(sel.year).toFixed(1)}" x2="${X(sel.year).toFixed(1)}" y1="${T}" y2="${TH - BM}"/><circle class="seld" cx="${X(sel.year).toFixed(1)}" cy="${Y(sel.v).toFixed(1)}" r="4.5"/>` : ''}
+        <line class="hov" y1="${T}" y2="${TH - BM}" visibility="hidden"/><circle class="hovd" r="4" visibility="hidden"/>
+      </svg>
+      <figcaption class="readout">${summary}</figcaption>
+      <details class="years"><summary>All ${pts.length} yearly figures and their sources</summary><ol>${[...pts].reverse().map(q => {
+        const src = sourceOf(q[2]), link = safeUrl(src?.url);
+        return html`<li><button type="button" data-year="${q[0]}" aria-pressed="${state.year === q[0]}" title="Show ${q[0]} on the map"><span>${q[0]}</span><b>${nf.format(q[1])}</b></button>${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.publisher || src.title}</a>` : html`<span class="muted">${src?.publisher || q[2] || ''}</span>`}</li>`;
+      })}</ol></details>
+    </figure>`;
+  }
+  function sparkHtml(id) {
+    const pts = pointsOf(id, state.entity, state.bk);
+    if (!pts || pts.length < 2) return html`<span class="spark"></span>`;
+    const y0 = pts[0][0], y1 = pts[pts.length - 1][0], lo = d3.min(pts, q => q[1]), hi = d3.max(pts, q => q[1]);
+    const xy = pts.map(q => `${(1 + ((q[0] - y0) / Math.max(1, y1 - y0)) * 54).toFixed(1)},${(14.5 - ((q[1] - lo) / (hi - lo || 1)) * 13).toFixed(1)}`).join(' ');
+    const ch = changeOf(pts[0][1], pts[pts.length - 1][1]);
+    return html`<svg class="spark${ch && ch.r < 1 ? ' down' : ''}" viewBox="0 0 56 16" aria-hidden="true"><title>${y0}–${y1}${ch ? `: ${ch.text}` : ''}</title><polyline points="${xy}"/></svg>`;
+  }
 
   // Ranks among peers: countries against all countries, anything else against its siblings.
   const rankCache = new Map();
@@ -564,17 +809,71 @@ function start(B, G, GEO2) {
   }
 
   // ---------- State ----------
-  const state = { home: true, place: 'earth', entity: 'human', bk: '', mode: 'total', hover: null, earthBy: 'country' };
-  const bySlug = new Map([[COVERAGE, COVERAGE]]);
-  for (const id of R.keys()) bySlug.set(slug(id), id);
-  for (const e of B.entities) bySlug.set(slug(e.id), e.id);
+  const state = { home: true, place: 'earth', entity: 'human', bk: '', mode: 'total', year: null, hover: null, earthBy: 'country' };
   const modeOK = m => m === 'total' || (state.entity !== COVERAGE && (m === 'share' ? !!state.bk : m === 'perkm2' || state.entity !== 'human'));
   const modeSuffix = () => (state.mode === 'per1k' ? ' per 1,000 people' : state.mode === 'perkm2' ? ' per km²' : state.mode === 'share' ? ', share of total' : '');
   const fmtM = v => (state.entity === COVERAGE ? String(v) : state.mode === 'total' ? cf.format(v) : state.mode === 'share' ? pct(v) : sf.format(v));
   const fmtRow = m => (m.part ? '≥ ' : '') + fmtM(m.v);
 
+  // The figure for one year: that year's point in the series, or the latest one before it when it is at most
+  // three years older (a census stands in until the next estimate).
+  function atYear(rid, eid, bk, year) {
+    const pts = pointsOf(rid, eid, bk);
+    if (pts) {
+      let best = null;
+      for (const p of pts) { if (p[0] > year) break; best = p; }
+      return best && year - best[0] <= 3 ? { v: best[1], year: best[0], src: best[2] } : null;
+    }
+    const c = cell(rid, eid, bk);
+    return c && c.year && c.year <= year && year - c.year <= 3 ? { v: c.value, year: c.year } : null;
+  }
+  // A place with no figure of its own for a year still has a floor: its parts that have one.
+  function sumAtYear(rid, eid, bk, year) {
+    const ids = partsOf(rid).filter(id => !R.get(id).virtual);
+    let sum = 0, n = 0;
+    const missing = [];
+    for (const id of ids) { const a = atYear(id, eid, bk, year); if (a) { sum += a.v; n++; } else missing.push(id); }
+    return n ? { sum, n, total: ids.length, missing, est: 0, y0: year, y1: year, noun: nounOf(ids[0]) } : null;
+  }
+  // The years the map can be scrubbed through: those of the yearly series of the places in view.
+  function timeExtent() {
+    if (!E.has(state.entity) || state.mode === 'share') return null;
+    let lo = Infinity, hi = 0, n = 0;
+    for (const id of new Set([...focus.ids, state.place])) {
+      const pts = pointsOf(id, state.entity, state.bk);
+      if (pts && pts.length > 1) { lo = Math.min(lo, pts[0][0]); hi = Math.max(hi, pts[pts.length - 1][0]); n++; }
+    }
+    return n && hi - lo >= 2 ? { lo, hi, n } : null;
+  }
+  // One colour scale for every year, so a place visibly darkens or lightens as the years go by.
+  const domainCache = new Map();
+  function allYearValues() {
+    const key = `${focus.parent}|${focus.ids.length}|${state.entity}|${state.bk}|${state.mode}`;
+    if (domainCache.has(key)) return domainCache.get(key);
+    let lo = Infinity, hi = 0;
+    for (const id of focus.ids) {
+      const a = state.mode === 'perkm2' ? area(id) : 1;
+      if (!a) continue;
+      for (const p of pointsOf(id, state.entity, state.bk) || []) { const v = p[1] / a; if (v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; } }
+    }
+    const out = hi > 0 ? [lo, hi] : null;
+    domainCache.set(key, out);
+    return out;
+  }
+
   function metric(id) {
     if (state.entity === COVERAGE) { const k = coverage(id); return k.direct || k.est ? { v: k.direct, est: false } : null; }
+    if (state.year) {
+      const a = state.mode === 'share' ? null : atYear(id, state.entity, state.bk, state.year);
+      if (!a) {
+        const p = state.mode === 'total' ? sumAtYear(id, state.entity, state.bk, state.year) : null;
+        return p ? { v: p.sum, part: p, est: false } : null;
+      }
+      let v = a.v;
+      if (state.mode === 'per1k') { const h = atYear(id, 'human', '', state.year); if (!h?.v) return null; v = (v / h.v) * 1000; }
+      if (state.mode === 'perkm2') { const ar = area(id); if (!ar) return null; v /= ar; }
+      return { v, c: cell(id, state.entity, state.bk), at: a, est: false };
+    }
     const c = cell(id, state.entity, state.bk);
     if (!c) {
       if (state.mode !== 'total') return null;
@@ -589,13 +888,19 @@ function start(B, G, GEO2) {
   }
 
   function focusOf(id) {
+    const f = focusOf0(id);
+    // Towns are dots, which need a ground to stand on: the outlines around their county.
+    if (f.ids.length && !f.ids.some(x => shapes.has(x)) && f.ids.some(x => dotAt.has(x))) f.backdrop = (kids.get(R.get(f.parent)?.parent_id) || []).filter(x => shapes.has(x));
+    return f;
+  }
+  function focusOf0(id) {
     // Counties and districts arrive with their country's pack; until then there is nothing honest to draw.
-    if (packNeeded(id)) return { ids: [], parent: R.get(id).level === 'admin2' ? R.get(id).parent_id : id, leaf: false, pending: true };
+    if (packNeeded(id)) return { ids: [], parent: R.get(id).fine ? R.get(id).parent_id : id, leaf: false, pending: true };
     const c = partsOf(id, state.earthBy);
     // If none of the parts has this thing, a map of them would be blank: show the place among its peers instead.
     // (Counties and districts are drawn regardless: someone who opened a state came to see them, and can click through.)
     const blank = c.length && id !== 'earth' && state.entity !== COVERAGE && E.has(state.entity) && !c.some(x => cell(x, state.entity, state.bk) || sumParts(x, state.entity, state.bk))
-      && !c.some(x => R.get(x).level === 'admin2' && shapes.has(x));
+      && !c.some(x => R.get(x).level === 'admin2' && shapes.has(x)) && !(state.year && c.some(x => cell(x, state.entity, state.bk)));
     if (c.length && !blank) return { ids: c, parent: id, leaf: false };
     const p = R.get(id)?.parent_id;
     if (blank) return { ids: R.get(id).level === 'country' ? allCountries : partsOf(p), parent: R.get(id).level === 'country' ? 'earth' : p, leaf: true, blank: c };
@@ -631,6 +936,9 @@ function start(B, G, GEO2) {
   })();
 
   let focus = { ids: [], parent: null, leaf: false }, focusSet = new Set(), shown = [], metrics = new Map(), colorOf = () => COL.none;
+  // Dots: towns in view, biggest first: { id, ll, r, over } (over = drawn on top of a shaded map of counties).
+  let dots = [], dotHits = [], extent = null;
+  const dotR = new Map();
   let fills = new Map(), fade = null;
   const center = () => [-view.rot[0], -view.rot[1]];
   const onSide = (ll, lim = Math.PI / 2 - 0.01) => d3.geoDistance(ll, center()) < lim;
@@ -663,8 +971,12 @@ function start(B, G, GEO2) {
     // When every country is about to be painted, the land underneath is wasted work.
     if (focus.ids !== allCountries) { ctx.beginPath(); path(land); ctx.fillStyle = COL.land; ctx.fill(); }
 
-    if (focus.ids.some(id => points.has(id)) && shapes.has(focus.parent)) {
-      ctx.beginPath(); path(shapes.get(focus.parent)); ctx.fillStyle = 'rgba(143,211,255,.10)'; ctx.fill();
+    if (focus.backdrop) {
+      ctx.fillStyle = COL.none; ctx.strokeStyle = COL.edge; ctx.lineWidth = 0.8;
+      for (const id of focus.backdrop) { ctx.beginPath(); path(shapes.get(id)); ctx.fill(); ctx.stroke(); }
+    }
+    if (focus.ids.some(id => dotAt.has(id)) && shapes.has(focus.parent)) {
+      ctx.beginPath(); path(shapes.get(focus.parent)); ctx.fillStyle = focus.backdrop ? '#2a6aa5' : 'rgba(143,211,255,.10)'; ctx.fill();
     }
     // Changing the featured thing cross-fades the fills rather than snapping.
     const fp = fade ? Math.min(1, (now - fade.t0) / fade.dur) : 1;
@@ -686,15 +998,18 @@ function start(B, G, GEO2) {
     if (state.hover && state.hover !== state.place) outline(state.hover, '#ffffff', 1.8);
     if (focus.leaf) outline(state.place, COL.pink, 2.4);
 
-    for (const id of focus.ids) {
-      const f = points.get(id);
-      if (!f || !onSide(f.geometry.coordinates)) continue;
-      const [x, y] = proj(f.geometry.coordinates), m = metrics.get(id);
-      ctx.beginPath(); ctx.arc(x, y, 7.5, 0, 2 * Math.PI);
-      ctx.fillStyle = m ? colorOf(m.v) : COL.none; ctx.fill();
-      if (m?.est) { ctx.fillStyle = hatch; ctx.fill(); }
-      ctx.lineWidth = id === state.place ? 3 : 1.8;
-      ctx.strokeStyle = id === state.place ? COL.pink : '#ffffff'; ctx.stroke();
+    dotHits = [];
+    for (const d of dots) {
+      if (!onSide(d.ll)) continue;
+      const [x, y] = proj(d.ll);
+      if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+      const m = metrics.get(d.id), here = d.id === state.place, hot = d.id === state.hover;
+      ctx.beginPath(); ctx.arc(x, y, d.r, 0, 2 * Math.PI);
+      ctx.fillStyle = d.over ? 'rgba(255,255,255,.86)' : m ? colorOf(m.v) : COL.none; ctx.fill();
+      if (m?.est && !d.over) { ctx.fillStyle = hatch; ctx.fill(); }
+      ctx.lineWidth = here ? 2.8 : hot ? 2 : d.over ? 0.9 : 1.4;
+      ctx.strokeStyle = here ? COL.pink : hot || !d.over ? '#ffffff' : 'rgba(8,29,51,.9)'; ctx.stroke();
+      dotHits.push([d.id, x, y, d.r]);
     }
     if (labels && !state.home) drawLabels();
     return !!fade;
@@ -709,13 +1024,16 @@ function start(B, G, GEO2) {
     for (const id of labelOrder) {
       const r = R.get(id), m = metrics.get(id);
       const name = shortName(r);
-      const value = m ? fmtRow(m) : '';
-      if (!m && focus.ids.length > 60) continue; // a world of bare names is clutter
+      const value = m ? fmtRow(m) : !focusSet.has(id) && cell(id, 'human') ? cf.format(cell(id, 'human').value) : '';
+      const over = !focusSet.has(id);
+      if (!m && !over && focus.ids.length > 60) continue; // a world of bare names is clutter
       let x, y, align = 'center';
-      if (points.has(id)) {
-        const ll = points.get(id).geometry.coordinates;
-        if (!onSide(ll)) continue;
-        [x, y] = proj(ll); x += 13; align = 'left';
+      if (!shapes.has(id) || over) {
+        const ll = dotAt.get(id);
+        if (!ll || !onSide(ll)) continue;
+        [x, y] = proj(ll);
+        if (x < 0 || y < 0 || x > W || y > H) continue;
+        x += (dotR.get(id) || 7) + 5; align = 'left';
       } else {
         const g = mainPart(shapes.get(id));
         if (!onSide(g.labelAt, 1.4)) continue;
@@ -799,7 +1117,7 @@ function start(B, G, GEO2) {
     if (id === 'earth') return { rot: [view.rot[0], -22], k: 1 };
     if (PRESET[id]) { const [lon, lat, k] = PRESET[id]; return { rot: [-lon, -lat], k }; }
     const r = R.get(id);
-    if (points.has(id)) return targetFor(r.parent_id);
+    if (!shapes.has(id) && dotAt.has(id)) return targetFor(r.parent_id);
     if (r.level === 'macro_group') {
       const fs = (members.get(id) || []).filter(m => shapes.has(m)).map(m => mainPart(shapes.get(m)));
       return fs.length ? fit({ type: 'FeatureCollection', features: fs }, 0.85) : targetFor(r.parent_id);
@@ -810,10 +1128,8 @@ function start(B, G, GEO2) {
 
   // ---------- Picking ----------
   function pick(x, y) {
-    for (const id of focus.ids) {
-      const f = points.get(id);
-      if (f && onSide(f.geometry.coordinates)) { const [px, py] = proj(f.geometry.coordinates); if (Math.hypot(px - x, py - y) < 13) return id; }
-    }
+    // Small dots are drawn last, on top, so they win a click over the big one they sit on.
+    for (let i = dotHits.length - 1; i >= 0; i--) { const [id, px, py, r] = dotHits[i]; if (Math.hypot(px - x, py - y) < Math.max(r, 5) + 3) return id; }
     const ll = proj.invert([x, y]);
     if (!ll || !isFinite(ll[0]) || !onSide(ll, Math.PI / 2)) return null;
     for (const id of shown) { if (contains(shapes.get(id), ll)) return id; }
@@ -829,10 +1145,13 @@ function start(B, G, GEO2) {
   const tip = $('#tip');
   function tipHtml(id) {
     const r = R.get(id), m = metrics.get(id);
-    if (!focusSet.has(id)) return html`<b>${r.name}</b><span class="k">Click to fly there</span>`;
+    if (!focusSet.has(id)) {
+      const h = r.level === 'locality' && cell(id, 'human');
+      return html`<b>${r.name}</b>${h ? html`<span>${nf.format(h.value)} people${h.year ? ` · ${h.year}` : ''}</span>` : ''}<span class="k">Click to ${h ? 'open' : 'fly there'}</span>`;
+    }
     if (!m) return html`<b>${r.name}</b><span class="k">${r.virtual ? 'Not in CountDB yet' : 'No figure yet'}</span>`;
     const unit = state.entity === COVERAGE ? ` of ${things.length} things counted` : state.mode === 'total' ? ` ${unitName(E.get(state.entity))}` : state.mode === 'share' ? ` of ${lower(thingName(state.entity))} are ${bkLabel(state.bk).toLowerCase()}` : modeSuffix();
-    return html`<b>${r.name}</b><span>${fmtRow(m)}${unit}</span>${m.c ? html`<span class="k">${KIND[kind(m.c)]} · ${methodName(m.c)}${m.c.year ? ` · ${m.c.year}` : ''}</span>` : ''}${m.part ? html`<span class="k">Partial sum of ${m.part.n} of ${m.part.total} ${plural(m.part.total, m.part.noun)}</span>` : ''}`;
+    return html`<b>${r.name}</b><span>${fmtRow(m)}${unit}</span>${m.at ? html`<span class="k">${m.at.year}${m.at.year !== state.year ? ` (latest by ${state.year})` : ''} · from the yearly series</span>` : m.c ? html`<span class="k">${KIND[kind(m.c)]} · ${methodName(m.c)}${m.c.year ? ` · ${m.c.year}` : ''}</span>` : ''}${m.part ? html`<span class="k">Partial sum of ${m.part.n} of ${m.part.total} ${plural(m.part.total, m.part.noun)}</span>` : ''}`;
   }
   function setHover(id, x, y) {
     if (id !== state.hover) {
@@ -907,25 +1226,51 @@ function start(B, G, GEO2) {
   $('#zout').addEventListener('click', () => { touched(); flyTo({ rot: view.rot, k: clampK(view.k / 1.8) }); });
 
   // ---------- Refresh ----------
-  function refresh(crossfade) {
+  let flyAfterLoad = null;
+  function refresh(crossfade, light) {
     const need = packNeeded(state.place);
-    if (need) {
-      const place = state.place;
-      loadPack(need).then(() => { if (state.place === place && !state.home) { refresh(); flyTo(targetFor(place)); } });
+    if (need) { flyAfterLoad = state.place; loadPack(need); }
+    else if (flyAfterLoad) { const to = flyAfterLoad; flyAfterLoad = null; if (to === state.place && !state.home) setTimeout(() => flyTo(targetFor(to)), 0); }
+    if (E.has(state.entity)) {
+      ensureParts(state.entity);
+      // Yearly values are for the explorer; the front page fetches the few it charts when they scroll into view.
+      if (!state.home) { ensureSeries(state.entity); if (state.bk) ensureSeries(state.entity, dimsOf(state.bk)); }
     }
     focus = focusOf(state.place);
     focusSet = new Set(focus.ids);
     shown = focus.ids.filter(id => shapes.has(id));
+    extent = state.home ? null : timeExtent();
+    // A year named in the address waits for its series; a year outside what there is falls back to the latest.
+    if (state.year && !focus.pending && E.has(state.entity) && seriesReady(state.entity, dimsOf(state.bk)) && (!extent || state.year < extent.lo || state.year >= extent.hi)) state.year = null;
+    if (state.year && state.mode === 'per1k') ensureSeries('human');
     metrics = new Map(focus.ids.map(id => [id, metric(id)]));
     const vals = [...metrics.values()].filter(Boolean).map(m => m.v);
-    colorOf = makeScale(vals);
+    const fixed = extent && state.entity !== COVERAGE && (state.mode === 'total' || state.mode === 'perkm2') ? allYearValues() : null;
+    colorOf = makeScale(fixed || vals);
     const before = fills;
     fills = new Map(shown.map(id => { const m = metrics.get(id); return [id, m ? colorOf(m.v) : COL.none]; }));
     fade = crossfade && !reduceMotion && before.size ? { from: before, t0: performance.now(), dur: 700 } : null;
-    labelOrder = [...focus.ids].filter(mappable).sort((a, b) => (metrics.get(b)?.v || 0) - (metrics.get(a)?.v || 0));
-    renderLegend(vals);
+    // Towns: the place's own parts when they are towns, or laid over a state's counties.
+    const pr = R.get(focus.parent);
+    const over = !state.home && pr?.level === 'admin1' && shown.length ? focus.ids.flatMap(c => (kids.get(c) || []).filter(t => dotAt.has(t) && !shapes.has(t))) : [];
+    const own = focus.ids.filter(id => dotAt.has(id) && !shapes.has(id));
+    const pop = id => cell(id, 'human')?.value || 0;
+    const maxPop = Math.max(1, ...own.map(pop), ...over.map(pop));
+    dotR.clear();
+    dots = [...own.map(id => ({ id, over: false })), ...over.map(id => ({ id, over: true }))].map(d => {
+      const p = pop(d.id), r = p ? 1.3 + 13 * Math.sqrt(p / maxPop) : own.length <= 12 && !d.over ? 7.5 : 2.5;
+      dotR.set(d.id, r);
+      return { ...d, ll: dotAt.get(d.id), r, p };
+    }).sort((a, b) => b.r - a.r);
+    const byValue = (a, b) => (metrics.get(b)?.v || 0) - (metrics.get(a)?.v || 0);
+    labelOrder = [...over.sort((a, b) => pop(b) - pop(a)).slice(0, 7), ...[...focus.ids].filter(mappable).sort(byValue)];
+    renderLegend(fixed || vals);
     renderMapNote(vals);
-    if (!state.home) { renderThingButton(); renderPanel(); }
+    renderTime();
+    if (!state.home) {
+      renderThingButton();
+      if (light && !focus.pending) { renderHero(R.get(state.place)); renderRank(); } else renderPanel();
+    }
     const where = R.get(focus.parent)?.name || 'the world';
     canvas.setAttribute('aria-label', `Map of ${thingName(state.entity).toLowerCase()}${modeSuffix()} across ${where}. The ranked list has the same figures.`);
     requestDraw();
@@ -934,8 +1279,8 @@ function start(B, G, GEO2) {
   function renderLegend(vals) {
     const pos = vals.filter(v => v > 0);
     const lo = d3.min(pos), hi = d3.max(pos);
-    const title = thingName(state.entity) + (state.bk ? ` (${bkLabel(state.bk)})` : '') + modeSuffix();
-    setHtml($('#legend'), html`<p class="lt">${title}</p>${pos.length ? html`<div class="ramp"></div><div class="ends"><span>${fmtM(lo)}</span><span>${fmtM(hi)}</span></div>` : html`<p class="muted">No figures on this map yet.</p>`}<p class="keys"><span class="sw est"></span>Estimated<span class="sw none"></span>No figure</p>`);
+    const title = thingName(state.entity) + (state.bk ? ` (${bkLabel(state.bk)})` : '') + modeSuffix() + (state.year ? `, ${state.year}` : '');
+    setHtml($('#legend'), html`<p class="lt">${title}</p>${pos.length ? html`<div class="ramp"></div><div class="ends"><span>${fmtM(lo)}</span><span>${fmtM(hi)}</span></div>` : html`<p class="muted">No figures on this map yet.</p>`}<p class="keys"><span class="sw est"></span>Estimated<span class="sw none"></span>No figure${dots.some(d => d.over) ? html`<span class="sw dot"></span>Cities and towns, sized by population` : ''}</p>`);
     const el = $('#legend .ramp');
     if (el) el.style.background = `linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(ramp).join(', ')})`;
   }
@@ -949,7 +1294,7 @@ function start(B, G, GEO2) {
       text = `No ${nounOf(focus.blank[0])[0]} in ${R.get(state.place).name} has a figure for ${lower(thingName(state.entity))} yet, so the map shows ${R.get(state.place).name} among its neighbours.`;
     } else if (!state.home && focus.ids.length) {
       const noun = plural(2, nounOf(focus.ids[0]));
-      if (!shown.length && !focus.ids.some(id => points.has(id))) text = `No map outlines for these ${noun} yet. The list beside the map has every figure.`;
+      if (!shown.length && !focus.ids.some(id => dotAt.has(id))) text = `No map outlines for these ${noun} yet. The list beside the map has every figure.`;
       else if (!vals.length && state.entity !== COVERAGE) {
         const here = cell(state.place, state.entity, state.bk);
         text = here ? `There is one figure for ${lower(thingName(state.entity))} ${here.region_id === 'earth' ? 'on Earth as a whole' : `in ${R.get(state.place).name}`}; no ${noun} have their own yet.` : '';
@@ -958,6 +1303,49 @@ function start(B, G, GEO2) {
     el.textContent = text;
     el.hidden = !text;
   }
+  // The year scrubber: shown when the places in view have yearly figures for the thing being mapped.
+  const tyear = $('#tyear');
+  let playTimer = 0;
+  function stopPlay() {
+    if (!playTimer) return;
+    clearInterval(playTimer); playTimer = 0;
+    $('#tplay').textContent = '▶'; $('#tplay').setAttribute('aria-label', 'Play through the years');
+    writeHash();
+  }
+  function renderTime() {
+    const el = $('#time');
+    el.hidden = !extent;
+    if (!extent) { stopPlay(); return; }
+    tyear.min = extent.lo; tyear.max = extent.hi; tyear.value = state.year || extent.hi;
+    tyear.setAttribute('aria-valuetext', state.year ? String(state.year) : `Latest, ${extent.hi}`);
+    $('#tout').textContent = state.year || 'Latest';
+    $('#tspan').textContent = `${extent.lo}–${extent.hi}`;
+    $('#tnow').hidden = !state.year;
+    // A card on the front page asked for the film: start it once the series is here.
+    if (autoPlay && !playTimer) { autoPlay = false; setTimeout(() => $('#tplay').click(), 900); }
+  }
+  let autoPlay = false;
+  function setYear(y, playing) {
+    if (!playing) stopPlay();
+    state.year = extent && y && y >= extent.lo && y < extent.hi ? y : null;
+    refresh(false, true);
+    if (!playTimer) writeHash();
+  }
+  tyear.addEventListener('input', () => setYear(Number(tyear.value)));
+  $('#tnow').addEventListener('click', () => setYear(null));
+  $('#tplay').addEventListener('click', () => {
+    if (playTimer) { stopPlay(); return; }
+    if (!extent) return;
+    let y = state.year && state.year < extent.hi - 1 ? state.year : extent.lo - 1;
+    const step = Math.max(1, Math.round((extent.hi - extent.lo) / 80));
+    $('#tplay').textContent = '❙❙'; $('#tplay').setAttribute('aria-label', 'Pause');
+    playTimer = setInterval(() => {
+      y += step;
+      if (!extent || y >= extent.hi) { setYear(null); return; }
+      setYear(y, true);
+    }, reduceMotion ? 600 : 170);
+  });
+
   function renderThingButton() {
     const el = $('#thing');
     el.hidden = false;
@@ -1006,6 +1394,8 @@ function start(B, G, GEO2) {
         const known = ps.filter(id => { const c = coverage(id); return c.direct + c.est > 0; }).length;
         tiles.push(html`<div class="tile"><b>${nf.format(ps.length)}</b><span>${plural(ps.length, nounOf(ps[0]))} · ${known === ps.length ? 'all' : nf.format(known)} with figures</span></div>`);
       }
+      const hist = things.map(e => cell(r.id, e.id)).filter(c => c?.y0);
+      if (hist.length) tiles.push(html`<div class="tile"><b>${Math.min(...hist.map(c => c.y0))}</b><span>first yearly figure · ${hist.length} ${hist.length === 1 ? 'thing has' : 'things have'} a history</span></div>`);
       const a = area(r.id);
       if (a) tiles.push(html`<div class="tile"><b>${cf.format(a)}<small> km²</small></b><span>${h?.value ? `${sf.format(h.value / a)} people per km²` : 'land area, from the map outline'}</span></div>`);
     }
@@ -1062,6 +1452,36 @@ function start(B, G, GEO2) {
   }
 
   function renderHero(r) {
+    const el = $('#hero'), open = el.querySelector('details.years')?.open;
+    renderHero0(r);
+    if (open) { const d = el.querySelector('details.years'); if (d) d.open = true; }
+  }
+  const heroEl = $('#hero');
+  function trendAt(e) {
+    const svg = e.target.closest?.('svg.trend');
+    if (!svg || !trend) return null;
+    const b = svg.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width) * trend.TW;
+    let best = trend.pts[0];
+    for (const q of trend.pts) if (Math.abs(trend.X(q[0]) - x) < Math.abs(trend.X(best[0]) - x)) best = q;
+    return { svg, q: best };
+  }
+  heroEl.addEventListener('pointermove', e => {
+    const t = trendAt(e), out = heroEl.querySelector('.readout');
+    if (!t || !out) return;
+    const x = trend.X(t.q[0]).toFixed(1), hov = t.svg.querySelector('.hov'), dot = t.svg.querySelector('.hovd');
+    hov.setAttribute('x1', x); hov.setAttribute('x2', x); hov.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', trend.Y(t.q[1]).toFixed(1)); dot.setAttribute('visibility', 'visible');
+    const src = sourceOf(t.q[2]);
+    out.textContent = `${t.q[0]}: ${nf.format(t.q[1])} ${trend.unit}${src ? ` · ${src.publisher || src.title}` : ''} · click to map this year`;
+  });
+  heroEl.addEventListener('pointerout', e => {
+    if (!e.target.closest?.('svg.trend') || e.relatedTarget?.closest?.('svg.trend')) return;
+    heroEl.querySelectorAll('.hov,.hovd').forEach(x => x.setAttribute('visibility', 'hidden'));
+    const out = heroEl.querySelector('.readout');
+    if (out && trend) out.textContent = trend.summary;
+  });
+  heroEl.addEventListener('click', e => { const t = trendAt(e); if (t) setYear(t.q[0]); });
+  function renderHero0(r) {
     const el = $('#hero');
     const here = r.id === 'earth' ? 'on Earth' : `in ${r.name}`;
     if (state.entity === COVERAGE) {
@@ -1086,7 +1506,23 @@ function start(B, G, GEO2) {
       setHtml(el, html`<p class="what">${label} ${here}</p><p class="big none">Not counted here yet</p>${emptyHints(r, e)}${state.bk ? toggles() : ''}`);
       return;
     }
-    const v = c.value, h = cell(r.id, 'human'), a = area(r.id), k = kind(c);
+    const at = state.year ? atYear(r.id, e.id, state.bk, state.year) : null;
+    const py = state.year && !at ? sumAtYear(r.id, e.id, state.bk, state.year) : null;
+    if (py) {
+      setHtml(el, html`<p class="what">${label} ${here}, <b class="yr">${state.year}</b></p>
+        <p class="big"><small>${py.n === py.total ? '' : 'at least '}</small>${nf.format(Math.round(py.sum))}<span> ${unitName(e)}</span></p>
+        <p class="sub"><span class="kind"><i class="dot partial"></i>${py.n === py.total ? 'Sum of its parts' : 'Partial sum'}</span> · added up here from the ${py.n} of ${py.total} ${plural(py.total, py.noun)} with a figure for ${state.year} · <button type="button" class="link" data-year="">Back to the latest, ${cf.format(c.value)}</button></p>
+        ${trendHtml(r.id, e.id, state.bk)}${toggles()}`);
+      return;
+    }
+    if (state.year && !at) {
+      setHtml(el, html`<p class="what">${label} ${here}, ${state.year}</p><p class="big none">No figure for ${state.year}</p>
+        <p class="sub">${c.y0 ? `The yearly figures here start in ${c.y0}.` : `The one count here is for ${c.year || 'another year'}.`} <button type="button" class="link" data-year="">Back to the latest, ${cf.format(c.value)}</button></p>
+        ${trendHtml(r.id, e.id, state.bk)}${toggles()}`);
+      return;
+    }
+    const hy = at && atYear(r.id, 'human', '', state.year);
+    const v = at ? at.v : c.value, h = at ? (hy ? { value: hy.v } : null) : cell(r.id, 'human'), a = area(r.id), k = kind(c);
     const ratios = [];
     if (e.id !== 'human' && h?.value && !(r.id === 'earth' && perPerson(e, v))) ratios.push(`${sf.format((v / h.value) * 1000)} per 1,000 people`);
     if (a) ratios.push(`${sf.format(v / a)} per km²`);
@@ -1097,15 +1533,18 @@ function start(B, G, GEO2) {
       const pc = cell(p.id, e.id, state.bk);
       if (pc && pc.value >= v && pc.value > 0) { context.push(html`<b>${pf.format((100 * v) / pc.value)}%</b> of ${p.id === 'earth' ? 'the world total' : `${p.name}'s`}`); break; }
     }
-    const rk = rankOf(r.id, e.id, 'total', state.bk), rk1 = e.id !== 'human' ? rankOf(r.id, e.id, 'per1k', state.bk) : null;
+    if (at) context.length = 0;
+    const rk = at ? null : rankOf(r.id, e.id, 'total', state.bk), rk1 = !at && e.id !== 'human' ? rankOf(r.id, e.id, 'per1k', state.bk) : null;
     if (rk && rk.n > 1) context.push(html`<b>${ordinal(rk.rank)}</b> of ${rk.n} ${plural(rk.n, rk.noun)}${rk.among}`);
     if (rk1 && rk1.n > 1) context.push(html`<b>${ordinal(rk1.rank)}</b> per person`);
-    setHtml(el, html`<p class="what">${label} ${here}</p>
+    setHtml(el, html`<p class="what">${label} ${here}${at ? html`, <b class="yr">${at.year}</b>` : ''}</p>
       <p class="big">${nf.format(Math.round(v))}<span> ${unitName(e)}</span></p>
-      <p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot ${k}"></i>${KIND[k]}</span> · ${methodName(c)}${c.year ? ` · ${c.year}` : ''} · score ${c.score}${c.flags & FLAG.stale ? ' · due a refresh' : ''}</p>
+      ${at ? html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot counted"></i>From the yearly series</span>${sourceOf(at.src) ? ` · ${sourceOf(at.src).publisher}` : ''}${at.year !== state.year ? ` · the latest figure by ${state.year}` : ''} · <button type="button" class="link" data-year="">Back to the latest</button></p>`
+        : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot ${k}"></i>${KIND[k]}</span> · ${methodName(c)}${c.year ? ` · ${c.year}` : ''} · score ${c.score}${c.flags & FLAG.stale ? ' · due a refresh' : ''}</p>`}
       ${context.length ? html`<p class="context">${context.map((x, i) => html`${i ? html`<span aria-hidden="true"> · </span>` : ''}<span>${x}</span>`)}</p>` : ''}
       ${ratios.length ? html`<p class="ratios">${ratios.join(' · ')}</p>` : ''}
       ${c.flags & FLAG.conflict ? html`<p class="warn">Sources disagree on this number. The details are under “Where this number comes from”.</p>` : ''}
+      ${trendHtml(r.id, e.id, state.bk)}
       ${toggles()}
       ${compositionHtml(r.id, e.id)}`);
   }
@@ -1119,11 +1558,13 @@ function start(B, G, GEO2) {
     const max = rows[0]?.m.v || 1;
     // Figures in one list can come from different years; name the usual year and mark the exceptions.
     const yc = new Map();
-    for (const x of rows) if (x.m.c?.year) yc.set(x.m.c.year, (yc.get(x.m.c.year) || 0) + 1);
+    const yOf = x => (x.m.at ? x.m.at.year : x.m.c?.year);
+    for (const x of rows) if (yOf(x)) yc.set(yOf(x), (yc.get(yOf(x)) || 0) + 1);
     const usual = [...yc].sort((a, b) => b[1] - a[1])[0]?.[0];
-    const yr = x => (x.m.c?.year && x.m.c.year !== usual ? html`<sup title="Counted in ${x.m.c.year}">’${String(x.m.c.year).slice(2)}</sup>` : '');
-    const title = `${thingName(state.entity)}${state.bk ? ` (${bkLabel(state.bk).toLowerCase()})` : ''}${modeSuffix()} by ${noun[0]}${pid && pid !== 'earth' ? ` in ${parent.name}` : ''}`;
-    const row = (x, i) => html`<li><button type="button" class="row${x.id === state.place ? ' sel' : ''}${x.m.est ? ' est' : ''}${x.m.part ? ' part' : ''}" data-place="${x.id}"><span class="i">${i + 1}</span><span class="n">${shortName(R.get(x.id))}</span><span class="bar"><i data-w="${Math.max(1.5, (100 * x.m.v) / max).toFixed(1)}"></i></span><span class="v">${fmtRow(x.m)}${yr(x)}</span></button></li>`;
+    const yr = x => (yOf(x) && yOf(x) !== usual ? html`<sup title="Counted in ${yOf(x)}">’${String(yOf(x)).slice(2)}</sup>` : '');
+    const sp = state.entity !== COVERAGE && rows.some(x => pointsOf(x.id, state.entity, state.bk)?.length > 1);
+    const title = `${thingName(state.entity)}${state.bk ? ` (${bkLabel(state.bk).toLowerCase()})` : ''}${modeSuffix()} by ${noun[0]}${pid && pid !== 'earth' ? ` in ${parent.name}` : ''}${state.year ? `, ${state.year}` : ''}`;
+    const row = (x, i) => html`<li><button type="button" class="row${x.id === state.place ? ' sel' : ''}${x.m.est ? ' est' : ''}${x.m.part ? ' part' : ''}" data-place="${x.id}"><span class="i">${i + 1}</span><span class="n">${shortName(R.get(x.id))}</span><span class="bar"><i data-w="${Math.max(1.5, (100 * x.m.v) / max).toFixed(1)}"></i></span>${sp ? sparkHtml(x.id) : ''}<span class="v">${fmtRow(x.m)}${yr(x)}</span></button></li>`;
     const top = rows.slice(0, 10), rest = rows.slice(10);
     // Keep the selected place visible even when it ranks below the fold.
     const selAt = rows.findIndex(x => x.id === state.place);
@@ -1137,7 +1578,8 @@ function start(B, G, GEO2) {
       empty = html`<p class="muted">No ${noun[0]} has ${state.mode === 'total' ? 'a figure' : 'this ratio'} for ${lower(thingName(state.entity))} yet${w?.type === 'direct' && pid === 'earth' ? '; it is counted for the planet as a whole' : ''}.</p>${alt.length ? html`<p class="hint">Mapped by ${noun[0]}:</p><p class="chips">${alt.map(x => html`<button type="button" class="chip" data-entity="${x.id}">${thingName(x.id)}</button>`)}</p>` : ''}`;
     }
     setHtml(el, html`<h2>${title}</h2>${by}
-      ${rows.length ? html`<ol class="rank">${top.map(row)}${selAt >= 10 ? html`<li class="gap" aria-hidden="true">⋯</li>${row(rows[selAt], selAt)}` : ''}</ol>${rest.length ? html`<details><summary>Show all ${rows.length}</summary><ol class="rank" start="11">${rest.map((x, i) => row(x, i + 10))}</ol></details>` : ''}` : empty}
+      ${rows.length ? html`<ol class="rank${sp ? ' sp' : ''}">${top.map(row)}${selAt >= 10 ? html`<li class="gap" aria-hidden="true">⋯</li>${row(rows[selAt], selAt)}` : ''}</ol>${rest.length ? html`<details><summary>Show all ${rows.length}</summary><ol class="rank${sp ? ' sp' : ''}" start="11">${rest.map((x, i) => row(x, i + 10))}</ol></details>` : ''}` : empty}
+      ${sp ? html`<p class="muted small">The small line in each row is that place's own history, drawn to its own scale.</p>` : ''}
       ${usual && rows.length ? html`<p class="muted small">Figures are for ${usual}${yc.size > 1 ? html`, except where marked with another year (’${String([...yc.keys()].find(y => y !== usual)).slice(2)})` : ''}.</p>` : ''}
       ${anyPart ? html`<p class="muted small">≥ marks a partial sum of the places inside that have a figure.</p>` : ''}
       ${missing.length && rows.length ? html`<details class="gaps"><summary>No figure yet for ${missing.length} ${plural(missing.length, noun)}</summary><p>${placeList(missing, 400)}</p></details>` : ''}
@@ -1159,9 +1601,8 @@ function start(B, G, GEO2) {
   function renderStandout(r) {
     const el = $('#standout');
     const peers = !r.virtual && peersOf(r.id);
-    if (!peers) { setHtml(el, html``); return; }
     const found = [];
-    for (const e of things) {
+    if (peers) for (const e of things) {
       const c = cell(r.id, e.id);
       if (!c || isEstimate(c)) continue;
       const opts = [['total', rankOf(r.id, e.id, 'total')]];
@@ -1171,9 +1612,15 @@ function start(B, G, GEO2) {
     }
     found.sort((a, b) => a.rk.rank - b.rk.rank || b.rk.n - a.rk.n);
     const top = found.slice(0, 6);
-    if (!top.length) { setHtml(el, html``); return; }
-    setHtml(el, html`<h2>Where ${r.name} stands out</h2>
-      <ul class="standout">${top.map(x => html`<li><button type="button" data-entity="${x.e.id}" data-setmode="${x.mode}"><b>#${x.rk.rank}</b><span class="n">${thingName(x.e.id)}${x.mode === 'per1k' ? ' per person' : ''}</span><span class="v">of ${x.rk.n} ${plural(x.rk.n, x.rk.noun)}</span></button></li>`)}</ul>`);
+    // What has grown or shrunk most here, from the first and latest year of each thing's own series.
+    const moved = r.virtual ? [] : things.map(e => ({ e, c: cell(r.id, e.id) })).filter(x => x.c?.y0 && x.c.v0 > 0 && x.c.year - x.c.y0 >= 5)
+      .map(x => ({ ...x, ch: changeOf(x.c.v0, x.c.value) })).filter(x => x.ch && !x.ch.flat);
+    const ups = moved.filter(x => x.ch.r > 1).sort((a, b) => b.ch.r - a.ch.r).slice(0, 3), downs = moved.filter(x => x.ch.r < 1).sort((a, b) => a.ch.r - b.ch.r).slice(0, 3);
+    const name = r.id === 'earth' ? 'Earth' : r.name;
+    setHtml(el, html`${ups.length + downs.length ? html`<h2>How ${name} has changed</h2>
+      <ul class="standout chg">${[...ups, ...downs].map(x => html`<li><button type="button" data-entity="${x.e.id}"><b class="${x.ch.r > 1 ? 'up' : 'down'}">${arrow(x.ch)} ${x.ch.text}</b><span class="n">${thingName(x.e.id)}</span><span class="v">${cf.format(x.c.v0)} in ${x.c.y0} → ${cf.format(x.c.value)} in ${x.c.year}</span></button></li>`)}</ul>` : ''}
+      ${top.length ? html`<h2>Where ${name} stands out</h2>
+      <ul class="standout">${top.map(x => html`<li><button type="button" data-entity="${x.e.id}" data-setmode="${x.mode}"><b>#${x.rk.rank}</b><span class="n">${thingName(x.e.id)}${x.mode === 'per1k' ? ' per person' : ''}</span><span class="v">of ${x.rk.n} ${plural(x.rk.n, x.rk.noun)}</span></button></li>`)}</ul>` : ''}`);
   }
 
   function renderHere(r) {
@@ -1211,44 +1658,60 @@ function start(B, G, GEO2) {
     return '';
   }
 
-  // Provenance is fetched per thing, the first time one of its figures is opened.
+  // Provenance: detail/index.json says which numbered file holds a thing's figures for a set of sibling places.
+  // In a file, texts are stored once per kind, each as its difference from the one before (see build_site.py).
+  function detailTexts(d, kind) {
+    d.decoded = d.decoded || {};
+    if (!d.decoded[kind]) {
+      const out = [];
+      let last = '';
+      for (const e of d.texts?.[kind] || []) {
+        const t = typeof e === 'string' ? e : last.slice(0, e[0]) + e[2] + (e[1] ? last.slice(last.length - e[1]) : '');
+        out.push(t);
+        last = /[\ud800-\udfff]/.test(t) ? '' : t;
+      }
+      d.decoded[kind] = out;
+    }
+    return d.decoded[kind];
+  }
   let sourceToken = 0;
   function renderSource(r) {
     const el = $('#source');
     const c = state.entity !== COVERAGE && cell(r.id, state.entity, state.bk);
     if (!c) { setHtml(el, html``); return; }
     const token = ++sourceToken;
-    // Big things keep their provenance in several files, one per run of sibling places (see build_site.py).
-    const split = B.detail_split?.[state.entity];
-    const part = split ? split[slug(r.parent_id || '') || 'top'] : '';
-    const d = split && !part ? { data: null, promise: Promise.resolve(null) } : lazy(split ? `data/detail/${state.entity}/${part}.json` : `data/detail/${state.entity}.json`);
-    const s = lazy('data/sources.json');
-    if (d.data === undefined || s.data === undefined) {
-      setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">Loading the source…</p>`);
-      Promise.all([d.promise, s.promise]).then(() => { if (token === sourceToken) renderSource(R.get(state.place)); });
-      return;
-    }
-    const raw = d.data?.cells?.[`${r.id}|${state.bk}`];
-    // Text repeated across a file's cells is stored once and referenced by number.
-    const text = v => (typeof v === 'number' ? d.data.strings?.[v] : v);
-    const b = raw && { ...raw, method: raw.method && { ...raw.method, how: text(raw.method.how), notes: text(raw.method.notes) }, cite: raw.cite && { ...raw.cite, url: text(raw.cite.url), locator: text(raw.cite.locator) } };
-    if (!b) { setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">The source record for this figure couldn't be loaded. ${KIND[kind(c)]} · ${methodName(c)}${c.year ? ` · ${c.year}` : ''}.</p>`); return; }
-    const S = new Map((s.data?.sources || []).map(x => [x.id, x]));
-    const src = b.cite && S.get(b.cite.source);
-    const link = safeUrl(b.cite?.url || src?.url);
+    const again = () => { if (token === sourceToken && !state.home) renderSource(R.get(state.place)); };
+    const wait = () => setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">Loading the source…</p>`);
+    const idx = lazy('data/detail/index.json'), s = sourcesFile();
+    if (idx.data === undefined || s.data === undefined) { wait(); Promise.all([idx.promise, s.promise]).then(again); return; }
+    let up = R.get(r.parent_id);
+    while (up && up.level === 'admin2') up = R.get(up.parent_id);
+    const n = idx.data?.groups?.[state.entity]?.[up ? slug(up.id) : 'top'];
+    const d = n ? lazy(`data/detail/${n}.json`) : { data: null };
+    if (d.data === undefined) { wait(); d.promise.then(again); return; }
+    const row = d.data?.cells?.[state.entity]?.[r.id]?.[state.bk];
+    if (!row) { setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">The source record for this figure couldn't be loaded. ${KIND[kind(c)]} · ${methodName(c)}${c.year ? ` · ${c.year}` : ''}.</p>`); return; }
+    const m = d.data.meta[row[0]], text = (kind, i) => (i ? detailTexts(d.data, kind)[i - 1] : '');
+    const b = { value: row[1], quote: text('quote', row[2]), locator: text('locator', row[3]), how: text('how', row[4]), notes: text('notes', row[5]),
+      range: row[6] || null, formula: row.length > 7 ? text('formula', row[7]) : '', clocks: { start: m[0], end: m[1], reported: m[2], discovered: m[3] },
+      url: text('url', m[6]), score: m.slice(7, 14), by: m[14] };
+    const src = sourceOf(m[5]);
+    const link = safeUrl(b.url || src?.url);
     const ranged = b.range && (b.range[1] - b.range[0]) / Math.max(1, b.value) > 0.01;
-    const sc = b.score || [0, 0, 0, 0, 0, c.score, 1];
+    const sc = b.score;
     const bars = [['Authority', sc[0], 30], ['Method', sc[1], 30], ['Verifiable', sc[2], 15], ['Precision', sc[3], 10], ['Corroborated', sc[4], 15]];
-    const conflict = (d.data.conflicts || []).find(x => x.region_id === r.id && x.bk === state.bk);
-    const cl = b.clocks || {};
-    setHtml(el, html`<h2>Where this number comes from</h2>
+    const conflict = (d.data.conflicts || []).find(x => x.entity_id === state.entity && x.region_id === r.id && x.bk === state.bk);
+    const cl = b.clocks;
+    const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
+    setHtml(el, html`<h2>Where ${at ? 'these numbers come' : 'this number comes'} from</h2>
+      ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
       ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
-      ${b.cite?.quote ? html`<blockquote>“${b.cite.quote}”</blockquote>` : ''}
+      ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
       ${conflict ? html`<p class="warn">Sources disagree by ${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}.</p>` : ''}
       <dl class="facts">
-        ${b.cite?.locator ? html`<dt>Found in</dt><dd>${b.cite.locator}</dd>` : ''}
-        <dt>How</dt><dd>${b.method?.how || methodName(c)}</dd>
-        ${b.method?.notes ? html`<dt>Notes</dt><dd>${b.method.notes}</dd>` : ''}
+        ${b.locator ? html`<dt>Found in</dt><dd>${b.locator}</dd>` : ''}
+        <dt>How</dt><dd>${b.how || methodName(c)}</dd>
+        ${b.notes ? html`<dt>Notes</dt><dd>${b.notes}</dd>` : ''}
         ${b.formula ? html`<dt>Formula</dt><dd><code>${b.formula}</code></dd>` : ''}
         ${ranged ? html`<dt>Range</dt><dd>${nf.format(Math.round(b.range[0]))} to ${nf.format(Math.round(b.range[1]))}</dd>` : ''}
         ${cl.start ? html`<dt>Counted</dt><dd>${span(cl.start, cl.end)}</dd>` : ''}
@@ -1256,8 +1719,8 @@ function start(B, G, GEO2) {
         ${cl.discovered ? html`<dt>Logged</dt><dd>${day(cl.discovered)}${b.by ? ` by ${b.by}` : ''}</dd>` : ''}
       </dl>
       <div class="score"><p><b>${Math.round(sc[5])}</b> of 100 quality score${sc[6] < 1 ? html` <span class="muted">after a ${Math.round((1 - sc[6]) * 100)}% cut for being estimated</span>` : ''}</p>
-      <ul>${bars.map(([n, v, mx]) => html`<li><span>${n}</span><span class="bar"><i data-w="${Math.min(100, (100 * v) / mx).toFixed(0)}"></i></span><span class="v">${Math.round(v * 10) / 10}/${mx}</span></li>`)}</ul></div>
-      ${b.earlier?.length ? html`<h3>Earlier counts</h3><ul class="hist">${b.earlier.map(o => html`<li>${nf.format(o[0])} · ${span(o[1], o[2])}${S.get(o[3]) ? ` · ${S.get(o[3]).publisher}` : ''}</li>`)}</ul>` : ''}`);
+      <ul>${bars.map(([nm, v, mx]) => html`<li><span>${nm}</span><span class="bar"><i data-w="${Math.min(100, (100 * v) / mx).toFixed(0)}"></i></span><span class="v">${Math.round(v * 10) / 10}/${mx}</span></li>`)}</ul></div>
+      ${c.y0 && !at ? html`<p class="muted small">Counted in more than one year since ${c.y0}: every yearly figure and its source is listed under the chart at the top.</p>` : ''}`);
   }
 
   let wantedToken = 0;
@@ -1270,10 +1733,8 @@ function start(B, G, GEO2) {
   }
 
   // ---------- Front page ----------
-  const placesWithData = new Set(allRows.map(c => c.region_id));
-  const nFine = Object.values(PACKS).reduce((s, p) => s + (p.places || 0), 0);
-  const nPlaces = placesWithData.size + nFine;
-  const countriesWithData = allCountries.filter(id => placesWithData.has(id)).length;
+  const nPlaces = B.summary.places || 0;
+  const countriesWithData = allCountries.filter(id => { const k = coverage(id); return k.direct + k.est > 0; }).length;
   // Featured things: an Earth figure and a map worth looking at, alternating between families.
   const featured = (() => {
     const pool = things.map(e => ({ e, w: worldFigure(e.id), n: levelCounts.get(e.id)?.country || 0 }))
@@ -1302,12 +1763,13 @@ function start(B, G, GEO2) {
   }
 
   function renderIntro() {
-    const nSub = nPlaces - countriesWithData;
-    const stats = [[B.summary.cells, 'sourced counts'], [nPlaces, 'places'], [things.length, 'kinds of things'], [B.summary.sources, 'sources cited']];
+    const L = B.region_levels || {};
+    const since = Math.min(...Object.values(B.series_span || {}).map(x => x[0]));
+    const stats = [[B.summary.observations || B.summary.cells, 'sourced counts'], [nPlaces, 'places'], [things.length, 'kinds of things'], [B.summary.sources, 'sources cited']];
     setHtml($('#intro'), html`<p class="eyebrow">An open ledger of sourced counts</p>
       <h1 class="headline">How many of everything, <em>everywhere.</em></h1>
       <div class="stats">${stats.map(([n, t]) => html`<div><b data-n="${n || 0}">${nf.format(n || 0)}</b><span>${t}</span></div>`)}</div>
-      <p class="lede">From the planet down to ${countriesWithData} ${plural(countriesWithData, LEVEL.country)} and ${nf.format(nSub)} states, provinces, counties and districts. Every figure is traced to its source.</p>
+      <p class="lede">From the planet down to ${countriesWithData} ${plural(countriesWithData, LEVEL.country)}, ${nf.format(L.admin1 || 0)} states and regions, ${nf.format(L.admin2 || 0)} counties and districts and ${nf.format(L.locality || 0)} cities and towns${isFinite(since) ? `, with yearly figures back to ${since}` : ''}. Every figure is traced to its source.</p>
       <div id="feat" role="group" aria-label="Featured count"></div>
       <p class="cta"><button type="button" class="primary" data-go="explore">Explore the globe</button><button type="button" class="ghost" data-open="picker">Browse all ${things.length} things</button></p>`);
     document.querySelectorAll('#intro .stats b').forEach(b => animateNumber(b, Number(b.dataset.n)));
@@ -1322,7 +1784,7 @@ function start(B, G, GEO2) {
     setHtml(el, html`<p class="what">${thingName(id)} ${w.where}</p>
       <p class="big"><span class="num">${nf.format(Math.round(w.v))}</span></p>
       <p class="sub">${lf.format(w.v)} ${unitName(e)} · ${facts.join(' · ')}</p>
-      ${compsHtml([...compositionOf('earth', id).slice(0, 2), whereOf(id)].filter(Boolean).slice(0, 3), id)}
+      ${compsHtml([...compositionOf('earth', id).filter(d => !d.kind).slice(0, 2), whereOf(id)].filter(Boolean).slice(0, 3), id)}
       <div class="featnav">
         <button type="button" class="primary small" data-entity="${id}">Map ${lower(thingName(id))} →</button>
         <span class="steps"><button type="button" data-feat="prev" aria-label="Previous featured count">‹</button><button type="button" data-feat="toggle" aria-pressed="${!feat.playing}" aria-label="${feat.playing ? 'Pause the rotation' : 'Resume the rotation'}">${feat.playing ? '❙❙' : '▶'}</button><button type="button" data-feat="next" aria-label="Next featured count">›</button><span class="muted" aria-hidden="true">${feat.i + 1} / ${featured.length}</span></span>
@@ -1343,7 +1805,7 @@ function start(B, G, GEO2) {
 
   function renderCatalog() {
     const figs = things.map(e => ({ e, w: worldFigure(e.id) })).filter(x => x.w);
-    const earth = figs.filter(x => x.w.type === 'direct').sort((a, b) => a.w.v - b.w.v);
+    const earth = figs.filter(x => x.w.type === 'direct' && x.w.v > 0).sort((a, b) => a.w.v - b.w.v);
     const maxLog = Math.log10(Math.max(10, ...figs.map(x => x.w.v)));
     const lo = earth[0], hi = earth[earth.length - 1];
     // Every worldwide figure on one ladder, a rung per three orders of magnitude.
@@ -1357,10 +1819,11 @@ function start(B, G, GEO2) {
         <span class="cv">${w.type === 'partial' ? html`<small>≥ </small>` : ''}${lf.format(w.v)}</span>
         <span class="cu">${unitName(e)} ${w.where}${w.year ? ` · ${w.year}` : ''}${w.type === 'partial' ? ' · partial sum' : ''}</span>
         <span class="mag" aria-hidden="true"><i data-w="${Math.max(2, (100 * Math.log10(Math.max(1, w.v))) / maxLog).toFixed(1)}"></i></span>
-        <span class="cc">${reachText(e.id)}</span></button></li>`;
+        <span class="cc">${reachText(e.id)}${B.series_span?.[e.id] ? ` · yearly since ${B.series_span[e.id][0]}` : ''}</span></button></li>`;
     };
     const fams = FAMILIES.map(([cat, label]) => ({ cat, label, items: figs.filter(x => famOf(x.e) === cat).sort((a, b) => b.w.v - a.w.v), todo: uncounted.filter(e => famOf(e) === cat) })).filter(f => f.items.length || f.todo.length);
-    setHtml($('#catalog'), html`<section class="ladder" aria-label="The scale of things"><h2>The world, in counts</h2>
+    setHtml($('#catalog'), html`<section id="overtime" class="ladder" aria-label="The world over time"></section>
+      <section class="ladder" aria-label="The scale of things"><h2>The world, in counts</h2>
       ${lo && hi && lo !== hi ? html`<p class="range">From <button type="button" class="link" data-entity="${lo.e.id}">${nf.format(Math.round(lo.w.v))} ${lower(thingName(lo.e.id))}</button> to <button type="button" class="link" data-entity="${hi.e.id}">${lf.format(hi.w.v)} ${lower(thingName(hi.e.id))}</button>: ${global.length} worldwide figures, largest first. Pick any to see it on the map.</p>` : ''}
       <ol>${rungs.map(b => html`<li><p class="lb">${b.label}<small>${b.items.length}</small></p><p class="lc">${b.items.map(x => html`<button type="button" class="lchip" data-entity="${x.e.id}" title="${thingName(x.e.id)} ${x.w.where}${x.w.year ? `, ${x.w.year}` : ''}${x.w.type === 'partial' ? ' (partial sum)' : ''}"><b>${x.w.type === 'partial' ? '≥ ' : ''}${cf.format(x.w.v)}</b> ${lower(thingName(x.e.id))}</button>`)}</p></li>`)}</ol></section>
       <nav class="catnav" aria-label="Jump to a category">${fams.map(f => html`<button type="button" class="chip" data-jump="cat-${f.cat}">${f.label} <b>${f.items.length}</b></button>`)}<button type="button" class="chip" data-entity="${COVERAGE}">How much is known where</button></nav>
@@ -1368,6 +1831,55 @@ function start(B, G, GEO2) {
         ${f.items.length ? html`<ul class="cards">${f.items.map(card)}</ul>` : ''}
         ${f.todo.length ? html`<p class="todo"><span>Wanted, not counted yet:</span> ${f.todo.map(e => thingName(e.id)).join(' · ')}</p>` : ''}</section>`)}
       <p class="foot">The bar under each figure is its order of magnitude, on one scale for every card. “≥” marks a partial sum of the countries that have a figure. Generated ${day(B.generated_at)}.</p>`);
+    renderOverTime();
+    // The yearly files behind the charts are fetched when the section comes near the screen.
+    const el = $('#overtime');
+    if (el && overTime.length) {
+      const go = () => overTime.forEach(id => ensureSeries(id));
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px' }); io.observe(el); } else go();
+    }
+  }
+
+  // ---------- The world over time: things counted every year, as doors into the scrubber ----------
+  const overTime = (() => {
+    const prefer = ['human', 'animal.chicken', 'telecom.mobile_subscription', 'human.refugee', 'animal.cattle', 'human.student.tertiary', 'vehicle.car', 'human.physician', 'machine.tractor', 'telecom.fixed_telephone_line', 'animal.horse', 'human.employed'];
+    const span = B.series_span || {};
+    const ok = id => E.has(id) && span[id] && span[id][1] - span[id][0] >= 15 && span[id][2] >= 20;
+    const weight = id => (span[id][1] - span[id][0]) * span[id][2];
+    return [...prefer.filter(ok), ...Object.keys(span).filter(id => ok(id) && !prefer.includes(id)).sort((a, b) => weight(b) - weight(a))].slice(0, 8);
+  })();
+  // A worldwide line: Earth's own yearly figures, or else the countries added up for the years nearly all of them report.
+  function worldSeries(eid) {
+    const own = pointsOf('earth', eid), sum = new Map(), cnt = new Map();
+    for (const id of allCountries) for (const [y, v] of pointsOf(id, eid) || []) { sum.set(y, (sum.get(y) || 0) + v); cnt.set(y, (cnt.get(y) || 0) + 1); }
+    const most = Math.max(0, ...cnt.values());
+    const pts = [...sum.keys()].filter(y => cnt.get(y) >= most * 0.85).sort((a, b) => a - b).map(y => [y, sum.get(y)]);
+    if (own && own.length >= Math.max(3, pts.length * 0.6)) return { pts: own, label: 'Earth' };
+    return pts.length > 2 ? { pts, label: `${most} countries added up` } : null;
+  }
+  function renderOverTime() {
+    const el = $('#overtime');
+    if (!el || !overTime.length) return;
+    const CW = 260, CH = 64;
+    const card = id => {
+      const sp = B.series_span[id], w = seriesReady(id) && fetched.has(`series/${id}~`) ? worldSeries(id) : null;
+      let chart = html`<span class="oph" aria-hidden="true"></span>`, fig = html`<span class="ov"><b>${sp[0]}–${sp[1]}</b></span>`;
+      if (w) {
+        const y0 = w.pts[0][0], y1 = w.pts[w.pts.length - 1][0], hi = d3.max(w.pts, q => q[1]) || 1;
+        const X = y => ((y - y0) / Math.max(1, y1 - y0)) * CW, Y = v => 3 + (1 - v / hi) * (CH - 5);
+        const line = w.pts.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join('');
+        const first = w.pts[0], last = w.pts[w.pts.length - 1], ch = changeOf(first[1], last[1]);
+        chart = html`<svg viewBox="0 0 ${CW} ${CH}" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}L${CW},${CH}L0,${CH}Z"/><path class="line" d="${line}"/></svg>`;
+        fig = html`<span class="ov"><small>${cf.format(first[1])} in ${y0}</small><b>${cf.format(last[1])}</b><small>in ${y1}${ch ? ` · ${arrow(ch)} ${ch.text}` : ''}</small></span>`;
+      }
+      return html`<li><button type="button" class="otc" data-entity="${id}" data-play="1" title="Play ${lower(thingName(id))} on the map, year by year">
+        <span class="cn">${thingName(id)}</span>${chart}${fig}
+        <span class="cc">${w ? `${w.label} · ` : ''}${nf.format(sp[2])} places with yearly figures · <b>▶ play on the map</b></span></button></li>`;
+    };
+    const n = Object.keys(B.series_span || {}).length;
+    setHtml(el, html`<h2>The world over time</h2>
+      <p class="range">${n} kinds of things are counted year after year, some since ${Math.min(...Object.values(B.series_span).map(x => x[0]))}: ${nf.format(B.summary.series_points || 0)} yearly figures in all. Pick one to watch the map change.</p>
+      <ul class="ot">${overTime.filter(id => { const w = seriesReady(id) && fetched.has(`series/${id}~`) ? worldSeries(id) : null; return !w || w.pts[w.pts.length - 1][1] > 0; }).map(card)}</ul>`);
   }
 
   // ---------- Search (entity matching mirrors countdb/embed.py; vectors load when first needed) ----------
@@ -1437,8 +1949,7 @@ function start(B, G, GEO2) {
     return things.map(e => ({ e, s: literal(e) + (sc[e.id] || 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map(x => x.e);
   }
 
-  // ~5,000 places: one folded key each, built on the first search, then a plain scan per keystroke.
-  let placeKeys = null;
+  // ~25,000 places once the list of counties and towns has arrived: one folded key each, built on the first search, then a plain scan per keystroke.
   const LEVEL_RANK = { global: 0, continent: 0, country: 1, macro_group: 2, admin1: 2, locality: 3, admin2: 4 };
   function findPlaces(q, limit) {
     const fq = fold(q.trim());
@@ -1449,7 +1960,7 @@ function start(B, G, GEO2) {
       // Best first: the name starts with it, a word in the name starts with it, it is in the name, it is in an alias.
       const at = k.name.indexOf(fq);
       const s = at === 0 ? 0 : at > 0 && /[^a-z0-9]/.test(k.name[at - 1]) ? 1 : at > 0 ? 2 : k.rest.includes(fq) ? 3 : -1;
-      if (s >= 0) out.push({ r: k.r, s: s + (k.r.virtual ? 4 : 0) });
+      if (s >= 0) out.push({ r: k.r, s: s + (k.r.virtual ? 4 : 0) + (k.r.has === false ? 0.5 : 0) });
     }
     return out.sort((a, b) => a.s - b.s || (LEVEL_RANK[a.r.level] ?? 5) - (LEVEL_RANK[b.r.level] ?? 5) || a.r.name.length - b.r.name.length || byName(a.r, b.r)).slice(0, limit).map(x => x.r);
   }
@@ -1470,7 +1981,7 @@ function start(B, G, GEO2) {
     resEl.hidden = false;
   }
   qEl.addEventListener('input', renderResults);
-  qEl.addEventListener('focus', () => { search().promise.then(() => { if (document.activeElement === qEl && qEl.value.trim()) renderResults(); }); if (qEl.value.trim()) renderResults(); });
+  qEl.addEventListener('focus', () => { allPlaces(); search().promise.then(() => { if (document.activeElement === qEl && qEl.value.trim()) renderResults(); }); if (qEl.value.trim()) renderResults(); });
   qEl.addEventListener('keydown', e => {
     if (e.key === 'Escape') { qEl.value = ''; closeResults(); }
     else if (e.key === 'Enter') { e.preventDefault(); resEl.querySelector('button')?.click(); }
@@ -1511,6 +2022,7 @@ function start(B, G, GEO2) {
   function openPicker() {
     if (picker.open) return;
     closeResults();
+    allPlaces();
     pq.value = '';
     renderPicker();
     picker.showModal();
@@ -1537,7 +2049,7 @@ function start(B, G, GEO2) {
 
   // ---------- Actions ----------
   function writeHash() {
-    const h = state.home ? '' : `#${slug(state.place)}--${slug(state.entity)}${state.mode !== 'total' ? `--${state.mode}` : ''}${state.bk ? `--${slug(state.bk)}` : ''}`;
+    const h = state.home ? '' : `#${slug(state.place)}--${slug(state.entity)}${state.mode !== 'total' ? `--${state.mode}` : ''}${state.bk ? `--${slug(state.bk)}` : ''}${state.year ? `--y${state.year}` : ''}`;
     if (location.hash === h || (!h && !location.hash)) return;
     if (h) location.hash = h; else history.pushState(null, '', location.pathname + location.search);
   }
@@ -1549,7 +2061,7 @@ function start(B, G, GEO2) {
     fade = null;
     if (on) {
       state.place = 'earth'; state.earthBy = 'country'; state.hover = null; tip.hidden = true;
-      state.entity = featured[feat.i]; state.bk = ''; state.mode = 'total';
+      state.entity = featured[feat.i]; state.bk = ''; state.mode = 'total'; state.year = null; stopPlay();
       renderFeat(false);
     } else {
       lazy('data/frontier.json');
@@ -1564,6 +2076,7 @@ function start(B, G, GEO2) {
     setHome(false);
     state.place = id; state.hover = null; tip.hidden = true;
     if (!modeOK(state.mode)) state.mode = 'total';
+    stopPlay();
     refresh();
     touched();
     flyTo(targetFor(id));
@@ -1573,7 +2086,7 @@ function start(B, G, GEO2) {
   function setThing(id, mode) {
     const wasHome = state.home;
     setHome(false);
-    state.entity = id; state.bk = '';
+    state.entity = id; state.bk = ''; state.year = null; stopPlay();
     state.mode = mode && MODES.some(m => m[0] === mode) ? mode : state.mode;
     if (!modeOK(state.mode)) state.mode = 'total';
     refresh();
@@ -1592,15 +2105,18 @@ function start(B, G, GEO2) {
     if (d.entity) {
       const at = d.at;
       if (inPicker) picker.close();
+      if (d.play) { autoPlay = true; state.place = 'earth'; }
       setThing(d.entity, d.setmode || (state.home ? 'total' : undefined));
       if (at) select(at);
     } else if (d.place) { if (inPicker) picker.close(); select(d.place); }
-    else if (d.mode) { state.mode = d.mode; refresh(); writeHash(); }
+    else if (d.year !== undefined) setYear(d.year ? Number(d.year) : null);
+    else if (d.mode) { state.mode = d.mode; if (d.mode === 'share') state.year = null; refresh(); writeHash(); }
     else if (d.bk !== undefined) {
       // From the front page a part opens the explorer on the featured thing, mapped by that part's share.
       const fromHome = state.home;
       if (fromHome) setThing(state.entity);
       state.bk = state.bk === d.bk ? '' : d.bk;
+      state.year = null; stopPlay();
       if (fromHome && state.bk) state.mode = 'share';
       if (!modeOK(state.mode)) state.mode = 'total';
       refresh(); writeHash();
@@ -1621,12 +2137,21 @@ function start(B, G, GEO2) {
   panel.addEventListener('pointerleave', () => { if (state.hover) { state.hover = null; requestDraw(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) requestDraw(); });
 
+  let pendingHash = false;
+  // Breakdown keys are known from the rows already loaded, or else from the registry's dimensions.
+  function bkFromSlug(eid, sl) {
+    for (const k of cellsOf.get(eid)?.keys() || []) if (k && slug(k) === sl) return k;
+    for (const [dim, spec] of Object.entries(B.dimensions || {})) for (const b of spec.buckets || []) if (slug(`${dim}=${b}`) === sl) return `${dim}=${b}`;
+    return '';
+  }
   function applyHash(first) {
     if (picker.open) picker.close();
     closeResults();
     const [p, t, ...extra] = decodeURIComponent(location.hash.slice(1)).split('--');
-    const m = extra.find(x => MODES.some(y => y[0] === x)), bkSlug = extra.find(x => x !== m);
+    const m = extra.find(x => MODES.some(y => y[0] === x)), yr = extra.find(x => /^y\d{4}$/.test(x)), bkSlug = extra.find(x => x !== m && x !== yr);
     const place = bySlug.get(p), thing = bySlug.get(t);
+    // A county or town named in the address is only known once the list of every place has arrived.
+    if (p && !place && !allPlaces()) pendingHash = true;
     if (!p || !place || !R.has(place)) {
       // No place named: the front page.
       const was = state.home;
@@ -1639,8 +2164,9 @@ function start(B, G, GEO2) {
     state.place = place;
     if (thing && (thing === COVERAGE || nCells(thing) || E.has(thing))) { if (thing !== state.entity) state.bk = ''; state.entity = thing; }
     // A breakdown named in the address (…--sex-female); one this page doesn't know yet is dropped.
-    state.bk = bkSlug ? [...(cellsOf.get(state.entity)?.keys() || [])].find(k => k && slug(k) === bkSlug) || '' : '';
+    state.bk = bkSlug ? bkFromSlug(state.entity, bkSlug) : '';
     state.mode = MODES.some(x => x[0] === m) ? m : 'total';
+    state.year = yr ? Number(yr.slice(1)) : null;
     if (!modeOK(state.mode)) state.mode = 'total';
     refresh();
     if (moved || first) flyTo(targetFor(place));
