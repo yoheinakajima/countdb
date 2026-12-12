@@ -1,0 +1,609 @@
+{
+  "changeset_id": "cs_2026_12_11_600_admin1_b_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "admin1-b"
+  },
+  "summary": "Population (and households where published) of first-level subdivisions: DE, FR, GB, IT, ES, PL, TR from national statistics offices (household, 19 observations)",
+  "sources": [
+    {
+      "id": "src_destatis_2026_bevoelkerung_laender_20251231",
+      "title": "Bevölkerung am 31.12.2025 nach Nationalität und Bundesländern (Bevölkerungsfortschreibung auf Grundlage des Zensus 2022)",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/Tabellen/bevoelkerung-nichtdeutsch-laender-basis-2022.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-06-16"
+    },
+    {
+      "id": "src_insee_2026_estimations_population_20260101",
+      "title": "Estimations de population par sexe et âge au 1er janvier 2026 : comparaisons régionales et départementales",
+      "publisher": "Institut national de la statistique et des études économiques (INSEE)",
+      "url": "https://www.insee.fr/fr/statistiques/2012692",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-01-15"
+    },
+    {
+      "id": "src_istat_2026_posas_regioni_20260101",
+      "title": "Popolazione residente per età e sesso al 1° gennaio 2026 (stima) - Regioni (POSAS)",
+      "publisher": "Istituto Nazionale di Statistica (ISTAT)",
+      "url": "https://demo.istat.it/data/posas/POSAS_2026_it_Regioni.zip",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-03-30"
+    },
+    {
+      "id": "src_ine_2026_ecp_table59238_20260101",
+      "title": "Estadística Continua de Población: Población residente por fecha, sexo y edad (tabla 59238), 1 enero 2026",
+      "publisher": "Instituto Nacional de Estadística (INE)",
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59238?date=20260101:20260101",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-24"
+    },
+    {
+      "id": "src_ine_2026_ecp_table60131_20260101",
+      "title": "Estadística Continua de Población: Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar (tabla 60131), 1 enero 2026",
+      "publisher": "Instituto Nacional de Estadística (INE)",
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/60131?date=20260101:20260101",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-12"
+    },
+    {
+      "id": "src_gus_2026_bdl_population_20251231",
+      "title": "Bank Danych Lokalnych: Population by sex and age group, total (variable 72305), voivodeships, 31 December 2025",
+      "publisher": "Główny Urząd Statystyczny (Statistics Poland, GUS)",
+      "url": "https://bdl.stat.gov.pl/api/v1/data/by-variable/72305?unit-level=2&year=2025&format=json&lang=en&page-size=20",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-05-06"
+    },
+    {
+      "id": "src_tuik_2026_adnks_nip_20251231",
+      "title": "Nüfus İstatistikleri Portalı: Cinsiyete Göre Nüfus (ADNKS), İl düzeyi, 2025",
+      "publisher": "Türkiye İstatistik Kurumu (TurkStat)",
+      "url": "https://nip.tuik.gov.tr/?value=CinsiyeteGoreNufus",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-02-09"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_es_an_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-AN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3451183,
+      "uncertainty": {
+        "low": 3451183,
+        "high": 3451183,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Andalucía. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Andalucía. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":3451183.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ar_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-AR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 573990,
+      "uncertainty": {
+        "low": 573990,
+        "high": 573990,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Aragón. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Aragón. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":573990.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_as_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-AS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 461266,
+      "uncertainty": {
+        "low": 461266,
+        "high": 461266,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Asturias, Principado de. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Asturias, Principado de. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":461266.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_cb_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 249672,
+      "uncertainty": {
+        "low": 249672,
+        "high": 249672,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Cantabria. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Cantabria. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":249672.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ce_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 26784,
+      "uncertainty": {
+        "low": 26784,
+        "high": 26784,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Ceuta. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Ceuta. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":26784.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_cl_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1070746,
+      "uncertainty": {
+        "low": 1070746,
+        "high": 1070746,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Castilla y León. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Castilla y León. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":1070746.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_cm_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 855852,
+      "uncertainty": {
+        "low": 855852,
+        "high": 855852,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Castilla - La Mancha. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Castilla - La Mancha. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":855852.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_cn_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 870966,
+      "uncertainty": {
+        "low": 870966,
+        "high": 870966,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Canarias. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Canarias. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":870966.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ct_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-CT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3192756,
+      "uncertainty": {
+        "low": 3192756,
+        "high": 3192756,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Cataluña. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Cataluña. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":3192756.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ex_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-EX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 449395,
+      "uncertainty": {
+        "low": 449395,
+        "high": 449395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Extremadura. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Extremadura. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":449395.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ga_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-GA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1135560,
+      "uncertainty": {
+        "low": 1135560,
+        "high": 1135560,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Galicia. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Galicia. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":1135560.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ib_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-IB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 470116,
+      "uncertainty": {
+        "low": 470116,
+        "high": 470116,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Balears, Illes. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Balears, Illes. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":470116.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_mc_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-MC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 589850,
+      "uncertainty": {
+        "low": 589850,
+        "high": 589850,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Murcia, Región de. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Murcia, Región de. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":589850.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_md_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-MD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2748905,
+      "uncertainty": {
+        "low": 2748905,
+        "high": 2748905,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Madrid, Comunidad de. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Madrid, Comunidad de. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":2748905.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ml_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-ML",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 27226,
+      "uncertainty": {
+        "low": 27226,
+        "high": 27226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Melilla. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Melilla. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":27226.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_nc_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-NC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 272792,
+      "uncertainty": {
+        "low": 272792,
+        "high": 272792,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Navarra, Comunidad Foral de. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Navarra, Comunidad Foral de. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":272792.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_pv_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-PV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 959006,
+      "uncertainty": {
+        "low": 959006,
+        "high": 959006,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"País Vasco. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"País Vasco. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":959006.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_ri_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-RI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 139792,
+      "uncertainty": {
+        "low": 139792,
+        "high": 139792,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Rioja, La. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Rioja, La. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":139792.0"
+      }
+    },
+    {
+      "id": "obs_iso_es_vc_household_2026_ine_2026_ecp_table60131_2026",
+      "region_id": "iso:ES-VC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2215826,
+      "uncertainty": {
+        "low": 2215826,
+        "high": 2215826,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-11-12",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "model_projection",
+        "how_summary": "INE Estadística Continua de Población: households of residents in family dwellings at 1 January, derived from the continuous population statistic and housing/household records.",
+        "coverage_notes": "INE table 60131 (Hogares de personas residentes en viviendas familiares por fecha y tamaño del hogar), size 'Total', date 1 January 2026; table last modified 12 Nov 2026. Excludes collective dwellings."
+      },
+      "citation": {
+        "source_id": "src_ine_2026_ecp_table60131_20260101",
+        "locator": "INE Tempus table 60131, series \"Comunitat Valenciana. Total. Hogares en viviendas familiares. Número.\", Fecha 1 Jan 2026",
+        "verbatim_excerpt": "\"Nombre\":\"Comunitat Valenciana. Total. Hogares en viviendas familiares. Número. \", \"FK_Unidad\":326, \"FK_Escala\":1, \"Data\":[{\"Fecha\":1767222000000, \"FK_TipoDato\":2, \"FK_Periodo\":19, \"Anyo\":2026, \"Valor\":2215826.0"
+      }
+    }
+  ]
+}
