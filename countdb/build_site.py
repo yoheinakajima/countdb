@@ -1,36 +1,42 @@
 """Compiles the static data files the atlas (site/) loads.
 
-The site used to download one bundle.json holding every reconciled cell with its full
-provenance. At ~3 KB per cell that does not survive 15,000 cells, so the output is split:
+At a million observations nothing can be "one file with everything", so the output is layered by
+what a view needs (formats in docs/SITE_DESIGN.md; site/app.js is the only reader):
 
-    site/data/core.json            everything needed to draw the world, any country and its
-                                   first-level regions: entities, every region (so search finds
-                                   counties by name) and one short row per cell, except cells of
-                                   second-level places (counties, districts)
-    site/data/cells/admin2-<cc>.json the short rows for one country's second-level places, fetched
-                                   with that country's shapes (site/data/geo/admin2-<cc>.json) when
-                                   one of its first-level regions is opened; core.json's "packs"
-                                   lists them with their cell counts
-    site/data/detail/<entity>.json provenance for one entity's cells (source, quote, clocks,
-                                   score parts, lineage, earlier counts), fetched when a
-                                   figure is opened
-    site/data/detail/<entity>/<n>.json
-                                   the same, for entities whose provenance is over
-                                   DETAIL_SPLIT_BYTES. Cells are grouped with their siblings
-                                   (a continent's countries, a country's regions, a region's
-                                   districts; the group is named by the slug of the parent
-                                   region id) and neighbouring groups are packed into numbered
-                                   files of about DETAIL_FILE_BYTES, so opening one figure never
-                                   downloads megabytes and the file count stays low.
-                                   core.json's "detail_split" is {entity: {group: n}}.
-                                   Long strings repeated within any detail file (method, notes,
-                                   URL) are stored once in its "strings" list and referenced by
-                                   index.
-    site/data/sources.json         the source registry, fetched with the first detail file
-    site/data/search.json          entity embeddings for semantic search, fetched when idle
-    site/data/frontier.json        queue summary and the highest-priority open tasks
+    site/data/core.json          loaded at start: entities, the regions down to first-level
+                                 (countries, states, provinces), and one short row per total
+                                 (no breakdown) for those regions, plus the indexes below
+    site/data/parts/<entity>.json
+                                 breakdown rows (sex, age, sector ...) of those regions for one
+                                 thing; fetched when the thing is selected
+    site/data/series/<entity>.json, series/<entity>~<dims>.json
+                                 yearly values for those regions: totals, and one file per
+                                 breakdown dimension; fetched when a line, sparkline or the year
+                                 scrubber needs them. Each run of years names its source.
+    site/data/cells/<cc>-<n>.json
+                                 everything about a country's second-level places and their
+                                 towns (counties, districts, cities): region rows, cell rows,
+                                 breakdowns and yearly series, grouped by first-level region and
+                                 packed into files of about PACK_FILE_BYTES; fetched with the
+                                 shapes when one of those regions is opened
+    site/data/places.json        id, name and parent of every second-level place and town, for
+                                 search and for links that land on one directly
+    site/data/detail/<n>.json    provenance of the headline figure of each cell (verbatim excerpt,
+                                 locator, the three clocks, method, score parts, formula). Cells
+                                 are grouped by thing and by sibling places and packed into files
+                                 of about DETAIL_FILE_BYTES; detail/index.json maps
+                                 thing -> group -> n. Fields shared by many cells (one source,
+                                 year and method) are stored once per file, and each text as its
+                                 difference from the one before it (TextTable).
+    site/data/sources.json       the source registry
+    site/data/search.json        entity embeddings for semantic search
+    site/data/frontier.json      queue summary and the highest-priority open tasks
 
-Formats are documented in docs/SITE_DESIGN.md. site/app.js is the only reader.
+Earlier counts of a cell are kept as value, year and source in the series; their excerpts and
+locators stay in the ledger only (see "What was dropped" in docs/SITE_DESIGN.md).
+
+Memory: files are handed to a sink as soon as they are complete (compile_site(..., sink=...)),
+so the build never holds more than one provenance file at a time.
 """
 
 from __future__ import annotations
@@ -42,18 +48,19 @@ from pathlib import Path
 from typing import Any
 
 from countdb.embed import build_entity_embeddings
-from countdb.loader import RepositoryState, dump_json_compact
+from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
-FORMAT_VERSION = 3
-# An entity whose provenance is larger than this is written as one file per group of sibling places.
-DETAIL_SPLIT_BYTES = 250_000
-# ...and those groups are packed, in name order, into numbered files of about this size.
-DETAIL_FILE_BYTES = 200_000
-# Fields of a detail entry whose text repeats from cell to cell: (object key, field).
-_INTERNED = (("method", "how"), ("method", "notes"), ("cite", "url"), ("cite", "locator"))
-_INTERN_MIN_LEN = 24
+FORMAT_VERSION = 4
+# Target sizes. No data file may exceed 1.5 MB; the targets leave room for a last group.
+DETAIL_FILE_BYTES = 800_000
+PACK_FILE_BYTES = 900_000
+SERIES_FILE_BYTES = 1_100_000
+# Levels whose regions and cells live in country packs rather than the core.
+FINE_LEVELS = ("admin2", "locality")
+# A run of yearly values may skip up to this many years (stored as nulls) before a new run starts.
+SERIES_MAX_GAP = 6
 FRONTIER_TASK_LIMIT = 1500
 
 # Bit flags in a core cell row.
@@ -91,123 +98,310 @@ def _method_code(best: dict[str, Any]) -> str:
     return best["methodology"]["type"]
 
 
-def _detail_observation(obs: dict[str, Any]) -> dict[str, Any]:
-    """One observation with everything the provenance card shows, and nothing else."""
-    unc = obs.get("uncertainty") or {}
-    clocks = obs.get("clocks") or {}
-    meth = obs.get("methodology") or {}
-    cit = obs.get("citation") or {}
-    lin = obs.get("lineage") or {}
-    score = obs.get("score") or {}
-    out: dict[str, Any] = {
-        "id": obs.get("id"),
-        "value": _num(obs.get("value")),
-        "clocks": _prune(
-            {
-                "start": clocks.get("counted_at_start"),
-                "end": clocks.get("counted_at_end"),
-                "reported": clocks.get("reported_at"),
-                "discovered": clocks.get("discovered_at"),
-            }
-        ),
-        "method": _prune(
-            {
-                "type": meth.get("type"),
-                "how": meth.get("how_summary"),
-                "notes": meth.get("coverage_notes"),
-            }
-        ),
-    }
-    if unc.get("low") is not None and unc.get("high") is not None and unc.get("low") != unc.get("high"):
-        out["range"] = [_num(unc["low"]), _num(unc["high"])]
-    if cit:
-        out["cite"] = _prune(
-            {
-                "source": cit.get("source_id"),
-                "locator": cit.get("locator"),
-                "quote": cit.get("verbatim_excerpt"),
-                "url": cit.get("direct_url"),
-            }
-        )
-    if lin.get("formula"):
-        out["formula"] = lin["formula"]
-    if score:
-        out["score"] = [
-            _num(score.get("authority_pts", 0)),
-            _num(score.get("methodology_pts", 0)),
-            _num(score.get("verifiability_pts", 0)),
-            _num(score.get("precision_pts", 0)),
-            _num(score.get("corroboration_pts", 0)),
-            _num(score.get("effective_score", 0)),
-            _num(score.get("inference_discount", 1)),
-        ]
-    actor = (obs.get("_contributor") or {}).get("actor_id")
-    if actor:
-        out["by"] = actor
-    return _prune(out)
-
-
-def _history_row(obs: dict[str, Any]) -> list[Any]:
-    clocks = obs.get("clocks") or {}
-    return [
-        _num(obs.get("value")),
-        clocks.get("counted_at_start"),
-        clocks.get("counted_at_end"),
-        (obs.get("citation") or {}).get("source_id"),
-    ]
-
-
 def slug(text: str) -> str:
     """Same as slug() in site/app.js: lower case, runs of other characters become one hyphen."""
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def detail_bucket(region: dict[str, Any]) -> str:
-    """A place's provenance is filed with its siblings: under its parent, or "top" for Earth."""
-    return slug(region.get("parent_id") or "") or "top"
+def detail_bucket(region: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> str:
+    """A place's provenance is filed with its siblings: under its parent, or "top" for Earth.
+    Towns are filed with their county's siblings (the parent chain is followed past second-level
+    places), so a state's counties and towns share one group."""
+    parent = by_id.get(region.get("parent_id") or "")
+    hops = 0
+    while parent is not None and parent.get("level") == "admin2" and hops < 6:
+        parent = by_id.get(parent.get("parent_id") or "")
+        hops += 1
+    return slug(parent["id"]) if parent is not None else "top"
 
 
 def _dumps(obj: Any) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
 
 
-def _intern(detail: dict[str, Any]) -> dict[str, Any]:
-    """Stores long strings that repeat within one detail file once, in "strings"."""
-    seen: dict[str, int] = {}
-    for entry in detail["cells"].values():
-        for key, field in _INTERNED:
-            text = (entry.get(key) or {}).get(field)
-            if isinstance(text, str) and len(text) >= _INTERN_MIN_LEN:
-                seen[text] = seen.get(text, 0) + 1
-    table = {text: i for i, text in enumerate(t for t, n in seen.items() if n > 1)}
-    if not table:
-        return detail
-    cells = {}
-    for cell_key, entry in detail["cells"].items():
-        entry = dict(entry)
-        for key, field in _INTERNED:
-            text = (entry.get(key) or {}).get(field)
-            if text in table:
-                entry[key] = {**entry[key], field: table[text]}
-        cells[cell_key] = entry
-    return {**detail, "strings": list(table), "cells": cells}
-
-
-def detail_text(detail: dict[str, Any], entry: dict[str, Any], key: str, field: str) -> Any:
-    """Reads a detail field, following a "strings" reference if there is one."""
-    value = (entry.get(key) or {}).get(field)
-    return detail["strings"][value] if isinstance(value, int) and not isinstance(value, bool) else value
-
-
-def _country_of(region: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+def _ancestor(region: dict[str, Any], by_id: dict[str, dict[str, Any]], level: str) -> dict[str, Any] | None:
     seen = 0
     r: dict[str, Any] | None = region
     while r is not None and seen < 12:
-        if r.get("level") == "country":
+        if r.get("level") == level:
             return r
         r = by_id.get(r.get("parent_id") or "")
         seen += 1
     return None
+
+
+def pack_rows(rows: list[list[Any]]) -> dict[str, Any]:
+    """Rows are [region, value, first_year, first_value, method, year, score, flags]. Most rows of
+    one thing share the last four, so they are stored once as "d" and a row is cut to
+    [region, value] or, with a series, [region, value, first_year, first_value]."""
+    count: dict[tuple, int] = {}
+    for r in rows:
+        count[tuple(r[4:])] = count.get(tuple(r[4:]), 0) + 1
+    default = max(count, key=lambda k: (count[k], k)) if count else (0, 0, 0, 0)
+    out = []
+    for r in sorted(rows, key=lambda r: r[0]):
+        if tuple(r[4:]) != default:
+            out.append(r)
+        elif r[2]:
+            out.append(r[:4])
+        else:
+            out.append(r[:2])
+    return {"d": list(default), "r": out}
+
+
+def unpack_rows(block: dict[str, Any]) -> list[list[Any]]:
+    """The inverse of pack_rows (what site/app.js does when it reads a block)."""
+    d = block["d"]
+    return [r if len(r) == 8 else [r[0], r[1], r[2] if len(r) > 2 else 0, r[3] if len(r) > 2 else 0, *d] for r in block["r"]]
+
+
+def yearly_series(history: list[dict[str, Any]]) -> list[tuple[int, Any, str]]:
+    """One (year, value, source id) per counted year, oldest first. `history` is newest and
+    best-scored first, so the first observation seen for a year is the one to keep."""
+    by_year: dict[int, tuple[int, Any, str]] = {}
+    for obs in history:
+        end = (obs.get("clocks") or {}).get("counted_at_end") or ""
+        if not end[:4].isdigit():
+            continue
+        year = int(end[:4])
+        if year not in by_year:
+            by_year[year] = (year, _num(obs.get("value")), (obs.get("citation") or {}).get("source_id") or "")
+    return [by_year[y] for y in sorted(by_year)]
+
+
+def series_runs(points: list[tuple[int, Any, str]], region: Any, source_index: dict[str, int], sources: list[str]) -> list[list[Any]]:
+    """Runs of [region, source index, first year, [value per year, null where a year is missing]].
+    A new run starts when the source changes or more than SERIES_MAX_GAP years are skipped."""
+    runs: list[list[Any]] = []
+    last_year, last_src = None, None
+    for year, value, src in points:
+        if src not in source_index:
+            source_index[src] = len(sources)
+            sources.append(src)
+        if runs and src == last_src and year - last_year <= SERIES_MAX_GAP:
+            runs[-1][3].extend([None] * (year - last_year - 1))
+            runs[-1][3].append(value)
+        else:
+            runs.append([region, source_index[src], year, [value]])
+        last_year, last_src = year, src
+    return runs
+
+
+def series_points(rows: list[list[Any]], sources: list[str]) -> dict[Any, list[tuple[int, Any, str]]]:
+    """The inverse of series_runs, per region."""
+    out: dict[Any, list[tuple[int, Any, str]]] = {}
+    for region, src, y0, values in rows:
+        for i, v in enumerate(values):
+            if v is not None:
+                out.setdefault(region, []).append((y0 + i, v, sources[src]))
+    return out
+
+
+def _dims_of(bk: str) -> str:
+    """"age_group_5yr=age_0_4&sex=female" -> "age_group_5yr&sex"."""
+    return "&".join(part.split("=", 1)[0] for part in bk.split("&")) if bk else ""
+
+
+def _shared(a: str, b: str) -> tuple[int, int]:
+    """Lengths of the common prefix and (non-overlapping) common suffix of two strings."""
+    limit = min(len(a), len(b))
+    lo, hi = 0, limit
+    while lo < hi:  # the longest k with a[:k] == b[:k]; startswith runs in C
+        mid = (lo + hi + 1) // 2
+        if a.startswith(b[:mid]):
+            lo = mid
+        else:
+            hi = mid - 1
+    prefix = lo
+    lo, hi = 0, limit - prefix
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if a.endswith(b[len(b) - mid:]):
+            lo = mid
+        else:
+            hi = mid - 1
+    return prefix, lo
+
+
+class TextTable:
+    """Texts of one kind (excerpts, locators, notes ...), each stored once. Neighbouring cells of a
+    bulk import differ in a region code or a column name, so an entry is written as its difference
+    from the entry before it: [shared prefix length, shared suffix length, the middle], or the plain
+    string when little is shared. Lengths count UTF-16 units so that JavaScript can slice them;
+    a text with characters outside the Basic Multilingual Plane is always stored plain."""
+
+    def __init__(self) -> None:
+        self.index: dict[str, int] = {}
+        self.entries: list[Any] = []
+        self.last = ""
+        self.size = 0
+
+    def add(self, text: Any) -> int:
+        """Returns the text's 1-based position (0 for no text)."""
+        if not isinstance(text, str) or not text:
+            return 0
+        found = self.index.get(text)
+        if found is not None:
+            return found
+        entry: Any = text
+        simple = text.isascii() or max(text) <= "\uffff"
+        if simple and self.last:
+            prefix, suffix = _shared(text, self.last)
+            if prefix + suffix >= 12:
+                entry = [prefix, suffix, text[prefix: len(text) - suffix]]
+        self.last = text if simple else ""
+        self.entries.append(entry)
+        self.index[text] = len(self.entries)
+        self.size += (len(entry[2]) + 10) if isinstance(entry, list) else len(text.encode("utf-8")) + 3
+        return len(self.entries)
+
+
+def decode_texts(entries: list[Any]) -> list[str]:
+    """The inverse of TextTable (site/app.js does the same when it opens a detail file)."""
+    out: list[str] = []
+    last = ""
+    for entry in entries:
+        if isinstance(entry, list):
+            prefix, suffix, middle = entry
+            entry = last[:prefix] + middle + (last[len(last) - suffix:] if suffix else "")
+        out.append(entry)
+        last = entry if entry.isascii() or max(entry) <= "\uffff" else ""
+    return out
+
+
+TEXT_KINDS = ("quote", "locator", "how", "notes", "formula", "url")
+
+
+class _DetailWriter:
+    """Packs provenance into numbered files. Within a file every text is stored once in a
+    TextTable per kind ("texts"), and everything many cells share (the clocks, method type, source,
+    link, score parts, contributor) is one row of "meta". A cell is
+    [meta, value, quote, locator, how, notes] plus a range and formula if it has them; the texts
+    are 1-based positions in their table (0 = none)."""
+
+    def __init__(self, sink: Any, limit: int) -> None:
+        self.sink, self.limit = sink, limit
+        self.number = 0
+        self.index: dict[str, dict[str, int]] = {}
+        self._reset()
+
+    def _reset(self) -> None:
+        self.texts = {kind: TextTable() for kind in TEXT_KINDS}
+        self.meta: dict[tuple, int] = {}
+        self.cells: dict[str, dict[str, dict[str, list[Any]]]] = {}
+        self.conflicts: list[dict[str, Any]] = []
+        self.rows_size = 0
+
+    @property
+    def size(self) -> int:
+        return self.rows_size + sum(t.size for t in self.texts.values())
+
+    def start_group(self, eid: str, bucket: str, cells: int) -> None:
+        """A group (one thing's cells for one set of siblings) is never split across files. A new
+        file is started when the next group would not fit, guessing that its cells take as much
+        room as those already in the file."""
+        if self.cells:
+            have = sum(len(by_bk) for by_region in self.cells.values() for by_bk in by_region.values())
+            if self.size + cells * max(60, self.size // max(1, have)) > self.limit:
+                self.flush()
+        if not self.cells:
+            self.number += 1
+        self.index.setdefault(eid, {})[bucket] = self.number
+
+    def add(self, eid: str, rid: str, bk: str, obs: dict[str, Any], conflict: dict[str, Any] | None) -> None:
+        unc = obs.get("uncertainty") or {}
+        clocks = obs.get("clocks") or {}
+        meth = obs.get("methodology") or {}
+        cit = obs.get("citation") or {}
+        lin = obs.get("lineage") or {}
+        score = obs.get("score") or {}
+        t = self.texts
+        meta = (
+            clocks.get("counted_at_start") or "", clocks.get("counted_at_end") or "",
+            clocks.get("reported_at") or "", clocks.get("discovered_at") or "",
+            meth.get("type") or "", cit.get("source_id") or "", t["url"].add(cit.get("direct_url")),
+            _num(score.get("authority_pts", 0)), _num(score.get("methodology_pts", 0)),
+            _num(score.get("verifiability_pts", 0)), _num(score.get("precision_pts", 0)),
+            _num(score.get("corroboration_pts", 0)), _num(score.get("effective_score", 0)),
+            _num(score.get("inference_discount", 1)),
+            (obs.get("_contributor") or {}).get("actor_id") or "",
+        )
+        if meta not in self.meta:
+            self.meta[meta] = len(self.meta)
+            self.rows_size += 140
+        row: list[Any] = [self.meta[meta], _num(obs.get("value")), t["quote"].add(cit.get("verbatim_excerpt")),
+                          t["locator"].add(cit.get("locator")), t["how"].add(meth.get("how_summary")),
+                          t["notes"].add(meth.get("coverage_notes"))]
+        ranged = unc.get("low") is not None and unc.get("high") is not None and unc.get("low") != unc.get("high")
+        formula = lin.get("formula") or ""
+        if ranged or formula:
+            row.append([_num(unc["low"]), _num(unc["high"])] if ranged else 0)
+        if formula:
+            row.append(t["formula"].add(formula))
+        by_region = self.cells.setdefault(eid, {})
+        if rid not in by_region:
+            by_region[rid] = {}
+            self.rows_size += len(rid) + 6
+        by_region[rid][bk] = row
+        self.rows_size += len(bk) + 36
+        if conflict is not None:
+            self.conflicts.append(conflict)
+
+    def flush(self) -> None:
+        if not self.cells:
+            return
+        self.sink(
+            f"detail/{self.number}.json",
+            {
+                "meta_columns": ["start", "end", "reported", "discovered", "method", "source", "url",
+                                 "authority", "methodology", "verifiable", "precision", "corroboration", "effective",
+                                 "inference_discount", "by"],
+                "cell_columns": ["meta", "value", "quote", "locator", "how", "notes", "range", "formula"],
+                "texts": {kind: table.entries for kind, table in self.texts.items()},
+                "meta": [list(m) for m in self.meta],
+                "cells": self.cells,
+                "conflicts": self.conflicts,
+            },
+        )
+        self._reset()
+
+
+def read_detail(detail: dict[str, Any], eid: str, rid: str, bk: str) -> dict[str, Any] | None:
+    """One cell's provenance as a plain record (what site/app.js rebuilds from a detail file)."""
+    row = ((detail["cells"].get(eid) or {}).get(rid) or {}).get(bk)
+    if row is None:
+        return None
+    texts = detail.get("_decoded")
+    if texts is None:
+        texts = detail["_decoded"] = {kind: decode_texts(entries) for kind, entries in detail["texts"].items()}
+    text = lambda kind, i: texts[kind][i - 1] if i else None  # noqa: E731
+    m = detail["meta"][row[0]]
+    return {
+        "value": row[1], "quote": text("quote", row[2]), "locator": text("locator", row[3]),
+        "how": text("how", row[4]), "notes": text("notes", row[5]),
+        "range": row[6] if len(row) > 6 and row[6] else None,
+        "formula": text("formula", row[7]) if len(row) > 7 else None,
+        "clocks": {"start": m[0], "end": m[1], "reported": m[2], "discovered": m[3]},
+        "method": m[4], "source": m[5], "url": text("url", m[6]), "score": m[7:14], "by": m[14],
+    }
+
+
+def _chunked(name: str, payload: dict[str, Any], rows_key: str, limit: int) -> list[tuple[str, dict[str, Any]]]:
+    """Splits payload[rows_key] ({key: [rows]}) over name.json, name.2.json ... so none exceeds limit."""
+    total = sum(len(_dumps(v)) for v in payload[rows_key].values())
+    if total <= limit:
+        return [(f"{name}.json", payload)]
+    parts: list[dict[str, list[Any]]] = [{}]
+    size = 0
+    for key, rows in payload[rows_key].items():
+        for row in rows:
+            n = len(_dumps(row)) + 1
+            if size + n > limit and size:
+                parts.append({})
+                size = 0
+            parts[-1].setdefault(key, []).append(row)
+            size += n
+    return [(f"{name}.json" if i == 0 else f"{name}.{i + 1}.json", {**payload, rows_key: part}) for i, part in enumerate(parts)]
 
 
 def compile_site(
@@ -216,28 +410,56 @@ def compile_site(
     plan: dict[str, Any],
     emb: dict[str, Any],
     as_of: str,
+    sink: Any = None,
+    limits: dict[str, int] | None = None,
 ) -> dict[str, Any]:
-    """Pure: returns {relative file name: JSON-serialisable object}."""
-    regions = list(state.regions.values())
-    region_index = {r["id"]: i for i, r in enumerate(regions)}
+    """Compiles every file. Without a sink, returns {relative file name: JSON-serialisable object};
+    with one, calls sink(name, obj) as each file is finished and returns {} (the full ledger's
+    provenance does not fit in memory at once). `limits` overrides the *_FILE_BYTES targets."""
+    lim = {"detail": DETAIL_FILE_BYTES, "pack": PACK_FILE_BYTES, "series": SERIES_FILE_BYTES, **(limits or {})}
+    files: dict[str, Any] = {}
+    if sink is None:
+        sink = files.__setitem__
+    by_id = state.regions
+
+    # Regions: the core lists everything above second level; the rest belong to a country's packs.
+    pack_of: dict[str, tuple[str, str] | None] = {}
+    core_regions_src = []
+    for r in by_id.values():
+        country = _ancestor(r, by_id, "country") if r.get("level") in FINE_LEVELS else None
+        if country is None:
+            pack_of[r["id"]] = None
+            core_regions_src.append(r)
+        else:
+            group = _ancestor(r, by_id, "admin1")
+            pack_of[r["id"]] = (country["id"], group["id"] if group else country["id"])
+    region_index = {r["id"]: i for i, r in enumerate(core_regions_src)}
+
     methods: list[str] = []
     method_index: dict[str, int] = {}
+    core_rows: dict[str, dict[str, list[list[Any]]]] = {}  # entity -> breakdown key -> rows
+    core_series: dict[str, dict[str, dict[str, list[list[Any]]]]] = {}  # entity -> dims -> key -> runs
+    series_sources: dict[str, tuple[dict[str, int], list[str]]] = {}
+    # country -> group -> {"regions": {id: local index}, "cells": ..., "series": ...}
+    packs: dict[str, dict[str, dict[str, Any]]] = {}
+    by_level: dict[str, dict[str, int]] = {}
+    places_with_data: set[str] = set()
+    series_point_count = 0
+    conflicts: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for c in rec.get("conflicts") or []:
+        bk = canonical_breakdown_key(c.get("breakdown"))
+        conflicts[(c.get("entity_id"), c.get("region_id"), bk)] = {
+            "entity_id": c.get("entity_id"), "region_id": c.get("region_id"), "bk": bk,
+            "divergence": c.get("relative_divergence"), "values": [_num(v) for v in c.get("values") or []],
+        }
 
-    core_cells: dict[str, dict[str, list[list[Any]]]] = {}
-    details: dict[str, dict[str, Any]] = {}
-    # Second-level places (counties, districts) outnumber everything else, and are only looked at
-    # one country at a time: their rows go in one pack per country.
-    by_id = state.regions
-    pack_of: dict[str, str | None] = {}
-    for r in regions:
-        country = _country_of(r, by_id) if r.get("level") == "admin2" else None
-        pack_of[r["id"]] = country["id"] if country else None
-    packs: dict[str, dict[str, Any]] = {}
-
-    for cell in rec["cells"]:
+    detail_order: list[tuple[str, str, str, str, int]] = []
+    cells = rec["cells"]
+    for i, cell in enumerate(cells):
         best = cell["best"]
         eid, rid, bk = cell["entity_id"], cell["region_id"], cell.get("breakdown_key") or ""
-        if rid not in region_index:
+        region = by_id.get(rid)
+        if region is None:
             continue
         code = _method_code(best)
         if code not in method_index:
@@ -255,209 +477,237 @@ def compile_site(
             flags |= FLAG_STALE
         end = (best.get("clocks") or {}).get("counted_at_end") or ""
         year = int(end[:4]) if end[:4].isdigit() else 0
-        row = [region_index[rid], _core_value(best["value"]), method_index[code], year, round(score.get("effective_score", 0)), flags]
-        country_id = pack_of[rid]
-        if country_id is None:
-            core_cells.setdefault(eid, {}).setdefault(bk, []).append(row)
+        history = cell.get("history") or []
+        points = yearly_series(history) if len(history) > 1 else []
+        if len(points) < 2:
+            points = []
+        series_point_count += len(points)
+        first = points[0] if points else (0, 0, "")
+        row = [0, _core_value(best["value"]), first[0], _core_value(first[1]), method_index[code], year,
+               round(score.get("effective_score", 0)), flags]
+        if not bk:
+            levels = by_level.setdefault(eid, {})
+            levels[region["level"]] = levels.get(region["level"], 0) + 1
+            places_with_data.add(rid)
+        where = pack_of[rid]
+        if where is None:
+            row[0] = region_index[rid]
+            core_rows.setdefault(eid, {}).setdefault(bk, []).append(row)
+            if points:
+                idx, srcs = series_sources.setdefault(eid, ({}, []))
+                core_series.setdefault(eid, {}).setdefault(_dims_of(bk), {}).setdefault(bk, []).extend(
+                    series_runs(points, region_index[rid], idx, srcs))
         else:
-            pack = packs.setdefault(country_id, {"country": country_id, "regions": [], "index": {}, "cells": {}})
-            if rid not in pack["index"]:
-                pack["index"][rid] = len(pack["regions"])
-                pack["regions"].append(rid)
-            row[0] = pack["index"][rid]
-            pack["cells"].setdefault(eid, {}).setdefault(bk, []).append(row)
+            group = packs.setdefault(where[0], {}).setdefault(
+                where[1], {"regions": {}, "cells": {}, "series": {}, "sources": [], "source_index": {}})
+            local = group["regions"].setdefault(rid, len(group["regions"]))
+            row[0] = local
+            group["cells"].setdefault(eid, {}).setdefault(bk, []).append(row)
+            if points:
+                group["series"].setdefault(eid, {}).setdefault(bk, []).extend(
+                    series_runs(points, local, group["source_index"], group["sources"]))
+        detail_order.append((eid, detail_bucket(region, by_id), rid, bk, i))
 
-        d = details.setdefault(eid, {"entity_id": eid, "cells": {}, "conflicts": []})
-        entry = _detail_observation(best)
-        older = [_history_row(o) for o in cell.get("history") or [] if o.get("id") != best.get("id")]
-        if older:
-            entry["earlier"] = older
-        d["cells"][f"{rid}|{bk}"] = entry
+    # ---- Provenance, one file at a time ----
+    detail_order.sort()
+    writer = _DetailWriter(sink, lim["detail"])
+    start = 0
+    while start < len(detail_order):
+        eid, bucket = detail_order[start][0], detail_order[start][1]
+        stop = start
+        while stop < len(detail_order) and detail_order[stop][0] == eid and detail_order[stop][1] == bucket:
+            stop += 1
+        writer.start_group(eid, bucket, stop - start)
+        for _, _, rid, bk, i in detail_order[start:stop]:
+            writer.add(eid, rid, bk, cells[i]["best"], conflicts.get((eid, rid, bk)))
+        start = stop
+    writer.flush()
+    sink("detail/index.json", {"files": writer.number, "groups": writer.index})
+    del detail_order
 
-    for cells_by_entity in [core_cells, *(p["cells"] for p in packs.values())]:
-        for rows_by_bk in cells_by_entity.values():
-            for rows in rows_by_bk.values():
-                rows.sort(key=lambda r: r[0])
+    # ---- Breakdowns and yearly series of the core regions, per thing ----
+    parts_index: dict[str, list[str]] = {}
+    for eid, by_bk in core_rows.items():
+        broken = {bk: pack_rows(rows) for bk, rows in by_bk.items() if bk}
+        if broken:
+            parts_index[eid] = sorted({_dims_of(bk) for bk in broken})
+            sink(f"parts/{eid}.json", {"entity_id": eid, "cells": broken})
+    series_index: dict[str, dict[str, int]] = {}
+    for eid, by_dims in core_series.items():
+        srcs = series_sources[eid][1]
+        for dims, rows in by_dims.items():
+            name = f"series/{eid}" + (f"~{dims}" if dims else "")
+            chunks = _chunked(name, {"entity_id": eid, "dims": dims, "sources": srcs, "rows": rows}, "rows", lim["series"])
+            for file_name, payload in chunks:
+                sink(file_name, payload)
+            series_index.setdefault(eid, {})[dims] = len(chunks)
 
-    for conflict in rec.get("conflicts") or []:
-        d = details.get(conflict.get("entity_id"))
-        if d is None:
-            continue
-        bk = ",".join(f"{k}={v}" for k, v in sorted((conflict.get("breakdown") or {}).items()))
-        d["conflicts"].append(
-            {
-                "region_id": conflict.get("region_id"),
-                "bk": bk,
-                "divergence": conflict.get("relative_divergence"),
-                "values": [_num(v) for v in conflict.get("values") or []],
+    # ---- Country packs: second-level places, towns, their cells and series ----
+    packs_index: dict[str, Any] = {}
+    place_rows: list[list[Any]] = []  # for places.json
+    for country_id in sorted(packs):
+        code = slug(by_id[country_id].get("iso_code") or country_id.split(":")[-1])
+        groups = packs[country_id]
+        entry: dict[str, Any] = {"groups": {}, "places": 0, "cells": 0, "files": 0}
+        number, current, size = 0, None, 0
+
+        def close() -> None:
+            if current is not None:
+                sink(f"cells/{code}-{number}.json", current)
+
+        for group_id in sorted(groups):
+            g = groups[group_id]
+            regions = [[rid, by_id[rid]["name"], by_id[rid]["level"], by_id[rid].get("parent_id")] for rid in g["regions"]]
+            payload = {
+                "regions": regions,
+                "cells": {eid: {bk: pack_rows(rows) for bk, rows in by_bk.items()} for eid, by_bk in g["cells"].items()},
+                "series": g["series"],
+                "sources": g["sources"],
             }
-        )
+            n = len(_dumps(payload))
+            if current is None or size + n > lim["pack"]:
+                close()
+                number += 1
+                current, size = {"country": country_id, "columns": ["id", "name", "level", "parent_id"], "groups": {}}, 0
+            current["groups"][group_id] = payload
+            size += n
+            entry["groups"][group_id] = number
+            entry["places"] += len(regions)
+            entry["cells"] += sum(len(rows) for by_bk in g["cells"].values() for rows in by_bk.values())
+        close()
+        entry["files"] = number
+        entry["prefix"] = f"cells/{code}-"
+        packs_index[country_id] = entry
+        packs[country_id] = {}  # free
+
+    # Every fine place by name, for search: [id, name, parent] with the parent as an index into
+    # the core regions (second-level places) or into this list (towns).
+    fine = [r for r in by_id.values() if pack_of[r["id"]] is not None]
+    fine.sort(key=lambda r: (r["level"] != "admin2", r["id"]))
+    fine_index = {r["id"]: i for i, r in enumerate(fine)}
+    for r in fine:
+        parent = r.get("parent_id")
+        ref: Any = region_index.get(parent, -1) if parent in region_index else -2 - fine_index.get(parent, -1)
+        place_rows.append([r["id"], r["name"], ref, 1 if r["id"] in places_with_data else 0])
+    sink("places.json", {
+        "about": "Second-level places and towns. parent >= 0 indexes core.json regions; parent <= -2 is row (-2 - parent) of this list.",
+        "columns": ["id", "name", "parent", "has_figures"],
+        "admin2": sum(1 for r in fine if r["level"] == "admin2"),
+        "rows": place_rows,
+    })
 
     core_regions = []
-    for r in regions:
-        groups = [m["parent_id"] for m in r.get("partition_memberships") or [] if m.get("parent_id")]
-        core_regions.append(
-            _prune(
-                {
-                    "id": r["id"],
-                    "name": r["name"],
-                    "level": r["level"],
-                    "parent_id": r.get("parent_id"),
-                    "iso_code": r.get("iso_code"),
-                    "aliases": r.get("aliases"),
-                    "member_of": groups,
-                }
-            )
-        )
-
+    for r in core_regions_src:
+        groups_ = [m["parent_id"] for m in r.get("partition_memberships") or [] if m.get("parent_id")]
+        core_regions.append(_prune({
+            "id": r["id"], "name": r["name"], "level": r["level"], "parent_id": r.get("parent_id"),
+            "iso_code": r.get("iso_code"), "aliases": r.get("aliases"), "member_of": groups_,
+        }))
     core_entities = [
-        _prune(
-            {
-                "id": e["id"],
-                "name": e["name"],
-                "category": e["category"],
-                "unit": e["unit"],
-                "description": e.get("description"),
-                "aliases": e.get("aliases"),
-                "parent_entity_id": e.get("parent_entity_id"),
-                "priority_weight": e.get("priority_weight"),
-            }
-        )
+        _prune({
+            "id": e["id"], "name": e["name"], "category": e["category"], "unit": e["unit"],
+            "description": e.get("description"), "aliases": e.get("aliases"),
+            "parent_entity_id": e.get("parent_entity_id"), "priority_weight": e.get("priority_weight"),
+        })
         for e in state.entities.values()
     ]
-
     rec_summary = rec["summary"]
     plan_summary = plan["summary"]
-    core = {
+    level_counts: dict[str, int] = {}
+    for r in by_id.values():
+        level_counts[r["level"]] = level_counts.get(r["level"], 0) + 1
+    sink("core.json", {
         "v": FORMAT_VERSION,
         "generated_at": as_of,
         "summary": {
-            "cells": rec_summary.get("total_reconciled_cells", len(rec["cells"])),
+            "cells": rec_summary.get("total_reconciled_cells", len(cells)),
             "direct_cells": rec_summary.get("direct_cells"),
             "inferred_cells": rec_summary.get("inferred_cells"),
             "observations": rec_summary.get("raw_observations_scored"),
             "conflicts": rec_summary.get("conflicts_detected"),
             "sources": len(state.sources),
             "open_tasks": plan_summary.get("open_tasks", plan_summary.get("total_tasks")),
+            "places": len(places_with_data),
+            "series_points": series_point_count,
         },
-        "cell_columns": ["region_index", "value", "method_index", "counted_year", "score", "flags"],
+        "cell_columns": ["region_index", "value", "first_year", "first_value", "method_index", "counted_year", "score", "flags"],
         "flags": {"inferred": FLAG_INFERRED, "estimate": FLAG_ESTIMATE, "conflict": FLAG_CONFLICT, "stale": FLAG_STALE},
         "methods": methods,
         "method_labels": {k: v.get("label") for k, v in (state.policy.get("methodology_types") or {}).items() if isinstance(v, dict) and v.get("label")},
         "entities": core_entities,
         "regions": core_regions,
-        "cells": core_cells,
-    }
+        "region_levels": level_counts,
+        "by_level": by_level,
+        "cells": {eid: pack_rows(by_bk[""]) for eid, by_bk in core_rows.items() if by_bk.get("")},
+        "parts": parts_index,
+        "series": series_index,
+        "packs": packs_index,
+    })
 
-    files: dict[str, Any] = {"core.json": core}
-
-    core["packs"] = {}
-    for country_id, pack in sorted(packs.items()):
-        code = slug(by_id[country_id].get("iso_code") or country_id.split(":")[-1])
-        name = f"cells/admin2-{code}.json"
-        files[name] = {"country": country_id, "regions": pack["regions"], "cells": pack["cells"]}
-        core["packs"][country_id] = {
-            "file": name,
-            "places": len(pack["regions"]),
-            # Totals only (no breakdown rows), so the front page can say how far a thing is mapped.
-            "by_entity": {eid: len(by_bk[""]) for eid, by_bk in pack["cells"].items() if by_bk.get("")},
-            "cells": sum(len(rows) for by_bk in pack["cells"].values() for rows in by_bk.values()),
-        }
-
-    split: dict[str, dict[str, int]] = {}
-    for eid, d in details.items():
-        if len(_dumps(d).encode("utf-8")) <= DETAIL_SPLIT_BYTES:
-            files[f"detail/{eid}.json"] = _intern(d)
-            continue
-        buckets: dict[str, dict[str, Any]] = {}
-        for cell_key, entry in d["cells"].items():
-            bucket = detail_bucket(by_id[cell_key.split("|", 1)[0]])
-            buckets.setdefault(bucket, {"cells": {}, "conflicts": []})["cells"][cell_key] = entry
-        for conflict in d["conflicts"]:
-            region = by_id.get(conflict.get("region_id") or "")
-            if region is not None and detail_bucket(region) in buckets:
-                buckets[detail_bucket(region)]["conflicts"].append(conflict)
-        # Neighbouring groups (iso-de-bw, iso-de-by ...) share a file until it reaches the target size.
-        split[eid] = {}
-        number, part, part_size = 0, None, 0
-        for bucket in sorted(buckets):
-            size = len(_dumps(buckets[bucket]["cells"]).encode("utf-8"))
-            if part is None or part_size + size > DETAIL_FILE_BYTES:
-                number += 1
-                part, part_size = {"entity_id": eid, "cells": {}, "conflicts": []}, 0
-                files[f"detail/{eid}/{number}.json"] = part
-            part["cells"].update(buckets[bucket]["cells"])
-            part["conflicts"].extend(buckets[bucket]["conflicts"])
-            part_size += size
-            split[eid][bucket] = number
-        for n in range(1, number + 1):
-            files[f"detail/{eid}/{n}.json"] = _intern(files[f"detail/{eid}/{n}.json"])
-    core["detail_split"] = split
-
-    files["sources.json"] = {
+    sink("sources.json", {
         "sources": [
-            _prune(
-                {
-                    "id": s["id"],
-                    "title": s.get("title"),
-                    "publisher": s.get("publisher"),
-                    "url": s.get("url"),
-                    "authority_tier": s.get("authority_tier"),
-                    "license": s.get("license"),
-                    "published_at": s.get("published_at"),
-                }
-            )
+            _prune({
+                "id": s["id"], "title": s.get("title"), "publisher": s.get("publisher"), "url": s.get("url"),
+                "authority_tier": s.get("authority_tier"), "license": s.get("license"), "published_at": s.get("published_at"),
+            })
             for s in state.sources.values()
         ]
-    }
-
-    files["search.json"] = {
+    })
+    sink("search.json", {
         "model": emb.get("model"),
         "dimensions": emb.get("dimensions"),
         "concept_axes": [{"index": a["index"], "keywords": a["keywords"]} for a in emb.get("concept_axes") or []],
         "entities": [
             {
-                "entity_id": rec_["entity_id"],
-                "name": rec_.get("name", ""),
-                "aliases": rec_.get("aliases") or [],
-                "breakdowns": rec_.get("breakdowns") or [],
-                "vector": [round(float(x), 4) for x in rec_["vector"]],
+                "entity_id": rec_["entity_id"], "name": rec_.get("name", ""), "aliases": rec_.get("aliases") or [],
+                "breakdowns": rec_.get("breakdowns") or [], "vector": [round(float(x), 4) for x in rec_["vector"]],
             }
             for rec_ in emb.get("entities") or []
         ],
-    }
-
+    })
     tasks = plan.get("tasks") or []
-    files["frontier.json"] = {
+    sink("frontier.json", {
         "summary": plan_summary,
         "shown": min(len(tasks), FRONTIER_TASK_LIMIT),
         "task_columns": ["task_type", "phase", "region_id", "entity_id", "reason"],
-        "tasks": [
-            [t.get("task_type"), t.get("phase"), t.get("region_id"), t.get("entity_id"), t.get("reason")]
-            for t in tasks[:FRONTIER_TASK_LIMIT]
-        ],
-    }
+        "tasks": [[t.get("task_type"), t.get("phase"), t.get("region_id"), t.get("entity_id"), t.get("reason")] for t in tasks[:FRONTIER_TASK_LIMIT]],
+    })
     return files
 
 
-def write_site(files: dict[str, Any], out_dir: Path) -> dict[str, int]:
-    """Writes compiled files under out_dir (site/data). Returns {file name: bytes}."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for stale in ("detail", "cells"):  # entities and packs come and go; never leave stale files behind
-        if (out_dir / stale).exists():
-            shutil.rmtree(out_dir / stale)
-    legacy = out_dir / "bundle.json"
-    if legacy.exists():
-        legacy.unlink()
-    sizes: dict[str, int] = {}
-    for name, obj in files.items():
-        path = out_dir / name
+# Everything under site/data that the build owns (the map shapes in geo/ and geo.json are inputs).
+_OWNED_DIRS = ("detail", "cells", "parts", "series")
+
+
+class SiteWriter:
+    """A sink that writes each file as it arrives and remembers its size."""
+
+    def __init__(self, out_dir: Path) -> None:
+        self.out_dir = out_dir
+        self.sizes: dict[str, int] = {}
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for stale in _OWNED_DIRS:  # things and packs come and go; never leave stale files behind
+            if (out_dir / stale).exists():
+                shutil.rmtree(out_dir / stale)
+        for legacy in ("bundle.json",):
+            if (out_dir / legacy).exists():
+                (out_dir / legacy).unlink()
+
+    def __call__(self, name: str, obj: Any) -> None:
+        path = self.out_dir / name
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8") as f:
             dump_json_compact(obj, f, depth=2)
             f.write("\n")
-        sizes[name] = path.stat().st_size
-    return sizes
+        self.sizes[name] = path.stat().st_size
+
+
+def write_site(files: dict[str, Any], out_dir: Path) -> dict[str, int]:
+    """Writes already-compiled files under out_dir (site/data). Returns {file name: bytes}."""
+    writer = SiteWriter(out_dir)
+    for name, obj in files.items():
+        writer(name, obj)
+    return writer.sizes
 
 
 def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[str, Any]:
@@ -466,13 +716,13 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[
     rec = reconcile_repository(state, as_of=as_of_date, write_disk=True)
     plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=True)
 
-    files = compile_site(state, rec, plan, emb, as_of_date)
-    sizes = write_site(files, state.root / "site" / "data")
+    writer = SiteWriter(state.root / "site" / "data")
+    compile_site(state, rec, plan, emb, as_of_date, sink=writer)
 
     # Shape kept for callers that print a one-line summary (countdb/cli.py).
     return {
         "generated_at": as_of_date,
         "reconciled": {"as_of": rec["as_of"], "summary": rec["summary"]},
         "frontier": {"summary": plan["summary"]},
-        "files": sizes,
+        "files": writer.sizes,
     }
