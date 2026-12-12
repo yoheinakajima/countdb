@@ -306,6 +306,10 @@ class TestCountDB(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0]["comparisons"], 5)
         self.assertIn("2018-2022", found[0]["summary"])
+        # An old table that ends where a new one begins is a series break, not a disagreement.
+        handover = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y <= 2020]
+        handover += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items() if y > 2020]
+        self.assertEqual(conflicts(handover), [])
 
 if __name__ == "__main__":
     unittest.main()

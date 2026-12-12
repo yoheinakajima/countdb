@@ -77,8 +77,15 @@ def reconcile_repository(
                     if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
                         yield o1, o2
         srcs = sorted(by_src)
+        span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
+                for s, v in by_src.items()}
         for a in range(len(srcs)):
             for b in range(a + 1, len(srcs)):
+                (a0, a1), (b0, b1) = span[srcs[a]], span[srcs[b]]
+                # Two series that follow one another (a publisher's old table ends, the new one
+                # begins) are one series with a break, not two sources disagreeing.
+                if len(by_src[srcs[a]]) > 1 and len(by_src[srcs[b]]) > 1 and (a1 < b0 or b1 < a0):
+                    continue
                 for xs, ys in ((by_src[srcs[a]], by_src[srcs[b]]), (by_src[srcs[b]], by_src[srcs[a]])):
                     for o1 in xs:
                         end1 = o1["clocks"]["counted_at_end"]
