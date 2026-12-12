@@ -71,6 +71,69 @@
           "t_households_as_employers",
           "u_extraterritorial"
         ]
+      },
+      "age_group_labour": {
+        "label": "Age (labour force groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_plus"
+        ],
+        "description": "Five-year age groups from 15, as ILO labour statistics publish them."
+      },
+      "occupation_isco08": {
+        "label": "Occupation (ISCO-08 major group)",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "managers",
+          "professionals",
+          "technicians_associate_professionals",
+          "clerical_support",
+          "service_sales",
+          "skilled_agricultural",
+          "craft_trades",
+          "plant_machine_operators",
+          "elementary_occupations",
+          "armed_forces"
+        ],
+        "description": "ISCO-08 major groups; workers not classifiable by occupation are left out."
+      },
+      "status_in_employment": {
+        "label": "Status in employment",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "employees",
+          "employers",
+          "own_account_workers",
+          "contributing_family_workers"
+        ],
+        "description": "ICSE-93 status groups; workers not classifiable by status are left out."
+      },
+      "sector_aggregate": {
+        "label": "Sector (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "agriculture",
+          "manufacturing",
+          "construction",
+          "mining_utilities",
+          "trade_transport_business",
+          "public_social_services"
+        ],
+        "description": "ILO's aggregate economic activities: agriculture; manufacturing; construction; mining, quarrying and utilities; trade, transport, accommodation, food and business services; public administration, community, social and other services."
       }
     }
   },
@@ -105,6 +168,25 @@
           "female",
           "male"
         ]
+      },
+      "age_group_labour": {
+        "label": "Age (labour force groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_plus"
+        ],
+        "description": "Five-year age groups from 15, as ILO labour statistics publish them."
       }
     }
   },

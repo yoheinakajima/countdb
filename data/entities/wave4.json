@@ -38,7 +38,8 @@
     "target_levels": [
       "global",
       "continent",
-      "country"
+      "country",
+      "admin1"
     ],
     "inclusion_criteria": "UNHCR 'IDPs of concern' or IDMC stock figures; say which in coverage_notes."
   },
@@ -103,7 +104,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.teacher.pre_primary",
@@ -125,7 +137,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.teacher.tertiary",
@@ -148,7 +171,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.physiotherapist",
