@@ -167,6 +167,17 @@ const BUCKET = {
   health_social_work: 'Health and social work', arts_entertainment_recreation: 'Arts and recreation', accommodation_food_services: 'Hotels and restaurants',
   accommodation_food: 'Hotels and restaurants', other_services: 'Other services', industries_not_classified: 'Not classified',
   households_as_employers: 'Households as employers', extraterritorial: 'International bodies',
+  // ILO labour breakdowns, UNESCO school levels.
+  technicians_associate_professionals: 'Technicians', clerical_support: 'Clerical support', service_sales: 'Service and sales',
+  skilled_agricultural: 'Skilled farm workers', craft_trades: 'Craft and trades', plant_machine_operators: 'Machine operators',
+  elementary_occupations: 'Elementary jobs', armed_forces: 'Armed forces', own_account_workers: 'Self-employed',
+  contributing_family_workers: 'Family workers', mining_utilities: 'Mining and utilities',
+  trade_transport_business: 'Trade, transport and business', public_social_services: 'Public and social services',
+  less_than_basic: 'Less than primary', basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced (tertiary)',
+  level_not_stated: 'Not stated', months_00_06: 'Under 6 months', months_06_12: '6 to 12 months', months_12_plus: '12 months or more',
+  duration_not_stated: 'Not stated', lower_secondary: 'Lower secondary', upper_secondary: 'Upper secondary',
+  short_cycle: 'Short-cycle', bachelor: "Bachelor's", master: "Master's", doctoral: 'Doctoral',
+  greater_one_horned: 'Greater one-horned', civic_institutional: 'Civic and institutional',
 };
 // How a breakdown is introduced, and the order its parts read in. Anything not listed is named from its key
 // and ordered by size.
@@ -176,6 +187,10 @@ const DIM = {
   structure_type: 'By building type', living_arrangement: 'By living arrangement', species: 'By species', pet_ownership: 'By pet ownership',
   naics_sector: 'By industry', nace_section: 'By industry', sector_broad: 'By sector', age_group_5yr: 'By age', fuel_type: 'By fuel',
   accommodation_type: 'By kind of place', primary_use: 'By use',
+  age_group_labour: 'By age', age_group_migrant: 'By age', age_group_unhcr: 'By age', education_aggregate: 'By education',
+  occupation_isco08: 'By occupation', status_in_employment: 'By employment status', sector_aggregate: 'By sector',
+  secondary_level: 'By level', tertiary_level: 'By level', unemployment_duration: 'By time out of work',
+  sex_age_5yr: 'By sex and age',
 };
 const DIM_ORDER = {
   sex: ['female', 'male'], age_group_broad: ['age_0_14', 'age_15_64', 'age_65_plus'], urbanization: ['urban', 'rural'],
@@ -232,6 +247,8 @@ const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n
 function partLabel(v) {
   const k = String(v);
   if (BUCKET[k]) return BUCKET[k];
+  const sa = /^(female|male)_age_(\d+)_(\d+|plus)$/.exec(k);
+  if (sa) return `${sa[1] === 'female' ? 'Women' : 'Men'}, ${sa[3] === 'plus' ? `${+sa[2]} and over` : `${+sa[2]} to ${+sa[3]}`}`;
   const age = /^age_(\d+)_(\d+|plus)$/.exec(k);
   if (age) return age[2] === 'plus' ? `${+age[1]} and over` : `${+age[1]} to ${+age[2]}`;
   const nace = /^[a-u]_(.+)$/.exec(k);
