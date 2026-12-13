@@ -266,7 +266,7 @@ class TestBuildSite(unittest.TestCase):
         # every county and town listed.
         self.assertLess(max(packs.values()), 150_000, max(packs, key=packs.get))
         self.assertGreater(len(packs), 6)
-        # Full-ledger budgets (150 MB, 600 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
+        # Full-ledger budgets (250 MB, 900 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
 
     def test_budget_script_measures_a_built_site(self) -> None:
         import importlib.util

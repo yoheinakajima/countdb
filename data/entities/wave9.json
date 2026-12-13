@@ -149,5 +149,135 @@
       "continent",
       "country"
     ]
+  },
+  {
+    "id": "animal.cattle.dairy",
+    "name": "Dairy cows",
+    "category": "animals_biosphere",
+    "parent_entity_id": "animal.cattle",
+    "unit": "head",
+    "description": "Cows milked during the year (FAO 'milk animals' for raw cow milk), counted as live head.",
+    "aliases": [
+      "milk cows",
+      "dairy cattle",
+      "milking cows"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.chicken.laying_hen",
+    "name": "Laying hens",
+    "category": "animals_biosphere",
+    "parent_entity_id": "animal.chicken",
+    "unit": "birds",
+    "description": "Hens laying eggs during the year (FAO 'laying' for hen eggs in shell), counted as live birds.",
+    "aliases": [
+      "layers",
+      "egg-laying hens",
+      "hens"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.giraffe.wild",
+    "name": "Wild giraffes",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Giraffes (all species and subspecies) living wild, as estimated by surveys and conservation status assessments.",
+    "aliases": [
+      "giraffes"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1825,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.zebra.grevys.wild",
+    "name": "Wild Grévy's zebras",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Grévy's zebras living wild (Kenya and Ethiopia), as counted by census or estimated by assessments.",
+    "aliases": [
+      "Grevy's zebra",
+      "imperial zebra"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1825,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.polar_bear.wild",
+    "name": "Wild polar bears",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Polar bears living wild, as estimated for whole countries or the world by the IUCN Polar Bear Specialist Group and national surveys.",
+    "aliases": [
+      "polar bears",
+      "ice bears"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1825,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.reindeer.herded",
+    "name": "Herded reindeer",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "head",
+    "description": "Semi-domesticated reindeer kept by herders, counted in the herding year's inventory (not wild caribou).",
+    "aliases": [
+      "reindeer",
+      "domestic reindeer"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 1825,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
   }
 ]
