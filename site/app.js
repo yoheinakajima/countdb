@@ -445,6 +445,7 @@ function start(B, G, GEO2) {
   // a region is fetched (with the country's outlines and town coordinates) the first time it is opened.
   const DOTS = GEO2.dots || { 'iso:US': 'places-us.json' };
   const geoFeatures = new Map();
+  const packGroupsDone = new Set();
   // [country, group, file number] for a place whose counties (or which itself) live in a pack, or null.
   function groupOf(id) {
     const r = R.get(id);
@@ -465,7 +466,10 @@ function start(B, G, GEO2) {
       GEO2[cid] ? lazy(`data/geo/${GEO2[cid]}`).promise : null,
       DOTS[cid] ? lazy(`data/geo/${DOTS[cid]}`).promise : null,
     ]).then(([c, g, d]) => {
-      for (const grp of Object.values(c?.groups || {})) {
+      // Small countries share pack files, so a file may hold groups another country already added.
+      for (const [gid, grp] of Object.entries(c?.groups || {})) {
+        if (packGroupsDone.has(gid)) continue;
+        packGroupsDone.add(gid);
         const ids = grp.regions.map(row => { addRegion(row[0], row[1], row[2], row[3]); return row[0]; });
         addCells(grp.cells, i => ids[i]);
         addSeries(grp.series, i => ids[i], grp.sources || []);

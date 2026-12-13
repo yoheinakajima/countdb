@@ -4,7 +4,7 @@
     python scripts/check_site_budget.py [site/data]
 
 Budgets (docs/SITE_DESIGN.md, "Atlas v4"): core.json at most 3 MB; everything the first view loads
-at most 4 MB; all of site/data at most 250 MB in at most 900 files; no file over 1.5 MB except the
+at most 4 MB; all of site/data at most 250 MB in at most 480 files (the artifact holds at most 512); no file over 1.5 MB except the
 map shape files. Exits 1 when one is exceeded.
 """
 
@@ -17,7 +17,7 @@ MB = 1_000_000
 CORE_MAX = 3 * MB
 FIRST_VIEW_MAX = 4 * MB
 TOTAL_MAX = 250 * MB
-FILES_MAX = 900
+FILES_MAX = 480
 FILE_MAX = 1_500_000
 # What the front page fetches without being asked: the page itself, its libraries and font, the
 # core, the world shapes, the index of finer shapes, the featured thing's parts (population) and,

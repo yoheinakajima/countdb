@@ -55,7 +55,7 @@ from countdb.reconcile import reconcile_repository
 
 FORMAT_VERSION = 4
 # Target sizes. No data file may exceed 1.5 MB; the targets leave room for a last group.
-DETAIL_FILE_BYTES = 800_000
+DETAIL_FILE_BYTES = 1_400_000
 PACK_FILE_BYTES = 900_000
 SERIES_FILE_BYTES = 1_100_000
 # Levels whose regions and cells live in country packs rather than the core.
@@ -598,16 +598,18 @@ def compile_site(
     # ---- Country packs: second-level places, towns, their cells and series ----
     packs_index: dict[str, Any] = {}
     place_rows: list[list[Any]] = []  # for places.json
+    # Files are shared between countries (small countries' packs go together) and numbered across all of
+    # them, so the site stays within the artifact's file limit; each group is filed under one number.
+    number, current, size = 0, None, 0
+
+    def close() -> None:
+        if current is not None:
+            sink(f"cells/w-{number}.json", current)
+
     for country_id in sorted(packs):
-        code = slug(by_id[country_id].get("iso_code") or country_id.split(":")[-1])
         groups = packs[country_id]
         entry: dict[str, Any] = {"groups": {}, "places": 0, "cells": 0, "files": 0}
-        number, current, size = 0, None, 0
-
-        def close() -> None:
-            if current is not None:
-                sink(f"cells/{code}-{number}.json", current)
-
+        used: set[int] = set()
         for group_id in sorted(groups):
             g = groups[group_id]
             regions = [[rid, by_id[rid]["name"], by_id[rid]["level"], by_id[rid].get("parent_id")] for rid in g["regions"]]
@@ -621,17 +623,20 @@ def compile_site(
             if current is None or size + n > lim["pack"]:
                 close()
                 number += 1
-                current, size = {"country": country_id, "columns": ["id", "name", "level", "parent_id"], "groups": {}}, 0
+                current, size = {"countries": [], "columns": ["id", "name", "level", "parent_id"], "groups": {}}, 0
+            if country_id not in current["countries"]:
+                current["countries"].append(country_id)
             current["groups"][group_id] = payload
             size += n
+            used.add(number)
             entry["groups"][group_id] = number
             entry["places"] += len(regions)
             entry["cells"] += sum(len(rows) for by_bk in g["cells"].values() for rows in by_bk.values())
-        close()
-        entry["files"] = number
-        entry["prefix"] = f"cells/{code}-"
+        entry["files"] = len(used)
+        entry["prefix"] = "cells/w-"
         packs_index[country_id] = entry
         packs[country_id] = {}  # free
+    close()
 
     # Every fine place by name, for search: [id, name, parent] with the parent as an index into
     # the core regions (second-level places) or into this list (towns).

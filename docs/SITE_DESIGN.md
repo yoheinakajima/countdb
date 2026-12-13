@@ -37,7 +37,7 @@ the page as it was; where they name data files, this section wins.
 | `data/sub/<continent>.json` | when a country or region in that continent is opened | the first-level regions' figures there, totals and breakdowns, as rows indexed into the core's regions. A region's rows stay in the core (and `parts/`) for a thing its country has no total of its own, so the world map can still show that country as the sum of its regions. `core.sub` maps each continent to its file |
 | `data/parts/<thing>.json` | when that thing is mapped | its breakdown cells (sex, age, sector ...) for the places in the core, regions aside (see `sub/`); `core.parts[thing]` lists the dimensions of both |
 | `data/series/<thing>.json`, `series/<thing>~<dimension>[.n].json` | with the thing, or when a part is opened | yearly values: runs of `[place, source, first year, [values]]` |
-| `data/cells/<cc>-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
+| `data/cells/w-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
 | `data/places.json` | on first search | every county, district and town: id, name, parent, whether it has figures |
 | `data/detail/index.json`, `detail/<n>.json` | when a figure's source card opens | provenance for the latest figure of each cell, filed by thing and by parent place |
 | `data/geo.json`, `geo/*` | at start / when opened | map shapes and `geo/places-us.json` (town points); inputs, not written by the build |
@@ -84,7 +84,9 @@ reloading the ledger. At 754,443 observations the same builder wrote 71.5 MB in 
 with a 2.73 GB peak, so size grows a little slower than the ledger (yearly points pack well).
 
 At about 2.5 million observations the provenance files alone passed 117 MB, so the total budget is now
-250 MB in at most 900 files. Nothing the visitor loads changes: the first view, the core and the
+250 MB in at most 480 files (a claude.ai artifact holds at most 512). To stay under it, country packs
+share files (`cells/w-<n>.json`, numbered across countries), provenance files are about 1.4 MB, and world
+city points are one file (`geo/places-world.json`). Nothing the visitor loads changes: the first view, the core and the
 largest file keep their budgets, and provenance is still fetched one file of about 0.8 MB at a time.
 
 Checked in a browser at 1440x900 and 375 px against a 82,000-cell sample of the ledger: front page,

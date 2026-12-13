@@ -81,7 +81,7 @@ class TestBuildSite(unittest.TestCase):
             seen_groups = set()
             for n in range(1, info["files"] + 1):
                 pack = self.files[f"{info['prefix']}{n}.json"]
-                self.assertEqual(pack["country"], country_id)
+                self.assertIn(country_id, pack["countries"])
                 for group_id, group in pack["groups"].items():
                     self.assertEqual(info["groups"][group_id], n)
                     seen_groups.add(group_id)
@@ -266,7 +266,7 @@ class TestBuildSite(unittest.TestCase):
         # every county and town listed.
         self.assertLess(max(packs.values()), 150_000, max(packs, key=packs.get))
         self.assertGreater(len(packs), 6)
-        # Full-ledger budgets (250 MB, 900 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
+        # Full-ledger budgets (250 MB, 480 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
 
     def test_budget_script_measures_a_built_site(self) -> None:
         import importlib.util
