@@ -1,0 +1,660 @@
+{
+  "changeset_id": "cs_2026_12_11_31200_asia_cities_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "asia-cities"
+  },
+  "summary": "Official population/household counts for registered Asian cities (Uzbekistan, Bangladesh and others) matched to city: places (household, 22 observations)",
+  "sources": [
+    {
+      "id": "src_bbs_2023_phc2022_national_report_v1",
+      "title": "Population and Housing Census 2022, National Report (Volume 1): Tables P32 and P34, households and population by city corporation and paurashava",
+      "publisher": "Bangladesh Bureau of Statistics",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/9ce5bd160bb14a1ab1eabe886adddb9a.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-01",
+      "license": "BBS publication (public)"
+    },
+    {
+      "id": "src_stat_kz_2026_population_cities",
+      "title": "Population of the Republic of Kazakhstan in the context of regions, cities, districts, district centers and settlements as of October 1, 2026",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/social-statistics/demography/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-13",
+      "license": "Open data, stat.gov.kz"
+    },
+    {
+      "id": "src_dosm_2023_census2020_local_authority",
+      "title": "Key Findings, Population and Housing Census of Malaysia 2020: Local Authority Area",
+      "publisher": "Department of Statistics Malaysia",
+      "url": "https://www.dosm.gov.my/uploads/release-content/file_20230413155436.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-04-13",
+      "license": "DOSM publication (public)"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_city_bd_1185128_household_2022_bbs_2023_phc2022_national_re",
+      "region_id": "city:bd-1185128",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 133887,
+      "uncertainty": {
+        "low": 133887,
+        "high": 133887,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-06-15",
+        "counted_at_end": "2022-06-15",
+        "reported_at": "2023-11-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Bangladesh Bureau of Statistics complete-count enumeration of all persons and households in the 2022 census, tabulated for the local government unit.",
+        "coverage_notes": "households (general households). BBS Population and Housing Census 2022, National Report (Volume I), publication date November 2023 (day not printed; 30 Nov used). Census reference moment 12:00 midnight of 15 June 2022. Unit 'Rajshahi City Corporation' matched to this city by name, division and the population test (raw/city_match_bd.tsv). The table's Total equals male + female (persons of the third gender are not in the table's total)."
+      },
+      "citation": {
+        "source_id": "src_bbs_2023_phc2022_national_report_v1",
+        "locator": "Table P32, City Corporation by Ward, row \"Rajshahi City Corporation\"",
+        "verbatim_excerpt": "Rajshahi City Corporation 133887 553241 284818 268423 3.75 88.88"
+      }
+    },
+    {
+      "id": "obs_city_bd_1205733_household_2022_bbs_2023_phc2022_national_re",
+      "region_id": "city:bd-1205733",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 822882,
+      "uncertainty": {
+        "low": 822882,
+        "high": 822882,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-06-15",
+        "counted_at_end": "2022-06-15",
+        "reported_at": "2023-11-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Bangladesh Bureau of Statistics complete-count enumeration of all persons and households in the 2022 census, tabulated for the local government unit.",
+        "coverage_notes": "households (general households). BBS Population and Housing Census 2022, National Report (Volume I), publication date November 2023 (day not printed; 30 Nov used). Census reference moment 12:00 midnight of 15 June 2022. Unit 'Chattogram City Corporation' matched to this city by name, division and the population test (raw/city_match_bd.tsv). The table's Total equals male + female (persons of the third gender are not in the table's total)."
+      },
+      "citation": {
+        "source_id": "src_bbs_2023_phc2022_national_report_v1",
+        "locator": "Table P32, City Corporation by Ward, row \"Chattogram City Corporation\"",
+        "verbatim_excerpt": "Chattogram City Corporation 822882 3230262 1676158 1554104 3.92 84.49"
+      }
+    },
+    {
+      "id": "obs_city_bd_1336135_household_2022_bbs_2023_phc2022_national_re",
+      "region_id": "city:bd-1336135",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 188579,
+      "uncertainty": {
+        "low": 188579,
+        "high": 188579,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-06-15",
+        "counted_at_end": "2022-06-15",
+        "reported_at": "2023-11-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Bangladesh Bureau of Statistics complete-count enumeration of all persons and households in the 2022 census, tabulated for the local government unit.",
+        "coverage_notes": "households (general households). BBS Population and Housing Census 2022, National Report (Volume I), publication date November 2023 (day not printed; 30 Nov used). Census reference moment 12:00 midnight of 15 June 2022. Unit 'Khulna City Corporation' matched to this city by name, division and the population test (raw/city_match_bd.tsv). The table's Total equals male + female (persons of the third gender are not in the table's total)."
+      },
+      "citation": {
+        "source_id": "src_bbs_2023_phc2022_national_report_v1",
+        "locator": "Table P32, City Corporation by Ward, row \"Khulna City Corporation\"",
+        "verbatim_excerpt": "Khulna City Corporation 188579 719465 364894 354571 3.75 88.07"
+      }
+    },
+    {
+      "id": "obs_city_bd_1336137_household_2022_bbs_2023_phc2022_national_re",
+      "region_id": "city:bd-1336137",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 105200,
+      "uncertainty": {
+        "low": 105200,
+        "high": 105200,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-06-15",
+        "counted_at_end": "2022-06-15",
+        "reported_at": "2023-11-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Bangladesh Bureau of Statistics complete-count enumeration of all persons and households in the 2022 census, tabulated for the local government unit.",
+        "coverage_notes": "households (general households). BBS Population and Housing Census 2022, National Report (Volume I), publication date November 2023 (day not printed; 30 Nov used). Census reference moment 12:00 midnight of 15 June 2022. Unit 'Barishal City Corporation' matched to this city by name, division and the population test (raw/city_match_bd.tsv). The table's Total equals male + female (persons of the third gender are not in the table's total)."
+      },
+      "citation": {
+        "source_id": "src_bbs_2023_phc2022_national_report_v1",
+        "locator": "Table P32, City Corporation by Ward, row \"Barishal City Corporation\"",
+        "verbatim_excerpt": "Barishal City Corporation 105200 419472 213718 205754 3.89 88.90"
+      }
+    },
+    {
+      "id": "obs_city_bd_6545349_household_2022_bbs_2023_phc2022_national_re",
+      "region_id": "city:bd-6545349",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 33176,
+      "uncertainty": {
+        "low": 33176,
+        "high": 33176,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-06-15",
+        "counted_at_end": "2022-06-15",
+        "reported_at": "2023-11-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Bangladesh Bureau of Statistics complete-count enumeration of all persons and households in the 2022 census, tabulated for the local government unit.",
+        "coverage_notes": "households (general households). BBS Population and Housing Census 2022, National Report (Volume I), publication date November 2023 (day not printed; 30 Nov used). Census reference moment 12:00 midnight of 15 June 2022. Unit 'Saidpur Paurashava' matched to this city by name, division and the population test (raw/city_match_bd.tsv). The table's Total equals male + female (persons of the third gender are not in the table's total)."
+      },
+      "citation": {
+        "source_id": "src_bbs_2023_phc2022_national_report_v1",
+        "locator": "Table P34, by Paurashava, row \"Saidpur Paurashava\"",
+        "verbatim_excerpt": "Saidpur Paurashava 33176 143536 72083 71453 4.28 80.59"
+      }
+    },
+    {
+      "id": "obs_city_np_1282635_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1282635",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46018,
+      "uncertainty": {
+        "low": 46018,
+        "high": 46018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Tulsipur Sub-Metropolitian City' (Dang district, Lumbini) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Tulsipur Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "5,56,3,Lumbini,Dang,Tulsipur Sub-Metropolitian City,46018,179755,84764,94991,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1282898_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1282898",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 140459,
+      "uncertainty": {
+        "low": 140459,
+        "high": 140459,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Pokhara Metropolitian City' (Kaski district, Gandaki) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Pokhara Metropolitian City, nHhld",
+        "verbatim_excerpt": "4,40,4,Gandaki,Kaski,Pokhara Metropolitian City,140459,513504,247495,266009,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1282931_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1282931",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 77159,
+      "uncertainty": {
+        "low": 77159,
+        "high": 77159,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Lalitpur Metropolitian City' (Lalitpur district, Bagmati) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Lalitpur Metropolitian City, nHhld",
+        "verbatim_excerpt": "3,30,2,Bagmati,Lalitpur,Lalitpur Metropolitian City,77159,294098,146730,147368,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283161_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283161",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20577,
+      "uncertainty": {
+        "low": 20577,
+        "high": 20577,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Lahan Municipality' (Siraha district, Madhesh) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Lahan Municipality, nHhld",
+        "verbatim_excerpt": "2,16,1,Madhesh,Siraha,Lahan Municipality,20577,102031,50567,51464,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283240_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283240",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 238966,
+      "uncertainty": {
+        "low": 238966,
+        "high": 238966,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Kathmandu Metropolitian City' (Kathmandu district, Bagmati) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Kathmandu Metropolitian City, nHhld",
+        "verbatim_excerpt": "3,28,8,Bagmati,Kathmandu,Kathmandu Metropolitian City,238966,862400,438256,424144,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283329_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283329",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50350,
+      "uncertainty": {
+        "low": 50350,
+        "high": 50350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Itahari Sub-Metropolitian City' (Sunsari district, Province-1) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Itahari Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "1,13,6,Province-1,Sunsari,Itahari Sub-Metropolitian City,50350,197241,93290,103951,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283339_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283339",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46566,
+      "uncertainty": {
+        "low": 46566,
+        "high": 46566,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Hetauda Sub-Metropolitian City' (Makwanpur district, Bagmati) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Hetauda Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "3,34,6,Bagmati,Makwanpur,Hetauda Sub-Metropolitian City,46566,193576,95678,97898,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283460_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283460",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 42396,
+      "uncertainty": {
+        "low": 42396,
+        "high": 42396,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Dharan Sub-Metropolitian City' (Sunsari district, Province-1) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Dharan Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "1,13,1,Province-1,Sunsari,Dharan Sub-Metropolitian City,42396,166531,78410,88121,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283467_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283467",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44779,
+      "uncertainty": {
+        "low": 44779,
+        "high": 44779,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Dhangadhi Sub-Metropolitian City' (Kailali district, Sudurpaschim) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Dhangadhi Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "7,76,13,Sudurpaschim,Kailali,Dhangadhi Sub-Metropolitian City,44779,198792,98184,100608,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283562_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283562",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50565,
+      "uncertainty": {
+        "low": 50565,
+        "high": 50565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Butwal Sub-Metropolitian City' (Rupandehi district, Lumbini) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Butwal Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "5,54,2,Lumbini,Rupandehi,Butwal Sub-Metropolitian City,50565,194335,94849,99486,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283581_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283581",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 47114,
+      "uncertainty": {
+        "low": 47114,
+        "high": 47114,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Birgunj Metropolitian City' (Parsa district, Madhesh) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Birgunj Metropolitian City, nHhld",
+        "verbatim_excerpt": "2,22,7,Madhesh,Parsa,Birgunj Metropolitian City,47114,272382,142195,130187,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283582_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283582",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56919,
+      "uncertainty": {
+        "low": 56919,
+        "high": 56919,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Biratnagar Metropolitian City' (Morang district, Province-1) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Biratnagar Metropolitian City, nHhld",
+        "verbatim_excerpt": "1,12,14,Province-1,Morang,Biratnagar Metropolitian City,56919,243927,121954,121973,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_1283613_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-1283613",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 96591,
+      "uncertainty": {
+        "low": 96591,
+        "high": 96591,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Bharatpur Metropolitian City' (Chitawan district, Bagmati) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Bharatpur Metropolitian City, nHhld",
+        "verbatim_excerpt": "3,35,4,Bagmati,Chitawan,Bharatpur Metropolitian City,96591,369268,178897,190371,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_6254843_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-6254843",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 38377,
+      "uncertainty": {
+        "low": 38377,
+        "high": 38377,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Birendranagar Municipality' (Surkhet district, Karnali) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Birendranagar Municipality, nHhld",
+        "verbatim_excerpt": "6,68,6,Karnali,Surkhet,Birendranagar Municipality,38377,153863,75129,78734,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_6941099_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-6941099",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34565,
+      "uncertainty": {
+        "low": 34565,
+        "high": 34565,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Nepalganj Sub-Metropolitian City' (Banke district, Lumbini) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Nepalganj Sub-Metropolitian City, nHhld",
+        "verbatim_excerpt": "5,57,6,Lumbini,Banke,Nepalganj Sub-Metropolitian City,34565,164444,82755,81689,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_8410807_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-8410807",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25623,
+      "uncertainty": {
+        "low": 25623,
+        "high": 25623,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Triyuga Municipality' (Udayapur district, Province-1) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Triyuga Municipality, nHhld",
+        "verbatim_excerpt": "1,14,3,Province-1,Udayapur,Triyuga Municipality,25623,102725,48463,54262,,,,"
+      }
+    },
+    {
+      "id": "obs_city_np_8411054_household_2021_nso_2026_nphc2021_results",
+      "region_id": "city:np-8411054",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31966,
+      "uncertainty": {
+        "low": 31966,
+        "high": 31966,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-11-25",
+        "counted_at_end": "2021-11-25",
+        "reported_at": "2026-03-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "National Statistics Office Nepal complete-count enumeration of the 2021 census, published as local-level tables.",
+        "coverage_notes": "Households (column nHhld; institutional households listed separately by the source are not included). NPHC 2021 long-form dataset; local-level unit 'Madhyapur Thimi Municipality' (Bhaktapur district, Bagmati) matched to this city by name, province and the 5% population test (raw/city_match_np.tsv). Census reference night 25 November 2021 (as recorded in the existing national NPHC rows)."
+      },
+      "citation": {
+        "source_id": "src_nso_2026_nphc2021_results",
+        "locator": "Indv01_PopulationBySex, Madhyapur Thimi Municipality, nHhld",
+        "verbatim_excerpt": "3,29,3,Bagmati,Bhaktapur,Madhyapur Thimi Municipality,31966,119756,60746,59010,,,,"
+      }
+    }
+  ]
+}
