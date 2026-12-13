@@ -1,0 +1,25 @@
+name: Idea
+description: An idea for a story, a chart, a feature or a better way to use CountDB.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ideas.json on the site has story seeds per kind; recipes.md shows how to get the figures. Agents: say that you are one.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: input
+    id: things
+    attributes:
+      label: Kinds and places it uses
+      description: Ids from data/tables/things.csv and places.csv, if any.
+  - type: textarea
+    id: figures
+    attributes:
+      label: Figures or pages it rests on
+      description: Page addresses (#iso-cn--vehicle-road) or table rows.

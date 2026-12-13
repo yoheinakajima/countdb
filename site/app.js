@@ -45,6 +45,26 @@ function safeUrl(u) {
     return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
   } catch { return null; }
 }
+// "Report this figure": the repository's wrong-figure issue form, filled in with what identifies the figure
+// (the same fields and repository as countdb/agent_kit.py). Every value is percent-encoded (spaces as %20),
+// the result must pass safeUrl, and it only ever reaches markup through html`...`.
+const REPO = 'https://github.com/yoheinakajima/countdb';
+const REPORT_FIELDS = ['thing', 'place', 'breakdown', 'value', 'year', 'source', 'page', 'build'];
+function reportUrl(title, fields) {
+  const q = new URLSearchParams({ template: 'wrong_figure.yml', title });
+  for (const k of REPORT_FIELDS) q.set(k, fields[k] == null ? '' : String(fields[k]));
+  return safeUrl(`${REPO}/issues/new?${q.toString().replace(/\+/g, '%20')}`);
+}
+
+// The plain menu for agents near the top of index.html works without JavaScript. Once the page runs it folds
+// into a "For agents" link at the foot, still there for anyone who opens it.
+{
+  const agents = document.getElementById('agents');
+  if (agents) {
+    agents.open = false; document.body.appendChild(agents);
+    agents.addEventListener('toggle', () => agents.open && agents.scrollIntoView({ block: 'nearest' }));
+  }
+}
 
 // ---------- Loading ----------
 const loadEl = $('#loading');
@@ -1688,13 +1708,15 @@ function start(B, G, GEO2) {
       return;
     }
     const v = at ? at.v : c.value, one = world && additive(e.id) && !state.bk ? perPerson(e, v) : '';
+    const yc = at ? yearConflict(r, e.id, state.bk, at.year) : null;
     setHtml(el, html`${at ? html`<p class="what">In <b class="yr">${at.year}</b></p>` : ''}
       <p class="big">${nf.format(Math.round(v))}<span> ${unitName(e)}${!at && isTally(c) ? ', mapped so far' : ''}</span></p>
       ${at ? html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot counted"></i>From the yearly series</span>${sourceOf(at.src) ? ` · ${sourceOf(at.src).publisher}` : ''}${at.year !== state.year ? ` · the latest figure by ${state.year}` : ''} · <button type="button" class="link" data-year="">Back to the latest</button></p>`
         : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}${qualHtml(c)}</p>${softNote(c)}`}
       ${one ? html`<p class="ratios">${one}</p>` : ''}
       ${at ? '' : world ? thingTiles(e, worldFigure(e.id)) : pairTiles(r, e, c)}
-      ${c.flags & FLAG.conflict ? html`<p class="warn">Sources disagree on this number. The details are under “Where this number comes from”.</p>` : ''}
+      ${!at && c.flags & FLAG.conflict ? html`<p class="warn">Sources disagree on this number. The details are under “Where this number comes from”.</p>` : ''}
+      ${yc ? html`<p class="warn">${yc.years?.includes(at.year) ? conflictText({ ...yc, now: false, n: 0, pairs: 0, years: [at.year] }) : `Sources disagree about the figures for ${spanText(yc)}, ${at.year} among them (by up to ${Math.round((yc.divergence || 0) * 100)}%). The details are under “Where this number comes from”.`}</p>` : ''}
       ${trendHtml(r.id, e.id, state.bk)}
       ${toggles()}
       ${allComps(r, e)}`);
@@ -1873,6 +1895,46 @@ function start(B, G, GEO2) {
     }
     return d.decoded[kind];
   }
+  // The provenance file that holds a thing's figure for a place: { data } once loaded, { promise } until then.
+  function detailFor(r, eid) {
+    const idx = lazy('data/detail/index.json');
+    if (idx.data === undefined) return { data: undefined, promise: idx.promise };
+    let up = R.get(r.parent_id);
+    while (up && up.level === 'admin2') up = R.get(up.parent_id);
+    const n = idx.data?.groups?.[eid]?.[up ? slug(up.id) : 'top'];
+    return n ? lazy(`data/detail/${n}.json`) : { data: null, promise: Promise.resolve(null) };
+  }
+  // Disagreements kept for a cell (see cell_conflicts in build_site.py): the one about the figure shown has now = 1;
+  // the others are older, and say their year. A source is named by the short form in its publisher's brackets.
+  const cellConflicts = (d, rid, eid, bk) => (d?.conflicts || []).filter(x => x.entity_id === eid && x.region_id === rid && x.bk === bk);
+  function srcShort(id) {
+    const s = id && sourceOf(id), pub = s?.publisher || '', m = /\(([A-Z][\w&.\- ]{1,13})\)/.exec(pub);
+    return s ? (m ? m[1] : pub || s.title) : null;  // "FAO", "IBGE"; null until sources.json is here
+  }
+  const spanText = x => (x.spans?.length ? x.spans.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ') : (x.years || []).join(' and '));
+  const inYears = (x, y) => (x.spans?.length ? x.spans.some(([a, b]) => y >= a && y <= b) : (x.years || []).includes(y));
+  // Two figures that differ by a few percent need four digits to tell apart (92.5 million vs 102.5 million).
+  const lf4 = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 4 });
+  function conflictText(x) {
+    const pct = x.divergence != null ? `${Math.round(x.divergence * 100)}%` : '';
+    const when = (x.years || []).join(' and ');
+    if (x.kind) {
+      const [total, parts] = x.values || [];
+      return `${x.now ? 'Its parts' : `In ${when || 'an earlier year'}, its parts`} added up to ${parts != null ? nf.format(Math.round(parts)) : 'a different number'} against ${x.now ? 'this' : 'a'} total of ${total != null ? nf.format(Math.round(total)) : '?'}${pct ? ` (${pct} apart)` : ''}.`;
+    }
+    const [a, b] = x.values || [], [na, nb] = (x.sources || []).map(srcShort);
+    const same = na && na === nb;
+    if (x.now) return `${same ? `Two figures from ${na}` : 'Sources'} disagree on this figure by ${pct}: ${nf.format(a)}${na && !same ? ` (${na})` : ''} vs ${nf.format(b)}${nb && !same ? ` (${nb})` : ''}${when ? `, for ${when}` : ''}.${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
+    const who = na && nb ? (same ? `two figures from ${na}` : `${na} and ${nb}`) : 'two sources';
+    return `In ${when || 'an earlier year'} ${who} disagreed by ${pct} (${lf4.format(a)} vs ${lf4.format(b)}).${x.n > 1 ? ` They disagree in ${x.n} comparisons, ${spanText(x)}.` : ''}${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
+  }
+  // On the year scrubber: a disagreement that covers the year shown, if the provenance file is already here
+  // (renderSource fetches it; the hero is drawn again when it arrives).
+  function yearConflict(r, eid, bk, year) {
+    const d = detailFor(r, eid);
+    if (d.data === undefined) { const place = state.place; d.promise.then(() => { if (!state.home && state.place === place && state.year) renderHero(R.get(place)); }); return null; }
+    return cellConflicts(d.data, r.id, eid, bk).find(x => !x.kind && inYears(x, year)) || null;
+  }
   let sourceToken = 0;
   function renderSource(r) {
     const el = $('#source');
@@ -1883,10 +1945,7 @@ function start(B, G, GEO2) {
     const wait = () => setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">Loading the source…</p>`);
     const idx = lazy('data/detail/index.json'), s = sourcesFile();
     if (idx.data === undefined || s.data === undefined) { wait(); Promise.all([idx.promise, s.promise]).then(again); return; }
-    let up = R.get(r.parent_id);
-    while (up && up.level === 'admin2') up = R.get(up.parent_id);
-    const n = idx.data?.groups?.[state.entity]?.[up ? slug(up.id) : 'top'];
-    const d = n ? lazy(`data/detail/${n}.json`) : { data: null };
+    const d = detailFor(r, state.entity);
     if (d.data === undefined) { wait(); d.promise.then(again); return; }
     const row = d.data?.cells?.[state.entity]?.[r.id]?.[state.bk];
     if (!row) { setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">The source record for this figure couldn't be loaded. ${KIND[qual(c)]} · ${methodName(c)}${c.year ? ` · ${c.year}` : ''}.</p>`); return; }
@@ -1899,7 +1958,9 @@ function start(B, G, GEO2) {
     const ranged = b.range && (b.range[1] - b.range[0]) / Math.max(1, b.value) > 0.01;
     const sc = b.score;
     const bars = [['Authority', sc[0], 30], ['Method', sc[1], 30], ['Verifiable', sc[2], 15], ['Precision', sc[3], 10], ['Corroborated', sc[4], 15]];
-    const conflict = (d.data.conflicts || []).find(x => x.entity_id === state.entity && x.region_id === r.id && x.bk === state.bk);
+    const disputes = cellConflicts(d.data, r.id, state.entity, state.bk);
+    const report = reportUrl(`Wrong figure: ${thingLabel()} in ${r.name}${c.year ? `, ${c.year}` : ''}`,
+      { thing: state.entity, place: r.id, breakdown: state.bk, value: b.value, year: c.year, source: m[5], page: hashFor(r.id, state.entity) + (state.bk ? `--${slug(state.bk)}` : ''), build: B.generated_at });
     const RULE_WHY = { size: 'far from what places of its size usually have', jump: 'far from the years either side of it', twin: 'far from another figure the same source gives for that year' };
     const cl = b.clocks, checked = B.checked?.[`${state.entity}|${r.id}|${state.bk}`];
     const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
@@ -1908,7 +1969,7 @@ function start(B, G, GEO2) {
       ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
       ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${RULE_WHY[checked[1]] ? `: ${RULE_WHY[checked[1]]}` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
-      ${conflict ? html`<p class="warn">Sources disagree by ${conflict.pairs > 1 ? 'up to ' : ''}${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}${conflict.pairs > 1 ? ` (the widest of ${conflict.pairs} pairs of sources)` : ''}.</p>` : ''}
+      ${disputes.map(x => html`<p class="${x.now ? 'warn' : 'note'}">${conflictText(x)}</p>`)}
       <dl class="facts">
         ${b.locator ? html`<dt>Found in</dt><dd>${b.locator}</dd>` : ''}
         <dt>How</dt><dd>${b.how || methodName(c)}</dd>
@@ -1921,7 +1982,8 @@ function start(B, G, GEO2) {
       </dl>
       <div class="score"><p><b>${Math.round(sc[5])}</b> of 100 quality score${sc[6] < 1 ? html` <span class="muted">after a ${Math.round((1 - sc[6]) * 100)}% cut for being estimated</span>` : ''}</p>
       <ul>${bars.map(([nm, v, mx]) => html`<li><span>${nm}</span><span class="bar"><i data-w="${Math.min(100, (100 * v) / mx).toFixed(0)}"></i></span><span class="v">${Math.round(v * 10) / 10}/${mx}</span></li>`)}</ul></div>
-      ${c.y0 && !at ? html`<p class="muted small">Counted in more than one year since ${c.y0}: every yearly figure and its source is listed under the chart at the top.</p>` : ''}`);
+      ${c.y0 && !at ? html`<p class="muted small">Counted in more than one year since ${c.y0}: every yearly figure and its source is listed under the chart at the top.</p>` : ''}
+      ${report ? html`<p class="report"><a href="${report}" target="_blank" rel="noopener noreferrer">Report this figure</a> <span class="muted small">opens a filled-in form on GitHub (needs an account with access to the repository)</span></p>` : ''}`);
   }
 
   // ---------- Front page ----------

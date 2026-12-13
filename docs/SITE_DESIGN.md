@@ -1,9 +1,67 @@
 # Atlas: design notes
 
-## Atlas v5: a page for every thing, every place and every pair (latest)
+## For agents: a menu, plain tables and a report link (agent kit)
 
-Written at 3.83 million observations, 413 things and 1.26 million cells. Earlier sections describe the page
-as it was; where they disagree with this one about pages, addresses, navigation or `core.json`, this one wins.
+An agent arriving cold used to get a page built for people: everything drew with JavaScript, the data
+was packed JSON whose layout was written down nowhere it could reach, and nothing said what it could
+do or what each thing needed. The build now writes, from rows it already holds (`countdb/agent_kit.py`):
+
+| File | What it is |
+| --- | --- |
+| `site/llms.txt` | The menu, by task: get one figure, a table, a chart or map, cite, report a wrong figure, contribute, find ideas. Exact relative addresses, the address grammar, and what each task needs: nothing, a GitHub account with access to the (private) repository, or the owner. Live counts and the build date |
+| `site/agent.json` | The same for machines: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions with what they need, recipe ids, cite strings and permalink pattern, licence status (none chosen; each source's terms apply) |
+| `site/data/tables/things.csv`, `places.csv`, `sources.csv` | Every kind (with its usual source, its ratio, its page), the core places (with level and continent), every source (with its link and licence) |
+| `site/data/tables/latest-<category>.csv` | The latest total of every thing at country level and above (45,969 rows in 9 files): `thing_id, place_id, place, year, value, method, quality, source_id, per_1000_people` |
+| `site/data/tables/conflicts.csv` | Every disagreement the build found, with both figures, their years and sources, and whether it is about the latest figure |
+| `site/ideas.json` | Per kind: the three largest and smallest countries, the biggest rises and falls since the first yearly figure, the per-person extremes (countries of a million people or more) and the widest disagreements |
+| `site/recipes.md` | Written by hand and committed (it is code to copy): seven journeys with standard-library Python and `jq`, each checked against a served site |
+
+`index.html` carries the same menu as plain links in a `<details id="agents">` near the top, readable
+without JavaScript; once the page runs it moves to the foot as a closed "For agents" disclosure, so people
+see what machines see. The head declares a schema.org `Dataset`, `rel="alternate"` to `llms.txt` and
+`rel="describedby"` to `agent.json`. Nothing new loads on the first view.
+
+**Columns, and why not more.** Every readable column on every row (thing name, unit, level, continent,
+full method code, source id) measured 7.3 MB, which does not fit beside 245 MB of site data. Thing names
+and units live once in `things.csv`, levels and continents in `places.csv`; `method` is a short word
+(`census`, `registry`, `tally`, `sum` ...; the codes are in `agent.json`); `source_id` is `*` for the
+thing's usual source (92% of rows) and empty for figures CountDB calculated. That brings the tables to
+about 4 MB. Region-level tables (about 190,000 rows, about 13 MB) and yearly tables (about 5 MB) are next,
+when the budget allows; until then `recipes.md` decodes `sub/`, `cells/` and `series/`.
+
+**Report this figure.** Every source card links to the repository's `wrong_figure.yml` issue form with
+the thing, place, breakdown, value, year, source id, page address and build date filled in: enough for a
+maintainer to find the observation, so no observation ids go into the data files. The URL is built with
+`URLSearchParams` (spaces as `%20`), must pass `safeUrl`, and reaches the page only through `` html`` ``.
+New issue forms cover new kinds, new sources and ideas; `config.yml` links AGENTS.md and `llms.txt`.
+
+**Conflicts say their year.** A conflict record from reconcile now carries the years of its two figures,
+their sources, every year the two disagree in, and the latest disagreeing pair. The conflict flag (bit 4)
+is set only when the figure shown is one of a disagreeing pair (or, between two sources, its source and
+year are among those that disagree); an older disagreement no longer puts "Sources disagree on this
+number" on today's figure. The source card lists at most two entries per cell, each with its years: the
+one about the figure shown (`now: 1`) and the widest ("In 1975 FAO and IBGE disagreed by 11% (92.5 million
+vs 102.5 million)."). On the year scrubber the headline warns when a disagreement covers the year shown.
+
+**`countdb get THING [PLACE]`** reads `core.json`, then `parts/`, `sub/` or one `cells/w-<n>.json`, one
+provenance file and `sources.json`, and prints the figure, its year, method, quality, source, quote and
+page address (`--json` for all of it) in about 0.1 to 0.2 s, without loading the ledger.
+
+**Budgets.** `scripts/check_site_budget.py` now also counts every file under `site/` against the
+artifact's 512 and checks the kit (5 MB, `ideas.json` 300 KB).
+
+**Measured** (full `build-site --no-derived` at 3.83 million observations, 13 December 2026, under
+`/usr/bin/time -l`): 275 s, peak memory footprint 5.89 GB (maximum resident 5.33 GB), the same as before the
+kit, which reuses rows the build already holds and frees them before `search.json`. `core.json` 1.61 MB,
+first view 3.95 MB (`index.html` 7.8 KB, up 3.4 KB; nothing new loads on it), `site/data` 249.44 MB in
+239 files, all of `site/` 251 files, kit 4.24 MB (tables 4.1 MB, `ideas.json` 132 KB, `agent.json` 19 KB,
+`llms.txt` 12 KB, `recipes.md` 11 KB). The 0.56 MB left under the 250 MB `site/data` budget is thin:
+region-level tables need room freed in `detail/` first.
+
+## Atlas v5: a page for every thing, every place and every pair
+
+Written at 3.83 million observations, 413 things and 1.26 million cells (the agent kit above came after
+it). Earlier sections describe the page as it was; where they disagree with this one about pages, addresses, navigation or `core.json`, this one wins.
 
 ### The problem
 

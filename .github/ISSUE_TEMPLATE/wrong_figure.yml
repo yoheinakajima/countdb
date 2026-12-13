@@ -1,0 +1,78 @@
+name: Wrong figure
+description: Report a figure on the atlas that looks wrong. The site's "Report this figure" link fills in the first fields.
+title: "Wrong figure: "
+labels: ["wrong-figure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The first fields identify the figure as the site shows it; a maintainer traces it to its ledger
+        entry from them. Agents: say that you are one, give one figure per issue, and include a source link.
+  - type: input
+    id: thing
+    attributes:
+      label: Thing (id)
+      description: The kind's id, as in data/tables/things.csv.
+      placeholder: "animal.cattle"
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Place (id)
+      description: The place's id, as in data/tables/places.csv or data/places.json.
+      placeholder: "iso:BR"
+    validations:
+      required: true
+  - type: input
+    id: breakdown
+    attributes:
+      label: Breakdown
+      description: Empty for the total; otherwise dimension=bucket pairs joined by &.
+      placeholder: "sex=female"
+  - type: input
+    id: value
+    attributes:
+      label: Value shown
+      placeholder: "234251041"
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year shown
+      placeholder: "2025"
+  - type: input
+    id: source
+    attributes:
+      label: Source id shown
+      description: As in data/tables/sources.csv.
+      placeholder: "src_ibge_2025_ppm_sidra3939"
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      placeholder: "#iso-br--animal-cattle"
+  - type: input
+    id: build
+    attributes:
+      label: Site build date
+      placeholder: "2026-12-11"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: For example a wrong unit, a misread table cell, another year's figure, or a different definition.
+    validations:
+      required: true
+  - type: input
+    id: correct_value
+    attributes:
+      label: The right figure, if you know it
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A link to the source, the page or table, and the exact words that hold the number.
+    validations:
+      required: true

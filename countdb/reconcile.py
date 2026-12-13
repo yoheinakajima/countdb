@@ -15,6 +15,23 @@ def _days_between(d1: str, d2: str) -> int:
     return abs((date.fromisoformat(d1) - date.fromisoformat(d2)).days)
 
 
+def _year(rec: dict[str, Any]) -> int | None:
+    """The year a record was counted in (the year of counted_at_end), for saying when a conflict was."""
+    end = (rec.get("clocks") or {}).get("counted_at_end") or ""
+    return int(end[:4]) if end[:4].isdigit() else None
+
+
+def _pair(o1: dict[str, Any], o2: dict[str, Any], rel_diff: float) -> dict[str, Any]:
+    """Two figures that disagree: ids, values, the year each was counted in and its source, in one order."""
+    return {
+        "observation_ids": [o1["id"], o2["id"]],
+        "values": [float(o1["value"]), float(o2["value"])],
+        "years": [_year(o1), _year(o2)],
+        "source_ids": [o1["citation"]["source_id"], o2["citation"]["source_id"]],
+        "relative_divergence": round(rel_diff, 4),
+    }
+
+
 def _intervals_overlap(low1: float, high1: float, low2: float, high2: float) -> bool:
     return max(low1, low2) <= min(high1, high2)
 
@@ -185,6 +202,10 @@ def reconcile_repository(
             v1, v2 = float(o1["value"]), float(o2["value"])
             years = sorted({o["clocks"]["counted_at_end"][:4] for _, a, b in diffs for o in (a, b)})
             span = f" They disagree in {len(diffs)} comparisons, {years[0]}-{years[-1]}." if len(diffs) > 1 else ""
+            # The widest pair may be decades old; the latest pair says whether the two sources still
+            # disagree about the figures of recent years (the site marks a figure only for its own year).
+            latest = max(diffs, key=lambda t: (max(t[1]["clocks"]["counted_at_end"], t[2]["clocks"]["counted_at_end"]), t[0]))
+            widest = _pair(o1, o2, rel_diff)
             add_conflict(
                 "cross_source_divergence",
                 f"{cell[0]}|{cell[1]}|{cell[2]}|{s1}|{s2}",
@@ -195,6 +216,10 @@ def reconcile_repository(
                     "relative_divergence": round(rel_diff, 4),
                     "observation_ids": [o1["id"], o2["id"]],
                     "values": [v1, v2],
+                    "years": widest["years"],
+                    "source_ids": widest["source_ids"],
+                    "disagree_years": sorted({y for _, a, b in diffs for y in (_year(a), _year(b)) if y is not None}),
+                    **({"latest": _pair(latest[1], latest[2], latest[0])} if latest[1] is not o1 or latest[2] is not o2 else {}),
                     "comparisons": len(diffs),
                     "summary": (
                         f"Contemporaneous counts for {cell[0]} / {cell[1]} "
@@ -410,6 +435,7 @@ def reconcile_repository(
                                                 "parent_value": t_val,
                                                 "children_sum": v_sum,
                                                 "relative_divergence": round(rel_diff, 4),
+                                                "year": _year(total_rec),
                                                 "observation_ids": [total_rec["id"]] + [inp["id"] for inp in inputs],
                                                 "summary": (
                                                     f"Sum of '{dim_key}' buckets ({v_sum:,.0f}) diverges from "
@@ -441,6 +467,8 @@ def reconcile_repository(
                                         "dimension": dim_key,
                                         "missing_bucket": miss_b,
                                         "parent_value": total_rec["value"],
+                                        "year": _year(total_rec),
+                                        "observation_ids": [total_rec["id"]] + [inp["id"] for inp in known_inputs],
                                         "known_buckets_sum": known_sum,
                                         "summary": (
                                             f"Known '{dim_key}' buckets ({known_sum:,.0f}) exceed "
@@ -599,6 +627,7 @@ def reconcile_repository(
                                                 "parent_value": p_val,
                                                 "children_sum": v_sum,
                                                 "relative_divergence": round(rel_diff, 4),
+                                                "year": _year(parent_rec),
                                                 "observation_ids": [parent_rec["id"]] + [inp["id"] for inp in inputs],
                                                 "summary": (
                                                     f"Partition '{grp}' sum ({v_sum:,.0f}) diverges from "
@@ -629,6 +658,8 @@ def reconcile_repository(
                                         "missing_child_id": miss_mid,
                                         "entity_id": eid,
                                         "parent_value": parent_rec["value"],
+                                        "year": _year(parent_rec),
+                                        "observation_ids": [parent_rec["id"]] + [inp["id"] for inp in known_inputs],
                                         "known_children_sum": known_sum,
                                         "summary": (
                                             f"Known children in '{grp}' ({known_sum:,.0f}) exceed "
@@ -712,6 +743,8 @@ def reconcile_repository(
                                 "partition_group": grp,
                                 "entity_id": eid,
                                 "parent_value": p_rec["value"],
+                                "year": _year(p_rec),
+                                "observation_ids": [p_rec["id"]],
                                 "partial_children_sum": sum(float(mr["value"]) for mr in m_recs),
                                 "summary": (
                                     f"Partial children in '{grp}' exceed parent {parent_id} for {eid}."

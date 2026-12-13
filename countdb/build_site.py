@@ -36,6 +36,9 @@ what a view needs (formats in docs/SITE_DESIGN.md; site/app.js is the only reade
     site/data/deep.json          per thing, the countries where it is counted below country level and
                                  how many of their regions and finer places have a figure; fetched
                                  with the first thing page
+    site/data/tables/*.csv, site/llms.txt, site/agent.json, site/ideas.json
+                                 the agent kit (countdb/agent_kit.py): plain tables and a menu of what
+                                 an agent can do; never loaded by the page
 
 Earlier counts of a cell are kept as value, year and source in the series; their excerpts and
 locators stay in the ledger only (see "What was dropped" in docs/SITE_DESIGN.md).
@@ -48,11 +51,11 @@ from __future__ import annotations
 
 import gc
 import json
-import re
 import shutil
 from pathlib import Path
 from typing import Any
 
+from countdb.agent_kit import ROOT_FILES, TOP_LEVELS, KitInputs, build_kit, slug
 from countdb.embed import build_entity_embeddings
 from countdb.loader import REVIEW_VERDICTS, RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
 from countdb.planner import generate_frontier
@@ -80,7 +83,7 @@ LONG_SERIES_YEARS = 10
 # Bit flags in a core cell row.
 FLAG_INFERRED = 1  # calculated by reconcile rather than reported by a source
 FLAG_ESTIMATE = 2  # inferred_proxy_disaggregation: a share of a larger total
-FLAG_CONFLICT = 4  # sources disagree
+FLAG_CONFLICT = 4  # sources disagree about the figure shown (an older disagreement is listed, not flagged)
 FLAG_STALE = 8  # older than the entity's refresh cadence
 
 
@@ -123,9 +126,80 @@ def kept_reviews(report: dict[str, Any]) -> dict[str, list[str]]:
     return out
 
 
-def slug(text: str) -> str:
-    """Same as slug() in site/app.js: lower case, runs of other characters become one hyphen."""
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+def _year_of(rec: dict[str, Any]) -> int | None:
+    end = (rec.get("clocks") or {}).get("counted_at_end") or ""
+    return int(end[:4]) if end[:4].isdigit() else None
+
+
+def _year_runs(years: list[int]) -> list[list[int]]:
+    """[1961, 1962, 1963, 1990] -> [[1961, 1963], [1990, 1990]]."""
+    runs: list[list[int]] = []
+    for y in sorted(set(years)):
+        if runs and y == runs[-1][1] + 1:
+            runs[-1][1] = y
+        else:
+            runs.append([y, y])
+    return runs
+
+
+def _conflict_entry(rec: dict[str, Any], pair: dict[str, Any] | None = None) -> dict[str, Any]:
+    """One disagreement as the source card shows it: how far apart, the two figures, the year(s) they
+    were counted and, between two sources, which. `pair` is the record's latest pair instead of its widest."""
+    if rec.get("type") == "cross_source_divergence":
+        p = pair or rec
+        years = [y for y in p.get("years") or [] if y]
+        out: dict[str, Any] = {"divergence": p.get("relative_divergence"), "values": [_num(v) for v in p.get("values") or []],
+                               "years": years[:1] if len(set(years)) == 1 else years}
+        if p.get("source_ids"):
+            out["sources"] = p["source_ids"]
+        if pair is None and (rec.get("comparisons") or 1) > 1:
+            out["n"] = rec["comparisons"]
+            out["spans"] = _year_runs(rec.get("disagree_years") or years)
+        return out
+    # A total whose parts disagree with it: values are [the total, what its parts add up to].
+    parts = next((rec[k] for k in ("children_sum", "known_buckets_sum", "known_children_sum", "partial_children_sum") if k in rec), None)
+    return {"divergence": rec.get("relative_divergence"), "kind": rec.get("type"),
+            "values": [_num(v) for v in (rec.get("parent_value"), parts) if v is not None],
+            "years": [rec["year"]] if rec.get("year") else []}
+
+
+def cell_conflicts(records: list[dict[str, Any]], best: dict[str, Any]) -> tuple[list[dict[str, Any]], list[bool]]:
+    """The disagreements of one cell as the site keeps them, and, per record, whether it is about the
+    figure the cell shows. A figure is in conflict when one of its own comparisons failed (its id is in
+    the widest or the latest disagreeing pair, or, for two sources, its year and source are among those
+    that disagree): an old disagreement between two series does not make today's figure doubtful.
+    At most two entries are kept: the one about the figure shown (now: 1) and the widest of all, with
+    how many records there were (pairs)."""
+    bid, byear = best.get("id"), _year_of(best)
+    bsrc = (best.get("citation") or {}).get("source_id")
+    conflicted = (best.get("score") or {}).get("corroboration_status") == "conflicted"
+    widest: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    about: list[bool] = []
+    for rec in records:
+        entry = _conflict_entry(rec)
+        widest.append(entry)
+        hit = None
+        if bid in (rec.get("observation_ids") or []):
+            hit = entry
+        elif rec.get("latest") and bid in rec["latest"].get("observation_ids", []):
+            hit = _conflict_entry(rec, rec["latest"])
+        elif (conflicted and rec.get("type") == "cross_source_divergence" and bsrc in (rec.get("source_ids") or [])
+              and byear in (rec.get("disagree_years") or [])):
+            hit = _conflict_entry(rec, rec.get("latest")) if rec.get("latest") else entry
+        about.append(hit is not None)
+        if hit is not None and (current is None or (hit.get("divergence") or 0) > (current.get("divergence") or 0)):
+            current = hit
+    top = max(widest, key=lambda x: x.get("divergence") or 0)
+    entries = []
+    if current is not None:
+        current["now"] = 1
+        entries.append(current)
+    if top is not current:
+        entries.append(top)
+    if len(records) > 1:
+        top["pairs"] = len(records)
+    return entries, about
 
 
 def detail_bucket(region: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> str:
@@ -333,7 +407,7 @@ class _DetailWriter:
             self.number += 1
         self.index.setdefault(eid, {})[bucket] = self.number
 
-    def add(self, eid: str, rid: str, bk: str, obs: dict[str, Any], conflict: dict[str, Any] | None,
+    def add(self, eid: str, rid: str, bk: str, obs: dict[str, Any], conflicts: list[dict[str, Any]] | None,
             texts: tuple[Any, Any, Any, Any] | None = None) -> None:
         """texts: the observation's (quote, locator, link, coverage notes) when the loader left them in
         the ledger (see load_texts); otherwise they are read from the observation."""
@@ -375,8 +449,8 @@ class _DetailWriter:
             self.rows_size += len(rid) + 6
         by_region[rid][bk] = row
         self.rows_size += len(bk) + 36
-        if conflict is not None:
-            self.conflicts.append(conflict)
+        for c in conflicts or ():
+            self.conflicts.append({"entity_id": eid, "region_id": rid, "bk": bk, **c})
 
     def flush(self) -> None:
         if not self.cells:
@@ -498,20 +572,13 @@ def compile_site(
     deep: dict[str, dict[str, list[int]]] = {}
     country_of: dict[str, str | None] = {}
     checked: dict[str, list[str]] = {}
-    conflicts: dict[tuple[str, str, str], dict[str, Any]] = {}
+    # Reconcile's conflict records by cell (one per pair of sources, or per total whose parts disagree).
+    conflict_records: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     for c in rec.get("conflicts") or []:
         bk = canonical_breakdown_key(c.get("breakdown"))
-        # One conflict per cell and pair of sources: the page shows the widest and says how many.
-        key = (c.get("entity_id"), c.get("region_id"), bk)
-        seen = conflicts.get(key)
-        item = {
-            "entity_id": c.get("entity_id"), "region_id": c.get("region_id"), "bk": bk,
-            "divergence": c.get("relative_divergence"), "values": [_num(v) for v in c.get("values") or []],
-        }
-        if seen is not None:
-            item = max(seen, item, key=lambda x: x.get("divergence") or 0)
-            item["pairs"] = seen.get("pairs", 1) + 1
-        conflicts[key] = item
+        conflict_records.setdefault((c.get("entity_id"), c.get("region_id"), bk), []).append(c)
+    conflicts: dict[tuple[str, str, str], list[dict[str, Any]]] = {}  # what the source cards show
+    kit = KitInputs()
 
     detail_order: list[tuple[str, str, str, str, int]] = []
     cells = rec["cells"]
@@ -531,8 +598,13 @@ def compile_site(
             flags |= FLAG_INFERRED
         if best.get("origin") == "inferred_proxy_disaggregation":
             flags |= FLAG_ESTIMATE
-        if cell.get("has_conflict"):
-            flags |= FLAG_CONFLICT
+        records = conflict_records.get((eid, rid, bk))
+        if records:
+            entries, about = cell_conflicts(records, best)
+            conflicts[(eid, rid, bk)] = entries
+            kit.conflicts.extend((eid, rid, bk, c, a) for c, a in zip(records, about))
+            if any(about):
+                flags |= FLAG_CONFLICT
         if score.get("is_stale"):
             flags |= FLAG_STALE
         end = (best.get("clocks") or {}).get("counted_at_end") or ""
@@ -567,6 +639,9 @@ def compile_site(
             cont = None
         if where is None:
             row[0] = region_index[rid]
+            if not bk and region["level"] in TOP_LEVELS:
+                kit.latest.append((eid, rid, _num(best["value"]), year, code, row[6], flags,
+                                   (best.get("citation") or {}).get("source_id") or "", first[0], _num(first[1])))
             if cont is None:
                 core_rows.setdefault(eid, {}).setdefault(bk, []).append(row)
             else:
@@ -765,7 +840,7 @@ def compile_site(
     level_counts: dict[str, int] = {}
     for r in by_id.values():
         level_counts[r["level"]] = level_counts.get(r["level"], 0) + 1
-    sink("core.json", {
+    core = {
         "v": FORMAT_VERSION,
         "generated_at": as_of,
         "summary": {
@@ -798,7 +873,8 @@ def compile_site(
         "deep": "deep.json",
         # Figures the sense check flagged and a reviewer kept: "entity|region|breakdown" -> [verdict, rule, note].
         **({"checked": checked} if checked else {}),
-    })
+    }
+    sink("core.json", core)
     sink("deep.json", {
         "about": "Per thing, the countries with figures below country level: [index into core.json regions, "
                  "first-level regions with a figure, finer places (districts, counties, cities, towns) with one].",
@@ -815,6 +891,9 @@ def compile_site(
             for s in state.sources.values()
         ]
     })
+    # The agent kit: plain tables, llms.txt, agent.json and ideas.json, from rows already in hand.
+    build_kit(state, kit, core, as_of, sink)
+    del kit, core
     sink("search.json", {
         "model": emb.get("model"),
         "dimensions": emb.get("dimensions"),
@@ -831,7 +910,7 @@ def compile_site(
 
 
 # Everything under site/data that the build owns (the map shapes in geo/ and geo.json are inputs).
-_OWNED_DIRS = ("detail", "cells", "parts", "series", "sub")
+_OWNED_DIRS = ("detail", "cells", "parts", "series", "sub", "tables")
 
 
 class SiteWriter:
@@ -849,11 +928,21 @@ class SiteWriter:
                 (out_dir / legacy).unlink()
 
     def __call__(self, name: str, obj: Any) -> None:
+        # Names are relative to site/data; the agent kit's llms.txt, agent.json and ideas.json are
+        # "../<name>", beside index.html (agent_kit.ROOT_FILES; nothing else may leave site/data).
+        # Text (CSV, llms.txt) is written as it is; agent.json indented for people reading it.
+        if ".." in Path(name).parts and name not in ROOT_FILES:
+            raise ValueError(f"{name}: site files stay under site/data, apart from {', '.join(ROOT_FILES)}")
         path = self.out_dir / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8") as f:
-            dump_json_compact(obj, f, depth=2)
-            f.write("\n")
+        with path.open("w", encoding="utf-8", newline="\n") as f:
+            if isinstance(obj, str):
+                f.write(obj)
+            elif name.endswith("agent.json"):
+                f.write(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+            else:
+                dump_json_compact(obj, f, depth=2)
+                f.write("\n")
         self.sizes[name] = path.stat().st_size
 
 

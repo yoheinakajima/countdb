@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CountDB atlas</title>
 <meta name="claude:search" content="An interactive globe for exploring CountDB, an open ledger of sourced counts of people, animals, natural features, infrastructure, technology and institutions by place. The front page shows how many of each thing exist on Earth. Every thing, every place and every thing in a place has its own page with a shaded map, ranks among peers, shares, per-person figures, history, sources and quality scores; a bar at the top says what and where you are looking at. Deep blue atlas style with a glowing globe; also called a choropleth map explorer or data atlas.">
+<link rel="alternate" type="text/plain" href="llms.txt" title="CountDB for agents: what you can do, by task">
+<link rel="describedby" type="application/json" href="agent.json">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"CountDB",
+"description":"A sourced, append-only ledger of how many of each thing exist in each place: people, animals, buildings, vehicles, institutions, natural features and more, from Earth down to towns. Every figure names its source, quotes it and says when and how it was counted.",
+"keywords":["counts","statistics","population","livestock","infrastructure","open data","provenance"],
+"creator":{"@type":"Organization","name":"CountDB contributors"},
+"isAccessibleForFree":true,
+"usageInfo":"No licence has been chosen for CountDB itself yet; each source's own terms apply (data/tables/sources.csv, column license).",
+"spatialCoverage":{"@type":"Place","name":"Earth"},
+"variableMeasured":"Number of things of each kind in each place",
+"measurementTechnique":"Census, administrative registry, survey sample, satellite imagery, volunteers' tally, model or expert estimate; sums and shares calculated by CountDB are labelled as such",
+"subjectOf":[{"@type":"DigitalDocument","name":"llms.txt","encodingFormat":"text/plain","url":"llms.txt"},{"@type":"DigitalDocument","name":"agent.json","encodingFormat":"application/json","url":"agent.json"}],
+"distribution":[
+{"@type":"DataDownload","name":"Kinds of things","encodingFormat":"text/csv","contentUrl":"data/tables/things.csv"},
+{"@type":"DataDownload","name":"Places","encodingFormat":"text/csv","contentUrl":"data/tables/places.csv"},
+{"@type":"DataDownload","name":"Sources","encodingFormat":"text/csv","contentUrl":"data/tables/sources.csv"},
+{"@type":"DataDownload","name":"Disagreements between sources","encodingFormat":"text/csv","contentUrl":"data/tables/conflicts.csv"},
+{"@type":"DataDownload","name":"Latest totals by category, country level and above (file list in agent.json)","encodingFormat":"text/csv","contentUrl":"data/tables/latest-demographics.csv"}]}
+</script>
 <link rel="preload" href="vendor/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -18,6 +38,19 @@
     <div id="results" hidden></div>
   </div>
 </header>
+<details id="agents" open>
+  <summary>For agents</summary>
+  <p>This page draws with JavaScript. Everything it shows is also in plain files, relative to this page:</p>
+  <ul>
+    <li><a href="llms.txt">llms.txt</a>: what you can do, by task, with exact addresses</li>
+    <li><a href="agent.json">agent.json</a>: the same for machines: files, columns, addresses, actions</li>
+    <li>Tables: <a href="data/tables/things.csv">things.csv</a>, <a href="data/tables/places.csv">places.csv</a>, <a href="data/tables/sources.csv">sources.csv</a>, <a href="data/tables/conflicts.csv">conflicts.csv</a>, and latest totals by category (<a href="data/tables/latest-demographics.csv">latest-demographics.csv</a> and the rest, listed in llms.txt)</li>
+    <li><a href="recipes.md">recipes.md</a>: seven common jobs, step by step, with code</li>
+    <li><a href="ideas.json">ideas.json</a>: ideas for stories, from the data</li>
+    <li>Report a wrong figure: <a href="https://github.com/yoheinakajima/countdb/issues/new?template=wrong_figure.yml">issue form</a> (needs a GitHub account with access to the repository)</li>
+  </ul>
+  <p>Pages: <code>#animal-cattle</code> (a thing), <code>#iso-cn</code> (a place), <code>#iso-cn--vehicle-road</code> (a thing in a place). No licence has been chosen yet; each source's own terms apply.</p>
+</details>
 <nav id="bar" aria-label="What and where you are looking at" hidden></nav>
 <main>
   <section id="map" aria-label="Globe">

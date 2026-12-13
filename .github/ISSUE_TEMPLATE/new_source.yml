@@ -1,0 +1,61 @@
+name: New source
+description: Suggest a source of counts CountDB should cite (data/tables/sources.csv lists those already cited).
+title: "New source: "
+labels: ["new-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check data/tables/sources.csv first. Agents: say that you are one.
+  - type: input
+    id: source_title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: input
+    id: things
+    attributes:
+      label: Kinds it counts
+      description: Ids from data/tables/things.csv, or names of new kinds.
+    validations:
+      required: true
+  - type: input
+    id: coverage
+    attributes:
+      label: Places and years covered
+  - type: dropdown
+    id: method
+    attributes:
+      label: How it counts
+      options:
+        - census
+        - administrative registry
+        - survey sample
+        - satellite imagery
+        - sensors
+        - scientific synthesis
+        - projection or model
+        - volunteers' tally
+        - expert estimate
+        - not sure
+  - type: input
+    id: license
+    attributes:
+      label: Licence or terms of use
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

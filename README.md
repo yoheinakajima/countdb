@@ -26,9 +26,20 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
-`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 250 MB in 480 files, 2 MB a file apart from map shapes. The file layout is in `docs/SITE_DESIGN.md`.
+`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 250 MB in 480 files, all of `site/` 512 files (what a claude.ai artifact holds), 2 MB a file apart from map shapes, and the agent kit 5 MB (`ideas.json` 300 KB). At 3.83 million observations (build of 11 December) it measured 1.61 MB, 3.95 MB, 249.4 MB in 239 files, 251 files and 4.2 MB. The file layout is in `docs/SITE_DESIGN.md`.
 
 The explorer (`site/`, a static page) has three kinds of page, each with its own address: a thing across the world (`#animal-cattle`), a place and everything counted there (`#iso-cn`), and a thing in a place (`#iso-cn--vehicle-road`) with its rank, shares, ratios, history, parts and source. A bar under the header shows both axes, what and where, and changes one while holding the other. The model and the address scheme are in the "Atlas v5" section of `docs/SITE_DESIGN.md`.
+
+## For Agents
+The site carries a menu for agents and plain tables beside the page, all written by the build (`countdb/agent_kit.py`) except the hand-written `site/recipes.md`:
+- `site/llms.txt`: what an agent can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact relative addresses and what each needs: nothing, a GitHub account with access to this (private) repository, or the owner.
+- `site/agent.json`: the same as a manifest: build date, counts, every file and address pattern, column legends, method and quality labels, flag bits, actions, cite strings, licence status (none chosen yet; each source's own terms apply).
+- `site/data/tables/`: `things.csv`, `places.csv`, `sources.csv`, `conflicts.csv` and the latest total of every thing at country level and above, one `latest-<category>.csv` per category (about 4 MB in all).
+- `site/recipes.md`: seven common jobs with standard-library Python and `jq`. `site/ideas.json`: story seeds per kind.
+- `index.html` lists the same as plain links, readable without JavaScript, and declares a schema.org `Dataset`. Every source card has a "Report this figure" link to a filled-in `wrong_figure.yml` issue form.
+- `python3 -m countdb get animal.cattle iso:BR [--json]` answers from the built `site/` files in well under a second, without loading the ledger. Names work too: `countdb get cattle brazil`.
+
+Region-level and yearly tables do not fit the site's budget yet; the same figures are in `site/data/sub/`, `cells/` and `series/` (decoded in `site/recipes.md`). `CITATION.cff` says how to cite the dataset (authors: CountDB contributors).
 
 CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps the explorer site from them as the workflow artifact `countdb-build-<sha>` (3 days for pull requests, 14 for `main`). `derived/` and `queue/frontier.jsonl` are not built in CI (`countdb build-site --no-derived`; they run to over ten gigabytes); rebuild them locally with `make all`. To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
@@ -54,5 +65,6 @@ At 3.83 million observations this took validation from about 6 GB to 1.6 GB, and
 Each flag is reviewed in `data/reviews/sense.json`: `real` or `definition` keeps the figure; `source_error` or `ingestion_error` withdraws it from reconciliation (never shown or summed; the append-only ledger keeps it). Every build writes the report to `queue/sense.json` (open flags first), which CI keeps with the site; on a pull request CI also prints the flags for the ledger files it adds. Check a new batch before it lands with `python3 -m countdb sense --changeset ledger/2026/<file>.json --fail-on-open`.
 
 ## GitHub Setup
-1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).
-2. In **Settings -> Pages**, set **Source** to **GitHub Actions** so `.github/workflows/pages.yml` builds and publishes `site/` on every merge to `main`.
+The repository is private and the site is viewed as a private claude.ai artifact, built from the CI artifact above. Issue forms in `.github/ISSUE_TEMPLATE/` (wrong figure, new kind of thing, new source, idea, count request, conflict review) need a GitHub account with access; every link to them keeps working if the repository is made public.
+
+GitHub Pages is not turned on. If it ever is (**Settings -> Pages -> Source: GitHub Actions**), `.github/workflows/pages.yml` builds the site the way CI does (`build-site --no-derived`, never the ten-gigabyte full build) and publishes `site/` on every merge to `main`. That makes the data public: choose a licence first (none is chosen yet; `site/data/tables/sources.csv` lists each source's own terms).

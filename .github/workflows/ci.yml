@@ -17,7 +17,7 @@ jobs:
         run: pip install jsonschema pyyaml
       - name: Refuse committed build outputs
         run: |
-          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json queue/sense.json site/data | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
+          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json queue/sense.json site/data site/llms.txt site/agent.json site/ideas.json | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
           if [ -n "$tracked" ]; then
             echo "::error::Build outputs are committed. They are built here instead; untrack them with 'git rm -r --cached <path>':"
             echo "$tracked"
@@ -80,7 +80,8 @@ jobs:
           df -h /; du -sh site/data 2>/dev/null || true
       - name: Keep the explorer site as a downloadable artifact
         # derived/ and queue/frontier.jsonl (over ten gigabytes) are not built in CI: rebuild them
-        # locally with `make all`.
+        # locally with `make all`. site/ includes the agent kit: data/tables/, llms.txt, agent.json,
+        # ideas.json and the committed recipes.md.
         uses: actions/upload-artifact@v4
         with:
           name: countdb-build-${{ github.sha }}

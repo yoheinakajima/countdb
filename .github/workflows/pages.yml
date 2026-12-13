@@ -1,5 +1,12 @@
 name: Build & Deploy CountDB Explorer
 
+# GitHub Pages is not turned on for this repository (the site is viewed as a private claude.ai
+# artifact, and the CI artifact of ci.yml holds the same site/). If Pages is ever turned on
+# (Settings > Pages > Source: GitHub Actions), this builds the site the way CI does: only site/
+# (--no-derived), not derived/ and queue/ (over ten gigabytes), with the same disk and swap
+# headroom. The upload includes the agent kit (llms.txt, agent.json, ideas.json, recipes.md and
+# data/tables/). Publishing the site this way makes it public: decide on a licence first (README).
+
 on:
   push:
     branches: [main]
@@ -9,6 +16,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -21,8 +32,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile embeddings, reconcile counts, plan queue, and build site bundle
-        run: python3 -m countdb build-site
+      - name: Make room on the runner's disk (as in ci.yml)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Add swap so the build's peak never runs out of memory (as in ci.yml)
+        run: |
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap
+          sudo mkswap /extra-swap && sudo swapon /extra-swap
+          free -m
+      - name: Build the site (site/ only, as CI does)
+        run: |
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T python3 -m countdb build-site --no-derived
+          python3 scripts/check_site_budget.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
