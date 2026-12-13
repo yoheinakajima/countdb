@@ -569,7 +569,8 @@
     "target_levels": [
       "global",
       "continent",
-      "country"
+      "country",
+      "admin1"
     ]
   },
   {
@@ -1159,7 +1160,21 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "ship_type": {
+        "label": "Ship type",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "oil_tankers",
+          "bulk_carriers",
+          "general_cargo",
+          "container_ships",
+          "other_types"
+        ]
+      }
+    }
   },
   {
     "id": "built.nuclear_reactor",
