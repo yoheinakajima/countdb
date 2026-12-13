@@ -96,6 +96,34 @@ class TestConflictRules(unittest.TestCase):
         revised = [obs("o_24", "src_2024", "2023-12-31", 1000), obs("o_25", "src_2025", "2023-12-31", 1200)]
         self.assertEqual(len(conflicts(revised, pubs)), 1)
 
+    def test_breakdown_sum_mismatch_needs_one_count(self) -> None:
+        total = obs("o_t", "src_a", "2020-12-31", 1000)
+
+        def parts(source, red_end="2020-12-31", blue_end="2020-12-31"):
+            return [obs("o_red", source, red_end, 300, breakdown={"colour": "red"}),
+                    obs("o_blue", source, blue_end, 300, breakdown={"colour": "blue"})]
+
+        kind = "breakdown_sum_mismatch"
+        # The total's own parts that fall short of it: the parts and total are one count that disagrees.
+        self.assertEqual(len(conflicts([total] + parts("src_a"), kind=kind)), 1)
+        # Another source's parts under the total: two counts, the gap is not a conflict.
+        self.assertEqual(conflicts([total] + parts("src_b"), kind=kind), [])
+        # One source's parts from different years: the latest bucket matches the total's date but the
+        # earliest is a year off, so the sum mixes periods.
+        self.assertEqual(conflicts([total] + parts("src_a", blue_end="2019-12-31"), kind=kind), [])
+
+    def test_geo_partition_mismatch_needs_one_count(self) -> None:
+        parent = obs("o_p", "src_a", "2020-12-31", 1000)
+
+        def children(source, b_end="2020-12-31"):
+            return [obs("o_ca", source, "2020-12-31", 300, region=PROVINCES[0]),
+                    obs("o_cb", source, b_end, 300, region=PROVINCES[1])]
+
+        kind = "geo_partition_mismatch"
+        self.assertEqual(len(conflicts([parent] + children("src_a"), kind=kind)), 1)
+        self.assertEqual(conflicts([parent] + children("src_b"), kind=kind), [])
+        self.assertEqual(conflicts([parent] + children("src_a", b_end="2019-12-31"), kind=kind), [])
+
 
 if __name__ == "__main__":
     unittest.main()

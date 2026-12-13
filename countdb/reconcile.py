@@ -29,7 +29,8 @@ def _one_count(records: list[dict[str, Any]]) -> bool:
     source, or different publications of one complete enumeration (a census and a statistics office's
     tables built from it, all dated the census day). A residual is only as good as the agreement between
     the total and its parts; parts and total from different counts (a survey's age bands under a modelled
-    national total) differ by more than the piece left over, so the gap would be reported as that piece."""
+    national total) differ by more than the piece left over, so the gap would be reported as that piece.
+    For the same reason parts that do not add up to a total are a conflict only when they are one count."""
     sources, ends, complete = set(), set(), True
     for r in records:
         if r.get("is_inferred"):
@@ -367,7 +368,8 @@ def reconcile_repository(
                                 inferred_records.append(rec)
                                 changed = True
                             elif total_rec and (total_rec.get("lineage") or {}).get("dimension") != dim_key:
-                                gap = _days_between(max(ends), total_rec["clocks"]["counted_at_end"])
+                                t_end = total_rec["clocks"]["counted_at_end"]
+                                gap = _days_between(max(ends), t_end)
                                 if gap <= max_spread:
                                     t_val = float(total_rec["value"])
                                     rel_diff = abs(v_sum - t_val) / max(1.0, t_val)
@@ -379,7 +381,12 @@ def reconcile_repository(
                                         mark_corroborated(total_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    elif gap <= sum_conflict_spread:
+                                    # A disagreement is a conflict only between a total and its own
+                                    # parts: one count, as for a residual (a modelled total over a
+                                    # survey's buckets differs by definition), with the earliest
+                                    # bucket as well as the latest counted near the total.
+                                    elif (max(gap, _days_between(min(ends), t_end)) <= sum_conflict_spread
+                                          and _one_count([total_rec] + inputs)):
                                         cell_has_conflict.add(total_cell)
                                         add_conflict(
                                             "breakdown_sum_mismatch",
@@ -549,7 +556,8 @@ def reconcile_repository(
                                 inferred_records.append(rec)
                                 changed = True
                             elif parent_rec and (parent_rec.get("lineage") or {}).get("partition_group") != grp:
-                                gap = _days_between(max(ends), parent_rec["clocks"]["counted_at_end"])
+                                p_end = parent_rec["clocks"]["counted_at_end"]
+                                gap = _days_between(max(ends), p_end)
                                 if gap <= max_spread:
                                     p_val = float(parent_rec["value"])
                                     rel_diff = abs(v_sum - p_val) / max(1.0, p_val)
@@ -561,7 +569,10 @@ def reconcile_repository(
                                         mark_corroborated(parent_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    elif gap <= sum_conflict_spread:
+                                    # As for breakdowns: only children from the parent's own count,
+                                    # the earliest as well as the latest counted near the parent.
+                                    elif (max(gap, _days_between(min(ends), p_end)) <= sum_conflict_spread
+                                          and _one_count([parent_rec] + inputs)):
                                         cell_has_conflict.add(parent_cell)
                                         add_conflict(
                                             "geo_partition_mismatch",
