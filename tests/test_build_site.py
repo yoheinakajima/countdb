@@ -10,10 +10,14 @@ from pathlib import Path
 from countdb.build_site import (
     FINE_LEVELS,
     FRONTIER_TASK_LIMIT,
+    LONG_SERIES_YEARS,
+    OFFICIAL_METHODS,
+    TALLY_METHOD,
     TextTable,
     decode_texts,
     compile_site,
     detail_bucket,
+    kept_reviews,
     pack_rows,
     read_detail,
     series_points,
@@ -22,7 +26,9 @@ from countdb.build_site import (
     write_site,
     yearly_series,
 )
+from countdb.build_site import _method_code
 from countdb.embed import build_entity_embeddings
+from countdb.loader import canonical_breakdown_key
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 from test_countdb import load_seed
@@ -264,7 +270,59 @@ class TestBuildSite(unittest.TestCase):
                 self.assertIn(conflict["bk"], f["cells"][conflict["entity_id"]][conflict["region_id"]])
         self.assertEqual(sum(len(f["conflicts"]) for n, f in self.files.items() if n.startswith("detail/") and "conflicts" in f),
                          len({(c["entity_id"], c["region_id"], json.dumps(c.get("breakdown"), sort_keys=True)) for c in self.rec["conflicts"]}))
-        self.assertLessEqual(len(self.files["frontier.json"]["tasks"]), FRONTIER_TASK_LIMIT)
+        self.assertNotIn("frontier.json", self.files)  # the site no longer lists open tasks
+
+    def test_honest_progress_numbers(self) -> None:
+        """A thing counted once per place: all such pairs, those from a full count or a registry,
+        those a crowd mapped, and those followed for ten years or more."""
+        totals = [c for c in self.rec["cells"] if not canonical_breakdown_key(c.get("breakdown"))]
+        summary = self.core["summary"]
+        self.assertEqual(summary["pairs"], len(totals))
+        self.assertEqual(summary["pairs"], len({(c["region_id"], c["entity_id"]) for c in totals}))
+        code = lambda c: _method_code(c["best"])
+        self.assertEqual(summary["pairs_official"], sum(code(c) in OFFICIAL_METHODS for c in totals))
+        self.assertEqual(summary["pairs_tally"], sum(code(c) == TALLY_METHOD for c in totals))
+        self.assertEqual(summary["pairs_decade"], sum(len(yearly_series(c.get("history") or [])) >= LONG_SERIES_YEARS for c in totals))
+        self.assertGreater(summary["pairs_official"], 0)
+        self.assertLess(summary["pairs_official"] + summary["pairs_tally"], summary["pairs"] + 1)
+        self.assertLess(summary["pairs"], summary["cells"] + 1)
+
+    def test_deep_file_counts_places_below_country_level(self) -> None:
+        core, deep = self.core, self.files["deep.json"]["things"]
+        self.assertEqual(core["deep"], "deep.json")
+        by_id = self.state.regions
+        want: dict[str, dict[str, list[int]]] = {}
+        for c in self.rec["cells"]:
+            region = by_id[c["region_id"]]
+            if canonical_breakdown_key(c.get("breakdown")) or region["level"] not in ("admin1", *FINE_LEVELS):
+                continue
+            up = region
+            while up and up["level"] != "country":
+                up = by_id.get(up.get("parent_id"))
+            if up:
+                want.setdefault(c["entity_id"], {}).setdefault(up["id"], [0, 0])[region["level"] != "admin1"] += 1
+        got = {eid: {core["regions"][i]["id"]: [a, b] for i, a, b in rows} for eid, rows in deep.items()}
+        self.assertEqual(got, want)
+        self.assertTrue(any(b for rows in deep.values() for _, _, b in rows))
+        self.assertLess(size_of(self.files["deep.json"]), 40 * sum(len(rows) for rows in deep.values()) + 2_000)
+
+    def test_kept_reviews_mark_their_cells(self) -> None:
+        cell = next(c for c in self.rec["cells"] if not c["best"].get("is_inferred") and not canonical_breakdown_key(c.get("breakdown")))
+        other = next(c for c in self.rec["cells"] if c is not cell and not c["best"].get("is_inferred"))
+        report = {"flags": [
+            {"rule": "size", "observation_id": cell["best"]["id"], "observation_ids": [cell["best"]["id"]],
+             "verdict": "real", "review_note": "Checked against the source table."},
+            {"rule": "jump", "observation_id": other["best"]["id"], "observation_ids": [other["best"]["id"]], "verdict": None},
+            {"rule": "twin", "observation_id": None, "observation_ids": ["obs_gone"], "verdict": "source_error", "review_note": "x"},
+        ]}
+        reviewed = kept_reviews(report)
+        self.assertEqual(reviewed, {cell["best"]["id"]: ["real", "size", "Checked against the source table."]})
+        self.assertNotIn("checked", self.core)  # nothing reviewed: the key costs no bytes
+        seen: dict[str, object] = {}
+        compile_site(self.state, self.rec, self.plan, self.emb, self.rec["as_of"], limits=SMALL, reviewed=reviewed,
+                     sink=lambda name, obj: seen.update({name: obj}) if name == "core.json" else None)
+        self.assertEqual(seen["core.json"]["checked"],
+                         {f"{cell['entity_id']}|{cell['region_id']}|": ["real", "size", "Checked against the source table."]})
 
     def test_budgets(self) -> None:
         sizes = {n: size_of(f) for n, f in self.files.items()}
@@ -307,16 +365,16 @@ class TestBuildSite(unittest.TestCase):
     def test_write_site_replaces_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
-            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json"):
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json", "frontier.json"):
                 (out / stale).parent.mkdir(parents=True, exist_ok=True)
                 (out / stale).write_text("{}")
             (out / "geo").mkdir()
             (out / "geo" / "index.json").write_text("{}")
             sizes = write_site(self.files, out)
-            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json"):
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json", "frontier.json"):
                 self.assertFalse((out / stale).exists())
             self.assertTrue((out / "geo" / "index.json").exists())  # map shapes are an input, not an output
-            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 5)
+            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 6)
             self.assertEqual(set(sizes), set(self.files))
             self.assertEqual(json.loads((out / "detail" / "1.json").read_text()), self.files["detail/1.json"])
 

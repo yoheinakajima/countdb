@@ -26,7 +26,9 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
-`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 150 MB in 600 files, 1.5 MB a file apart from map shapes. The file layout is in `docs/SITE_DESIGN.md`.
+`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 250 MB in 480 files, 2 MB a file apart from map shapes. The file layout is in `docs/SITE_DESIGN.md`.
+
+The explorer (`site/`, a static page) has three kinds of page, each with its own address: a thing across the world (`#animal-cattle`), a place and everything counted there (`#iso-cn`), and a thing in a place (`#iso-cn--vehicle-road`) with its rank, shares, ratios, history, parts and source. A bar under the header shows both axes, what and where, and changes one while holding the other. The model and the address scheme are in the "Atlas v5" section of `docs/SITE_DESIGN.md`.
 
 CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps the explorer site from them as the workflow artifact `countdb-build-<sha>` (3 days for pull requests, 14 for `main`). `derived/` and `queue/frontier.jsonl` are not built in CI (`countdb build-site --no-derived`; they run to over ten gigabytes); rebuild them locally with `make all`. To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
