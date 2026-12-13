@@ -124,6 +124,21 @@ class TestConflictRules(unittest.TestCase):
         self.assertEqual(conflicts([parent] + children("src_b"), kind=kind), [])
         self.assertEqual(conflicts([parent] + children("src_a", b_end="2019-12-31"), kind=kind), [])
 
+    def test_divergence_skips_zeros_and_small_counts(self) -> None:
+        def pair(v1, v2):
+            return [obs("o_a", "src_a", "2020-12-31", v1), obs("o_b", "src_b", "2020-12-31", v2)]
+
+        # A zero is more likely a missing figure than a count 179,328 short.
+        self.assertEqual(conflicts(pair(0, 179328)), [])
+        self.assertEqual(conflicts(pair(179328, 0)), [])
+        # Both under 100: a handful more or fewer is not a meaningful percentage.
+        self.assertEqual(conflicts(pair(40, 90)), [])
+        # One of them 100 or more: compared as before.
+        self.assertEqual(len(conflicts(pair(60, 100))), 1)
+        # Small counts that agree still corroborate each other.
+        scored = {o["id"]: o for o in reconcile(pair(40, 40))["scored_observations"]}
+        self.assertEqual(scored["o_a"]["score"]["corroboration_status"], "corroborated")
+
 
 if __name__ == "__main__":
     unittest.main()

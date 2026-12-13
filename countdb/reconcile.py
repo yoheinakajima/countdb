@@ -159,6 +159,11 @@ def reconcile_repository(
             overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
             s1, s2 = o1["citation"]["source_id"], o2["citation"]["source_id"]
             if not overlap and rel_diff > tol:
+                # A zero against a count is more often a missing figure recorded as 0 than a
+                # disagreement, and between two counts under 100 a few items more or fewer make a
+                # large percentage: neither is tested for divergence (agreement still corroborates).
+                if v1 == 0 or v2 == 0 or (v1 < 100 and v2 < 100):
+                    continue
                 obs_corr_status[o1["id"]] = "conflicted"
                 obs_corr_status[o2["id"]] = "conflicted"
                 groups.setdefault((min(s1, s2), max(s1, s2)), []).append((rel_diff, o1, o2))
