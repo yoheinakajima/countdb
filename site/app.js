@@ -1900,13 +1900,14 @@ function start(B, G, GEO2) {
     const sc = b.score;
     const bars = [['Authority', sc[0], 30], ['Method', sc[1], 30], ['Verifiable', sc[2], 15], ['Precision', sc[3], 10], ['Corroborated', sc[4], 15]];
     const conflict = (d.data.conflicts || []).find(x => x.entity_id === state.entity && x.region_id === r.id && x.bk === state.bk);
+    const RULE_WHY = { size: 'far from what places of its size usually have', jump: 'far from the years either side of it', twin: 'far from another figure the same source gives for that year' };
     const cl = b.clocks, checked = B.checked?.[`${state.entity}|${r.id}|${state.bk}`];
     const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
     setHtml(el, html`<h2>Where ${at ? 'these numbers come' : 'this number comes'} from</h2>
       ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
       ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
-      ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${checked[1] ? ` (${checked[1]})` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
+      ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${RULE_WHY[checked[1]] ? `: ${RULE_WHY[checked[1]]}` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
       ${conflict ? html`<p class="warn">Sources disagree by ${conflict.pairs > 1 ? 'up to ' : ''}${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}${conflict.pairs > 1 ? ` (the widest of ${conflict.pairs} pairs of sources)` : ''}.</p>` : ''}
       <dl class="facts">
         ${b.locator ? html`<dt>Found in</dt><dd>${b.locator}</dd>` : ''}
