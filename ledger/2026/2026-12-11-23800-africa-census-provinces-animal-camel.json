@@ -1,0 +1,1357 @@
+{
+  "changeset_id": "cs_2026_12_11_23800_africa_census_provinces_animal_camel",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "africa-census-provinces"
+  },
+  "summary": "Livestock and other counts by first-level region for Uganda, Tanzania, Ethiopia, Ghana, Nigeria from statistics-office publications (animal.camel, 47 observations)",
+  "sources": [
+    {
+      "id": "src_ubos_2024_national_livestock_census_2021",
+      "title": "National Livestock Census 2021 Main Report",
+      "publisher": "Uganda Bureau of Statistics (UBOS) with the Ministry of Agriculture, Animal Industry and Fisheries",
+      "url": "https://www.ubos.org/wp-content/uploads/publications/National-Livestock-Census-Report-2021.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-03-28"
+    },
+    {
+      "id": "src_nbs_2021_agri_census_2019_20_national_report",
+      "title": "National Sample Census of Agriculture 2019/20, National Report",
+      "publisher": "National Bureau of Statistics (Tanzania) and Office of the Chief Government Statistician, Zanzibar",
+      "url": "https://www.nbs.go.tz/nbs/takwimu/Agriculture/2019-20_Agri_Census_%20Main_Report.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-08-31"
+    },
+    {
+      "id": "src_ubos_2024_nphc_final_report_vol1",
+      "title": "National Population and Housing Census 2024 Final Report, Volume 1 (Main)",
+      "publisher": "Uganda Bureau of Statistics (UBOS)",
+      "url": "https://statistics.ubos.org/nphc/reports/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-12-31"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_ug_103_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-103",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kiboga\", Camels, Total number",
+        "verbatim_excerpt": "Kiboga | 86.8 | 33 | 4.0 | 13.2 | 1 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_104_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-104",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Luwero\", Camels, Total number",
+        "verbatim_excerpt": "Luwero | 108.4 | 25 | 1.9 | 16.0 | 4 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_106_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-106",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 60,
+      "uncertainty": {
+        "low": 60,
+        "high": 60,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Mpigi\", Camels, Total number",
+        "verbatim_excerpt": "Mpigi | 100.0 | 104 | 2.3 | 26.0 | 60 | 5.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_111_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-111",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Ssembabule\", Camels, Total number",
+        "verbatim_excerpt": "Ssembabule | 75.3 | 62 | 3.9 | 6.2 | 1 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_112_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-112",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kayunga\", Camels, Total number",
+        "verbatim_excerpt": "Kayunga | 110.5 | 136 | 13.0 | 10.5 | 5 | 5.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_113_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-113",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Wakiso\", Camels, Total number",
+        "verbatim_excerpt": "Wakiso | 102.3 | 352 | 2.7 | 1.6 | 4 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_115_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-115",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Nakaseke\", Camels, Total number",
+        "verbatim_excerpt": "Nakaseke | 70.1 | 15 | 4.2 | 10.0 | 3 | 7.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_116_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-116",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Lyantonde\", Camels, Total number",
+        "verbatim_excerpt": "Lyantonde | 123.8 | 77 | 5.1 | 17.3 | 13 | 6.3"
+      }
+    },
+    {
+      "id": "obs_iso_ug_118_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-118",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 73,
+      "uncertainty": {
+        "low": 73,
+        "high": 73,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Bukomansimbi\", Camels, Total number",
+        "verbatim_excerpt": "Bukomansimbi | 52.3 | 17 | 2.0 | 100.0 | 73 | 4.4"
+      }
+    },
+    {
+      "id": "obs_iso_ug_123_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-123",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 43,
+      "uncertainty": {
+        "low": 43,
+        "high": 43,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kyankwanzi\", Camels, Total number",
+        "verbatim_excerpt": "Kyankwanzi | 113.0 | 29 | 3.3 | 13.0 | 43 | 43.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_201_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-201",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Bugiri\", Camels, Total number",
+        "verbatim_excerpt": "Bugiri | 72.9 | 40 | 1.3 | 27.1 | 11 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_202_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-202",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Busia\", Camels, Total number",
+        "verbatim_excerpt": "Busia | 49.8 | 5 | 1.0 | 50.2 | 9 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_205_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-205",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 44,
+      "uncertainty": {
+        "low": 44,
+        "high": 44,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kamuli\", Camels, Total number",
+        "verbatim_excerpt": "Kamuli | 100.0 | 139 | 6.4 | 50.8 | 44 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_207_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-207",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Katakwi\", Camels, Total number",
+        "verbatim_excerpt": "Katakwi | 120.0 | 65 | 4.0 | 30.0 | 5 | 1.3"
+      }
+    },
+    {
+      "id": "obs_iso_ug_208_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-208",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kumi\", Camels, Total number",
+        "verbatim_excerpt": "Kumi | 75.0 | 74 | 5.3 | 8.3 | 2 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_212_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-212",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Tororo\", Camels, Total number",
+        "verbatim_excerpt": "Tororo | 50.9 | 17 | 1.5 | 26.0 | 11 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_217_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-217",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Budaka\", Camels, Total number",
+        "verbatim_excerpt": "Budaka | 75.0 | 8 | 2.7 | 50.0 | 7 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_ug_218_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-218",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 108,
+      "uncertainty": {
+        "low": 108,
+        "high": 108,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Bukwo\", Camels, Total number",
+        "verbatim_excerpt": "Bukwo | 100.3 | 4,909 | 1.6 | 2.4 | 108 | 1.5"
+      }
+    },
+    {
+      "id": "obs_iso_ug_222_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-222",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 28,
+      "uncertainty": {
+        "low": 28,
+        "high": 28,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Namutumba\", Camels, Total number",
+        "verbatim_excerpt": "Namutumba | 66.3 | 68 | 2.5 | 33.7 | 28 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_224_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-224",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Bukedea\", Camels, Total number",
+        "verbatim_excerpt": "Bukedea | 104.7 | 41 | 1.9 | 6.7 | 3 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_226_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-226",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Buyende\", Camels, Total number",
+        "verbatim_excerpt": "Buyende | 102.4 | 97 | 2.3 | 2.4 | 1 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_227_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-227",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kibuku\", Camels, Total number",
+        "verbatim_excerpt": "Kibuku | 54.5 | 2 | 1.0 | 45.5 | 6 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_228_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-228",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 19,
+      "uncertainty": {
+        "low": 19,
+        "high": 19,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kween\", Camels, Total number",
+        "verbatim_excerpt": "Kween | 96.2 | 1,682 | 1.9 | 1.2 | 19 | 1.8"
+      }
+    },
+    {
+      "id": "obs_iso_ug_231_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-231",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Ngora\", Camels, Total number",
+        "verbatim_excerpt": "Ngora | 100.0 | 21 | 2.1 | 10.4 | 14 | 14.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_232_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-232",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Serere\", Camels, Total number",
+        "verbatim_excerpt": "Serere | 75.5 | 113 | 2.4 | 20.2 | 29 | 2.3"
+      }
+    },
+    {
+      "id": "obs_iso_ug_306_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-306",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 391,
+      "uncertainty": {
+        "low": 391,
+        "high": 391,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kotido\", Camels, Total number",
+        "verbatim_excerpt": "Kotido | 85.8 | 16,543 | 5.9 | 1.3 | 391 | 9.1"
+      }
+    },
+    {
+      "id": "obs_iso_ug_308_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-308",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 750,
+      "uncertainty": {
+        "low": 750,
+        "high": 750,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Moroto\", Camels, Total number",
+        "verbatim_excerpt": "Moroto | 80.9 | 1,752 | 3.6 | 17.5 | 750 | 7.2"
+      }
+    },
+    {
+      "id": "obs_iso_ug_314_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-314",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 23,
+      "uncertainty": {
+        "low": 23,
+        "high": 23,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Amolatar\", Camels, Total number",
+        "verbatim_excerpt": "Amolatar | 0.0 | 0 | 0.0 | 52.5 | 23 | 16.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_317_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-317",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Abim\", Camels, Total number",
+        "verbatim_excerpt": "Abim | 92.9 | 62 | 2.5 | 7.1 | 7 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_318_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-318",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Dokolo\", Camels, Total number",
+        "verbatim_excerpt": "Dokolo | 33.0 | 7 | 6.0 | 33.9 | 2 | 2.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_321_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-321",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Oyam\", Camels, Total number",
+        "verbatim_excerpt": "Oyam | 75.2 | 66 | 4.6 | 18.8 | 11 | 3.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_322_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-322",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Agago\", Camels, Total number",
+        "verbatim_excerpt": "Agago | 97.1 | 72 | 1.8 | 6.0 | 4 | 1.5"
+      }
+    },
+    {
+      "id": "obs_iso_ug_323_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-323",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Alebtong\", Camels, Total number",
+        "verbatim_excerpt": "Alebtong | 83.6 | 34 | 1.9 | 31.7 | 12 | 1.8"
+      }
+    },
+    {
+      "id": "obs_iso_ug_324_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-324",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 8459,
+      "uncertainty": {
+        "low": 8459,
+        "high": 8459,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Amudat\", Camels, Total number",
+        "verbatim_excerpt": "Amudat | 47.3 | 5,977 | 10.1 | 50.8 | 8,459 | 13.3"
+      }
+    },
+    {
+      "id": "obs_iso_ug_326_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-326",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kole\", Camels, Total number",
+        "verbatim_excerpt": "Kole | 50.0 | 15 | 2.7 | 33.3 | 13 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_ug_328_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-328",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 24,
+      "uncertainty": {
+        "low": 24,
+        "high": 24,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Napak\", Camels, Total number",
+        "verbatim_excerpt": "Napak | 84.4 | 1,588 | 3.4 | 1.3 | 24 | 3.2"
+      }
+    },
+    {
+      "id": "obs_iso_ug_402_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-402",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 78,
+      "uncertainty": {
+        "low": 78,
+        "high": 78,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Bushenyi\", Camels, Total number",
+        "verbatim_excerpt": "Bushenyi | 100.0 | 176 | 3.0 | 33.3 | 78 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_406_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-406",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 80,
+      "uncertainty": {
+        "low": 80,
+        "high": 80,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kasese\", Camels, Total number",
+        "verbatim_excerpt": "Kasese | 73.9 | 138 | 4.7 | 38.1 | 80 | 5.3"
+      }
+    },
+    {
+      "id": "obs_iso_ug_409_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-409",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 18,
+      "uncertainty": {
+        "low": 18,
+        "high": 18,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Masindi\", Camels, Total number",
+        "verbatim_excerpt": "Masindi | 100.0 | 44 | 3.3 | 44.9 | 18 | 3.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_411_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-411",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 83,
+      "uncertainty": {
+        "low": 83,
+        "high": 83,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Ntungamo\", Camels, Total number",
+        "verbatim_excerpt": "Ntungamo | 97.2 | 243 | 3.0 | 5.5 | 83 | 18.2"
+      }
+    },
+    {
+      "id": "obs_iso_ug_412_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-412",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 25,
+      "uncertainty": {
+        "low": 25,
+        "high": 25,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Rukungiri\", Camels, Total number",
+        "verbatim_excerpt": "Rukungiri | 65.4 | 34 | 2.0 | 32.7 | 25 | 3.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_415_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-415",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 52,
+      "uncertainty": {
+        "low": 52,
+        "high": 52,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kyenjojo\", Camels, Total number",
+        "verbatim_excerpt": "Kyenjojo | 100.0 | 151 | 3.0 | 29.1 | 52 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_ug_417_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-417",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 177,
+      "uncertainty": {
+        "low": 177,
+        "high": 177,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Isingiro\", Camels, Total number",
+        "verbatim_excerpt": "Isingiro | 101.5 | 224 | 3.3 | 31.0 | 177 | 8.7"
+      }
+    },
+    {
+      "id": "obs_iso_ug_419_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-419",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 16,
+      "uncertainty": {
+        "low": 16,
+        "high": 16,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Buliisa\", Camels, Total number",
+        "verbatim_excerpt": "Buliisa | 0.0 | 0 | 0.0 | 100.0 | 16 | 10.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_420_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-420",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Kiryandongo\", Camels, Total number",
+        "verbatim_excerpt": "Kiryandongo | 66.4 | 40 | 9.1 | 33.6 | 2 | 1.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_423_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-423",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Ntoroko\", Camels, Total number",
+        "verbatim_excerpt": "Ntoroko | 100.0 | 4 | 2.0 | 100.0 | 6 | 3.0"
+      }
+    },
+    {
+      "id": "obs_iso_ug_425_animal_camel_2021_ubos_2024_national_livestock",
+      "region_id": "iso:UG-425",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 63,
+      "uncertainty": {
+        "low": 63,
+        "high": 63,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-05-24",
+        "counted_at_end": "2021-06-04",
+        "reported_at": "2024-03-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Uganda National Livestock Census 2021 (UBOS with MAAIF): head count of animals kept in the district, May-June 2021.",
+        "coverage_notes": "Columns of Table 8.2 are HHs keeping (%), total number, average herd size, for donkeys then camels; value taken from the Total number column. Zero cells not recorded. Only districts whose boundaries match the registered region are recorded."
+      },
+      "citation": {
+        "source_id": "src_ubos_2024_national_livestock_census_2021",
+        "locator": "Table 8.2, District section, row \"Sheema\", Camels, Total number",
+        "verbatim_excerpt": "Sheema | 100.0 | 63 | 3.0 | 100.0 | 63 | 3.0"
+      }
+    }
+  ]
+}

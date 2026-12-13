@@ -1,0 +1,40 @@
+{
+  "changeset_id": "cs_2026_12_11_23806_africa_census_provinces_animal_horse",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "africa-census-provinces"
+  },
+  "summary": "Livestock and other counts by first-level region for Uganda, Tanzania, Ethiopia, Ghana, Nigeria from statistics-office publications (animal.horse, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_tz_01_animal_horse_2020_nbs_2021_agri_census_2019_20",
+      "region_id": "iso:TZ-01",
+      "entity_id": "animal.horse",
+      "breakdown": {},
+      "value": 183,
+      "uncertainty": {
+        "low": 183,
+        "high": 183,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-08-01",
+        "counted_at_end": "2020-08-01",
+        "reported_at": "2021-08-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Tanzania National Sample Census of Agriculture 2019/20 (NBS, OCGS): sample-census estimate of the number of animals reported by agricultural households and large-scale farms in the region as of 1 August 2020.",
+        "coverage_notes": "Table 4.9, column Horses. Regions of the 2019/20 census; Mbeya and Songwe skipped (Songwe was split from Mbeya, so no registered region matches either). Cells printed as \"-\" are not recorded. Excerpt is a row of raw/tz_agri_cells.txt, derived mechanically from pdftotext -layout of the NBS report (column gaps shown as a vertical bar)."
+      },
+      "citation": {
+        "source_id": "src_nbs_2021_agri_census_2019_20_national_report",
+        "locator": "Table 4.9, row \"Arusha\", Horses",
+        "verbatim_excerpt": "Arusha | 11,314 | 56,284 | 183 | 67,842 | 15,695 | 14,975"
+      }
+    }
+  ]
+}
