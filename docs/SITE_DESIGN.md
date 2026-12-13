@@ -85,7 +85,7 @@ with a 2.73 GB peak, so size grows a little slower than the ledger (yearly point
 
 At about 2.5 million observations the provenance files alone passed 117 MB, so the total budget is now
 250 MB in at most 480 files (a claude.ai artifact holds at most 512). To stay under it, country packs
-share files (`cells/w-<n>.json`, numbered across countries), provenance files are about 1.4 MB, and world
+share files (`cells/w-<n>.json`, numbered across countries), provenance files are about 1.4 MB (no file over 2 MB), and world
 city points are one file (`geo/places-world.json`). Nothing the visitor loads changes: the first view, the core and the
 largest file keep their budgets, and provenance is still fetched one file of about 0.8 MB at a time.
 
