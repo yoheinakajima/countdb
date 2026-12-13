@@ -49,7 +49,9 @@ def entity(eid, name, unit, category, **extra):
 CATTLE = [obs("o_fao_1975", "src_fao", "1975-12-31", 92_495_360), obs("o_ibge_1975", "src_ibge", "1975-12-31", 102_531_758),
           obs("o_fao_2024", "src_fao", "2024-12-31", 230_000_000), obs("o_ibge_2024", "src_ibge", "2024-12-31", 231_000_000),
           obs("o_ibge_2025", "src_ibge", "2025-12-31", 234_251_041),
-          obs("o_people", "src_ibge", "2025-12-31", 200_000_000, entity="human")]
+          obs("o_people", "src_ibge", "2025-12-31", 200_000_000, entity="human"),
+          # A town (filed in a pack, not the core) where the two sources disagree too.
+          obs("o_town_fao", "src_fao", "2020-12-31", 1000, region="city:xx-1"), obs("o_town_ibge", "src_ibge", "2020-12-31", 1500, region="city:xx-1")]
 
 
 def build(observations):
@@ -57,6 +59,7 @@ def build(observations):
         "earth": {"id": "earth", "name": "World (Earth)", "level": "global"},
         "cont:test": {"id": "cont:test", "name": "Testinent", "level": "continent", "parent_id": "earth"},
         "iso:XX": {"id": "iso:XX", "name": "Testland", "level": "country", "parent_id": "cont:test", "iso_code": "XX"},
+        "city:xx-1": {"id": "city:xx-1", "name": "Testville", "level": "locality", "parent_id": "iso:XX"},
     }
     entities = {
         WIDGET: entity(WIDGET, "Widgets", "widgets", "test_things",
@@ -95,7 +98,7 @@ def read_csv(text):
 class TestConflictYears(unittest.TestCase):
     def test_an_old_disagreement_is_listed_with_its_year_and_does_not_mark_the_figure(self) -> None:
         rec, files = build(CATTLE)
-        (c,) = [c for c in rec["conflicts"] if c["entity_id"] == WIDGET]
+        (c,) = [c for c in rec["conflicts"] if c["entity_id"] == WIDGET and c["region_id"] == "iso:XX"]
         self.assertEqual((c["years"], c["source_ids"], c["disagree_years"]), ([1975, 1975], ["src_fao", "src_ibge"], [1975]))
         row = core_row(files, WIDGET, "iso:XX")
         self.assertEqual((row[1], row[5]), (234_251_041, 2025))
@@ -105,14 +108,18 @@ class TestConflictYears(unittest.TestCase):
         self.assertEqual(entry["sources"], ["src_fao", "src_ibge"])
         self.assertEqual(entry["values"], [92_495_360, 102_531_758])
         self.assertNotIn("now", entry)
-        (line,) = [r for r in read_csv(files["tables/conflicts.csv"]) if r["thing_id"] == WIDGET]
+        (line,) = [r for r in read_csv(files["tables/conflicts.csv"]) if r["thing_id"] == WIDGET and r["place_id"] == "iso:XX"]
         self.assertEqual((line["year_a"], line["source_a"], line["year_b"], line["source_b"], line["about_latest"]),
                          ("1975", "src_fao", "1975", "src_ibge", "no"))
+        # The town's disagreement is about its only figure, so it is marked, and listed with the rest.
+        (town,) = [r for r in read_csv(files["tables/conflicts.csv"]) if r["place_id"] == "city:xx-1"]
+        self.assertEqual((town["year_a"], town["about_latest"]), ("2020", "yes"))
+        self.assertEqual(conflicts_of(files, WIDGET, "city:xx-1")[0]["now"], 1)
 
     def test_a_disagreement_about_the_figure_shown_marks_it(self) -> None:
         # FAO's 2025 figure is 8% below IBGE's: the same pair of sources now disagrees about today too.
         rec, files = build(CATTLE + [obs("o_fao_2025", "src_fao", "2025-12-31", 215_000_000)])
-        (c,) = [c for c in rec["conflicts"] if c["entity_id"] == WIDGET]
+        (c,) = [c for c in rec["conflicts"] if c["entity_id"] == WIDGET and c["region_id"] == "iso:XX"]
         self.assertEqual(c["years"], [1975, 1975])  # the widest pair
         self.assertEqual(c["latest"]["years"], [2025, 2025])
         self.assertEqual(c["comparisons"], 2)
@@ -122,7 +129,7 @@ class TestConflictYears(unittest.TestCase):
         self.assertEqual(sorted(now["sources"]), ["src_fao", "src_ibge"])
         self.assertEqual((widest["years"], widest["n"], widest["spans"]), ([1975], 2, [[1975, 1975], [2025, 2025]]))
         self.assertNotIn("now", widest)
-        (line,) = [r for r in read_csv(files["tables/conflicts.csv"]) if r["thing_id"] == WIDGET]
+        (line,) = [r for r in read_csv(files["tables/conflicts.csv"]) if r["thing_id"] == WIDGET and r["place_id"] == "iso:XX"]
         self.assertEqual((line["about_latest"], line["comparisons"], line["years"]), ("yes", "2", "1975, 2025"))
 
     def test_parts_that_do_not_add_up_say_their_year(self) -> None:
@@ -212,6 +219,7 @@ class TestKitFiles(unittest.TestCase):
         self.assertEqual(widget["disagree"][0][:3], ["iso:XX", 1975, 0.1085])
         self.assertEqual(widget["disagree"][0][-1], 0)  # not about the latest figure
         self.assertEqual(ideas["places"]["iso:XX"], "Testland")
+        self.assertNotIn("city:xx-1", json.dumps(ideas))  # towns are not in the core; conflicts.csv lists them
         self.assertLess(len(json.dumps(ideas)), 250_000)
 
     def test_written_beside_index_html(self) -> None:
@@ -358,6 +366,7 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(q("inferred_proxy_disaggregation", FLAG_INFERRED | FLAG_ESTIMATE), "Estimated here")
         self.assertEqual(agent_kit.sig(0.0000293), "0.0000293")
         self.assertEqual(agent_kit.sig(1171.255), "1171")
+        self.assertEqual((agent_kit._round(1002.0), agent_kit._round(0.5), agent_kit._round(1234567.8)), (1002, 0.5, 1235000.0))
 
 
 if __name__ == "__main__":

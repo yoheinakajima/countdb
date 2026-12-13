@@ -299,7 +299,7 @@ def _plain(v: Any) -> Any:
 
 def _round(v: Any) -> Any:
     """A value for ideas.json: whole numbers stay whole; others to four significant digits."""
-    if isinstance(v, int) or (isinstance(v, float) and v == int(v) and abs(v) >= 1000):
+    if isinstance(v, int) or (isinstance(v, float) and v.is_integer() and abs(v) < 2**53):
         return int(v)
     return float(f"{float(v):.4g}")
 
@@ -312,7 +312,9 @@ def _ideas(entities: dict[str, Any], by_thing: dict[str, list[tuple]], people: d
     named: set[str] = set()
     disagree: dict[str, list[tuple]] = {}
     for eid, rid, bk, c, now in conflicts:
-        if bk or c.get("type") != "cross_source_divergence" or not c.get("relative_divergence"):
+        # Places in the core only (Earth down to first-level regions): towns' names are not at hand,
+        # and conflicts.csv lists every disagreement anyway.
+        if bk or rid not in regions or c.get("type") != "cross_source_divergence" or not c.get("relative_divergence"):
             continue
         disagree.setdefault(eid, []).append((c["relative_divergence"], rid, c, now))
     for eid in sorted(by_thing):
@@ -370,7 +372,8 @@ def _ideas(entities: dict[str, Any], by_thing: dict[str, list[tuple]], people: d
                              "only kinds where a per-person ratio fits",
             "per_1000_low": "as per_1000_high, the lowest above zero",
             "disagree": "[place, year, divergence, value a, value b, source a, source b, about the latest figure 1/0]: "
-                        "the widest disagreements between two sources",
+                        "the widest disagreements between two sources, Earth down to first-level regions (every one, "
+                        "towns included, is in data/tables/conflicts.csv)",
             "world": "[value, year]: the figure for Earth, when there is one",
             "mostly_tallies": "true when most countries' figures are volunteers' tallies: a ranking of mapping effort",
         },

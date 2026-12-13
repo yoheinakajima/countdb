@@ -60,7 +60,10 @@ function reportUrl(title, fields) {
 // into a "For agents" link at the foot, still there for anyone who opens it.
 {
   const agents = document.getElementById('agents');
-  if (agents) { agents.open = false; document.body.appendChild(agents); }
+  if (agents) {
+    agents.open = false; document.body.appendChild(agents);
+    agents.addEventListener('toggle', () => agents.open && agents.scrollIntoView({ block: 'nearest' }));
+  }
 }
 
 // ---------- Loading ----------
@@ -1905,11 +1908,13 @@ function start(B, G, GEO2) {
   // the others are older, and say their year. A source is named by the short form in its publisher's brackets.
   const cellConflicts = (d, rid, eid, bk) => (d?.conflicts || []).filter(x => x.entity_id === eid && x.region_id === rid && x.bk === bk);
   function srcShort(id) {
-    const s = sourceOf(id), pub = s?.publisher || '', m = /\(([^()]{2,14})\)\s*$/.exec(pub);
-    return m ? m[1] : pub || s?.title || id || 'a source';
+    const s = id && sourceOf(id), pub = s?.publisher || '', m = /\(([A-Z][\w&.\- ]{1,13})\)/.exec(pub);
+    return s ? (m ? m[1] : pub || s.title) : null;  // "FAO", "IBGE"; null until sources.json is here
   }
   const spanText = x => (x.spans?.length ? x.spans.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ') : (x.years || []).join(' and '));
   const inYears = (x, y) => (x.spans?.length ? x.spans.some(([a, b]) => y >= a && y <= b) : (x.years || []).includes(y));
+  // Two figures that differ by a few percent need four digits to tell apart (92.5 million vs 102.5 million).
+  const lf4 = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 4 });
   function conflictText(x) {
     const pct = x.divergence != null ? `${Math.round(x.divergence * 100)}%` : '';
     const when = (x.years || []).join(' and ');
@@ -1917,9 +1922,11 @@ function start(B, G, GEO2) {
       const [total, parts] = x.values || [];
       return `${x.now ? 'Its parts' : `In ${when || 'an earlier year'}, its parts`} added up to ${parts != null ? nf.format(Math.round(parts)) : 'a different number'} against ${x.now ? 'this' : 'a'} total of ${total != null ? nf.format(Math.round(total)) : '?'}${pct ? ` (${pct} apart)` : ''}.`;
     }
-    const [a, b] = x.values || [], [sa, sb] = x.sources || [];
-    if (x.now) return `Sources disagree on this figure by ${pct}: ${nf.format(a)}${sa ? ` (${srcShort(sa)})` : ''} vs ${nf.format(b)}${sb ? ` (${srcShort(sb)})` : ''}${when ? `, for ${when}` : ''}.${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
-    return `In ${when || 'an earlier year'} ${sa ? srcShort(sa) : 'one source'} and ${sb ? srcShort(sb) : 'another'} disagreed by ${pct} (${lf.format(a)} vs ${lf.format(b)}).${x.n > 1 ? ` They disagree in ${x.n} comparisons, ${spanText(x)}.` : ''}${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
+    const [a, b] = x.values || [], [na, nb] = (x.sources || []).map(srcShort);
+    const same = na && na === nb;
+    if (x.now) return `${same ? `Two figures from ${na}` : 'Sources'} disagree on this figure by ${pct}: ${nf.format(a)}${na && !same ? ` (${na})` : ''} vs ${nf.format(b)}${nb && !same ? ` (${nb})` : ''}${when ? `, for ${when}` : ''}.${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
+    const who = na && nb ? (same ? `two figures from ${na}` : `${na} and ${nb}`) : 'two sources';
+    return `In ${when || 'an earlier year'} ${who} disagreed by ${pct} (${lf4.format(a)} vs ${lf4.format(b)}).${x.n > 1 ? ` They disagree in ${x.n} comparisons, ${spanText(x)}.` : ''}${x.pairs > 1 ? ` It is the widest of ${x.pairs} disagreements here.` : ''}`;
   }
   // On the year scrubber: a disagreement that covers the year shown, if the provenance file is already here
   // (renderSource fetches it; the hero is drawn again when it arrives).
