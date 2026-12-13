@@ -9,10 +9,11 @@ from pathlib import Path
 
 from countdb.build_site import build_site_bundle
 from countdb.embed import build_entity_embeddings, search_entities
-from countdb.loader import load_repository
+from countdb.loader import load_repository, load_texts
 from countdb.planner import generate_frontier
 from countdb.query import query_cells
 from countdb.reconcile import reconcile_repository
+from countdb.sense import check_sense
 from countdb.validate import ObservationChecker, SchemaChecker, validate_repository
 
 
@@ -29,6 +30,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_site = sub.add_parser("build-site", help="Run full pipeline and write the atlas data files to site/data/")
     p_site.add_argument("--no-derived", action="store_true",
                         help="Write only site/data, not derived/ or queue/ (CI keeps only the site)")
+
+    sp_sense = sub.add_parser("sense", help="Flag figures far from what the rest of the ledger leads one to expect")
+    sp_sense.add_argument("--changeset", action="append", default=[], metavar="FILE",
+                          help="Report only flags involving this ledger file (repeatable), e.g. a new batch")
+    sp_sense.add_argument("--all", action="store_true", help="Also list reviewed flags")
+    sp_sense.add_argument("--limit", type=int, default=50, help="Flags to print (default 50; 0 for all)")
+    sp_sense.add_argument("--json", action="store_true", dest="as_json", help="Print the report as JSON")
+    sp_sense.add_argument("--fail-on-open", action="store_true", help="Exit 1 when any listed flag is open")
 
     sp_search = sub.add_parser("search", help="Semantic + lexical search across countable entities")
     sp_search.add_argument("query", help="Natural-language query (e.g., 'puppies', 'skyscrapers')")
@@ -70,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     # quotes in the ledger and reads back only those the site shows.
     checker = SchemaChecker(Path(args.root)) if args.cmd == "validate" else None
     obs_checker = ObservationChecker() if args.cmd == "validate" else None
-    lazy = args.cmd == "build-site" and args.no_derived
+    lazy = (args.cmd == "build-site" and args.no_derived) or args.cmd == "sense"
     state = load_repository(Path(args.root), keep_raw=False, check_file=checker, lazy_texts=lazy,
                             on_observation=obs_checker)
 
@@ -111,6 +120,40 @@ def main(argv: list[str] | None = None) -> int:
             f"{sum(bundle['files'].values()) / 1e6:.1f} MB -> site/data/"
         )
         return 0
+
+    if args.cmd == "sense":
+        root = Path(args.root).resolve()
+        files = []
+        for f in args.changeset:
+            fp = Path(f)
+            fp = fp.resolve() if fp.is_absolute() or fp.exists() else (root / fp).resolve()
+            files.append(str(fp.relative_to(root)) if fp.is_relative_to(root) else f)
+        report = check_sense(state, only_files=files or None)
+        shown = [f for f in report["flags"] if args.all or f["verdict"] is None]
+        if args.limit:
+            shown = shown[: args.limit]
+        if args.as_json:
+            print(json.dumps({"summary": report["summary"], "flags": shown}, indent=1, ensure_ascii=False))
+        else:
+            wanted: dict[str, set[str]] = {}
+            for f in shown:
+                oid = f["observation_id"] or f["observation_ids"][0]
+                wanted.setdefault(state.observations[oid]["_ledger_file"], set()).add(oid)
+            texts = load_texts(state.root, wanted)
+            for f in shown:
+                oid = f["observation_id"] or f["observation_ids"][0]
+                exp = "" if f["expected"] is None else f" expected ~{f['expected']:,.0f}"
+                print(f"{f['rule']:5} {f['score']:6.1f}  {f['region_id']}  {f['entity_id']}"
+                      f"{' [' + f['breakdown'] + ']' if f['breakdown'] else ''}  {f['counted_at_end']}"
+                      f"  {f['value']:,.6g}{exp}  ({f['source_id']})"
+                      f"{'  reviewed: ' + f['verdict'] if f['verdict'] else ''}")
+                print(f"        {oid}  quote: {(texts.get(oid, (None,))[0] or '')[:140]!r}")
+            s = report["summary"]
+            print(f"Sense check: {s['flags']} flags ({s['open']} open, {s['reviewed']} reviewed; "
+                  f"{', '.join(f'{k} {v}' for k, v in s['by_rule'].items()) or 'none'}), "
+                  f"{s['withdrawn_observations']} figures withdrawn by review.")
+        opened = sum(1 for f in report["flags"] if f["verdict"] is None)
+        return 1 if args.fail_on_open and opened else 0
 
     if args.cmd == "search":
         hits = search_entities(state, args.query, top_k=args.top_k)

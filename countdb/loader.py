@@ -80,6 +80,12 @@ class RepositoryState:
     # Observations passed to load_repository's on_observation instead of being kept: their ids
     # (for supersedes checks) and how many there were.
     streamed_ids: set[str] = field(default_factory=set)
+    # Sense-check reviews (data/reviews/), by observation id, and the observations they withdraw.
+    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
+    withdrawn: set[str] = field(default_factory=set)
+    # True when load_repository(keep_observations=...) read only some changesets' observations, so
+    # a review of an observation that was not read is not an error.
+    observations_filtered: bool = False
 
     def children_of(self, region_id: str) -> list[str]:
         return sorted(
@@ -119,10 +125,22 @@ class RepositoryState:
         return sorted(members)
 
     def active_observations(self) -> list[dict[str, Any]]:
+        """The observations reconciliation uses: not superseded, and not withdrawn by a review."""
         return [
             obs for obs_id, obs in self.observations.items()
-            if obs_id not in self.superseded_by
+            if obs_id not in self.superseded_by and obs_id not in self.withdrawn
         ]
+
+
+# Verdicts of a sense-check review (data/reviews/, see countdb/sense.py), and whether each withdraws
+# the figure from reconciliation. The ledger stays append-only: a withdrawn figure is still there,
+# and still validated, but never shown, summed or used to infer another.
+REVIEW_VERDICTS: dict[str, bool] = {
+    "real": False,             # checked: unusual but right
+    "definition": False,       # right, but the source counts something narrower or wider here
+    "source_error": True,      # the publisher's figure is wrong (a unit slip, a typo)
+    "ingestion_error": True,   # we read the wrong cell, column or table
+}
 
 
 def iter_data_files(directory: Path) -> list[Path]:
@@ -226,7 +244,7 @@ def load_repository(
         schemas[sp.name.split(".")[0]] = load_structured_file(sp)
 
     state = RepositoryState(root=repo_root, policy=policy, schemas=schemas, raw_changesets_kept=keep_raw,
-                            lazy_texts=lazy_texts)
+                            lazy_texts=lazy_texts, observations_filtered=keep_observations is not None)
     strings: dict[str, str] = {}
     records: dict[tuple, dict[str, Any]] = {}
     # Without its texts a citation is the source plus two small facts, which most observations of
@@ -265,6 +283,19 @@ def load_repository(
             if sid in state.sources:
                 state.duplicate_ids.append(f"source:{sid} in {fp}")
             state.sources[sid] = item
+
+    for fp in iter_data_files(repo_root / "data" / "reviews"):
+        items = load_structured_file(fp)
+        if check_file:
+            check_file("review_list", fp, items)
+        state.raw_files.append(("review_list", fp, items))
+        for item in items:
+            for oid in item.get("observation_ids") or []:
+                if oid in state.reviews:
+                    state.duplicate_ids.append(f"review:{oid} in {fp}")
+                state.reviews[oid] = item
+                if REVIEW_VERDICTS.get(item.get("verdict"), False):
+                    state.withdrawn.add(oid)
 
     seen_cs: set[str] = set()
     for fp in iter_data_files(repo_root / "ledger"):

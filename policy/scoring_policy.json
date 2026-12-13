@@ -184,5 +184,39 @@
       "name": "Conflict Resolution, Primary Upgrades & Freshness",
       "description": "Resolve discrepancies, replace proxy inferences with direct measurements, and refresh stale cells."
     }
-  ]
+  ],
+  "sense_check": {
+    "description": "Settings of the sense check (countdb/sense.py, `countdb sense`): figures far from what population, their own series or a same-year twin from the same source lead one to expect. Log scales are base 10.",
+    "population_entity": "human",
+    "min_places": 40,
+    "fit_sample": 300,
+    "size_min_mads": 6.0,
+    "size_min_factor": 30.0,
+    "size_max_mad": 0.5,
+    "size_skip_methods": [
+      "crowdsourced_audit"
+    ],
+    "country_effect_min_places": 5,
+    "size_max_flag_share": 0.02,
+    "size_min_magnitude": 1000.0,
+    "size_max_year_gap": 15,
+    "land_kind_prefixes": [
+      "animal.",
+      "machine.tractor",
+      "machine.harvester",
+      "machine.milking",
+      "economy.farm",
+      "human.farm_producer",
+      "biosphere.",
+      "geo.",
+      "gn."
+    ],
+    "skip_size_prefixes": [
+      "human.without_"
+    ],
+    "jump_factor": 100.0,
+    "jump_neighbour_spread": 10.0,
+    "jump_min_points": 4,
+    "twin_factor": 30.0
+  }
 }

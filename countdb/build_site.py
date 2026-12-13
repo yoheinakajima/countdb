@@ -55,6 +55,7 @@ from countdb.embed import build_entity_embeddings
 from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
+from countdb.sense import check_sense
 
 FORMAT_VERSION = 5
 # Target sizes. No data file may exceed 2 MB (scripts/check_site_budget.py); the targets leave room for a
@@ -823,10 +824,22 @@ def write_site(files: dict[str, Any], out_dir: Path) -> dict[str, int]:
     return writer.sizes
 
 
+def write_sense_report(state: RepositoryState, report: dict[str, Any]) -> None:
+    """queue/sense.json: the sense check's summary and every flag, open ones first. Small (a flag is a
+    few hundred bytes), so CI keeps it with the site."""
+    (state.root / "queue").mkdir(parents=True, exist_ok=True)
+    (state.root / "queue" / "sense.json").write_text(
+        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def build_site_bundle(state: RepositoryState, as_of: str | None = None, write_derived: bool = True) -> dict[str, Any]:
     """write_derived=False skips derived/ and queue/ (over ten gigabytes at three million counts), for
     CI, which keeps only site/data; the site itself is compiled from memory either way."""
     as_of_date = as_of or state.policy.get("as_of_default", "2026-12-11")
+    # Before reconciliation, which scores the observations in place: the sense check reads the
+    # ledger's own figures, withdrawn ones included, so their reviews show (queue/sense.json).
+    write_sense_report(state, check_sense(state))
+    gc.collect()
     emb = build_entity_embeddings(state, write_disk=write_derived)
     rec = reconcile_repository(state, as_of=as_of_date, write_disk=write_derived)
     # The site lists only the first tasks; the rest are on disk (queue/frontier.jsonl).

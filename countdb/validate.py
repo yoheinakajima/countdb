@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from countdb.loader import RepositoryState, iter_data_files, load_structured_file
+from countdb.loader import REVIEW_VERDICTS, RepositoryState, iter_data_files, load_structured_file
 
 
 @dataclass
@@ -66,7 +66,7 @@ class SchemaChecker:
         if not validators:
             return
         rel = fp.relative_to(self.root)
-        if kind in ("region_list", "entity_list", "source_list"):
+        if kind in ("region_list", "entity_list", "source_list", "review_list"):
             v = validators.get(kind.split("_")[0])
             if v:
                 for idx, item in enumerate(payload):
@@ -333,5 +333,15 @@ def validate_repository(
         allowed = _empirical_methods(state)
         for oid, obs in state.observations.items():
             report.errors.extend(_observation_errors(state, oid, obs, allowed, state.observations))
+
+    # Sense-check reviews must name observations that exist, with a known verdict.
+    for oid in sorted(state.reviews):
+        review = state.reviews[oid]
+        if oid not in state.observations and oid not in state.streamed_ids and not state.observations_filtered:
+            report.errors.append(f"Review ({review.get('verdict')}) names observation '{oid}', which does not exist.")
+        if review.get("verdict") not in REVIEW_VERDICTS:
+            report.errors.append(f"Review of '{oid}' has unknown verdict '{review.get('verdict')}'.")
+        if len(str(review.get("note") or "").strip()) < 20:
+            report.errors.append(f"Review of '{oid}' needs a note of at least 20 characters saying why.")
 
     return report
