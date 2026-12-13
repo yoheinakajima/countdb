@@ -203,11 +203,19 @@ class TestBuildSite(unittest.TestCase):
                 want[(c["region_id"], c["entity_id"], c["breakdown_key"])] = points
         self.assertTrue(want, "the seed data should hold at least one cell counted in two different years")
         got: dict[tuple[str, str, str], list] = {}
+        shared_used = 0
         for eid, by_dims in core["series"].items():
-            for dims, chunks in by_dims.items():
-                for n in range(1, chunks + 1):
-                    name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "") + ("" if n == 1 else f".{n}") + ".json"
-                    f = self.files[name]
+            for dims, where in by_dims.items():
+                if isinstance(where, str):  # a small series in a shared file, keyed "entity|dims"
+                    shared = self.files[f"series/{where}.json"]
+                    self.assertLess(size_of(shared), 2 * SMALL["series"] + 2_000)
+                    parts = [shared["series"][f"{eid}|{dims}"]]
+                    shared_used += 1
+                else:
+                    names = [f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "") + ("" if n == 1 else f".{n}") + ".json"
+                             for n in range(1, where + 1)]
+                    parts = [self.files[name] for name in names]
+                for f in parts:
                     self.assertLess(size_of(f), 4 * SMALL["series"] + 2_000)
                     for bk, rows in f["rows"].items():
                         self.assertEqual("&".join(p.split("=")[0] for p in bk.split("&")) if bk else "", dims)
@@ -222,6 +230,7 @@ class TestBuildSite(unittest.TestCase):
                         for bk, rows in by_bk.items():
                             for li, points in series_points(rows, group["sources"]).items():
                                 got.setdefault((group["regions"][li][0], eid, bk), []).extend(points)
+        self.assertTrue(shared_used, "the seed data should put at least one small series in a shared file")
         self.assertEqual({k: sorted(v) for k, v in got.items()}, want)
         rows = self.all_rows()
         for key, points in want.items():
@@ -307,7 +316,7 @@ class TestBuildSite(unittest.TestCase):
             for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json"):
                 self.assertFalse((out / stale).exists())
             self.assertTrue((out / "geo" / "index.json").exists())  # map shapes are an input, not an output
-            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 4)
+            self.assertEqual(json.loads((out / "core.json").read_text())["v"], 5)
             self.assertEqual(set(sizes), set(self.files))
             self.assertEqual(json.loads((out / "detail" / "1.json").read_text()), self.files["detail/1.json"])
 
