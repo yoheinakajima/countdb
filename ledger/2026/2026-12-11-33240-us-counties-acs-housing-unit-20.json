@@ -1,0 +1,1886 @@
+{
+  "changeset_id": "cs_2026_12_11_33240_us_counties_acs_housing_unit_20",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "us-counties-acs"
+  },
+  "summary": "ACS 2019-2023 5-year estimates for US counties, states and nation (table-based Summary File) (housing_unit, 58 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_us_nj_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NJ",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3775842,
+      "uncertainty": {
+        "low": 3775317,
+        "high": 3776367,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US34",
+        "verbatim_excerpt": "0400000US34|3775842|525",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-525 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nm_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NM",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 825021,
+      "uncertainty": {
+        "low": 821988,
+        "high": 828054,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US35",
+        "verbatim_excerpt": "0400000US35|825021|3033|124503|3038",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3033 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nm_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NM",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 124503,
+      "uncertainty": {
+        "low": 121465,
+        "high": 127541,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US35",
+        "verbatim_excerpt": "0400000US35|825021|3033|124503|3038",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3038 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nm_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NM",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 949524,
+      "uncertainty": {
+        "low": 949260,
+        "high": 949788,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US35",
+        "verbatim_excerpt": "0400000US35|949524|264",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-264 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nv_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NV",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 1183393,
+      "uncertainty": {
+        "low": 1180371,
+        "high": 1186415,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US32",
+        "verbatim_excerpt": "0400000US32|1183393|3022|123945|3224",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3022 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nv_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NV",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 123945,
+      "uncertainty": {
+        "low": 120721,
+        "high": 127169,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US32",
+        "verbatim_excerpt": "0400000US32|1183393|3022|123945|3224",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3224 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_nv_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NV",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1307338,
+      "uncertainty": {
+        "low": 1306978,
+        "high": 1307698,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US32",
+        "verbatim_excerpt": "0400000US32|1307338|360",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-360 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ny_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NY",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 7668956,
+      "uncertainty": {
+        "low": 7656190,
+        "high": 7681722,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US36",
+        "verbatim_excerpt": "0400000US36|7668956|12766|870580|11614",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-12766 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ny_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NY",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 870580,
+      "uncertainty": {
+        "low": 858966,
+        "high": 882194,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US36",
+        "verbatim_excerpt": "0400000US36|7668956|12766|870580|11614",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-11614 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ny_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-NY",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 8539536,
+      "uncertainty": {
+        "low": 8538126,
+        "high": 8540946,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US36",
+        "verbatim_excerpt": "0400000US36|8539536|1410",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1410 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_oh_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OH",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 4829571,
+      "uncertainty": {
+        "low": 4821367,
+        "high": 4837775,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US39",
+        "verbatim_excerpt": "0400000US39|4829571|8204|442002|8636",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-8204 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_oh_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OH",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 442002,
+      "uncertainty": {
+        "low": 433366,
+        "high": 450638,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US39",
+        "verbatim_excerpt": "0400000US39|4829571|8204|442002|8636",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-8636 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_oh_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OH",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 5271573,
+      "uncertainty": {
+        "low": 5270803,
+        "high": 5272343,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US39",
+        "verbatim_excerpt": "0400000US39|5271573|770",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-770 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ok_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OK",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 1542780,
+      "uncertainty": {
+        "low": 1539312,
+        "high": 1546248,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US40",
+        "verbatim_excerpt": "0400000US40|1542780|3468|220256|2871",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3468 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ok_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OK",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 220256,
+      "uncertainty": {
+        "low": 217385,
+        "high": 223127,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US40",
+        "verbatim_excerpt": "0400000US40|1542780|3468|220256|2871",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-2871 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ok_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OK",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1763036,
+      "uncertainty": {
+        "low": 1761970,
+        "high": 1764102,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US40",
+        "verbatim_excerpt": "0400000US40|1763036|1066",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1066 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_or_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OR",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 1701548,
+      "uncertainty": {
+        "low": 1697992,
+        "high": 1705104,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US41",
+        "verbatim_excerpt": "0400000US41|1701548|3556|137083|3686",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3556 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_or_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OR",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 137083,
+      "uncertainty": {
+        "low": 133397,
+        "high": 140769,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US41",
+        "verbatim_excerpt": "0400000US41|1701548|3556|137083|3686",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-3686 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_or_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-OR",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1838631,
+      "uncertainty": {
+        "low": 1838232,
+        "high": 1839030,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US41",
+        "verbatim_excerpt": "0400000US41|1838631|399",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-399 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_pa_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-PA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 5235339,
+      "uncertainty": {
+        "low": 5225901,
+        "high": 5244777,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US42",
+        "verbatim_excerpt": "0400000US42|5235339|9438|544324|8535",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-9438 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_pa_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-PA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 544324,
+      "uncertainty": {
+        "low": 535789,
+        "high": 552859,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US42",
+        "verbatim_excerpt": "0400000US42|5235339|9438|544324|8535",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-8535 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_pa_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-PA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 5779663,
+      "uncertainty": {
+        "low": 5778465,
+        "high": 5780861,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US42",
+        "verbatim_excerpt": "0400000US42|5779663|1198",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1198 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ri_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-RI",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 436902,
+      "uncertainty": {
+        "low": 435080,
+        "high": 438724,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US44",
+        "verbatim_excerpt": "0400000US44|436902|1822|47713|1826",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1822 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ri_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-RI",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 47713,
+      "uncertainty": {
+        "low": 45887,
+        "high": 49539,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US44",
+        "verbatim_excerpt": "0400000US44|436902|1822|47713|1826",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1826 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ri_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-RI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 484615,
+      "uncertainty": {
+        "low": 484473,
+        "high": 484757,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US44",
+        "verbatim_excerpt": "0400000US44|484615|142",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-142 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sc_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SC",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2070390,
+      "uncertainty": {
+        "low": 2064414,
+        "high": 2076366,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US45",
+        "verbatim_excerpt": "0400000US45|2070390|5976|331248|6156",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-5976 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sc_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SC",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 331248,
+      "uncertainty": {
+        "low": 325092,
+        "high": 337404,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US45",
+        "verbatim_excerpt": "0400000US45|2070390|5976|331248|6156",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-6156 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sc_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SC",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2401638,
+      "uncertainty": {
+        "low": 2401190,
+        "high": 2402086,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US45",
+        "verbatim_excerpt": "0400000US45|2401638|448",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-448 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sd_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SD",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 358552,
+      "uncertainty": {
+        "low": 356909,
+        "high": 360195,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US46",
+        "verbatim_excerpt": "0400000US46|358552|1643|43812|1629",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1643 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sd_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SD",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 43812,
+      "uncertainty": {
+        "low": 42183,
+        "high": 45441,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US46",
+        "verbatim_excerpt": "0400000US46|358552|1643|43812|1629",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1629 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_sd_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-SD",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 402364,
+      "uncertainty": {
+        "low": 402164,
+        "high": 402564,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US46",
+        "verbatim_excerpt": "0400000US46|402364|200",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-200 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tn_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TN",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2768743,
+      "uncertainty": {
+        "low": 2761609,
+        "high": 2775877,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US47",
+        "verbatim_excerpt": "0400000US47|2768743|7134|326729|6725",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-7134 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tn_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TN",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 326729,
+      "uncertainty": {
+        "low": 320004,
+        "high": 333454,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US47",
+        "verbatim_excerpt": "0400000US47|2768743|7134|326729|6725",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-6725 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tn_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TN",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3095472,
+      "uncertainty": {
+        "low": 3094703,
+        "high": 3096241,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US47",
+        "verbatim_excerpt": "0400000US47|3095472|769",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-769 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tx_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TX",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 10747240,
+      "uncertainty": {
+        "low": 10731593,
+        "high": 10762887,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US48",
+        "verbatim_excerpt": "0400000US48|10747240|15647|1143568|15495",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-15647 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tx_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TX",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 1143568,
+      "uncertainty": {
+        "low": 1128073,
+        "high": 1159063,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US48",
+        "verbatim_excerpt": "0400000US48|10747240|15647|1143568|15495",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-15495 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_tx_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-TX",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 11890808,
+      "uncertainty": {
+        "low": 11890110,
+        "high": 11891506,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US48",
+        "verbatim_excerpt": "0400000US48|11890808|698",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-698 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ut_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-UT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 1094896,
+      "uncertainty": {
+        "low": 1092109,
+        "high": 1097683,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US49",
+        "verbatim_excerpt": "0400000US49|1094896|2787|98186|2825",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-2787 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ut_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-UT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 98186,
+      "uncertainty": {
+        "low": 95361,
+        "high": 101011,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US49",
+        "verbatim_excerpt": "0400000US49|1094896|2787|98186|2825",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-2825 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_ut_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-UT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 1193082,
+      "uncertainty": {
+        "low": 1192811,
+        "high": 1193353,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US49",
+        "verbatim_excerpt": "0400000US49|1193082|271",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-271 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_va_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 3326260,
+      "uncertainty": {
+        "low": 3318185,
+        "high": 3334335,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US51",
+        "verbatim_excerpt": "0400000US51|3326260|8075|328524|7455",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-8075 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_va_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 328524,
+      "uncertainty": {
+        "low": 321069,
+        "high": 335979,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US51",
+        "verbatim_excerpt": "0400000US51|3326260|8075|328524|7455",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-7455 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_va_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3654784,
+      "uncertainty": {
+        "low": 3653838,
+        "high": 3655730,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US51",
+        "verbatim_excerpt": "0400000US51|3654784|946",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-946 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_vt_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 269466,
+      "uncertainty": {
+        "low": 267907,
+        "high": 271025,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US50",
+        "verbatim_excerpt": "0400000US50|269466|1559|67606|1547",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1559 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_vt_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VT",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 67606,
+      "uncertainty": {
+        "low": 66059,
+        "high": 69153,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US50",
+        "verbatim_excerpt": "0400000US50|269466|1559|67606|1547",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1547 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_vt_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-VT",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 337072,
+      "uncertainty": {
+        "low": 336939,
+        "high": 337205,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US50",
+        "verbatim_excerpt": "0400000US50|337072|133",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-133 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wa_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 3020558,
+      "uncertainty": {
+        "low": 3014788,
+        "high": 3026328,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US53",
+        "verbatim_excerpt": "0400000US53|3020558|5770|242109|5896",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-5770 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wa_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 242109,
+      "uncertainty": {
+        "low": 236213,
+        "high": 248005,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US53",
+        "verbatim_excerpt": "0400000US53|3020558|5770|242109|5896",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-5896 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wa_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WA",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 3262667,
+      "uncertainty": {
+        "low": 3262220,
+        "high": 3263114,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US53",
+        "verbatim_excerpt": "0400000US53|3262667|447",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-447 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wi_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WI",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 2446028,
+      "uncertainty": {
+        "low": 2440551,
+        "high": 2451505,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US55",
+        "verbatim_excerpt": "0400000US55|2446028|5477|304722|4388",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-5477 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wi_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WI",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 304722,
+      "uncertainty": {
+        "low": 300334,
+        "high": 309110,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US55",
+        "verbatim_excerpt": "0400000US55|2446028|5477|304722|4388",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-4388 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wi_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WI",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 2750750,
+      "uncertainty": {
+        "low": 2749361,
+        "high": 2752139,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US55",
+        "verbatim_excerpt": "0400000US55|2750750|1389",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1389 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wv_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WV",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 721448,
+      "uncertainty": {
+        "low": 718558,
+        "high": 724338,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US54",
+        "verbatim_excerpt": "0400000US54|721448|2890|138205|2873",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-2890 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wv_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WV",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 138205,
+      "uncertainty": {
+        "low": 135332,
+        "high": 141078,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US54",
+        "verbatim_excerpt": "0400000US54|721448|2890|138205|2873",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-2873 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wv_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WV",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 859653,
+      "uncertainty": {
+        "low": 859412,
+        "high": 859894,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US54",
+        "verbatim_excerpt": "0400000US54|859653|241",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-241 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wy_housing_unit_occupied_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WY",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 238176,
+      "uncertainty": {
+        "low": 236956,
+        "high": 239396,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 2 Occupied; GEO_ID 0400000US56",
+        "verbatim_excerpt": "0400000US56|238176|1220|36955|1275",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1220 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wy_housing_unit_vacant_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WY",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "vacant"
+      },
+      "value": 36955,
+      "uncertainty": {
+        "low": 35680,
+        "high": 38230,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25002 Occupancy Status, line 3 Vacant; GEO_ID 0400000US56",
+        "verbatim_excerpt": "0400000US56|238176|1220|36955|1275",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25002.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-1275 (low/high = estimate -/+ MOE)."
+    },
+    {
+      "id": "obs_iso_us_wy_housing_unit_2023_census_2024_acs_2023_5yr_tab",
+      "region_id": "iso:US-WY",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 275131,
+      "uncertainty": {
+        "low": 274961,
+        "high": 275301,
+        "precision": "range_estimate",
+        "confidence_level": 0.9
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Estimate from the American Community Survey sampled over 2019-2023 and published in the Census Bureau's table-based 5-year Summary File, with a 90% margin of error.",
+        "coverage_notes": "Housing units (occupied and vacant) in the place, ACS survey estimate."
+      },
+      "citation": {
+        "source_id": "src_census_2024_acs_2023_5yr_table_based_sf",
+        "locator": "B25001 Housing Units, line 1 Total; GEO_ID 0400000US56",
+        "verbatim_excerpt": "0400000US56|275131|170",
+        "direct_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b25001.dat"
+      },
+      "notes": "ACS 2019-2023 5-year estimate; 90% margin of error +/-170 (low/high = estimate -/+ MOE)."
+    }
+  ]
+}
