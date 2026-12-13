@@ -1,0 +1,2892 @@
+{
+  "changeset_id": "cs_2026_12_11_30000_uk_fr_cities_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "uk-fr-cities"
+  },
+  "summary": "Census figures for registered United Kingdom and French cities (ONS/Nomis, NRS Scotland, INSEE) matched by name and population test (household, 101 observations)",
+  "sources": [
+    {
+      "id": "src_ons_2022_census2021_ew_nomis_bulk",
+      "title": "Census 2021 bulk tables TS001, TS007A, TS008, TS041, TS071 (England and Wales, lower-tier local authorities and regions)",
+      "publisher": "Office for National Statistics",
+      "url": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-12-13",
+      "license": "Open Government Licence v3.0"
+    },
+    {
+      "id": "src_ons_2013_census2011_ew_nomis_ks",
+      "title": "2011 Census Key Statistics KS101EW, KS105EW, KS401EW (built-up areas, sub-divisions, local authority districts), via the Nomis API",
+      "publisher": "Office for National Statistics",
+      "url": "https://www.nomisweb.co.uk/census/2011/key_statistics",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2013-01-30",
+      "license": "Open Government Licence v3.0"
+    },
+    {
+      "id": "src_nrs_2013_census2011_scotland_tables",
+      "title": "Scotland's Census 2011 table data: settlements 2010 and council areas 2011 (KS101SC, KS105SC, KS401SC)",
+      "publisher": "National Records of Scotland",
+      "url": "https://www.scotlandscensus.gov.uk/census-results/download-data/census-table-data/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2013-12-17",
+      "license": "Open Government Licence v3.0"
+    },
+    {
+      "id": "src_insee_2025_rp2022_base_cc_evol_struct_pop",
+      "title": "Recensement de la population 2022: Évolution et structure de la population en 2022 (base-cc-evol-struct-pop-2022)",
+      "publisher": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-07-17",
+      "license": "Licence Ouverte / Open Licence (Etalab)"
+    },
+    {
+      "id": "src_insee_2025_rp2022_base_cc_logement",
+      "title": "Recensement de la population 2022: Logement en 2022 (base-cc-logement-2022)",
+      "publisher": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/8581474",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-06-18",
+      "license": "Licence Ouverte / Open Licence (Etalab)"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_city_fr_2968254_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2968254",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 81235,
+      "uncertainty": {
+        "low": 81235,
+        "high": 81235,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Villeurbanne (69266, geography of 1 January 2025); matched to Villeurbanne by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Villeurbanne (69266), P22_MEN (ménages)",
+        "verbatim_excerpt": "69266\tVilleurbanne\tP22_MEN\t81234.7210174089\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2972191_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2972191",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 77766,
+      "uncertainty": {
+        "low": 77766,
+        "high": 77766,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Tours (37261, geography of 1 January 2025); matched to Tours by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Tours (37261), P22_MEN (ménages)",
+        "verbatim_excerpt": "37261\tTours\tP22_MEN\t77766.0184936138\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2972315_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2972315",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 280599,
+      "uncertainty": {
+        "low": 280599,
+        "high": 280599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Toulouse (31555, geography of 1 January 2025); matched to Toulouse by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Toulouse (31555), P22_MEN (ménages)",
+        "verbatim_excerpt": "31555\tToulouse\tP22_MEN\t280598.559263947\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2972328_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2972328",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 90779,
+      "uncertainty": {
+        "low": 90779,
+        "high": 90779,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Toulon (83137, geography of 1 January 2025); matched to Toulon by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Toulon (83137), P22_MEN (ménages)",
+        "verbatim_excerpt": "83137\tToulon\tP22_MEN\t90778.9880911383\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2973783_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2973783",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 141240,
+      "uncertainty": {
+        "low": 141240,
+        "high": 141240,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Strasbourg (67482, geography of 1 January 2025); matched to Strasbourg by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Strasbourg (67482), P22_MEN (ménages)",
+        "verbatim_excerpt": "67482\tStrasbourg\tP22_MEN\t141239.536936416\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2980291_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2980291",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 86292,
+      "uncertainty": {
+        "low": 86292,
+        "high": 86292,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Saint-Étienne (42218, geography of 1 January 2025); matched to Saint-Étienne by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Saint-Étienne (42218), P22_MEN (ménages)",
+        "verbatim_excerpt": "42218\tSaint-Étienne\tP22_MEN\t86292.0383269703\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2982652_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2982652",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66259,
+      "uncertainty": {
+        "low": 66259,
+        "high": 66259,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Rouen (76540, geography of 1 January 2025); matched to Rouen by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Rouen (76540), P22_MEN (ménages)",
+        "verbatim_excerpt": "76540\tRouen\tP22_MEN\t66258.580163916\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2983990_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2983990",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 120347,
+      "uncertainty": {
+        "low": 120347,
+        "high": 120347,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Rennes (35238, geography of 1 January 2025); matched to Rennes by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Rennes (35238), P22_MEN (ménages)",
+        "verbatim_excerpt": "35238\tRennes\tP22_MEN\t120346.930210706\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2984114_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2984114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 92603,
+      "uncertainty": {
+        "low": 92603,
+        "high": 92603,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Reims (51454, geography of 1 January 2025); matched to Reims by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Reims (51454), P22_MEN (ménages)",
+        "verbatim_excerpt": "51454\tReims\tP22_MEN\t92602.9079627237\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2987914_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2987914",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 60285,
+      "uncertainty": {
+        "low": 60285,
+        "high": 60285,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Perpignan (66136, geography of 1 January 2025); matched to Perpignan by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Perpignan (66136), P22_MEN (ménages)",
+        "verbatim_excerpt": "66136\tPerpignan\tP22_MEN\t60284.845337817\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2988507_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2988507",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1125473,
+      "uncertainty": {
+        "low": 1125473,
+        "high": 1125473,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Paris (75056, geography of 1 January 2025); matched to Paris by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Paris (75056), P22_MEN (ménages)",
+        "verbatim_excerpt": "75056\tParis\tP22_MEN\t1125472.67901453\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2989317_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2989317",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58397,
+      "uncertainty": {
+        "low": 58397,
+        "high": 58397,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Orléans (45234, geography of 1 January 2025); matched to Orléans by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Orléans (45234), P22_MEN (ménages)",
+        "verbatim_excerpt": "45234\tOrléans\tP22_MEN\t58396.7018520517\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2990363_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2990363",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 72555,
+      "uncertainty": {
+        "low": 72555,
+        "high": 72555,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Nîmes (30189, geography of 1 January 2025); matched to Nîmes by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Nîmes (30189), P22_MEN (ménages)",
+        "verbatim_excerpt": "30189\tNîmes\tP22_MEN\t72555.2087349272\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2990440_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2990440",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 175141,
+      "uncertainty": {
+        "low": 175141,
+        "high": 175141,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Nice (06088, geography of 1 January 2025); matched to Nice by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Nice (06088), P22_MEN (ménages)",
+        "verbatim_excerpt": "06088\tNice\tP22_MEN\t175141.280137164\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2990969_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2990969",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 172690,
+      "uncertainty": {
+        "low": 172690,
+        "high": 172690,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Nantes (44109, geography of 1 January 2025); matched to Nantes by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Nantes (44109), P22_MEN (ménages)",
+        "verbatim_excerpt": "44109\tNantes\tP22_MEN\t172690.222510607\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2990999_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2990999",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 60586,
+      "uncertainty": {
+        "low": 60586,
+        "high": 60586,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Nancy (54395, geography of 1 January 2025); matched to Nancy by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Nancy (54395), P22_MEN (ménages)",
+        "verbatim_excerpt": "54395\tNancy\tP22_MEN\t60586.2541116687\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2991214_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2991214",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 47719,
+      "uncertainty": {
+        "low": 47719,
+        "high": 47719,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Mulhouse (68224, geography of 1 January 2025); matched to Mulhouse by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Mulhouse (68224), P22_MEN (ménages)",
+        "verbatim_excerpt": "68224\tMulhouse\tP22_MEN\t47719.0258003243\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2992090_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2992090",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49610,
+      "uncertainty": {
+        "low": 49610,
+        "high": 49610,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Montreuil (93048, geography of 1 January 2025); matched to Montreuil by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Montreuil (93048), P22_MEN (ménages)",
+        "verbatim_excerpt": "93048\tMontreuil\tP22_MEN\t49609.6926358195\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2992166_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2992166",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 162862,
+      "uncertainty": {
+        "low": 162862,
+        "high": 162862,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Montpellier (34172, geography of 1 January 2025); matched to Montpellier by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Montpellier (34172), P22_MEN (ménages)",
+        "verbatim_excerpt": "34172\tMontpellier\tP22_MEN\t162861.64422834\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2994160_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2994160",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 61525,
+      "uncertainty": {
+        "low": 61525,
+        "high": 61525,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Metz (57463, geography of 1 January 2025); matched to Metz by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Metz (57463), P22_MEN (ménages)",
+        "verbatim_excerpt": "57463\tMetz\tP22_MEN\t61524.5906753127\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2995469_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2995469",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 414302,
+      "uncertainty": {
+        "low": 414302,
+        "high": 414302,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Marseille (13055, geography of 1 January 2025); matched to Marseille by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Marseille (13055), P22_MEN (ménages)",
+        "verbatim_excerpt": "13055\tMarseille\tP22_MEN\t414302.0607736\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2996944_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2996944",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 271602,
+      "uncertainty": {
+        "low": 271602,
+        "high": 271602,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Lyon (69123, geography of 1 January 2025); matched to Lyon by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Lyon (69123), P22_MEN (ménages)",
+        "verbatim_excerpt": "69123\tLyon\tP22_MEN\t271602.389849654\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2998286_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2998286",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73322,
+      "uncertainty": {
+        "low": 73322,
+        "high": 73322,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Limoges (87085, geography of 1 January 2025); matched to Limoges by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Limoges (87085), P22_MEN (ménages)",
+        "verbatim_excerpt": "87085\tLimoges\tP22_MEN\t73322.03038517\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_2998324_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-2998324",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 128345,
+      "uncertainty": {
+        "low": 128345,
+        "high": 128345,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Lille (59350, geography of 1 January 2025); matched to Lille by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Lille (59350), P22_MEN (ménages)",
+        "verbatim_excerpt": "59350\tLille\tP22_MEN\t128344.795688401\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3003603_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3003603",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73588,
+      "uncertainty": {
+        "low": 73588,
+        "high": 73588,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Le Mans (72181, geography of 1 January 2025); matched to Le Mans by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Le Mans (72181), P22_MEN (ménages)",
+        "verbatim_excerpt": "72181\tLe Mans\tP22_MEN\t73588.3028999622\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3003796_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3003796",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 82406,
+      "uncertainty": {
+        "low": 82406,
+        "high": 82406,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Le Havre (76351, geography of 1 January 2025); matched to Le Havre by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Le Havre (76351), P22_MEN (ménages)",
+        "verbatim_excerpt": "76351\tLe Havre\tP22_MEN\t82405.9493102604\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3014728_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3014728",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 83825,
+      "uncertainty": {
+        "low": 83825,
+        "high": 83825,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Grenoble (38185, geography of 1 January 2025); matched to Grenoble by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Grenoble (38185), P22_MEN (ménages)",
+        "verbatim_excerpt": "38185\tGrenoble\tP22_MEN\t83825.15677455\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3021372_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3021372",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 89312,
+      "uncertainty": {
+        "low": 89312,
+        "high": 89312,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Dijon (21231, geography of 1 January 2025); matched to Dijon by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Dijon (21231), P22_MEN (ménages)",
+        "verbatim_excerpt": "21231\tDijon\tP22_MEN\t89311.7174220735\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3024635_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3024635",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 80836,
+      "uncertainty": {
+        "low": 80836,
+        "high": 80836,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Clermont-Ferrand (63113, geography of 1 January 2025); matched to Clermont-Ferrand by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Clermont-Ferrand (63113), P22_MEN (ménages)",
+        "verbatim_excerpt": "63113\tClermont-Ferrand\tP22_MEN\t80835.5221288663\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3029241_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3029241",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62070,
+      "uncertainty": {
+        "low": 62070,
+        "high": 62070,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Caen (14118, geography of 1 January 2025); matched to Caen by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Caen (14118), P22_MEN (ménages)",
+        "verbatim_excerpt": "14118\tCaen\tP22_MEN\t62069.6998304791\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3030300_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3030300",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 76582,
+      "uncertainty": {
+        "low": 76582,
+        "high": 76582,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Brest (29019, geography of 1 January 2025); matched to Brest by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Brest (29019), P22_MEN (ménages)",
+        "verbatim_excerpt": "29019\tBrest\tP22_MEN\t76581.6153689638\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3031137_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3031137",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 59649,
+      "uncertainty": {
+        "low": 59649,
+        "high": 59649,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Boulogne-Billancourt (92012, geography of 1 January 2025); matched to Boulogne-Billancourt by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Boulogne-Billancourt (92012), P22_MEN (ménages)",
+        "verbatim_excerpt": "92012\tBoulogne-Billancourt\tP22_MEN\t59649.0755348424\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3031582_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3031582",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 146517,
+      "uncertainty": {
+        "low": 146517,
+        "high": 146517,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Bordeaux (33063, geography of 1 January 2025); matched to Bordeaux by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Bordeaux (33063), P22_MEN (ménages)",
+        "verbatim_excerpt": "33063\tBordeaux\tP22_MEN\t146516.694712127\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3033123_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3033123",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 64401,
+      "uncertainty": {
+        "low": 64401,
+        "high": 64401,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Besançon (25056, geography of 1 January 2025); matched to Besançon by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Besançon (25056), P22_MEN (ménages)",
+        "verbatim_excerpt": "25056\tBesançon\tP22_MEN\t64400.6295756238\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3037044_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3037044",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 43533,
+      "uncertainty": {
+        "low": 43533,
+        "high": 43533,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Argenteuil (95018, geography of 1 January 2025); matched to Argenteuil by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Argenteuil (95018), P22_MEN (ménages)",
+        "verbatim_excerpt": "95018\tArgenteuil\tP22_MEN\t43532.5380938731\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3037656_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3037656",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 83927,
+      "uncertainty": {
+        "low": 83927,
+        "high": 83927,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Angers (49007, geography of 1 January 2025); matched to Angers by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Angers (49007), P22_MEN (ménages)",
+        "verbatim_excerpt": "49007\tAngers\tP22_MEN\t83926.9574404486\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3037854_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3037854",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 68964,
+      "uncertainty": {
+        "low": 68964,
+        "high": 68964,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Amiens (80021, geography of 1 January 2025); matched to Amiens by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Amiens (80021), P22_MEN (ménages)",
+        "verbatim_excerpt": "80021\tAmiens\tP22_MEN\t68964.2887728864\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_fr_3038354_household_2022_insee_2025_rp2022_base_cc_lo",
+      "region_id": "city:fr-3038354",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 75354,
+      "uncertainty": {
+        "low": 75354,
+        "high": 75354,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2025-06-18",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSEE recensement de la population 2022 (rolling census; reference date 1 January 2022): dwellings and households of the commune from the housing form, published in the base des comparateurs de territoires.",
+        "coverage_notes": "INSEE commune Aix-en-Provence (13001, geography of 1 January 2025); matched to Aix-en-Provence by name, region and population test (raw/fr_match.tsv). Values derived mechanically from the saved INSEE CSV into raw/fr_values.tsv. INSEE publishes this estimate with decimals (sample-based, weighted); the value is rounded to the unit."
+      },
+      "citation": {
+        "source_id": "src_insee_2025_rp2022_base_cc_logement",
+        "locator": "base-cc-logement-2022, Aix-en-Provence (13001), P22_MEN (ménages)",
+        "verbatim_excerpt": "13001\tAix-en-Provence\tP22_MEN\t75353.6008659661\tbase-cc-logement-2022.CSV"
+      }
+    },
+    {
+      "id": "obs_city_gb_2633691_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2633691",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 85360,
+      "uncertainty": {
+        "low": 85360,
+        "high": 85360,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"West Midlands - Wolverhampton BUASD\" (E35001313); matched to Wolverhampton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), West Midlands - Wolverhampton BUASD (E35001313)",
+        "verbatim_excerpt": "\"2011\",\"West Midlands - Wolverhampton BUASD\",\"E35001313\",\"All categories: Household composition\",85360"
+      }
+    },
+    {
+      "id": "obs_city_gb_2633948_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2633948",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 74372,
+      "uncertainty": {
+        "low": 74372,
+        "high": 74372,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Wigan BUA\" (E34004959); matched to Wigan by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Wigan BUA (E34004959)",
+        "verbatim_excerpt": "\"2011\",\"Wigan BUA\",\"E34004959\",\"All categories: Household composition\",74372"
+      }
+    },
+    {
+      "id": "obs_city_gb_2634739_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2634739",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70510,
+      "uncertainty": {
+        "low": 70510,
+        "high": 70510,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Warrington BUA\" (E34004251); matched to Warrington by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Warrington BUA (E34004251)",
+        "verbatim_excerpt": "\"2011\",\"Warrington BUA\",\"E34004251\",\"All categories: Household composition\",70510"
+      }
+    },
+    {
+      "id": "obs_city_gb_2636531_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2636531",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 76265,
+      "uncertainty": {
+        "low": 76265,
+        "high": 76265,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Sunderland - Sunderland BUASD\" (E35001196); matched to Sunderland by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Sunderland - Sunderland BUASD (E35001196)",
+        "verbatim_excerpt": "\"2011\",\"Sunderland - Sunderland BUASD\",\"E35001196\",\"All categories: Household composition\",76265"
+      }
+    },
+    {
+      "id": "obs_city_gb_2636841_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2636841",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 116820,
+      "uncertainty": {
+        "low": 116820,
+        "high": 116820,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Stoke-on-Trent - Stoke-on-Trent BUASD\" (E35001253); matched to Stoke-on-Trent by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Stoke-on-Trent - Stoke-on-Trent BUASD (E35001253)",
+        "verbatim_excerpt": "\"2011\",\"Stoke-on-Trent - Stoke-on-Trent BUASD\",\"E35001253\",\"All categories: Household composition\",116820"
+      }
+    },
+    {
+      "id": "obs_city_gb_2637433_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2637433",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 124292,
+      "uncertainty": {
+        "low": 124292,
+        "high": 124292,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Southend-on-Sea BUA\" (E34005046); matched to Southend-on-Sea by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Southend-on-Sea BUA (E34005046)",
+        "verbatim_excerpt": "\"2011\",\"Southend-on-Sea BUA\",\"E34005046\",\"All categories: Household composition\",124292"
+      }
+    },
+    {
+      "id": "obs_city_gb_2637487_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2637487",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 105350,
+      "uncertainty": {
+        "low": 105350,
+        "high": 105350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"South Hampshire - Southampton BUASD\" (E35001237); matched to Southampton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), South Hampshire - Southampton BUASD (E35001237)",
+        "verbatim_excerpt": "\"2011\",\"South Hampshire - Southampton BUASD\",\"E35001237\",\"All categories: Household composition\",105350"
+      }
+    },
+    {
+      "id": "obs_city_gb_2638077_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2638077",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 214881,
+      "uncertainty": {
+        "low": 214881,
+        "high": 214881,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Sheffield - Sheffield BUASD\" (E35000930); matched to Sheffield by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Sheffield - Sheffield BUASD (E35000930)",
+        "verbatim_excerpt": "\"2011\",\"Sheffield - Sheffield BUASD\",\"E35000930\",\"All categories: Household composition\",214881"
+      }
+    },
+    {
+      "id": "obs_city_gb_2639577_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2639577",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 86982,
+      "uncertainty": {
+        "low": 86982,
+        "high": 86982,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Reading - Reading BUASD\" (E35001501); matched to Reading by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Reading - Reading BUASD (E35001501)",
+        "verbatim_excerpt": "\"2011\",\"Reading - Reading BUASD\",\"E35001501\",\"All categories: Household composition\",86982"
+      }
+    },
+    {
+      "id": "obs_city_gb_2639996_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2639996",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 99460,
+      "uncertainty": {
+        "low": 99460,
+        "high": 99460,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"South Hampshire - Portsmouth BUASD\" (E35001312); matched to Portsmouth by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), South Hampshire - Portsmouth BUASD (E35001312)",
+        "verbatim_excerpt": "\"2011\",\"South Hampshire - Portsmouth BUASD\",\"E35001312\",\"All categories: Household composition\",99460"
+      }
+    },
+    {
+      "id": "obs_city_gb_2640194_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2640194",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 100140,
+      "uncertainty": {
+        "low": 100140,
+        "high": 100140,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Plymouth - Plymouth BUASD\" (E35001398); matched to Plymouth by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Plymouth - Plymouth BUASD (E35001398)",
+        "verbatim_excerpt": "\"2011\",\"Plymouth - Plymouth BUASD\",\"E35001398\",\"All categories: Household composition\",100140"
+      }
+    },
+    {
+      "id": "obs_city_gb_2640729_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2640729",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55375,
+      "uncertainty": {
+        "low": 55375,
+        "high": 55375,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Oxford\" (E07000178); matched to Oxford by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Oxford (E07000178)",
+        "verbatim_excerpt": "\"2011\",\"Oxford\",\"E07000178\",\"All categories: Household composition\",55375"
+      }
+    },
+    {
+      "id": "obs_city_gb_2640729_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2640729",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55238,
+      "uncertainty": {
+        "low": 55238,
+        "high": 55238,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Oxford (E07000178); matched to Oxford by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Oxford (E07000178)",
+        "verbatim_excerpt": "\"2021\",\"Oxford\",\"E07000178\",55238"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641157_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2641157",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52711,
+      "uncertainty": {
+        "low": 52711,
+        "high": 52711,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Nuneaton and Bedworth\" (E07000219); matched to Nuneaton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Nuneaton and Bedworth (E07000219)",
+        "verbatim_excerpt": "\"2011\",\"Nuneaton and Bedworth\",\"E07000219\",\"All categories: Household composition\",52711"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641157_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2641157",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56586,
+      "uncertainty": {
+        "low": 56586,
+        "high": 56586,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Nuneaton and Bedworth (E07000219); matched to Nuneaton by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Nuneaton and Bedworth (E07000219)",
+        "verbatim_excerpt": "\"2021\",\"Nuneaton and Bedworth\",\"E07000219\",56586"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641170_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2641170",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 118820,
+      "uncertainty": {
+        "low": 118820,
+        "high": 118820,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Nottingham - Nottingham BUASD\" (E35001316); matched to Nottingham by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Nottingham - Nottingham BUASD (E35001316)",
+        "verbatim_excerpt": "\"2011\",\"Nottingham - Nottingham BUASD\",\"E35001316\",\"All categories: Household composition\",118820"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641430_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2641430",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 89984,
+      "uncertainty": {
+        "low": 89984,
+        "high": 89984,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Northampton - Northampton BUASD\" (E35001201); matched to Northampton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Northampton - Northampton BUASD (E35001201)",
+        "verbatim_excerpt": "\"2011\",\"Northampton - Northampton BUASD\",\"E35001201\",\"All categories: Household composition\",89984"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641673_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2641673",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 117153,
+      "uncertainty": {
+        "low": 117153,
+        "high": 117153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Newcastle upon Tyne\" (E08000021); matched to Newcastle upon Tyne by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Newcastle upon Tyne (E08000021)",
+        "verbatim_excerpt": "\"2011\",\"Newcastle upon Tyne\",\"E08000021\",\"All categories: Household composition\",117153"
+      }
+    },
+    {
+      "id": "obs_city_gb_2641673_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2641673",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 122797,
+      "uncertainty": {
+        "low": 122797,
+        "high": 122797,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Newcastle upon Tyne (E08000021); matched to Newcastle upon Tyne by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Newcastle upon Tyne (E08000021)",
+        "verbatim_excerpt": "\"2021\",\"Newcastle upon Tyne\",\"E08000021\",122797"
+      }
+    },
+    {
+      "id": "obs_city_gb_2642465_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2642465",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66979,
+      "uncertainty": {
+        "low": 66979,
+        "high": 66979,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Milton Keynes - Milton Keynes BUASD\" (E35001516); matched to Milton Keynes by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Milton Keynes - Milton Keynes BUASD (E35001516)",
+        "verbatim_excerpt": "\"2011\",\"Milton Keynes - Milton Keynes BUASD\",\"E35001516\",\"All categories: Household composition\",66979"
+      }
+    },
+    {
+      "id": "obs_city_gb_2643097_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2643097",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73769,
+      "uncertainty": {
+        "low": 73769,
+        "high": 73769,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Mansfield BUA\" (E34004765); matched to Mansfield by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Mansfield BUA (E34004765)",
+        "verbatim_excerpt": "\"2011\",\"Mansfield BUA\",\"E34004765\",\"All categories: Household composition\",73769"
+      }
+    },
+    {
+      "id": "obs_city_gb_2643123_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2643123",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 206458,
+      "uncertainty": {
+        "low": 206458,
+        "high": 206458,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Greater Manchester - Manchester BUASD\" (E35000486); matched to Manchester by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Greater Manchester - Manchester BUASD (E35000486)",
+        "verbatim_excerpt": "\"2011\",\"Greater Manchester - Manchester BUASD\",\"E35000486\",\"All categories: Household composition\",206458"
+      }
+    },
+    {
+      "id": "obs_city_gb_2643339_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2643339",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 77462,
+      "uncertainty": {
+        "low": 77462,
+        "high": 77462,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Luton - Luton BUASD\" (E35000963); matched to Luton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Luton - Luton BUASD (E35000963)",
+        "verbatim_excerpt": "\"2011\",\"Luton - Luton BUASD\",\"E35000963\",\"All categories: Household composition\",77462"
+      }
+    },
+    {
+      "id": "obs_city_gb_2643743_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2643743",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3423890,
+      "uncertainty": {
+        "low": 3423890,
+        "high": 3423890,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit region London (E12000007); matched to London by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, London (E12000007)",
+        "verbatim_excerpt": "\"2021\",\"London\",\"E12000007\",3423890"
+      }
+    },
+    {
+      "id": "obs_city_gb_2644210_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2644210",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 242558,
+      "uncertainty": {
+        "low": 242558,
+        "high": 242558,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Liverpool - Liverpool BUASD\" (E35001470); matched to Liverpool by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Liverpool - Liverpool BUASD (E35001470)",
+        "verbatim_excerpt": "\"2011\",\"Liverpool - Liverpool BUASD\",\"E35001470\",\"All categories: Household composition\",242558"
+      }
+    },
+    {
+      "id": "obs_city_gb_2644487_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2644487",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 42368,
+      "uncertainty": {
+        "low": 42368,
+        "high": 42368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Lincoln - Lincoln BUASD\" (E35001451); matched to Lincoln by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Lincoln - Lincoln BUASD (E35001451)",
+        "verbatim_excerpt": "\"2011\",\"Lincoln - Lincoln BUASD\",\"E35001451\",\"All categories: Household composition\",42368"
+      }
+    },
+    {
+      "id": "obs_city_gb_2644668_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2644668",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 167921,
+      "uncertainty": {
+        "low": 167921,
+        "high": 167921,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Leicester - Leicester BUASD\" (E35001399); matched to Leicester by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Leicester - Leicester BUASD (E35001399)",
+        "verbatim_excerpt": "\"2011\",\"Leicester - Leicester BUASD\",\"E35001399\",\"All categories: Household composition\",167921"
+      }
+    },
+    {
+      "id": "obs_city_gb_2644688_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2644688",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 200905,
+      "uncertainty": {
+        "low": 200905,
+        "high": 200905,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"West Yorkshire - Leeds BUASD\" (E35001333); matched to Leeds by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), West Yorkshire - Leeds BUASD (E35001333)",
+        "verbatim_excerpt": "\"2011\",\"West Yorkshire - Leeds BUASD\",\"E35001333\",\"All categories: Household composition\",200905"
+      }
+    },
+    {
+      "id": "obs_city_gb_2645425_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2645425",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 124549,
+      "uncertainty": {
+        "low": 124549,
+        "high": 124549,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Kingston upon Hull - Kingston upon Hull BUASD\" (E35001335); matched to Kingston upon Hull by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Kingston upon Hull - Kingston upon Hull BUASD (E35001335)",
+        "verbatim_excerpt": "\"2011\",\"Kingston upon Hull - Kingston upon Hull BUASD\",\"E35001335\",\"All categories: Household composition\",124549"
+      }
+    },
+    {
+      "id": "obs_city_gb_2646914_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2646914",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46924,
+      "uncertainty": {
+        "low": 46924,
+        "high": 46924,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"High Wycombe - High Wycombe BUASD\" (E35001210); matched to High Wycombe by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), High Wycombe - High Wycombe BUASD (E35001210)",
+        "verbatim_excerpt": "\"2011\",\"High Wycombe - High Wycombe BUASD\",\"E35001210\",\"All categories: Household composition\",46924"
+      }
+    },
+    {
+      "id": "obs_city_gb_2647356_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2647356",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 61708,
+      "uncertainty": {
+        "low": 61708,
+        "high": 61708,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Hastings BUA\" (E34004625); matched to Hastings by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Hastings BUA (E34004625)",
+        "verbatim_excerpt": "\"2011\",\"Hastings BUA\",\"E34004625\",\"All categories: Household composition\",61708"
+      }
+    },
+    {
+      "id": "obs_city_gb_2647878_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2647878",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 59107,
+      "uncertainty": {
+        "low": 59107,
+        "high": 59107,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Grimsby BUA\" (E34004917); matched to Grimsby by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Grimsby BUA (E34004917)",
+        "verbatim_excerpt": "\"2011\",\"Grimsby BUA\",\"E34004917\",\"All categories: Household composition\",59107"
+      }
+    },
+    {
+      "id": "obs_city_gb_2648404_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2648404",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56590,
+      "uncertainty": {
+        "low": 56590,
+        "high": 56590,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Gloucester - Gloucester BUASD\" (E35001219); matched to Gloucester by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Gloucester - Gloucester BUASD (E35001219)",
+        "verbatim_excerpt": "\"2011\",\"Gloucester - Gloucester BUASD\",\"E35001219\",\"All categories: Household composition\",56590"
+      }
+    },
+    {
+      "id": "obs_city_gb_2648579_household_2011_nrs_2013_census2011_scotland",
+      "region_id": "city:gb-2648579",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 559287,
+      "uncertainty": {
+        "low": 559287,
+        "high": 559287,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2013-12-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Scotland's Census 2011: National Records of Scotland counted usual residents, households and household spaces on Census Day, 27 March 2011, and published them by settlement and council area.",
+        "coverage_notes": "Scotland's Census 2011 2010 settlement \"Greater Glasgow\"; matched to Glasgow by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011)."
+      },
+      "citation": {
+        "source_id": "src_nrs_2013_census2011_scotland_tables",
+        "locator": "KS105SC Household composition, Greater Glasgow, All households",
+        "verbatim_excerpt": "Greater Glasgow,\"559,287\",\"73,646\",\"145,770\",\"31,456\",\"50,102\",\"65,109\",\"31,634\",\"26,133\",\"17,722\",\"2,737\",\"49,495\",\"27,816\",\"10,687\",\"6,964\",\"1,390\",\"18,626\""
+      }
+    },
+    {
+      "id": "obs_city_gb_2649723_household_2011_nrs_2013_census2011_scotland",
+      "region_id": "city:gb-2649723",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 68732,
+      "uncertainty": {
+        "low": 68732,
+        "high": 68732,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2013-12-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Scotland's Census 2011: National Records of Scotland counted usual residents, households and household spaces on Census Day, 27 March 2011, and published them by settlement and council area.",
+        "coverage_notes": "Scotland's Census 2011 2011 council area \"Falkirk\"; matched to Falkirk by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011)."
+      },
+      "citation": {
+        "source_id": "src_nrs_2013_census2011_scotland_tables",
+        "locator": "KS105SC Household composition, Falkirk, All households",
+        "verbatim_excerpt": "Falkirk,\"68,732\",\"8,602\",\"13,186\",\"5,335\",\"9,737\",\"10,551\",\"4,436\",\"3,476\",\"2,937\",355,\"4,946\",\"2,626\",971,24,126,\"1,424\""
+      }
+    },
+    {
+      "id": "obs_city_gb_2649808_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2649808",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49242,
+      "uncertainty": {
+        "low": 49242,
+        "high": 49242,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Exeter\" (E07000041); matched to Exeter by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Exeter (E07000041)",
+        "verbatim_excerpt": "\"2011\",\"Exeter\",\"E07000041\",\"All categories: Household composition\",49242"
+      }
+    },
+    {
+      "id": "obs_city_gb_2649808_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2649808",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52554,
+      "uncertainty": {
+        "low": 52554,
+        "high": 52554,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Exeter (E07000041); matched to Exeter by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Exeter (E07000041)",
+        "verbatim_excerpt": "\"2021\",\"Exeter\",\"E07000041\",52554"
+      }
+    },
+    {
+      "id": "obs_city_gb_2650225_household_2011_nrs_2013_census2011_scotland",
+      "region_id": "city:gb-2650225",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 225993,
+      "uncertainty": {
+        "low": 225993,
+        "high": 225993,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2013-12-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Scotland's Census 2011: National Records of Scotland counted usual residents, households and household spaces on Census Day, 27 March 2011, and published them by settlement and council area.",
+        "coverage_notes": "Scotland's Census 2011 2010 settlement \"Edinburgh\"; matched to Edinburgh by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011)."
+      },
+      "citation": {
+        "source_id": "src_nrs_2013_census2011_scotland_tables",
+        "locator": "KS105SC Household composition, Edinburgh, All households",
+        "verbatim_excerpt": "Edinburgh,\"225,993\",\"27,007\",\"61,753\",\"13,394\",\"23,958\",\"26,493\",\"8,498\",\"15,939\",\"6,111\",749,\"13,297\",\"6,553\",\"2,798\",\"6,642\",418,\"12,383\""
+      }
+    },
+    {
+      "id": "obs_city_gb_2651347_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2651347",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 104777,
+      "uncertainty": {
+        "low": 104777,
+        "high": 104777,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Derby - Derby BUASD\" (E35001358); matched to Derby by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Derby - Derby BUASD (E35001358)",
+        "verbatim_excerpt": "\"2011\",\"Derby - Derby BUASD\",\"E35001358\",\"All categories: Household composition\",104777"
+      }
+    },
+    {
+      "id": "obs_city_gb_2652053_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2652053",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 72974,
+      "uncertainty": {
+        "low": 72974,
+        "high": 72974,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Crawley BUA\" (E34004880); matched to Crawley by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Crawley BUA (E34004880)",
+        "verbatim_excerpt": "\"2011\",\"Crawley BUA\",\"E34004880\",\"All categories: Household composition\",72974"
+      }
+    },
+    {
+      "id": "obs_city_gb_2652221_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2652221",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 131706,
+      "uncertainty": {
+        "low": 131706,
+        "high": 131706,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Coventry - Coventry BUASD\" (E35001376); matched to Coventry by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Coventry - Coventry BUASD (E35001376)",
+        "verbatim_excerpt": "\"2011\",\"Coventry - Coventry BUASD\",\"E35001376\",\"All categories: Household composition\",131706"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653225_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2653225",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46796,
+      "uncertainty": {
+        "low": 46796,
+        "high": 46796,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Chesterfield\" (E07000034); matched to Chesterfield by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Chesterfield (E07000034)",
+        "verbatim_excerpt": "\"2011\",\"Chesterfield\",\"E07000034\",\"All categories: Household composition\",46796"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653225_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2653225",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48058,
+      "uncertainty": {
+        "low": 48058,
+        "high": 48058,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Chesterfield (E07000034); matched to Chesterfield by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Chesterfield (E07000034)",
+        "verbatim_excerpt": "\"2021\",\"Chesterfield\",\"E07000034\",48058"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653261_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2653261",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50929,
+      "uncertainty": {
+        "low": 50929,
+        "high": 50929,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Cheltenham\" (E07000078); matched to Cheltenham by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Cheltenham (E07000078)",
+        "verbatim_excerpt": "\"2011\",\"Cheltenham\",\"E07000078\",\"All categories: Household composition\",50929"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653261_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2653261",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52899,
+      "uncertainty": {
+        "low": 52899,
+        "high": 52899,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Cheltenham (E07000078); matched to Cheltenham by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Cheltenham (E07000078)",
+        "verbatim_excerpt": "\"2021\",\"Cheltenham\",\"E07000078\",52899"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653822_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2653822",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 142557,
+      "uncertainty": {
+        "low": 142557,
+        "high": 142557,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Cardiff\" (W06000015); matched to Cardiff by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Cardiff (W06000015)",
+        "verbatim_excerpt": "\"2011\",\"Cardiff\",\"W06000015\",\"All categories: Household composition\",142557"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653822_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2653822",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 147333,
+      "uncertainty": {
+        "low": 147333,
+        "high": 147333,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Cardiff (W06000015); matched to Cardiff by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Cardiff (W06000015)",
+        "verbatim_excerpt": "\"2021\",\"Cardiff\",\"W06000015\",147333"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653941_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2653941",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46714,
+      "uncertainty": {
+        "low": 46714,
+        "high": 46714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 LAD2011 unit \"Cambridge\" (E07000008); matched to Cambridge by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Cambridge (E07000008)",
+        "verbatim_excerpt": "\"2011\",\"Cambridge\",\"E07000008\",\"All categories: Household composition\",46714"
+      }
+    },
+    {
+      "id": "obs_city_gb_2653941_household_2021_ons_2022_census2021_ew_nomis",
+      "region_id": "city:gb-2653941",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52472,
+      "uncertainty": {
+        "low": 52472,
+        "high": 52472,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-03-21",
+        "counted_at_end": "2021-03-21",
+        "reported_at": "2022-12-15",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2021 (England and Wales): ONS counted usual residents and households on Census Day, 21 March 2021, and published the table by local authority district / region.",
+        "coverage_notes": "Census 2021 unit lower-tier local authority Cambridge (E07000008); matched to Cambridge by name and population test (raw/uk_match.tsv). Counts are Census-Day (21 March 2021) usual residents/households; ONS applies disclosure control (small perturbation) to published counts. England and Wales census only. Households = occupied household spaces (usual-resident households)."
+      },
+      "citation": {
+        "source_id": "src_ons_2022_census2021_ew_nomis_bulk",
+        "locator": "TS041 Number of households, Cambridge (E07000008)",
+        "verbatim_excerpt": "\"2021\",\"Cambridge\",\"E07000008\",52472"
+      }
+    },
+    {
+      "id": "obs_city_gb_2654264_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2654264",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 63018,
+      "uncertainty": {
+        "low": 63018,
+        "high": 63018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Burnley BUA\" (E34004743); matched to Burnley by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Burnley BUA (E34004743)",
+        "verbatim_excerpt": "\"2011\",\"Burnley BUA\",\"E34004743\",\"All categories: Household composition\",63018"
+      }
+    },
+    {
+      "id": "obs_city_gb_2654675_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2654675",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 227730,
+      "uncertainty": {
+        "low": 227730,
+        "high": 227730,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Bristol - Bristol BUASD\" (E35001261); matched to Bristol by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Bristol - Bristol BUASD (E35001261)",
+        "verbatim_excerpt": "\"2011\",\"Bristol - Bristol BUASD\",\"E35001261\",\"All categories: Household composition\",227730"
+      }
+    },
+    {
+      "id": "obs_city_gb_2654710_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2654710",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 213958,
+      "uncertainty": {
+        "low": 213958,
+        "high": 213958,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Brighton and Hove BUA\" (E34004748); matched to Brighton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Brighton and Hove BUA (E34004748)",
+        "verbatim_excerpt": "\"2011\",\"Brighton and Hove BUA\",\"E34004748\",\"All categories: Household composition\",213958"
+      }
+    },
+    {
+      "id": "obs_city_gb_2654993_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2654993",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126774,
+      "uncertainty": {
+        "low": 126774,
+        "high": 126774,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"West Yorkshire - Bradford BUASD\" (E35001211); matched to Bradford by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), West Yorkshire - Bradford BUASD (E35001211)",
+        "verbatim_excerpt": "\"2011\",\"West Yorkshire - Bradford BUASD\",\"E35001211\",\"All categories: Household composition\",126774"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655095_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655095",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 84021,
+      "uncertainty": {
+        "low": 84021,
+        "high": 84021,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Bournemouth/Poole - Bournemouth BUASD\" (E35001146); matched to Bournemouth by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Bournemouth/Poole - Bournemouth BUASD (E35001146)",
+        "verbatim_excerpt": "\"2011\",\"Bournemouth/Poole - Bournemouth BUASD\",\"E35001146\",\"All categories: Household composition\",84021"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655237_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655237",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 81080,
+      "uncertainty": {
+        "low": 81080,
+        "high": 81080,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Greater Manchester - Bolton BUASD\" (E35001199); matched to Bolton by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Greater Manchester - Bolton BUASD (E35001199)",
+        "verbatim_excerpt": "\"2011\",\"Greater Manchester - Bolton BUASD\",\"E35001199\",\"All categories: Household composition\",81080"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655459_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655459",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 109835,
+      "uncertainty": {
+        "low": 109835,
+        "high": 109835,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Blackpool BUA\" (E34004900); matched to Blackpool by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Blackpool BUA (E34004900)",
+        "verbatim_excerpt": "\"2011\",\"Blackpool BUA\",\"E34004900\",\"All categories: Household composition\",109835"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655524_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655524",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56941,
+      "uncertainty": {
+        "low": 56941,
+        "high": 56941,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Blackburn BUA\" (E34004557); matched to Blackburn by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Blackburn BUA (E34004557)",
+        "verbatim_excerpt": "\"2011\",\"Blackburn BUA\",\"E34004557\",\"All categories: Household composition\",56941"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655603_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655603",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 416130,
+      "uncertainty": {
+        "low": 416130,
+        "high": 416130,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"West Midlands - Birmingham BUASD\" (E35001166); matched to Birmingham by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), West Midlands - Birmingham BUASD (E35001166)",
+        "verbatim_excerpt": "\"2011\",\"West Midlands - Birmingham BUASD\",\"E35001166\",\"All categories: Household composition\",416130"
+      }
+    },
+    {
+      "id": "obs_city_gb_2655613_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2655613",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 142456,
+      "uncertainty": {
+        "low": 142456,
+        "high": 142456,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Birkenhead BUA\" (E34004654); matched to Birkenhead by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Birkenhead BUA (E34004654)",
+        "verbatim_excerpt": "\"2011\",\"Birkenhead BUA\",\"E34004654\",\"All categories: Household composition\",142456"
+      }
+    },
+    {
+      "id": "obs_city_gb_2656046_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2656046",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 43198,
+      "uncertainty": {
+        "low": 43198,
+        "high": 43198,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUA unit \"Bedford BUA\" (E34004993); matched to Bedford by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Bedford BUA (E34004993)",
+        "verbatim_excerpt": "\"2011\",\"Bedford BUA\",\"E34004993\",\"All categories: Household composition\",43198"
+      }
+    },
+    {
+      "id": "obs_city_gb_2656194_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-2656194",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44691,
+      "uncertainty": {
+        "low": 44691,
+        "high": 44691,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Basildon - Basildon BUASD\" (E35001284); matched to Basildon by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Basildon - Basildon BUASD (E35001284)",
+        "verbatim_excerpt": "\"2011\",\"Basildon - Basildon BUASD\",\"E35001284\",\"All categories: Household composition\",44691"
+      }
+    },
+    {
+      "id": "obs_city_gb_2657832_household_2011_nrs_2013_census2011_scotland",
+      "region_id": "city:gb-2657832",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 97672,
+      "uncertainty": {
+        "low": 97672,
+        "high": 97672,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2013-12-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Scotland's Census 2011: National Records of Scotland counted usual residents, households and household spaces on Census Day, 27 March 2011, and published them by settlement and council area.",
+        "coverage_notes": "Scotland's Census 2011 2010 settlement \"Aberdeen\"; matched to Aberdeen by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011)."
+      },
+      "citation": {
+        "source_id": "src_nrs_2013_census2011_scotland_tables",
+        "locator": "KS105SC Household composition, Aberdeen, All households",
+        "verbatim_excerpt": "Aberdeen,\"97,672\",\"10,989\",\"26,904\",\"6,086\",\"11,010\",\"11,374\",\"4,280\",\"6,901\",\"3,065\",424,\"4,720\",\"3,166\",\"1,293\",\"2,847\",154,\"4,459\""
+      }
+    },
+    {
+      "id": "obs_city_gb_3345439_household_2011_ons_2013_census2011_ew_nomis",
+      "region_id": "city:gb-3345439",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57222,
+      "uncertainty": {
+        "low": 57222,
+        "high": 57222,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-03-27",
+        "counted_at_end": "2011-03-27",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Census 2011 (England and Wales): ONS counted usual residents, households and household spaces on Census Day, 27 March 2011; published as Key Statistics via Nomis.",
+        "coverage_notes": "Census 2011 BUASD unit \"Telford - Telford BUASD\" (E35001307); matched to Telford by name and population test (raw/uk_match.tsv). Counts are Census-Day (27 March 2011). BUASD = built-up area sub-division, BUA = built-up area, LAD = local authority district. ONS Key Statistics via Nomis API (first listed row per cell is used; the API response repeats rows)."
+      },
+      "citation": {
+        "source_id": "src_ons_2013_census2011_ew_nomis_ks",
+        "locator": "KS105EW All categories: Household composition (all households), Telford - Telford BUASD (E35001307)",
+        "verbatim_excerpt": "\"2011\",\"Telford - Telford BUASD\",\"E35001307\",\"All categories: Household composition\",57222"
+      }
+    }
+  ]
+}
