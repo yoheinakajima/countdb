@@ -33,15 +33,24 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - name: Add swap so the build's peak never runs out of memory
+        # The build peaked at 6.0 of the runner's 7.9 GB at 2.7 million counts. Extra swap turns a
+        # larger peak into a slower step instead of a killed one.
+        run: |
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap
+          sudo mkswap /extra-swap && sudo swapon /extra-swap
+          free -m
       - name: Validate repository schemas, DAG, and Three Clocks
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
           $T python3 -m countdb validate 2> >(tee validate-time.log >&2)
-      - name: Build derived outputs, frontier queue, and site data
+      - name: Build the site data and queue summary (derived/ is not written in CI)
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
-          $T python3 -m countdb build-site 2> >(tee build-time.log >&2)
+          $T python3 -m countdb build-site --no-derived 2> >(tee build-time.log >&2)
       - name: Run unit and reconciliation test suite
+        env:
+          COUNTDB_LEDGER_VALIDATED: "1"  # the validate step above checked the whole ledger
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
           $T python3 -m unittest discover -s tests -v 2> >(tee test-time.log >&2)
@@ -49,10 +58,10 @@ jobs:
         if: always()
         run: |
           grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" validate-time.log build-time.log test-time.log || true
-          df -h /; du -sh derived site/data 2>/dev/null || true
+          df -h /; du -sh site/data 2>/dev/null || true
       - name: Keep the explorer site as a downloadable artifact
-        # derived/ (gigabytes at a million observations) is not kept: GitHub's free artifact
-        # storage is 500 MB. Rebuild it locally with `make all`.
+        # derived/ and queue/frontier.jsonl (over ten gigabytes) are not built in CI: rebuild them
+        # locally with `make all`.
         uses: actions/upload-artifact@v4
         with:
           name: countdb-build-${{ github.sha }}

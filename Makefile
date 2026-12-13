@@ -28,4 +28,6 @@ test:
 # build-site runs embed, reconcile and plan itself and writes every output
 # (derived/, queue/frontier.jsonl, queue/summary.json, site/data/), so `all`
 # runs each step once. None of those outputs are committed; see .gitignore.
-all: validate build-site test
+# The test suite re-validates the whole ledger unless told the run already did (make all, CI).
+all: validate build-site
+	COUNTDB_LEDGER_VALIDATED=1 $(MAKE) test

@@ -26,7 +26,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("embed", help="Build 128-dim entity embedding index in derived/embeddings/entities.json")
     sub.add_parser("reconcile", help="Run scoring, rollups, residuals, proxy inference, and conflict checks")
     sub.add_parser("plan", help="Generate ranked agent fill queue in queue/frontier.jsonl")
-    sub.add_parser("build-site", help="Run full pipeline and write the atlas data files to site/data/")
+    p_site = sub.add_parser("build-site", help="Run full pipeline and write the atlas data files to site/data/")
+    p_site.add_argument("--no-derived", action="store_true",
+                        help="Write only site/data, not derived/ or queue/ (CI keeps only the site)")
 
     sp_search = sub.add_parser("search", help="Semantic + lexical search across countable entities")
     sp_search.add_argument("query", help="Natural-language query (e.g., 'puppies', 'skyscrapers')")
@@ -97,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "build-site":
-        bundle = build_site_bundle(state, as_of=args.as_of)
+        bundle = build_site_bundle(state, as_of=args.as_of, write_derived=not args.no_derived)
         print(
             f"Built site bundle: {bundle['reconciled']['summary']['total_reconciled_cells']} cells, "
             f"{bundle['frontier']['summary']['total_tasks']} frontier tasks, "
