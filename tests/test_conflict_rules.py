@@ -85,6 +85,17 @@ class TestConflictRules(unittest.TestCase):
         series = [obs(f"o_a{y}", "src_a", f"{y}-07-01", 1000 + 80 * (y - 2018)) for y in (2018, 2019, 2021, 2022)]
         self.assertEqual(conflicts(series + [obs("o_b2020", "src_b", "2020-07-01", 5000)]), [])
 
+    def test_releases_of_one_publisher_are_one_series(self) -> None:
+        pubs = {"src_2024": "Example  Statistics Office", "src_2025": " example statistics OFFICE"}
+        # Two releases a month apart, 20% different: the later release's figure is the series' next value.
+        later = [obs("o_24", "src_2024", "2023-12-31", 1000), obs("o_25", "src_2025", "2024-01-31", 1200)]
+        self.assertEqual(conflicts(later, pubs), [])
+        # Two different publishers for the same pair of dates do disagree.
+        self.assertEqual(len(conflicts(later, {"src_2024": "One office", "src_2025": "Another office"})), 1)
+        # The same publisher's two releases for the same date are still compared (a revision).
+        revised = [obs("o_24", "src_2024", "2023-12-31", 1000), obs("o_25", "src_2025", "2023-12-31", 1200)]
+        self.assertEqual(len(conflicts(revised, pubs)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

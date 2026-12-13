@@ -86,6 +86,16 @@ def reconcile_repository(
     obs_corr_status: dict[str, str] = {}
     cell_has_conflict: set[tuple[str, str, str]] = set()
 
+    publisher_keys: dict[str, str | None] = {}
+
+    def publisher_key(source_id: str) -> str | None:
+        """The source registry's publisher, ignoring case and spacing (None when it has none)."""
+        if source_id not in publisher_keys:
+            pub = (state.sources.get(source_id) or {}).get("publisher")
+            key = " ".join(pub.split()).casefold() if isinstance(pub, str) else ""
+            publisher_keys[source_id] = key or None
+        return publisher_keys[source_id]
+
     def comparable_pairs(items: list[dict[str, Any]]):
         """Pairs of figures for one cell that ought to agree.
 
@@ -97,6 +107,9 @@ def reconcile_repository(
         time, so two long yearly series are compared year by year rather than every year against
         its neighbours, and only when the two were counted at most `cross_gap` days apart: a
         figure for a year the other source skips has nothing of the same period to be set against.
+        Two sources with the same publisher (successive releases of a yearbook, each registered as
+        a source of its own) are one series: compared for the same date (a revision), never across
+        dates, where the later release's figure is simply the series' next value.
         """
         by_src: dict[str, list[dict[str, Any]]] = {}
         for o in items:
@@ -120,11 +133,13 @@ def reconcile_repository(
                 # begins) are one series with a break, not two sources disagreeing.
                 if len(by_src[srcs[a]]) > 1 and len(by_src[srcs[b]]) > 1 and (a1 < b0 or b1 < a0):
                     continue
+                pub = publisher_key(srcs[a])
+                max_gap = 0 if pub is not None and pub == publisher_key(srcs[b]) else cross_gap
                 for xs, ys in ((by_src[srcs[a]], by_src[srcs[b]]), (by_src[srcs[b]], by_src[srcs[a]])):
                     for o1 in xs:
                         end1 = o1["clocks"]["counted_at_end"]
                         o2 = min(ys, key=lambda o: _days_between(end1, o["clocks"]["counted_at_end"]))
-                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > cross_gap:
+                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > max_gap:
                             continue
                         pair = (o1["id"], o2["id"]) if o1["id"] < o2["id"] else (o2["id"], o1["id"])
                         if pair not in seen:
