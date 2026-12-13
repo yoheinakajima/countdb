@@ -1,0 +1,2224 @@
+{
+  "changeset_id": "cs_2026_12_11_32800_europe_cities_2_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "europe-cities-2"
+  },
+  "summary": "National statistics offices' municipality tables for European and nearby cities that held only population (household, 75 observations)",
+  "sources": [
+    {
+      "id": "src_ine_2026_padron_cifras_oficiales",
+      "title": "INE Spain: Cifras oficiales de poblacion de los municipios espanoles (Revision del Padron Municipal), table 29005",
+      "publisher": "Instituto Nacional de Estadistica (INE), Spain",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29005",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-04",
+      "license": "INE reuse conditions (free reuse with attribution)"
+    },
+    {
+      "id": "src_cbs_2026_regionale_kerncijfers",
+      "title": "CBS Statistics Netherlands: Regionale kerncijfers Nederland (70072ned)",
+      "publisher": "Centraal Bureau voor de Statistiek (CBS)",
+      "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70072ned/table",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-10-16",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "src_cbs_il_2026_localities_file",
+      "title": "Israel Central Bureau of Statistics: Localities file (population of localities)",
+      "publisher": "Central Bureau of Statistics, Israel",
+      "url": "https://www.cbs.gov.il/he/publications/Pages/2019/%D7%99%D7%99%D7%A9%D7%95%D7%91%D7%99%D7%9D-%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C-2019.aspx",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11",
+      "license": "CBS Israel open data"
+    },
+    {
+      "id": "src_bfs_2026_statpop",
+      "title": "FSO Switzerland: Permanent and non permanent resident population by commune, citizenship, sex and age (STATPOP, px-x-0102010000_101)",
+      "publisher": "Federal Statistical Office (FSO/BFS), Switzerland",
+      "url": "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-0102010000_101/-/px-x-0102010000_101.px",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-08-20",
+      "license": "OGD (Swiss open government data) terms of use: free use with source citation"
+    },
+    {
+      "id": "src_ine_pt_2026_resident_population_estimates",
+      "title": "INE Portugal: Resident population by place of residence, sex and age group, annual estimates (0008273)",
+      "publisher": "Instituto Nacional de Estatistica (INE), Portugal",
+      "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&indOcorrCod=0008273",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-07-17",
+      "license": "INE Portugal reuse with attribution"
+    },
+    {
+      "id": "src_dst_2026_folk1a",
+      "title": "Statistics Denmark: FOLK1A Population at the first day of the quarter by municipality, sex, age and marital status",
+      "publisher": "Statistics Denmark (Danmarks Statistik)",
+      "url": "https://www.statbank.dk/FOLK1A",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-10",
+      "license": "Statistics Denmark open data, free use with source"
+    },
+    {
+      "id": "src_dst_2026_bil707",
+      "title": "Statistics Denmark: BIL707 Stock of vehicles as per 1 January by region and type of vehicle",
+      "publisher": "Statistics Denmark (Danmarks Statistik)",
+      "url": "https://www.statbank.dk/BIL707",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-03-24",
+      "license": "Statistics Denmark open data, free use with source"
+    },
+    {
+      "id": "src_istat_2026_permanent_census_municipal",
+      "title": "ISTAT: Permanent population and housing census, municipal tables (resident population by gender and age class, private households, conventional dwellings)",
+      "publisher": "Istituto Nazionale di Statistica (ISTAT), Italy",
+      "url": "https://esploradati.istat.it/databrowser/#/en/dw/categories/IT1,POP,1.0/POP_CENSUS",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11",
+      "license": "CC BY 4.0 (ISTAT open data)"
+    },
+    {
+      "id": "src_insse_2023_census2021_population_age",
+      "title": "INS Romania: Population and Housing Census 2021, Table 1.3.2 resident population by age group, counties, municipalities, towns and communes",
+      "publisher": "Institutul National de Statistica (INS), Romania",
+      "url": "https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive-caracteristici-demografice/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-05-31",
+      "license": "INS Romania open statistical data"
+    },
+    {
+      "id": "src_geostat_2026_population_1jan",
+      "title": "Geostat: Population as of 1 January by regions and self-governed units",
+      "publisher": "National Statistics Office of Georgia (Geostat)",
+      "url": "https://pc-axis.geostat.ge/PXWeb/pxweb/en/Database/Database__Demography__Population/01-population-by-self-governed-unit.px/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-05",
+      "license": "Geostat open data, source citation required"
+    },
+    {
+      "id": "src_destatis_2026_gemeindeverzeichnis",
+      "title": "Destatis: Gemeindeverzeichnis, municipalities in Germany by area, population and postcode (yearly extracts at 31 December)",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugJ/31122025_Auszug_GV.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11",
+      "license": "Datenlizenz Deutschland - Namensnennung 2.0"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_city_it_3172394_household_2020_istat_2026_permanent_census",
+      "region_id": "city:it-3172394",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 373715,
+      "uncertainty": {
+        "low": 373715,
+        "high": 373715,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063049 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063049, year 2020, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063049,NPHH_AV,2020,373715,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172394_household_2021_istat_2026_permanent_census",
+      "region_id": "city:it-3172394",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 374555,
+      "uncertainty": {
+        "low": 374555,
+        "high": 374555,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063049 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063049, year 2021, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063049,NPHH_AV,2021,374555,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172394_household_2022_istat_2026_permanent_census",
+      "region_id": "city:it-3172394",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 377595,
+      "uncertainty": {
+        "low": 377595,
+        "high": 377595,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063049 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063049, year 2022, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063049,NPHH_AV,2022,377595,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172394_household_2023_istat_2026_permanent_census",
+      "region_id": "city:it-3172394",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 379221,
+      "uncertainty": {
+        "low": 379221,
+        "high": 379221,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063049 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063049, year 2023, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063049,NPHH_AV,2023,379221,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172394_household_2024_istat_2026_permanent_census",
+      "region_id": "city:it-3172394",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 379440,
+      "uncertainty": {
+        "low": 379440,
+        "high": 379440,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063049 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063049, year 2024, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063049,NPHH_AV,2024,379440,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172629_household_2020_istat_2026_permanent_census",
+      "region_id": "city:it-3172629",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56425,
+      "uncertainty": {
+        "low": 56425,
+        "high": 56425,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 108033 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 108033, year 2020, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,108033,NPHH_AV,2020,56425,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172629_household_2021_istat_2026_permanent_census",
+      "region_id": "city:it-3172629",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56209,
+      "uncertainty": {
+        "low": 56209,
+        "high": 56209,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 108033 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 108033, year 2021, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,108033,NPHH_AV,2021,56209,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172629_household_2022_istat_2026_permanent_census",
+      "region_id": "city:it-3172629",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56718,
+      "uncertainty": {
+        "low": 56718,
+        "high": 56718,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 108033 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 108033, year 2022, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,108033,NPHH_AV,2022,56718,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172629_household_2023_istat_2026_permanent_census",
+      "region_id": "city:it-3172629",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57337,
+      "uncertainty": {
+        "low": 57337,
+        "high": 57337,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 108033 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 108033, year 2023, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,108033,NPHH_AV,2023,57337,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3172629_household_2024_istat_2026_permanent_census",
+      "region_id": "city:it-3172629",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57702,
+      "uncertainty": {
+        "low": 57702,
+        "high": 57702,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 108033 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 108033, year 2024, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,108033,NPHH_AV,2024,57702,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3173435_household_2020_istat_2026_permanent_census",
+      "region_id": "city:it-3173435",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 735776,
+      "uncertainty": {
+        "low": 735776,
+        "high": 735776,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 015146 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 015146, year 2020, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,015146,NPHH_AV,2020,735776,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3173435_household_2021_istat_2026_permanent_census",
+      "region_id": "city:it-3173435",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 720361,
+      "uncertainty": {
+        "low": 720361,
+        "high": 720361,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 015146 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 015146, year 2021, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,015146,NPHH_AV,2021,720361,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3173435_household_2022_istat_2026_permanent_census",
+      "region_id": "city:it-3173435",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 730559,
+      "uncertainty": {
+        "low": 730559,
+        "high": 730559,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 015146 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 015146, year 2022, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,015146,NPHH_AV,2022,730559,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3173435_household_2023_istat_2026_permanent_census",
+      "region_id": "city:it-3173435",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 743276,
+      "uncertainty": {
+        "low": 743276,
+        "high": 743276,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 015146 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 015146, year 2023, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,015146,NPHH_AV,2023,743276,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3173435_household_2024_istat_2026_permanent_census",
+      "region_id": "city:it-3173435",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 741887,
+      "uncertainty": {
+        "low": 741887,
+        "high": 741887,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 015146 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 015146, year 2024, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,015146,NPHH_AV,2024,741887,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3176059_household_2020_istat_2026_permanent_census",
+      "region_id": "city:it-3176059",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 43912,
+      "uncertainty": {
+        "low": 43912,
+        "high": 43912,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063034 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063034, year 2020, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063034,NPHH_AV,2020,43912,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3176059_household_2021_istat_2026_permanent_census",
+      "region_id": "city:it-3176059",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44630,
+      "uncertainty": {
+        "low": 44630,
+        "high": 44630,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063034 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063034, year 2021, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063034,NPHH_AV,2021,44630,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3176059_household_2022_istat_2026_permanent_census",
+      "region_id": "city:it-3176059",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45553,
+      "uncertainty": {
+        "low": 45553,
+        "high": 45553,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063034 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063034, year 2022, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063034,NPHH_AV,2022,45553,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3176059_household_2023_istat_2026_permanent_census",
+      "region_id": "city:it-3176059",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46060,
+      "uncertainty": {
+        "low": 46060,
+        "high": 46060,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063034 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063034, year 2023, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063034,NPHH_AV,2023,46060,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_it_3176059_household_2024_istat_2026_permanent_census",
+      "region_id": "city:it-3176059",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46571,
+      "uncertainty": {
+        "low": 46571,
+        "high": 46571,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "ISTAT permanent census: number of private households resident in the municipality, from the integrated registers and census surveys.",
+        "coverage_notes": "ISTAT municipality 063034 matched to this city by name and population test (raw/city_match_it.tsv). Permanent census year Y figures are the resident population at the end of Y (equal to the 1 January Y+1 population in ISTAT dataflow 22_289); the exact reference date is not printed in the saved file, so the counted period is the calendar year. Private households only (institutional households excluded); whole-number values only."
+      },
+      "citation": {
+        "source_id": "src_istat_2026_permanent_census_municipal",
+        "locator": "ISTAT DF_DCSS_FAM_POP_TV_1, municipality 063034, year 2024, indicator NPHH_AV (number of private households)",
+        "verbatim_excerpt": "IT1:DF_DCSS_FAM_POP_TV_1(1.0),A,063034,NPHH_AV,2024,46571,,,,TIPO_DATO_CENS_POP_NPHH_AV_N1,,,,"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2015_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 67658,
+      "uncertainty": {
+        "low": 67658,
+        "high": 67658,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2015 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2015, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2015JJ00\",\"TotaalParticuliereHuishoudens_51\":67658.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2016_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 68240,
+      "uncertainty": {
+        "low": 68240,
+        "high": 68240,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2016 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2016, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2016JJ00\",\"TotaalParticuliereHuishoudens_51\":68240.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2017_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 69063,
+      "uncertainty": {
+        "low": 69063,
+        "high": 69063,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2017 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2017, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2017JJ00\",\"TotaalParticuliereHuishoudens_51\":69063.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2018_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 69626,
+      "uncertainty": {
+        "low": 69626,
+        "high": 69626,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2018 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2018, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2018JJ00\",\"TotaalParticuliereHuishoudens_51\":69626.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2019_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 69962,
+      "uncertainty": {
+        "low": 69962,
+        "high": 69962,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2019 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2019, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2019JJ00\",\"TotaalParticuliereHuishoudens_51\":69962.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2020_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70358,
+      "uncertainty": {
+        "low": 70358,
+        "high": 70358,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2020 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2020, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2020JJ00\",\"TotaalParticuliereHuishoudens_51\":70358.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2021_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70545,
+      "uncertainty": {
+        "low": 70545,
+        "high": 70545,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2021 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2021, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2021JJ00\",\"TotaalParticuliereHuishoudens_51\":70545.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2022_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70806,
+      "uncertainty": {
+        "low": 70806,
+        "high": 70806,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2022 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2022, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2022JJ00\",\"TotaalParticuliereHuishoudens_51\":70806.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2023_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 72213,
+      "uncertainty": {
+        "low": 72213,
+        "high": 72213,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2023 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2023, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2023JJ00\",\"TotaalParticuliereHuishoudens_51\":72213.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2024_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73077,
+      "uncertainty": {
+        "low": 73077,
+        "high": 73077,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2024 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2024, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2024JJ00\",\"TotaalParticuliereHuishoudens_51\":73077.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2744114_household_2025_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2744114",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73883,
+      "uncertainty": {
+        "low": 73883,
+        "high": 73883,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0479 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2025 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0479 (Zaanstad), period 2025, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0479\",\"Perioden\":\"2025JJ00\",\"TotaalParticuliereHuishoudens_51\":73883.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2015_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 47814,
+      "uncertainty": {
+        "low": 47814,
+        "high": 47814,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2015 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2015, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2015JJ00\",\"TotaalParticuliereHuishoudens_51\":47814.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2016_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 47855,
+      "uncertainty": {
+        "low": 47855,
+        "high": 47855,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2016 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2016, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2016JJ00\",\"TotaalParticuliereHuishoudens_51\":47855.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2017_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48284,
+      "uncertainty": {
+        "low": 48284,
+        "high": 48284,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2017 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2017, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2017JJ00\",\"TotaalParticuliereHuishoudens_51\":48284.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2018_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48387,
+      "uncertainty": {
+        "low": 48387,
+        "high": 48387,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2018 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2018, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2018JJ00\",\"TotaalParticuliereHuishoudens_51\":48387.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2019_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48429,
+      "uncertainty": {
+        "low": 48429,
+        "high": 48429,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2019 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2019, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2019JJ00\",\"TotaalParticuliereHuishoudens_51\":48429.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2020_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48631,
+      "uncertainty": {
+        "low": 48631,
+        "high": 48631,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2020 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2020, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2020JJ00\",\"TotaalParticuliereHuishoudens_51\":48631.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2021_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48553,
+      "uncertainty": {
+        "low": 48553,
+        "high": 48553,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2021 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2021, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2021JJ00\",\"TotaalParticuliereHuishoudens_51\":48553.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2022_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49111,
+      "uncertainty": {
+        "low": 49111,
+        "high": 49111,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2022 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2022, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2022JJ00\",\"TotaalParticuliereHuishoudens_51\":49111.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2023_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49738,
+      "uncertainty": {
+        "low": 49738,
+        "high": 49738,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2023 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2023, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2023JJ00\",\"TotaalParticuliereHuishoudens_51\":49738.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2024_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50288,
+      "uncertainty": {
+        "low": 50288,
+        "high": 50288,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2024 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2024, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2024JJ00\",\"TotaalParticuliereHuishoudens_51\":50288.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756136_household_2025_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756136",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50573,
+      "uncertainty": {
+        "low": 50573,
+        "high": 50573,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0114 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2025 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0114 (Emmen), period 2025, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0114\",\"Perioden\":\"2025JJ00\",\"TotaalParticuliereHuishoudens_51\":50573.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2015_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54592,
+      "uncertainty": {
+        "low": 54592,
+        "high": 54592,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2015 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2015, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2015JJ00\",\"TotaalParticuliereHuishoudens_51\":54592.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2016_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54780,
+      "uncertainty": {
+        "low": 54780,
+        "high": 54780,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2016 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2016, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2016JJ00\",\"TotaalParticuliereHuishoudens_51\":54780.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2017_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54965,
+      "uncertainty": {
+        "low": 54965,
+        "high": 54965,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2017 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2017, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2017JJ00\",\"TotaalParticuliereHuishoudens_51\":54965.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2018_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54764,
+      "uncertainty": {
+        "low": 54764,
+        "high": 54764,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2018 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2018, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2018JJ00\",\"TotaalParticuliereHuishoudens_51\":54764.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2019_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54645,
+      "uncertainty": {
+        "low": 54645,
+        "high": 54645,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2019 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2019, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2019JJ00\",\"TotaalParticuliereHuishoudens_51\":54645.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2020_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55014,
+      "uncertainty": {
+        "low": 55014,
+        "high": 55014,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2020 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2020, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2020JJ00\",\"TotaalParticuliereHuishoudens_51\":55014.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2021_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55136,
+      "uncertainty": {
+        "low": 55136,
+        "high": 55136,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2021 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2021, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2021JJ00\",\"TotaalParticuliereHuishoudens_51\":55136.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2022_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55514,
+      "uncertainty": {
+        "low": 55514,
+        "high": 55514,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2022 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2022, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2022JJ00\",\"TotaalParticuliereHuishoudens_51\":55514.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2023_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56730,
+      "uncertainty": {
+        "low": 56730,
+        "high": 56730,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2023 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2023, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2023JJ00\",\"TotaalParticuliereHuishoudens_51\":56730.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2024_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57353,
+      "uncertainty": {
+        "low": 57353,
+        "high": 57353,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2024 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2024, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2024JJ00\",\"TotaalParticuliereHuishoudens_51\":57353.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2756669_household_2025_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2756669",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57807,
+      "uncertainty": {
+        "low": 57807,
+        "high": 57807,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0505 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2025 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0505 (Dordrecht), period 2025, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0505\",\"Perioden\":\"2025JJ00\",\"TotaalParticuliereHuishoudens_51\":57807.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2015_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56998,
+      "uncertainty": {
+        "low": 56998,
+        "high": 56998,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2015 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2015, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2015JJ00\",\"TotaalParticuliereHuishoudens_51\":56998.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2016_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56904,
+      "uncertainty": {
+        "low": 56904,
+        "high": 56904,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2016 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2016, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2016JJ00\",\"TotaalParticuliereHuishoudens_51\":56904.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2017_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57195,
+      "uncertainty": {
+        "low": 57195,
+        "high": 57195,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2017 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2017, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2017JJ00\",\"TotaalParticuliereHuishoudens_51\":57195.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2018_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58073,
+      "uncertainty": {
+        "low": 58073,
+        "high": 58073,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2018 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2018, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2018JJ00\",\"TotaalParticuliereHuishoudens_51\":58073.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2019_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58742,
+      "uncertainty": {
+        "low": 58742,
+        "high": 58742,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2019 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2019, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2019JJ00\",\"TotaalParticuliereHuishoudens_51\":58742.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2020_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58852,
+      "uncertainty": {
+        "low": 58852,
+        "high": 58852,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2020 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2020, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2020JJ00\",\"TotaalParticuliereHuishoudens_51\":58852.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2021_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58543,
+      "uncertainty": {
+        "low": 58543,
+        "high": 58543,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2021 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2021, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2021JJ00\",\"TotaalParticuliereHuishoudens_51\":58543.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2022_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 59332,
+      "uncertainty": {
+        "low": 59332,
+        "high": 59332,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2022 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2022, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2022JJ00\",\"TotaalParticuliereHuishoudens_51\":59332.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2023_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 60515,
+      "uncertainty": {
+        "low": 60515,
+        "high": 60515,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2023 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2023, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2023JJ00\",\"TotaalParticuliereHuishoudens_51\":60515.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2024_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 63517,
+      "uncertainty": {
+        "low": 63517,
+        "high": 63517,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2024 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2024, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2024JJ00\",\"TotaalParticuliereHuishoudens_51\":63517.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2757345_household_2025_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2757345",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 63476,
+      "uncertainty": {
+        "low": 63476,
+        "high": 63476,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0503 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2025 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0503 (Delft), period 2025, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0503\",\"Perioden\":\"2025JJ00\",\"TotaalParticuliereHuishoudens_51\":63476.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2015_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50002,
+      "uncertainty": {
+        "low": 50002,
+        "high": 50002,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2015 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2015, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2015JJ00\",\"TotaalParticuliereHuishoudens_51\":50002.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2016_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50431,
+      "uncertainty": {
+        "low": 50431,
+        "high": 50431,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2016 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2016, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2016JJ00\",\"TotaalParticuliereHuishoudens_51\":50431.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2017_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 50917,
+      "uncertainty": {
+        "low": 50917,
+        "high": 50917,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2017 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2017, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2017JJ00\",\"TotaalParticuliereHuishoudens_51\":50917.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2018_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 51225,
+      "uncertainty": {
+        "low": 51225,
+        "high": 51225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2018 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2018, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2018JJ00\",\"TotaalParticuliereHuishoudens_51\":51225.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2019_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 51654,
+      "uncertainty": {
+        "low": 51654,
+        "high": 51654,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2019 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2019, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2019JJ00\",\"TotaalParticuliereHuishoudens_51\":51654.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2020_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52179,
+      "uncertainty": {
+        "low": 52179,
+        "high": 52179,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2020 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2020, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2020JJ00\",\"TotaalParticuliereHuishoudens_51\":52179.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2021_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 52607,
+      "uncertainty": {
+        "low": 52607,
+        "high": 52607,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2021 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2021, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2021JJ00\",\"TotaalParticuliereHuishoudens_51\":52607.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2022_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 53187,
+      "uncertainty": {
+        "low": 53187,
+        "high": 53187,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2022 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2022, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2022JJ00\",\"TotaalParticuliereHuishoudens_51\":53187.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2023_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 53822,
+      "uncertainty": {
+        "low": 53822,
+        "high": 53822,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2023 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2023, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2023JJ00\",\"TotaalParticuliereHuishoudens_51\":53822.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2024_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54312,
+      "uncertainty": {
+        "low": 54312,
+        "high": 54312,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2024 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2024, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2024JJ00\",\"TotaalParticuliereHuishoudens_51\":54312.0"
+      }
+    },
+    {
+      "id": "obs_city_nl_2759899_household_2025_cbs_2026_regionale_kerncijfe",
+      "region_id": "city:nl-2759899",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54740,
+      "uncertainty": {
+        "low": 54740,
+        "high": 54740,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-10-16",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "CBS compiles municipal figures from the population register (BRP), the dwelling and building register (BAG) and the vehicle register (RDW).",
+        "coverage_notes": "CBS private households (1 January); municipality GM0361 matched to this city by name and population test (raw/city_match_nl.tsv). Period 2025 is the 1 January situation."
+      },
+      "citation": {
+        "source_id": "src_cbs_2026_regionale_kerncijfers",
+        "locator": "CBS table 70072ned, municipality GM0361 (Alkmaar), period 2025, field TotaalParticuliereHuishoudens_51",
+        "verbatim_excerpt": "\"RegioS\":\"GM0361\",\"Perioden\":\"2025JJ00\",\"TotaalParticuliereHuishoudens_51\":54740.0"
+      }
+    }
+  ]
+}
