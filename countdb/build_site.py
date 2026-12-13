@@ -54,8 +54,10 @@ from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
 FORMAT_VERSION = 4
-# Target sizes. No data file may exceed 1.5 MB; the targets leave room for a last group.
-DETAIL_FILE_BYTES = 1_400_000
+# Target sizes. No data file may exceed 2 MB (scripts/check_site_budget.py); the targets leave room for a
+# last group. Detail files are larger than the rest because there are many of them and the atlas holds at
+# most 512 files.
+DETAIL_FILE_BYTES = 1_700_000
 PACK_FILE_BYTES = 900_000
 SERIES_FILE_BYTES = 1_100_000
 # Levels whose regions and cells live in country packs rather than the core.
