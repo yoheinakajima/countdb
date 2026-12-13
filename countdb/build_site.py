@@ -52,7 +52,7 @@ from pathlib import Path
 from typing import Any
 
 from countdb.embed import build_entity_embeddings
-from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact
+from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
@@ -314,18 +314,24 @@ class _DetailWriter:
             self.number += 1
         self.index.setdefault(eid, {})[bucket] = self.number
 
-    def add(self, eid: str, rid: str, bk: str, obs: dict[str, Any], conflict: dict[str, Any] | None) -> None:
+    def add(self, eid: str, rid: str, bk: str, obs: dict[str, Any], conflict: dict[str, Any] | None,
+            texts: tuple[Any, Any, Any, Any] | None = None) -> None:
+        """texts: the observation's (quote, locator, link, coverage notes) when the loader left them in
+        the ledger (see load_texts); otherwise they are read from the observation."""
         unc = obs.get("uncertainty") or {}
         clocks = obs.get("clocks") or {}
         meth = obs.get("methodology") or {}
         cit = obs.get("citation") or {}
         lin = obs.get("lineage") or {}
         score = obs.get("score") or {}
+        if texts is None:
+            texts = (cit.get("verbatim_excerpt"), cit.get("locator"), cit.get("direct_url"), meth.get("coverage_notes"))
+        quote, locator, url, notes = texts
         t = self.texts
         meta = (
             clocks.get("counted_at_start") or "", clocks.get("counted_at_end") or "",
             clocks.get("reported_at") or "", clocks.get("discovered_at") or "",
-            meth.get("type") or "", cit.get("source_id") or "", t["url"].add(cit.get("direct_url")),
+            meth.get("type") or "", cit.get("source_id") or "", t["url"].add(url),
             _num(score.get("authority_pts", 0)), _num(score.get("methodology_pts", 0)),
             _num(score.get("verifiability_pts", 0)), _num(score.get("precision_pts", 0)),
             _num(score.get("corroboration_pts", 0)), _num(score.get("effective_score", 0)),
@@ -335,9 +341,9 @@ class _DetailWriter:
         if meta not in self.meta:
             self.meta[meta] = len(self.meta)
             self.rows_size += 140
-        row: list[Any] = [self.meta[meta], _num(obs.get("value")), t["quote"].add(cit.get("verbatim_excerpt")),
-                          t["locator"].add(cit.get("locator")), t["how"].add(meth.get("how_summary")),
-                          t["notes"].add(meth.get("coverage_notes"))]
+        row: list[Any] = [self.meta[meta], _num(obs.get("value")), t["quote"].add(quote),
+                          t["locator"].add(locator), t["how"].add(meth.get("how_summary")),
+                          t["notes"].add(notes)]
         ranged = unc.get("low") is not None and unc.get("high") is not None and unc.get("low") != unc.get("high")
         formula = lin.get("formula") or ""
         if ranged or formula:
@@ -554,6 +560,16 @@ def compile_site(
 
     # ---- Provenance, one file at a time ----
     detail_order.sort()
+    # When the loader left the quotes in the ledger, read back those of the headline figures only.
+    texts: dict[str, tuple[Any, Any, Any, Any]] = {}
+    if state.lazy_texts:
+        wanted: dict[str, set[str]] = {}
+        for *_, i in detail_order:
+            best = cells[i]["best"]
+            if not best.get("is_inferred"):
+                wanted.setdefault(best["_ledger_file"], set()).add(best["id"])
+        texts = load_texts(state.root, wanted)
+        del wanted
     writer = _DetailWriter(sink, lim["detail"])
     start = 0
     while start < len(detail_order):
@@ -563,11 +579,13 @@ def compile_site(
             stop += 1
         writer.start_group(eid, bucket, stop - start)
         for _, _, rid, bk, i in detail_order[start:stop]:
-            writer.add(eid, rid, bk, cells[i]["best"], conflicts.get((eid, rid, bk)))
+            best = cells[i]["best"]
+            writer.add(eid, rid, bk, best, conflicts.get((eid, rid, bk)),
+                       texts[best["id"]] if state.lazy_texts and not best.get("is_inferred") else None)
         start = stop
     writer.flush()
     sink("detail/index.json", {"files": writer.number, "groups": writer.index})
-    del detail_order
+    del detail_order, texts
 
     # ---- Breakdowns and yearly series of the core regions, per thing ----
     parts_index: dict[str, list[str]] = {}

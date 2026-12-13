@@ -46,6 +46,19 @@ def generate_frontier(
     # Each task is kept as its finished JSON line plus its sort key: at a million tasks the dicts
     # themselves cost about twice as much memory, and only the first few are ever read back.
     tasks: list[tuple[int, float, str, str]] = []
+    # When only the first keep_tasks are wanted and nothing goes to disk (the CI site build), only
+    # those are kept. Every task is still counted; holding all of them (1.7 million at four million
+    # counts) cost about a gigabyte for a list the site shows 1,500 of. Task ids are unique, so the
+    # first keep_tasks in (phase, -priority, id) order are the same whichever way they are found.
+    bounded = keep_tasks is not None and not write_disk
+    worst: tuple[int, float, str] | None = None  # sort key of the last task kept, once keep_tasks are
+
+    def trim() -> None:
+        nonlocal worst
+        tasks.sort(key=lambda t: t[:3])
+        del tasks[keep_tasks:]
+        if keep_tasks and len(tasks) == keep_tasks:
+            worst = tasks[-1][:3]
     seen_task_ids: set[str] = set()
     by_phase: dict[int, int] = {}
     by_type: dict[str, int] = {}
@@ -92,7 +105,15 @@ def generate_frontier(
         by_type[task_type] = by_type.get(task_type, 0) + 1
         if item["status"] == "open":
             open_count += 1
-        tasks.append((phase, -item["priority_score"], task_id, json.dumps(item, ensure_ascii=False)))
+        key = (phase, -item["priority_score"], task_id)
+        if bounded:
+            if not keep_tasks or (worst is not None and key > worst):
+                return  # counted, but it can never be among the first keep_tasks
+            tasks.append((*key, json.dumps(item, ensure_ascii=False)))
+            if len(tasks) >= 2 * keep_tasks + 1024:
+                trim()
+            return
+        tasks.append((*key, json.dumps(item, ensure_ascii=False)))
 
     # A. Phase 0: Incomplete regional partitions
     for rid, r in sorted(state.regions.items()):
@@ -273,11 +294,14 @@ def generate_frontier(
 
     seen_task_ids.clear()
     members_cache.clear()
-    tasks.sort(key=lambda t: t[:3])
+    if bounded:
+        trim()
+    else:
+        tasks.sort(key=lambda t: t[:3])
 
     summary = {
         "as_of": as_of_date,
-        "total_tasks": len(tasks),
+        "total_tasks": sum(by_phase.values()),
         "open_tasks": open_count,
         "by_phase": {f"phase_{p}": by_phase.get(p, 0) for p in range(5)},
         "by_task_type": {tt: by_type[tt] for tt in sorted(by_type)},

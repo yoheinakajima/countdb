@@ -34,8 +34,9 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
       - name: Add swap so the build's peak never runs out of memory
-        # The build peaked at 6.0 of the runner's 7.9 GB at 2.7 million counts. Extra swap turns a
-        # larger peak into a slower step instead of a killed one.
+        # The steps hold as little of the ledger as they can (README, "Memory on a Large Ledger"),
+        # but the build still grows with it. Extra swap turns a peak above the runner's 7.9 GB into
+        # a slower step instead of a killed one.
         run: |
           sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap
           sudo mkswap /extra-swap && sudo swapon /extra-swap

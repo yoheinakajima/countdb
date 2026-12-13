@@ -91,9 +91,148 @@ def _validate_with_jsonschema(state: RepositoryState, report: ValidationReport) 
     report.warnings.extend(checker.warnings)
 
 
-def validate_repository(state: RepositoryState, schema_checker: SchemaChecker | None = None) -> ValidationReport:
+def _empirical_methods(state: RepositoryState) -> set[str]:
+    return {m for m, cfg in state.policy.get("methodology_types", {}).items() if cfg.get("empirical")}
+
+
+def _observation_errors(
+    state: RepositoryState, oid: str, obs: dict[str, Any], allowed: set[str], known_ids: Any
+) -> list[str]:
+    """Every problem with one observation, in a fixed order. known_ids: the observation ids of the
+    whole ledger (anything supporting `in`), for supersedes_observation_id."""
+    errors: list[str] = []
+    ctx = f"Observation '{oid}'"
+    rid = obs.get("region_id")
+    eid = obs.get("entity_id")
+    if rid not in state.regions:
+        errors.append(f"{ctx}: unknown region_id '{rid}'.")
+    if eid not in state.entities:
+        errors.append(f"{ctx}: unknown entity_id '{eid}'.")
+
+    bdown = obs.get("breakdown", {})
+    if eid in state.entities and bdown:
+        dims = state.entities[eid].get("breakdown_dimensions", {})
+        for dim_key, bucket_val in bdown.items():
+            if dim_key not in dims:
+                errors.append(
+                    f"{ctx}: breakdown dimension '{dim_key}' is not defined on entity '{eid}'."
+                )
+            elif bucket_val not in dims[dim_key].get("buckets", []):
+                errors.append(
+                    f"{ctx}: breakdown bucket '{bucket_val}' is not valid for '{eid}.{dim_key}'."
+                )
+
+    val = obs.get("value", 0)
+    unc = obs.get("uncertainty", {})
+    low = unc.get("low", 0)
+    high = unc.get("high", 0)
+    if not (low <= val <= high):
+        errors.append(
+            f"{ctx}: uncertainty bounds [{low}, {high}] do not contain value={val}."
+        )
+
+    mtype = obs.get("methodology", {}).get("type")
+    if mtype not in allowed:
+        errors.append(
+            f"{ctx}: methodology.type '{mtype}' is not an allowed empirical method "
+            f"(inferred_* types are system-generated only)."
+        )
+
+    clocks = obs.get("clocks", {})
+    c_start = _parse_iso_date(clocks.get("counted_at_start", ""), f"{ctx}.counted_at_start", errors)
+    c_end = _parse_iso_date(clocks.get("counted_at_end", ""), f"{ctx}.counted_at_end", errors)
+    r_at = _parse_iso_date(clocks.get("reported_at", ""), f"{ctx}.reported_at", errors)
+    d_at = _parse_iso_date(clocks.get("discovered_at", ""), f"{ctx}.discovered_at", errors)
+    if clocks.get("last_verified_at"):
+        _parse_iso_date(clocks["last_verified_at"], f"{ctx}.last_verified_at", errors)
+
+    if c_start and c_end and c_start > c_end:
+        errors.append(
+            f"{ctx}: counted_at_start ({c_start}) cannot be after counted_at_end ({c_end})."
+        )
+    if c_end and r_at and c_end > r_at:
+        is_proj = bool(clocks.get("is_forward_projection")) and mtype == "model_projection"
+        if not is_proj:
+            errors.append(
+                f"{ctx}: counted_at_end ({c_end}) is after reported_at ({r_at}) "
+                f"without is_forward_projection=true and methodology.type='model_projection'."
+            )
+    if r_at and d_at and r_at > d_at:
+        errors.append(
+            f"{ctx}: reported_at ({r_at}) cannot be after discovered_at ({d_at})."
+        )
+
+    cit = obs.get("citation", {})
+    sid = cit.get("source_id")
+    if sid not in state.sources:
+        errors.append(f"{ctx}: unknown citation.source_id '{sid}'.")
+
+    sup = obs.get("supersedes_observation_id")
+    if sup:
+        if sup not in known_ids:
+            errors.append(f"{ctx}: supersedes_observation_id '{sup}' does not exist.")
+        if sup == oid:
+            errors.append(f"{ctx}: observation cannot supersede itself.")
+        if not obs.get("correction_reason"):
+            errors.append(
+                f"{ctx}: supersedes_observation_id requires a non-empty correction_reason."
+            )
+    return errors
+
+
+class ObservationChecker:
+    """Checks each observation as load_repository reads it (pass it as on_observation, then to
+    validate_repository), so `validate` never holds the ledger: at four million observations
+    keeping every one cost over six gigabytes. An observation is checked at once when everything
+    it refers to is already registered; one whose region, thing or source a later changeset may
+    still register, or that supersedes another, is kept and checked at the end. Messages are
+    reported in ledger order, as validate_repository reports them for a loaded ledger (an id that
+    occurs twice, itself an error, is checked once per copy rather than once)."""
+
+    def __init__(self) -> None:
+        self._allowed: set[str] | None = None
+        self._ordinal = 0
+        self._errors: list[tuple[int, list[str]]] = []
+        self._deferred: list[tuple[int, dict[str, Any]]] = []
+
+    def __call__(self, state: RepositoryState, obs: dict[str, Any]) -> None:
+        if self._allowed is None:
+            self._allowed = _empirical_methods(state)
+        self._ordinal += 1
+        cit = obs.get("citation", {})
+        sid = cit.get("source_id") if isinstance(cit, dict) else None
+        if (
+            obs.get("supersedes_observation_id")
+            or obs.get("region_id") not in state.regions
+            or obs.get("entity_id") not in state.entities
+            or sid not in state.sources
+        ):
+            self._deferred.append((self._ordinal, obs))
+            return
+        errs = _observation_errors(state, obs["id"], obs, self._allowed, state.streamed_ids)
+        if errs:
+            self._errors.append((self._ordinal, errs))
+
+    def finish(self, state: RepositoryState) -> list[str]:
+        allowed = self._allowed if self._allowed is not None else _empirical_methods(state)
+        for ordinal, obs in self._deferred:
+            errs = _observation_errors(state, obs["id"], obs, allowed, state.streamed_ids)
+            if errs:
+                self._errors.append((ordinal, errs))
+        self._deferred.clear()
+        self._errors.sort(key=lambda e: e[0])
+        return [msg for _, errs in self._errors for msg in errs]
+
+
+def validate_repository(
+    state: RepositoryState,
+    schema_checker: SchemaChecker | None = None,
+    observation_checker: ObservationChecker | None = None,
+) -> ValidationReport:
     """schema_checker: the SchemaChecker that load_repository was given as check_file, if any;
-    otherwise the raw files kept by load_repository(keep_raw=True) are schema-checked here."""
+    otherwise the raw files kept by load_repository(keep_raw=True) are schema-checked here.
+    observation_checker: the ObservationChecker load_repository was given as on_observation, if
+    any; otherwise the loaded observations (state.observations) are checked here."""
     report = ValidationReport()
 
     for dup in state.duplicate_ids:
@@ -188,86 +327,11 @@ def validate_repository(state: RepositoryState, schema_checker: SchemaChecker | 
         if src.get("published_at"):
             _parse_iso_date(src["published_at"], f"Source '{sid}'.published_at", report.errors)
 
-    allowed_empirical_methods = {
-        m for m, cfg in state.policy.get("methodology_types", {}).items() if cfg.get("empirical")
-    }
-
-    for oid, obs in state.observations.items():
-        ctx = f"Observation '{oid}'"
-        rid = obs.get("region_id")
-        eid = obs.get("entity_id")
-        if rid not in state.regions:
-            report.errors.append(f"{ctx}: unknown region_id '{rid}'.")
-        if eid not in state.entities:
-            report.errors.append(f"{ctx}: unknown entity_id '{eid}'.")
-
-        bdown = obs.get("breakdown", {})
-        if eid in state.entities and bdown:
-            dims = state.entities[eid].get("breakdown_dimensions", {})
-            for dim_key, bucket_val in bdown.items():
-                if dim_key not in dims:
-                    report.errors.append(
-                        f"{ctx}: breakdown dimension '{dim_key}' is not defined on entity '{eid}'."
-                    )
-                elif bucket_val not in dims[dim_key].get("buckets", []):
-                    report.errors.append(
-                        f"{ctx}: breakdown bucket '{bucket_val}' is not valid for '{eid}.{dim_key}'."
-                    )
-
-        val = obs.get("value", 0)
-        unc = obs.get("uncertainty", {})
-        low = unc.get("low", 0)
-        high = unc.get("high", 0)
-        if not (low <= val <= high):
-            report.errors.append(
-                f"{ctx}: uncertainty bounds [{low}, {high}] do not contain value={val}."
-            )
-
-        mtype = obs.get("methodology", {}).get("type")
-        if mtype not in allowed_empirical_methods:
-            report.errors.append(
-                f"{ctx}: methodology.type '{mtype}' is not an allowed empirical method "
-                f"(inferred_* types are system-generated only)."
-            )
-
-        clocks = obs.get("clocks", {})
-        c_start = _parse_iso_date(clocks.get("counted_at_start", ""), f"{ctx}.counted_at_start", report.errors)
-        c_end = _parse_iso_date(clocks.get("counted_at_end", ""), f"{ctx}.counted_at_end", report.errors)
-        r_at = _parse_iso_date(clocks.get("reported_at", ""), f"{ctx}.reported_at", report.errors)
-        d_at = _parse_iso_date(clocks.get("discovered_at", ""), f"{ctx}.discovered_at", report.errors)
-        if clocks.get("last_verified_at"):
-            _parse_iso_date(clocks["last_verified_at"], f"{ctx}.last_verified_at", report.errors)
-
-        if c_start and c_end and c_start > c_end:
-            report.errors.append(
-                f"{ctx}: counted_at_start ({c_start}) cannot be after counted_at_end ({c_end})."
-            )
-        if c_end and r_at and c_end > r_at:
-            is_proj = bool(clocks.get("is_forward_projection")) and mtype == "model_projection"
-            if not is_proj:
-                report.errors.append(
-                    f"{ctx}: counted_at_end ({c_end}) is after reported_at ({r_at}) "
-                    f"without is_forward_projection=true and methodology.type='model_projection'."
-                )
-        if r_at and d_at and r_at > d_at:
-            report.errors.append(
-                f"{ctx}: reported_at ({r_at}) cannot be after discovered_at ({d_at})."
-            )
-
-        cit = obs.get("citation", {})
-        sid = cit.get("source_id")
-        if sid not in state.sources:
-            report.errors.append(f"{ctx}: unknown citation.source_id '{sid}'.")
-
-        sup = obs.get("supersedes_observation_id")
-        if sup:
-            if sup not in state.observations:
-                report.errors.append(f"{ctx}: supersedes_observation_id '{sup}' does not exist.")
-            if sup == oid:
-                report.errors.append(f"{ctx}: observation cannot supersede itself.")
-            if not obs.get("correction_reason"):
-                report.errors.append(
-                    f"{ctx}: supersedes_observation_id requires a non-empty correction_reason."
-                )
+    if observation_checker is not None:
+        report.errors.extend(observation_checker.finish(state))
+    else:
+        allowed = _empirical_methods(state)
+        for oid, obs in state.observations.items():
+            report.errors.extend(_observation_errors(state, oid, obs, allowed, state.observations))
 
     return report

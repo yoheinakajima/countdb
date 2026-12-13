@@ -35,6 +35,14 @@ gh run download "$run" --repo <owner>/countdb --dir build
 ```
 It unpacks to `build/countdb-build-<sha>/`, which holds `queue/summary.json` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
 
+## Memory on a Large Ledger
+CI runs on a machine with about 8 GB of memory, so the commands it runs never hold more of the ledger than they need:
+- `countdb validate` checks each observation as it is read and keeps only its id. One whose region, thing or source a later changeset registers, or that supersedes another, is kept and checked at the end, so the report is the same as for a loaded ledger.
+- `countdb build-site --no-derived` leaves each observation's quote, locator, link and coverage notes in the ledger files and reads back only those of the headline figure of each cell, which is all the site shows. Scoring keeps the two facts it needs: how long the quote is and whether there is a locator.
+- The task planner keeps only the 1,500 tasks the site lists when it writes no `queue/frontier.jsonl`; every task is still counted.
+
+At 3.83 million observations this took validation from about 6 GB to 1.6 GB, and the site build from 8.7 GB to 5.9 GB at its peak (measured on macOS), with byte-identical output. `make all` still loads every text, because `derived/` contains them all. CI prints each step's peak memory at the end of its log.
+
 ## GitHub Setup
 1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).
 2. In **Settings -> Pages**, set **Source** to **GitHub Actions** so `.github/workflows/pages.yml` builds and publishes `site/` on every merge to `main`.
