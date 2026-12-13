@@ -79,10 +79,15 @@ class TestBuildSite(unittest.TestCase):
                         take(region["id"], eid, bk, row)
         for country_id, info in core["packs"].items():
             seen_groups = set()
-            for n in range(1, info["files"] + 1):
+            # Pack files are shared between countries; a country's groups say which files hold them.
+            numbers = sorted(set(info["groups"].values()))
+            self.assertEqual(len(numbers), info["files"])
+            for n in numbers:
                 pack = self.files[f"{info['prefix']}{n}.json"]
                 self.assertIn(country_id, pack["countries"])
                 for group_id, group in pack["groups"].items():
+                    if group_id not in info["groups"]:
+                        continue  # another country's group in a shared file
                     self.assertEqual(info["groups"][group_id], n)
                     seen_groups.add(group_id)
                     for eid, by_bk in group["cells"].items():
@@ -209,8 +214,10 @@ class TestBuildSite(unittest.TestCase):
                         for ri, points in series_points(rows, f["sources"]).items():
                             got.setdefault((core["regions"][ri]["id"], eid, bk), []).extend(points)
         for info in core["packs"].values():
-            for n in range(1, info["files"] + 1):
-                for group in self.files[f"{info['prefix']}{n}.json"]["groups"].values():
+            for n in sorted(set(info["groups"].values())):
+                for group_id, group in self.files[f"{info['prefix']}{n}.json"]["groups"].items():
+                    if group_id not in info["groups"]:
+                        continue
                     for eid, by_bk in group["series"].items():
                         for bk, rows in by_bk.items():
                             for li, points in series_points(rows, group["sources"]).items():
