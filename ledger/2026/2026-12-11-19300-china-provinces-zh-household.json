@@ -1,0 +1,1790 @@
+{
+  "changeset_id": "cs_2026_12_11_19300_china_provinces_zh_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "china-provinces-zh"
+  },
+  "summary": "China Statistical Yearbook (Chinese-language editions): provincial households, hospital beds, regular higher-education institutions (household, 62 observations)",
+  "sources": [
+    {
+      "id": "src_nbs_china_2011_statistical_yearbook_zh",
+      "title": "中国统计年鉴-2011 (China Statistical Yearbook 2011, Chinese edition) - provincial tables",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2011/indexch.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_nbs_china_2012_statistical_yearbook_zh",
+      "title": "中国统计年鉴-2012 (China Statistical Yearbook 2012, Chinese edition) - provincial tables",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2012/indexch.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_nbs_china_2013_statistical_yearbook_zh",
+      "title": "中国统计年鉴-2013 (China Statistical Yearbook 2013, Chinese edition) - provincial tables",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2013/indexch.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_nbs_china_2014_statistical_yearbook_zh",
+      "title": "中国统计年鉴-2014 (China Statistical Yearbook 2014, Chinese edition) - provincial tables",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2014/indexch.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_nbs_china_2021_statistical_yearbook_zh",
+      "title": "中国统计年鉴-2021 (China Statistical Yearbook 2021, Chinese edition) - provincial tables",
+      "publisher": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/ndsj/2021/indexch.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_cn_ah_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-AH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18310000,
+      "uncertainty": {
+        "low": 18305000,
+        "high": 18315000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 安 徽, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "安 徽 5950 1831 5660 290 95.13 3.09"
+      }
+    },
+    {
+      "id": "obs_iso_cn_ah_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-AH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 21910377,
+      "uncertainty": {
+        "low": 21910377,
+        "high": 21910377,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 安 徽, column 家庭户 户数(户)",
+        "verbatim_excerpt": "安 徽 22888078 21910377 977701 61027171 31103394 29923777 103.942072553207 57272157 28929853 28342304 3755014 2173541 1581473 2.61392841392003"
+      }
+    },
+    {
+      "id": "obs_iso_cn_bj_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-BJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6680000,
+      "uncertainty": {
+        "low": 6675000,
+        "high": 6685000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 北 京, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "北 京 1961 668 1639 322 83.57 2.45"
+      }
+    },
+    {
+      "id": "obs_iso_cn_bj_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-BJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 8230792,
+      "uncertainty": {
+        "low": 8230792,
+        "high": 8230792,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 北 京, column 家庭户 户数(户)",
+        "verbatim_excerpt": "北 京 9137928 8230792 907136 21893095 11195390 10697705 104.652259526693 19014338 9436296 9578042 2878757 1759094 1119663 2.31014682426673"
+      }
+    },
+    {
+      "id": "obs_iso_cn_cq_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-CQ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9740000,
+      "uncertainty": {
+        "low": 9735000,
+        "high": 9745000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 重 庆, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "重 庆 2885 974 2697 188 93.48 2.77"
+      }
+    },
+    {
+      "id": "obs_iso_cn_cq_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-CQ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12040234,
+      "uncertainty": {
+        "low": 12040234,
+        "high": 12040234,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 重 庆, column 家庭户 户数(户)",
+        "verbatim_excerpt": "重 庆 12627668 12040234 587434 32054159 16202133 15852026 102.208594661654 29477069 14744701 14732368 2577090 1457432 1119658 2.44821396328344"
+      }
+    },
+    {
+      "id": "obs_iso_cn_fj_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-FJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 11210000,
+      "uncertainty": {
+        "low": 11205000,
+        "high": 11215000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 福 建, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "福 建 3689 1121 3340 350 90.52 2.98"
+      }
+    },
+    {
+      "id": "obs_iso_cn_fj_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-FJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 14371078,
+      "uncertainty": {
+        "low": 14371078,
+        "high": 14371078,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 福 建, column 家庭户 户数(户)",
+        "verbatim_excerpt": "福 建 15306514 14371078 935436 41540086 21466757 20073329 106.941688645665 38462277 19624877 18837400 3077809 1841880 1235929 2.67636686684186"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gd_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-GD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 27750000,
+      "uncertainty": {
+        "low": 27745000,
+        "high": 27755000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 广 东, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "广 东 10430 2775 8868 1562 85.02 3.20"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gd_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-GD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 42469178,
+      "uncertainty": {
+        "low": 42469178,
+        "high": 42469178,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 广 东, column 家庭户 户数(户)",
+        "verbatim_excerpt": "广 东 46691647 42469178 4222469 126012510 66873646 59138864 113.079016871207 111671837 58021641 53650196 14340673 8852005 5488668 2.62947959576708"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gs_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-GS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6900000,
+      "uncertainty": {
+        "low": 6895000,
+        "high": 6905000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 甘 肃, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "甘 肃 2558 690 2405 152 94.05 3.49"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gs_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-GS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 8422836,
+      "uncertainty": {
+        "low": 8422836,
+        "high": 8422836,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 甘 肃, column 家庭户 户数(户)",
+        "verbatim_excerpt": "甘 肃 8769671 8422836 346835 25019831 12700948 12318883 103.101458143567 23345176 11746896 11598280 1674655 954052 720603 2.771652683253"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gx_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-GX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 13150000,
+      "uncertainty": {
+        "low": 13145000,
+        "high": 13155000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 广 西, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "广 西 4603 1315 4397 205 95.54 3.34"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gx_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-GX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16215014,
+      "uncertainty": {
+        "low": 16215014,
+        "high": 16215014,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 广 西, column 家庭户 户数(户)",
+        "verbatim_excerpt": "广 西 16865333 16215014 650319 50126804 25916169 24210635 107.044565332549 46498718 23974087 22524631 3628086 1942082 1686004 2.86763354012522"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gz_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-GZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 10390000,
+      "uncertainty": {
+        "low": 10385000,
+        "high": 10395000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 贵 州, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "贵 州 3475 1039 3366 109 96.88 3.24"
+      }
+    },
+    {
+      "id": "obs_iso_cn_gz_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-GZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12696585,
+      "uncertainty": {
+        "low": 12696585,
+        "high": 12696585,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 贵 州, column 家庭户 户数(户)",
+        "verbatim_excerpt": "贵 州 13265872 12696585 569287 38562148 19705293 18856855 104.499361107671 35719520 18195997 17523523 2842628 1509296 1333332 2.81331712425034"
+      }
+    },
+    {
+      "id": "obs_iso_cn_ha_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25930000,
+      "uncertainty": {
+        "low": 25925000,
+        "high": 25935000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 河 南, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "河 南 9402 2593 9002 400 95.74 3.47"
+      }
+    },
+    {
+      "id": "obs_iso_cn_ha_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31782693,
+      "uncertainty": {
+        "low": 31782693,
+        "high": 31782693,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 河 南, column 家庭户 户数(户)",
+        "verbatim_excerpt": "河 南 33224985 31782693 1442292 99365519 49832349 49533170 100.603997281014 90744073 45213105 45530968 8621446 4619244 4002202 2.85514109833298"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hb_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16700000,
+      "uncertainty": {
+        "low": 16695000,
+        "high": 16705000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 湖 北, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "湖 北 5724 1670 5274 449 92.15 3.16"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hb_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 19931045,
+      "uncertainty": {
+        "low": 19931045,
+        "high": 19931045,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 湖 北, column 家庭户 户数(户)",
+        "verbatim_excerpt": "湖 北 21019329 19931045 1088284 57752557 29694718 28057839 105.833945372628 52773775 26844608 25929167 4978782 2850110 2128672 2.64781776369478"
+      }
+    },
+    {
+      "id": "obs_iso_cn_he_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20400000,
+      "uncertainty": {
+        "low": 20395000,
+        "high": 20405000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 河 北, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "河 北 7185 2040 6854 332 95.39 3.36"
+      }
+    },
+    {
+      "id": "obs_iso_cn_he_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25429609,
+      "uncertainty": {
+        "low": 25429609,
+        "high": 25429609,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 河 北, column 家庭户 户数(户)",
+        "verbatim_excerpt": "河 北 26355634 25429609 926025 74610235 37679003 36931232 102.0247659217 69871266 35078326 34792940 4738969 2600677 2138292 2.74763430298909"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hi_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2220000,
+      "uncertainty": {
+        "low": 2215000,
+        "high": 2225000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 海 南, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "海 南 867 222 807 60 93.04 3.63"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hi_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2961646,
+      "uncertainty": {
+        "low": 2961646,
+        "high": 2961646,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 海 南, column 家庭户 户数(户)",
+        "verbatim_excerpt": "海 南 3200027 2961646 238381 10081232 5345081 4736151 112.857064734634 9060930 4759294 4301636 1020302 585787 434515 3.05942371235455"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hl_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12960000,
+      "uncertainty": {
+        "low": 12955000,
+        "high": 12965000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 黑龙江, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "黑龙江 3831 1296 3689 142 96.29 2.85"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hl_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 13024687,
+      "uncertainty": {
+        "low": 13024687,
+        "high": 13024687,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 黑龙江, column 家庭户 户数(户)",
+        "verbatim_excerpt": "黑龙江 13707216 13024687 682529 31850088 15952468 15897620 100.345007617492 28934500 14424561 14509939 2915588 1527907 1387681 2.22151211771922"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hn_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-HN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18630000,
+      "uncertainty": {
+        "low": 18625000,
+        "high": 18635000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 湖 南, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "湖 南 6568 1863 6189 379 94.23 3.32"
+      }
+    },
+    {
+      "id": "obs_iso_cn_hn_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-HN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 22878336,
+      "uncertainty": {
+        "low": 22878336,
+        "high": 22878336,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 湖 南, column 家庭户 户数(户)",
+        "verbatim_excerpt": "湖 南 23892020 22878336 1013684 66444864 33995673 32449191 104.765856874521 61121055 31103853 30017202 5323809 2891820 2431989 2.67156907740143"
+      }
+    },
+    {
+      "id": "obs_iso_cn_jl_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-JL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9000000,
+      "uncertainty": {
+        "low": 8995000,
+        "high": 9005000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 吉 林, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "吉 林 2746 900 2647 100 96.38 2.94"
+      }
+    },
+    {
+      "id": "obs_iso_cn_jl_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-JL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9426822,
+      "uncertainty": {
+        "low": 9426822,
+        "high": 9426822,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 吉 林, column 家庭户 户数(户)",
+        "verbatim_excerpt": "吉 林 9961655 9426822 534833 24073453 12018319 12055134 99.6946114410674 22103381 10995039 11108342 1970072 1023280 946792 2.34473303940607"
+      }
+    },
+    {
+      "id": "obs_iso_cn_js_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-JS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 24390000,
+      "uncertainty": {
+        "low": 24385000,
+        "high": 24395000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 江 苏, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "江 苏 7866 2439 7168 698 91.13 2.94"
+      }
+    },
+    {
+      "id": "obs_iso_cn_js_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-JS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 29910849,
+      "uncertainty": {
+        "low": 29910849,
+        "high": 29910849,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 江 苏, column 家庭户 户数(户)",
+        "verbatim_excerpt": "江 苏 31922656 29910849 2011807 84748016 43031586 41716430 103.152609175809 77644026 38754626 38889400 7103990 4276960 2827030 2.59584828234063"
+      }
+    },
+    {
+      "id": "obs_iso_cn_jx_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-JX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 11500000,
+      "uncertainty": {
+        "low": 11495000,
+        "high": 11505000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 江 西, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "江 西 4457 1150 4217 239 94.63 3.67"
+      }
+    },
+    {
+      "id": "obs_iso_cn_jx_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-JX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 14072847,
+      "uncertainty": {
+        "low": 14072847,
+        "high": 14072847,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 江 西, column 家庭户 户数(户)",
+        "verbatim_excerpt": "江 西 14791970 14072847 719123 45188635 23318533 21870102 106.62288177714 41329294 21164113 20165181 3859341 2154420 1704921 2.93681115129014"
+      }
+    },
+    {
+      "id": "obs_iso_cn_ln_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-LN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 14990000,
+      "uncertainty": {
+        "low": 14985000,
+        "high": 14995000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 辽 宁, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "辽 宁 4375 1499 4176 199 95.45 2.78"
+      }
+    },
+    {
+      "id": "obs_iso_cn_ln_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-LN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 17467111,
+      "uncertainty": {
+        "low": 17467111,
+        "high": 17467111,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 辽 宁, column 家庭户 户数(户)",
+        "verbatim_excerpt": "辽 宁 18168393 17467111 701282 42591407 21263529 21327878 99.6982869088055 39914651 19800387 20114264 2676756 1463142 1213614 2.28513181143693"
+      }
+    },
+    {
+      "id": "obs_iso_cn_nm_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-NM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 8180000,
+      "uncertainty": {
+        "low": 8175000,
+        "high": 8185000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 内蒙古, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "内蒙古 2471 818 2307 164 93.37 2.82"
+      }
+    },
+    {
+      "id": "obs_iso_cn_nm_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-NM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9483957,
+      "uncertainty": {
+        "low": 9483957,
+        "high": 9483957,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 内蒙古, column 家庭户 户数(户)",
+        "verbatim_excerpt": "内蒙古 9974153 9483957 490196 24049155 12275274 11773881 104.258519344641 22296184 11229242 11066942 1752971 1046032 706939 2.35093685051503"
+      }
+    },
+    {
+      "id": "obs_iso_cn_nx_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-NX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1840000,
+      "uncertainty": {
+        "low": 1835000,
+        "high": 1845000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 宁 夏, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "宁 夏 630 184 598 32 94.93 3.25"
+      }
+    },
+    {
+      "id": "obs_iso_cn_nx_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-NX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2535074,
+      "uncertainty": {
+        "low": 2535074,
+        "high": 2535074,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 宁 夏, column 家庭户 户数(户)",
+        "verbatim_excerpt": "宁 夏 2661882 2535074 126808 7202654 3668938 3533716 103.826623305325 6709343 3381503 3327840 493311 287435 205876 2.64660637125386"
+      }
+    },
+    {
+      "id": "obs_iso_cn_qh_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-QH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1530000,
+      "uncertainty": {
+        "low": 1525000,
+        "high": 1535000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 青 海, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "青 海 563 153 528 34 93.92 3.46"
+      }
+    },
+    {
+      "id": "obs_iso_cn_qh_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-QH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1965893,
+      "uncertainty": {
+        "low": 1965893,
+        "high": 1965893,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 青 海, column 家庭户 户数(户)",
+        "verbatim_excerpt": "青 海 2079275 1965893 113382 5923957 3033846 2890111 104.973338394269 5493942 2777444 2716498 430015 256402 173613 2.79462920921942"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sc_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-SC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25800000,
+      "uncertainty": {
+        "low": 25795000,
+        "high": 25805000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 四 川, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "四 川 8042 2580 7621 421 94.76 2.95"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sc_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-SC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 30756120,
+      "uncertainty": {
+        "low": 30756120,
+        "high": 30756120,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 四 川, column 家庭户 户数(户)",
+        "verbatim_excerpt": "四 川 32205094 30756120 1448974 83674866 42289718 41385148 102.185735810344 77093057 38672981 38420076 6581809 3616737 2965072 2.50659241152655"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sd_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-SD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 30110000,
+      "uncertainty": {
+        "low": 30105000,
+        "high": 30115000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 山 东, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "山 东 9579 3011 8986 594 93.80 2.98"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sd_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-SD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 35184241,
+      "uncertainty": {
+        "low": 35184241,
+        "high": 35184241,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 山 东, column 家庭户 户数(户)",
+        "verbatim_excerpt": "山 东 37045463 35184241 1861222 101527453 51432931 50094522 102.671767184444 94868062 47675937 47192125 6659391 3756994 2902397 2.69632253826365"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sh_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-SH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 8250000,
+      "uncertainty": {
+        "low": 8245000,
+        "high": 8255000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 上 海, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "上 海 2302 825 2058 244 89.41 2.49"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sh_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-SH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9644628,
+      "uncertainty": {
+        "low": 9644628,
+        "high": 9644628,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 上 海, column 家庭户 户数(户)",
+        "verbatim_excerpt": "上 海 10466847 9644628 822219 24870895 12875211 11995684 107.332028753008 22347586 11244075 11103511 2523309 1631136 892173 2.31710191414329"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sn_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-SN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 10720000,
+      "uncertainty": {
+        "low": 10715000,
+        "high": 10725000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 陕 西, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "陕 西 3733 1072 3446 287 92.32 3.22"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sn_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-SN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 14211344,
+      "uncertainty": {
+        "low": 14211344,
+        "high": 14211344,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 陕 西, column 家庭户 户数(户)",
+        "verbatim_excerpt": "陕 西 14975672 14211344 764328 39528999 20226490 19302509 104.786844031519 35975425 18199386 17776039 3553574 2027104 1526470 2.53145831949462"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sx_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-SX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 10330000,
+      "uncertainty": {
+        "low": 10325000,
+        "high": 10335000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 山 西, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "山 西 3571 1033 3348 223 93.76 3.24"
+      }
+    },
+    {
+      "id": "obs_iso_cn_sx_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-SX",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12746142,
+      "uncertainty": {
+        "low": 12746142,
+        "high": 12746142,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 山 西, column 家庭户 户数(户)",
+        "verbatim_excerpt": "山 西 13384751 12746142 638609 34915616 17805148 17110468 104.059970773447 32138952 16184258 15954694 2776664 1620890 1155774 2.52146508331698"
+      }
+    },
+    {
+      "id": "obs_iso_cn_tj_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-TJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 3660000,
+      "uncertainty": {
+        "low": 3655000,
+        "high": 3665000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 天 津, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "天 津 1294 366 1026 268 79.31 2.80"
+      }
+    },
+    {
+      "id": "obs_iso_cn_tj_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-TJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 4867116,
+      "uncertainty": {
+        "low": 4867116,
+        "high": 4867116,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 天 津, column 家庭户 户数(户)",
+        "verbatim_excerpt": "天 津 5464620 4867116 597504 13866009 7144949 6721060 106.306877189015 11668540 5829455 5839085 2197469 1315494 881975 2.39742385429071"
+      }
+    },
+    {
+      "id": "obs_iso_cn_xj_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-XJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 6400000,
+      "uncertainty": {
+        "low": 6395000,
+        "high": 6405000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 新 疆, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "新 疆 2181 640 2084 97 95.56 3.26"
+      }
+    },
+    {
+      "id": "obs_iso_cn_xj_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-XJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 8351642,
+      "uncertainty": {
+        "low": 8351642,
+        "high": 8351642,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 新 疆, column 家庭户 户数(户)",
+        "verbatim_excerpt": "新 疆 8803008 8351642 451366 25852345 13354380 12497965 106.852435576512 23496279 11807506 11688773 2356066 1546874 809192 2.81337238832795"
+      }
+    },
+    {
+      "id": "obs_iso_cn_xz_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-XZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 670000,
+      "uncertainty": {
+        "low": 665000,
+        "high": 675000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 西 藏, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "西 藏 300 67 284 16 94.52 4.23"
+      }
+    },
+    {
+      "id": "obs_iso_cn_xz_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-XZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1014090,
+      "uncertainty": {
+        "low": 1014090,
+        "high": 1014090,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 西 藏, column 家庭户 户数(户)",
+        "verbatim_excerpt": "西 藏 1089496 1014090 75406 3648100 1913588 1734512 110.324287177027 3237287 1660644 1576643 410813 252944 157869 3.19230738889053"
+      }
+    },
+    {
+      "id": "obs_iso_cn_yn_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-YN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 12360000,
+      "uncertainty": {
+        "low": 12355000,
+        "high": 12365000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 云 南, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "云 南 4597 1236 4357 240 94.79 3.53"
+      }
+    },
+    {
+      "id": "obs_iso_cn_yn_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-YN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 15146831,
+      "uncertainty": {
+        "low": 15146831,
+        "high": 15146831,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 云 南, column 家庭户 户数(户)",
+        "verbatim_excerpt": "云 南 15861557 15146831 714726 47209277 24420924 22788353 107.164058762825 43695762 22435081 21260681 3513515 1985843 1527672 2.88481214321332"
+      }
+    },
+    {
+      "id": "obs_iso_cn_zj_household_2010_nbs_china_2011_statistical_y",
+      "region_id": "iso:CN-ZJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18850000,
+      "uncertainty": {
+        "low": 18845000,
+        "high": 18855000,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2010-11-01",
+        "counted_at_end": "2010-11-01",
+        "reported_at": "2011-09-09",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Sixth National Population Census (reference time 1 Nov 2010) counted family households; the yearbook prints the preliminary tabulation by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are not households here and are not included. Printed in units of 10 000 households (value = printed x 10 000, range is half a printed unit). Source: NBS Chinese-language yearbook table saved as raw/ed2011_D0308C.htm (original) and raw/ed2011_D0308C.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table. Table note: regional figures exclude military personnel and persons whose usual residence is hard to determine."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2011_statistical_yearbook_zh",
+        "locator": "Table 3-8 各地区家庭户与集体户的总户数和总人口 (2010年), row 浙 江, column 家庭户 户数(万户)",
+        "verbatim_excerpt": "浙 江 5443 1885 4943 500 90.81 2.62"
+      }
+    },
+    {
+      "id": "obs_iso_cn_zj_household_2020_nbs_china_2021_statistical_y",
+      "region_id": "iso:CN-ZJ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25008606,
+      "uncertainty": {
+        "low": 25008606,
+        "high": 25008606,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-11-01",
+        "counted_at_end": "2020-11-01",
+        "reported_at": "2024-05-10",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "The Seventh National Population Census (reference time 1 Nov 2020) counted family households; the yearbook prints the results by province.",
+        "coverage_notes": "Family households (家庭户) only; collective households (集体户) are shown in the next column of the source and are not included. Excludes active-duty PLA personnel (table note). Source: NBS Chinese-language yearbook table saved as raw/ed2021_C02-08.xls (original) and raw/ed2021_C02-08.tsv (UTF-8 text copy of its cells; the excerpt is a row of that copy). Mainland provinces only; Hong Kong, Macao, Taiwan are not in the table."
+      },
+      "citation": {
+        "source_id": "src_nbs_china_2021_statistical_yearbook_zh",
+        "locator": "Table 2-8 分地区户数、人口数、性别比和户规模 (2020年), row 浙 江, column 家庭户 户数(户)",
+        "verbatim_excerpt": "浙 江 26880850 25008606 1872244 64567588 33680008 30887580 109.040617620416 58830838 30143079 28687759 5736750 3536929 2199821 2.35242372165806"
+      }
+    }
+  ]
+}
