@@ -94,8 +94,10 @@ def reconcile_repository(
     def comparable_pairs(items: list[dict[str, Any]]):
         """Pairs of figures for one cell that ought to agree.
 
-        One source's figures for the same date (a revision, a second table) are compared; for
-        different dates they are a time series, however close (IOM displacement rounds come weeks
+        One source's figures for the same date (a revision, a second table) are compared. So are a
+        source's only two figures under ~10 months apart (a compendium quoting two surveys); once a
+        source has three or more dated figures for the cell it publishes a series, and figures for
+        different dates are its time series, however close (IOM displacement rounds come weeks
         apart). Across sources, each figure is set against
         the other source's figure closest in time, so two long yearly series are compared year by
         year rather than every year against its neighbours, where growth alone looks like
@@ -107,10 +109,12 @@ def reconcile_repository(
             by_src.setdefault(o["citation"]["source_id"], []).append(o)
         seen: set[tuple[str, ...]] = set()
         for src_items in by_src.values():
+            few = len(src_items) == 2
             for i in range(len(src_items)):
                 for j in range(i + 1, len(src_items)):
                     o1, o2 = src_items[i], src_items[j]
-                    if o1["clocks"]["counted_at_end"] == o2["clocks"]["counted_at_end"]:
+                    e1, e2 = o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]
+                    if e1 == e2 or (few and _days_between(e1, e2) < 300):
                         yield o1, o2, None
         srcs = sorted(by_src)
         span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
