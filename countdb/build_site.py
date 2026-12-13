@@ -33,7 +33,9 @@ what a view needs (formats in docs/SITE_DESIGN.md; site/app.js is the only reade
                                  difference from the one before it (TextTable).
     site/data/sources.json       the source registry
     site/data/search.json        entity embeddings for semantic search
-    site/data/frontier.json      queue summary and the highest-priority open tasks
+    site/data/deep.json          per thing, the countries where it is counted below country level and
+                                 how many of their regions and finer places have a figure; fetched
+                                 with the first thing page
 
 Earlier counts of a cell are kept as value, year and source in the series; their excerpts and
 locators stay in the ledger only (see "What was dropped" in docs/SITE_DESIGN.md).
@@ -52,12 +54,12 @@ from pathlib import Path
 from typing import Any
 
 from countdb.embed import build_entity_embeddings
-from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
+from countdb.loader import REVIEW_VERDICTS, RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 from countdb.sense import check_sense
 
-FORMAT_VERSION = 5
+FORMAT_VERSION = 6
 # Target sizes. No data file may exceed 2 MB (scripts/check_site_budget.py); the targets leave room for a
 # last group. Detail files are larger than the rest because there are many of them and the atlas holds at
 # most 512 files.
@@ -69,6 +71,11 @@ FINE_LEVELS = ("admin2", "locality")
 # A run of yearly values may skip up to this many years (stored as nulls) before a new run starts.
 SERIES_MAX_GAP = 6
 FRONTIER_TASK_LIMIT = 1500
+# Methods that count every one: the "official" share of the front page's progress line.
+OFFICIAL_METHODS = ("census_complete", "administrative_registry")
+TALLY_METHOD = "crowdsourced_audit"
+# A cell followed for at least this many years counts as having a history.
+LONG_SERIES_YEARS = 10
 
 # Bit flags in a core cell row.
 FLAG_INFERRED = 1  # calculated by reconcile rather than reported by a source
@@ -103,6 +110,17 @@ def _method_code(best: dict[str, Any]) -> str:
     if best.get("is_inferred"):
         return best.get("origin") or best["methodology"]["type"]
     return best["methodology"]["type"]
+
+
+def kept_reviews(report: dict[str, Any]) -> dict[str, list[str]]:
+    """{observation id: [verdict, rule, note]} for the sense-check flags a reviewer kept (real or
+    definition). The site says so beside such a figure; withdrawn figures never reach it."""
+    out: dict[str, list[str]] = {}
+    for f in report.get("flags") or []:
+        if f.get("verdict") in REVIEW_VERDICTS and not REVIEW_VERDICTS[f["verdict"]]:
+            for oid in ([f["observation_id"]] if f.get("observation_id") else f.get("observation_ids") or []):
+                out[oid] = [f["verdict"], f.get("rule") or "", (f.get("review_note") or "")[:240]]
+    return out
 
 
 def slug(text: str) -> str:
@@ -425,10 +443,12 @@ def compile_site(
     as_of: str,
     sink: Any = None,
     limits: dict[str, int] | None = None,
+    reviewed: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     """Compiles every file. Without a sink, returns {relative file name: JSON-serialisable object};
     with one, calls sink(name, obj) as each file is finished and returns {} (the full ledger's
-    provenance does not fit in memory at once). `limits` overrides the *_FILE_BYTES targets."""
+    provenance does not fit in memory at once). `limits` overrides the *_FILE_BYTES targets.
+    `reviewed` is kept_reviews() of the sense check: figures flagged, looked at and kept."""
     lim = {"detail": DETAIL_FILE_BYTES, "pack": PACK_FILE_BYTES, "series": SERIES_FILE_BYTES, **(limits or {})}
     files: dict[str, Any] = {}
     if sink is None:
@@ -472,6 +492,12 @@ def compile_site(
     places_with_data: set[str] = set()
     series_point_count = 0
     series_span: dict[str, list[int]] = {}  # entity -> [first year, last year, core regions with a series]
+    # Honest progress numbers: a thing counted once per place, however many years or parts it has.
+    pairs = {"pairs": 0, "pairs_official": 0, "pairs_tally": 0, "pairs_decade": 0}
+    # entity -> country -> [first-level regions with a figure, finer places with one]
+    deep: dict[str, dict[str, list[int]]] = {}
+    country_of: dict[str, str | None] = {}
+    checked: dict[str, list[str]] = {}
     conflicts: dict[tuple[str, str, str], dict[str, Any]] = {}
     for c in rec.get("conflicts") or []:
         bk = canonical_breakdown_key(c.get("breakdown"))
@@ -523,6 +549,18 @@ def compile_site(
             levels = by_level.setdefault(eid, {})
             levels[region["level"]] = levels.get(region["level"], 0) + 1
             places_with_data.add(rid)
+            pairs["pairs"] += 1
+            pairs["pairs_official"] += code in OFFICIAL_METHODS
+            pairs["pairs_tally"] += code == TALLY_METHOD
+            pairs["pairs_decade"] += len(points) >= LONG_SERIES_YEARS
+            if region["level"] == "admin1" or region["level"] in FINE_LEVELS:
+                if rid not in country_of:
+                    country = _ancestor(region, by_id, "country")
+                    country_of[rid] = country["id"] if country else None
+                if country_of[rid] in region_index:
+                    deep.setdefault(eid, {}).setdefault(country_of[rid], [0, 0])[region["level"] != "admin1"] += 1
+        if reviewed and best.get("id") in reviewed:
+            checked[f"{eid}|{rid}|{bk}"] = reviewed[best["id"]]
         where = pack_of[rid]
         cont = sub_of.get(rid)
         if cont is not None and (eid, region.get("parent_id")) not in country_totals:
@@ -740,6 +778,7 @@ def compile_site(
             "open_tasks": plan_summary.get("open_tasks", plan_summary.get("total_tasks")),
             "places": len(places_with_data),
             "series_points": series_point_count,
+            **pairs,
         },
         "cell_columns": ["region_index", "value", "first_year", "first_value", "method_index", "counted_year", "score", "flags"],
         "flags": {"inferred": FLAG_INFERRED, "estimate": FLAG_ESTIMATE, "conflict": FLAG_CONFLICT, "stale": FLAG_STALE},
@@ -756,6 +795,15 @@ def compile_site(
         "series": series_index,
         "packs": packs_index,
         "sub": sub_index,
+        "deep": "deep.json",
+        # Figures the sense check flagged and a reviewer kept: "entity|region|breakdown" -> [verdict, rule, note].
+        **({"checked": checked} if checked else {}),
+    })
+    sink("deep.json", {
+        "about": "Per thing, the countries with figures below country level: [index into core.json regions, "
+                 "first-level regions with a figure, finer places (districts, counties, cities, towns) with one].",
+        "things": {eid: sorted([region_index[c], n[0], n[1]] for c, n in by_country.items())
+                   for eid, by_country in sorted(deep.items())},
     })
 
     sink("sources.json", {
@@ -779,13 +827,6 @@ def compile_site(
             for rec_ in emb.get("entities") or []
         ],
     })
-    tasks = plan.get("tasks") or []
-    sink("frontier.json", {
-        "summary": plan_summary,
-        "shown": min(len(tasks), FRONTIER_TASK_LIMIT),
-        "task_columns": ["task_type", "phase", "region_id", "entity_id", "reason"],
-        "tasks": [[t.get("task_type"), t.get("phase"), t.get("region_id"), t.get("entity_id"), t.get("reason")] for t in tasks[:FRONTIER_TASK_LIMIT]],
-    })
     return files
 
 
@@ -803,7 +844,7 @@ class SiteWriter:
         for stale in _OWNED_DIRS:  # things and packs come and go; never leave stale files behind
             if (out_dir / stale).exists():
                 shutil.rmtree(out_dir / stale)
-        for legacy in ("bundle.json",):
+        for legacy in ("bundle.json", "frontier.json"):  # frontier.json: the site no longer lists open tasks
             if (out_dir / legacy).exists():
                 (out_dir / legacy).unlink()
 
@@ -838,7 +879,10 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None, write_de
     as_of_date = as_of or state.policy.get("as_of_default", "2026-12-11")
     # Before reconciliation, which scores the observations in place: the sense check reads the
     # ledger's own figures, withdrawn ones included, so their reviews show (queue/sense.json).
-    write_sense_report(state, check_sense(state))
+    report = check_sense(state)
+    write_sense_report(state, report)
+    reviewed = kept_reviews(report)
+    del report
     gc.collect()
     emb = build_entity_embeddings(state, write_disk=write_derived)
     rec = reconcile_repository(state, as_of=as_of_date, write_disk=write_derived)
@@ -851,7 +895,7 @@ def build_site_bundle(state: RepositoryState, as_of: str | None = None, write_de
             json.dumps(plan["summary"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     writer = SiteWriter(state.root / "site" / "data")
-    compile_site(state, rec, plan, emb, as_of_date, sink=writer)
+    compile_site(state, rec, plan, emb, as_of_date, sink=writer, reviewed=reviewed)
 
     # Shape kept for callers that print a one-line summary (countdb/cli.py).
     return {

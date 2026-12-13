@@ -1,6 +1,163 @@
 # Atlas: design notes
 
-## Atlas v4: a million counts, years, towns (latest)
+## Atlas v5: a page for every thing, every place and every pair (latest)
+
+Written at 3.83 million observations, 413 things and 1.26 million cells. Earlier sections describe the page
+as it was; where they disagree with this one about pages, addresses, navigation or `core.json`, this one wins.
+
+### The problem
+
+Every page used to be a place page with a thing selected. A thing on the front page opened the Earth
+page, and "pandas in China" and "road vehicles in China" led with the same China tiles (things counted,
+people, provinces, area). There was nowhere that was simply "cattle" and nowhere whose numbers were about
+the pair.
+
+### What a visitor gets
+
+Three kinds of page, told apart by what is held:
+
+| Page | Holds | Leads with | Then |
+| --- | --- | --- | --- |
+| **Thing** (`#animal-cattle`) | a thing, the whole world | its definition, the world figure and how it was counted, then tiles: countries with a figure (and regions and finer places), who has the most and its share, how many countries hold half, change since the first year, first yearly figure | the line, breakdowns, "where in the world", the ranking by country or continent with the map, "counted below country level in N countries" (doors to those countries' pages for this thing), related things, the source |
+| **Place** (`#iso-cn`) | a place, all things | things counted there, people and rank, parts, first year, area | how it has changed, where it stands out against its peers, its parts ranked (people, or how many things each has), everything counted there by family, each row a door to the pair |
+| **Thing in a place** (`#iso-cn--vehicle-road`) | both | the figure and how it was counted, then tiles made from the pair: rank among peers, share of the nearest larger place and of the world, the ratio that suits the kind with its rank and how it compares with the median peer, change since the first year, how many parts have their own figure | the line, breakdowns, the place among its peers (top three and its own neighbours in the ranking), its parts ranked with the map, other things counted there in the same family, the source with the verbatim excerpt, conflicts and earlier counts |
+
+- **The ratio fits the kind.** Things bound to land (natural features, mapped places, wild animals) are
+  given per 1,000 km²; everything else per 1,000 people. The tile says which, ranks it among the same
+  peers and says "1.17× the median country".
+- **How it was counted is part of the figure.** The line under the number reads Reported, Mapped so far
+  (a volunteers' tally: OpenStreetMap, GeoNames, Wikidata; a floor, with a sentence saying so),
+  Estimate (a model or an expert), Calculated here (added up from parts) or Estimated here (a share of a
+  larger total). The lists use the same five dots. A ranking made mostly of tallies says that it ranks
+  how much has been mapped.
+- **A pair with no figure is still a page.** It says so, shows the nearest things that are counted there
+  (a kind of the same thing first: cars in China leads with electric cars and road vehicles), then
+  where the thing is counted, and what the place's parts have.
+- **The front page** keeps the totals, featured figure, yearly cards, ladder and categories. Every thing
+  on it opens the thing page. Under the totals is one honest sentence: pairs of a thing and a place with
+  a figure, how many come from a census or registry, how many are volunteers' tallies, how many have ten
+  years or more.
+- **Gone:** "Wanted, not counted yet" and "Not counted here yet" lists (they promised things with no
+  data), the "Mapping ..." button on the map, the front-page crumb, and `frontier.json`.
+- **Flagged and kept.** When the sense check flagged a figure and a reviewer kept it (`real` or
+  `definition`), the source card says so with the reviewer's note. Costs nothing until a review exists.
+
+### Addresses
+
+Plain `#name` hashes of ASCII letters, digits and hyphens, as a claude.ai artifact requires.
+
+| Address | Page |
+| --- | --- |
+| (none) | front page |
+| `#<thing>` | thing page. Options follow as before: `--per1k`, `--perkm2`, `--share`, `--<breakdown>`, `--y<year>` |
+| `#<place>` | place page; `#<place>--coverage` maps how many things each part has instead of people |
+| `#<place>--<thing>[--mode][--breakdown][--y<year>]` | thing in a place |
+
+Thing ids and place ids never collide: a place id starts with a scheme (`iso-`, `fips-`, `nuts-`,
+`place-`, `city-`, `continent-`) or is `earth`; the first segment is looked up as a place, then as a thing.
+
+Redirects, all with `location.replace` so Back still works:
+
+- `#earth--<thing>...` (the old address of every worldwide view, and what the front page used to link
+  to) becomes `#<thing>...`.
+- `#<place>--<thing>...` is unchanged: old links to a place with a thing land on the pair page.
+- `#earth--coverage` and `#<place>--coverage` (the old "things counted" layer) are now the place page
+  with that layer, at the same address.
+- An unknown thing in a pair address falls back to the place page, an unknown place to the front page.
+
+### Navigation: two axes, each always visible
+
+The model is a grid: **what** (all things › family › thing) by **where** (Earth › continent › country ›
+region › district › town). A page is a cell, a row or a column of the grid. So:
+
+1. **A bar under the header shows both axes at all times**, one trail each, labelled WHAT and WHERE, each
+   with one button (Change, or "Pick a thing" / "Pick a place" when that axis is at its top).
+   - A crumb moves along its own axis and holds the other. On the pair page, "Asia" is road vehicles in
+     Asia; "Earth" is the thing page; "All things" is the place page; a family opens the picker at that
+     family.
+   - Change opens one dialog for that axis. The thing picker lists every thing by family with the held
+     place's figure for each; the place picker lists up, inside and alongside the held place with the
+     held thing's figure for each, and filters across all 31,000 places as you type.
+2. **The title is the address in words.** "Road vehicles in China": each noun is a link to its own page.
+3. **Everything else follows one rule: a control changes one axis and keeps the other.** A map click, a
+   ranked row, a peer or a neighbour changes where. A card under "Also counted in China", a row in
+   "Everything counted in China" or a related thing changes what. Two exits at the foot of a pair page
+   go to the row and the column: "Everything counted in China" and "Road vehicles across the world".
+4. **Search is the one control that may change both.** It understands "cars in kenya", "pandas sichuan",
+   "how many dogs in new york", in either order, with or without "in"; results are grouped as a thing in
+   a place, things, places. A single word matched against the held axis offers the pair too ("kenya"
+   while looking at road vehicles).
+5. **Phones.** The bar becomes two stacked rows that stick to the top; a long trail scrolls sideways
+   inside its row with its end (where you are) in view. The map sits above the page, the year scrubber
+   at its top. Pickers and search are full-width.
+
+Options considered and rejected:
+
+- **Prefixed addresses** (`#t-cattle`, `#p-china`, `#tp-...`). Tidy, but every existing link would need
+  translating and the prefix carries nothing the ids do not already say.
+- **Thing-first pair addresses** (`#cattle--china`). Reads like the title, but breaks every old link;
+  the place-first order is already what shared links use.
+- **Tabs for the three kinds of page.** Tabs suggest three views of one subject; here the subject itself
+  changes. The two trails say where you are in both directions at once.
+- **Rows of pills for things or families** on every page. Rejected by the owner once already; at 413
+  things it cannot work. Families are jump chips only inside the place page's own list and the picker.
+- **One merged crumb** ("Earth › Asia › China › Transport › Road vehicles"). It implies things live
+  inside places, and gives no way to step sideways along one axis.
+- **A file per pair, or per-pair precomputed stats.** 1.26 million cells; ranks, shares, medians and
+  ratios are computed in the browser from rows the page already holds (peers come with the core or the
+  continent and country packs).
+- **Hiding the far ends of a trail on phones.** A trail that scrolls keeps every step reachable.
+
+### Data files (format `v: 6`)
+
+| File | Change |
+| --- | --- |
+| `data/core.json` | `summary` gains `pairs` (cells without a breakdown: a thing counted once per place), `pairs_official` (headline figure from `census_complete` or `administrative_registry`), `pairs_tally` (`crowdsourced_audit`) and `pairs_decade` (ten or more yearly figures). `deep` names the file below. `checked` (only when a review exists) maps `"thing|place|breakdown"` to `[verdict, rule, note]` for sense-check flags a reviewer kept |
+| `data/deep.json` (new, fetched with the first thing page) | `things[thing]` is a list of `[index into core regions, first-level regions with a figure, finer places with a figure]`, one per country where the thing is counted below country level |
+| `data/frontier.json` | removed: the site no longer lists open tasks (`queue/summary.json` still has the counts, and `summary.open_tasks` stays in the core) |
+
+Nothing else changed shape. Pair pages read the same rows as before.
+
+### Measured (3,830,705 observations, 1,262,845 cells, macOS, `build-site --no-derived`)
+
+| | Before (v5 format) | Now |
+| --- | --- | --- |
+| `site/data` | 245.29 MB, 226 files | 245.33 MB, 226 files (`deep.json` 0.20 MB in, `frontier.json` 0.16 MB out) |
+| `core.json` | 1.59 MB | 1.59 MB |
+| First view | 3.90 MB | 3.92 MB of 4.0 (`app.js` 157 KB to 180 KB, `styles.css` 32.5 KB to 34.1 KB) |
+| Largest data file | `detail/79.json` 1.79 MB | the same |
+| Build time | about 5 minutes | 271 s wall, 253 s user |
+| Build memory (`/usr/bin/time -l`) | about 5.8 to 5.9 GB peak footprint | 5.89 GB peak footprint, 5.45 GB maximum resident |
+
+The honest numbers at this size: 724,784 pairs of a thing and a place with a figure, 137,097 from a
+census or registry, 141,515 volunteers' tallies, 29,523 with ten or more yearly figures. The first view
+has 80 KB of headroom left; the next feature that grows `app.js` should move something out of the first
+view first (the search vectors, 0.4 MB, are the obvious candidate: they are only needed on first search).
+
+### Checked in the browser (1440 × 900 and 375 × 812, no console errors, no sideways scroll)
+
+Front page; `#human`, `#animal-cattle`, `#vehicle-road` (thing pages); `#iso-cn`, `#earth`,
+`#earth--coverage`, `#fips-06037`, `#city-ke-184745` (place pages); `#iso-cn--animal-panda-giant-wild`,
+`#iso-cn--vehicle-road`, `#iso-cn--vehicle-car` (no figure: nearest things first), `#iso-fr--vehicle-car--per1k`,
+`#iso-ke--human--share--sex-female`, `#iso-us-ca--institution-school`, `#fips-06037--human` (US county),
+`#place-us-0644000--human` (US town), `#nuts-de212--human` (German district), `#city-ke-184745--human`
+and `#city-br-3386496--human` (cities outside the US), `#iso-ke-30--institution-school`;
+the redirect `#earth--animal-chicken--y1975` to `#animal-chicken--y1975`. Also: every crumb, both title
+links, both pickers (including filtering places for "nairobi"), ranked rows, related cards, the two
+exits, the People / Things counted switch, and search for "pandas sichuan", "cars in kenya",
+"deer china", "how many dogs in new york", "schools nairobi", "texas cattle", "new york", "munchen".
+
+### Not done
+
+- The map does not yet draw a second, per-person layer on pair pages; the Total / Per 1,000 people /
+  Per km² switch does that as before.
+- Search by meaning still returns loose thing matches for a bare place name ("kenya" also offers
+  Businesses); pairs are only built from words that name a thing.
+- No review exists in `data/reviews/` today, so the "flagged and kept" note has only been exercised by
+  the test.
+
+
+## Atlas v4: a million counts, years, towns
 
 Written for about a million observations (measured at 1,109,346; see the table). The earlier sections describe
 the page as it was; where they name data files, this section wins.

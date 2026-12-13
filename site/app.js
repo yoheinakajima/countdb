@@ -2,8 +2,12 @@
 'use strict';
 // CountDB atlas.
 // Front page: every thing counted, with its figure for Earth, over a globe that maps one of them.
-// Explorer: one "what" (a thing) and one "where" (a place) drive the whole screen. The globe shows the
-// place's parts shaded by the thing; the panel shows the place in full.
+// Everything else is one of three pages on two axes, what and where (see docs/SITE_DESIGN.md, "Atlas v5"):
+//   a thing page   #<thing>            the thing across the world
+//   a place page   #<place>            everything counted in the place
+//   a pair page    #<place>--<thing>   the thing in the place, with figures that belong to the pair
+// The bar under the header names both axes and changes one while holding the other; so do the map and
+// every list. Search jumps anywhere, and understands a pair ("cars in kenya").
 // Data: data/core.json has every place down to first-level regions and one short row per total down to
 // countries. Everything else is fetched when a view needs it: a continent's regions' figures (sub/), a
 // thing's breakdowns (parts/) and yearly values (series/), a region's counties, districts and towns (cells/ and geo/), the list of every small place (places.json),
@@ -132,12 +136,16 @@ const SHORT = {
 const METHOD = {
   census_complete: 'Census', administrative_registry: 'Official registry', remote_sensing_cv: 'Satellite imagery',
   statistical_sample: 'Survey sample', sensor_telemetry: 'Sensors', hybrid_synthesis: 'Scientific synthesis',
-  model_projection: 'Projection', crowdsourced_audit: 'Crowdsourced', expert_estimate: 'Expert estimate',
+  model_projection: 'Projection', crowdsourced_audit: 'Crowdsourced tally', expert_estimate: 'Expert estimate',
   inferred_geo_rollup: 'Sum of its parts', inferred_breakdown_rollup: 'Sum of its categories',
   inferred_geo_residual: 'Total minus its other parts', inferred_breakdown_residual: 'Total minus its other categories',
   inferred_proxy_disaggregation: 'Share of a larger total',
 };
-const KIND = { counted: 'Reported', calculated: 'Calculated', estimated: 'Estimated' };
+const KIND = { counted: 'Reported', calculated: 'Calculated here', estimated: 'Estimated here', tally: 'Mapped so far', model: 'Estimate' };
+// Reported figures that are not counts of the whole: a volunteers' tally is a floor, a model or an expert's figure is an estimate.
+const SOFT = { crowdsourced_audit: 'tally', model_projection: 'model', expert_estimate: 'model' };
+// Words a search for a pair can do without: "how many cars in kenya" is cars + kenya.
+const STOP = new Set(['in', 'of', 'at', 'for', 'per', 'by', 'the', 'a', 'how', 'many', 'much', 'number', 'count', 'are', 'there', 'is']);
 const TIER = {
   tier_1_official: 'Official statistics', tier_2_multilateral_peer_reviewed: 'Multilateral or peer-reviewed',
   tier_3_institutional_research: 'Institutional research', tier_4_industry_news: 'Industry or news',
@@ -372,11 +380,13 @@ function start(B, G, GEO2) {
   const famOf = e => e.category;
   const things = B.entities.filter(e => nCells(e.id))
     .sort((a, b) => (famIndex[famOf(a)] - famIndex[famOf(b)]) || (b.priority_weight || 0) - (a.priority_weight || 0) || nCells(b.id) - nCells(a.id));
-  const uncounted = B.entities.filter(e => !nCells(e.id));
   const thingName = id => (id === COVERAGE ? 'Things counted' : SHORT[id] || tidyName(E.get(id).name));
   const unitName = e => (e.unit === 'persons' ? 'people' : e.unit);
   const isEstimate = c => !!(c.flags & FLAG.estimate);
   const kind = c => (!(c.flags & FLAG.inferred) ? 'counted' : isEstimate(c) ? 'estimated' : 'calculated');
+  // How far to trust it, for the dot and the label beside a figure.
+  const qual = c => (kind(c) === 'counted' ? SOFT[c.method] || 'counted' : kind(c));
+  const isTally = c => c.method === 'crowdsourced_audit' && !(c.flags & FLAG.inferred);
   const methodName = c => METHOD[c.method] || B.method_labels?.[c.method] || String(c.method || '').replace(/_/g, ' ');
 
   // ---------- Shapes ----------
@@ -852,18 +862,23 @@ function start(B, G, GEO2) {
         if (!c) continue;
         let v = c.value;
         if (mode === 'per1k') { const h = cell(id, 'human'); if (!h?.value) continue; v = v / h.value; }
+        if (mode === 'perkm2') { const a = area(id); if (!a) continue; v = v / a; }
         vals.push([id, v]);
       }
       vals.sort((a, b) => b[1] - a[1]);
-      table = { n: vals.length, rank: new Map(vals.map(([id], i) => [id, i + 1])) };
+      table = { n: vals.length, rank: new Map(vals.map(([id], i) => [id, i + 1])), vals, med: vals.length ? vals[vals.length >> 1][1] : 0 };
       rankCache.set(key, table);
     }
     const rank = table.rank.get(rid);
-    return rank ? { rank, n: table.n, noun: peers.noun, among: peers.among } : null;
+    return rank ? { rank, n: table.n, noun: peers.noun, among: peers.among, v: table.vals[rank - 1][1], med: table.med } : null;
   }
 
   // ---------- State ----------
-  const state = { home: true, place: 'earth', entity: 'human', bk: '', mode: 'total', year: null, hover: null, earthBy: 'country' };
+  // `any` is the place page: no thing chosen, and `entity` is then only what the map is shaded by
+  // (people, or how many things are counted when `layer` says so or nobody has counted people there).
+  const state = { home: true, place: 'earth', entity: 'human', any: false, layer: null, bk: '', mode: 'total', year: null, hover: null, earthBy: 'country' };
+  const viewOf = () => (state.home ? 'home' : state.any ? 'place' : state.place === 'earth' ? 'thing' : 'pair');
+  const hasPeople = id => !!cell(id, 'human') || partsOf(id).some(x => cell(x, 'human'));
   const modeOK = m => m === 'total' || (state.entity !== COVERAGE && additive(state.entity) && (m === 'share' ? !!state.bk : m === 'perkm2' || state.entity !== 'human'));
   const modeSuffix = () => (state.mode === 'per1k' ? ' per 1,000 people' : state.mode === 'perkm2' ? ' per km²' : state.mode === 'share' ? ', share of total' : '');
   const fmtM = v => (state.entity === COVERAGE ? String(v) : state.mode === 'total' ? cf.format(v) : state.mode === 'share' ? pct(v) : sf.format(v));
@@ -892,7 +907,7 @@ function start(B, G, GEO2) {
   }
   // The years the map can be scrubbed through: those of the yearly series of the places in view.
   function timeExtent() {
-    if (!E.has(state.entity) || state.mode === 'share') return null;
+    if (!E.has(state.entity) || state.mode === 'share' || state.any) return null;
     let lo = Infinity, hi = 0, n = 0;
     for (const id of new Set([...focus.ids, state.place])) {
       const pts = pointsOf(id, state.entity, state.bk);
@@ -1204,11 +1219,11 @@ function start(B, G, GEO2) {
     const r = R.get(id), m = metrics.get(id);
     if (!focusSet.has(id)) {
       const h = r.level === 'locality' && cell(id, 'human');
-      return html`<b>${r.name}</b>${h ? html`<span>${nf.format(h.value)} people${h.year ? ` · ${h.year}` : ''}</span>` : ''}<span class="k">Click to ${h ? 'open' : 'fly there'}</span>`;
+      return html`<b>${r.name}</b>${h ? html`<span>${nf.format(h.value)} people${h.year ? ` · ${h.year}` : ''}</span>` : ''}<span class="k">Click to go there</span>`;
     }
     if (!m) return html`<b>${r.name}</b><span class="k">${r.virtual ? 'Not in CountDB yet' : 'No figure yet'}</span>`;
     const unit = state.entity === COVERAGE ? ` of ${things.length} things counted` : state.mode === 'total' ? ` ${unitName(E.get(state.entity))}` : state.mode === 'share' ? ` of ${lower(thingName(state.entity))} are ${bkLabel(state.bk).toLowerCase()}` : modeSuffix();
-    return html`<b>${r.name}</b><span>${fmtRow(m)}${unit}</span>${m.at ? html`<span class="k">${m.at.year}${m.at.year !== state.year ? ` (latest by ${state.year})` : ''} · from the yearly series</span>` : m.c ? html`<span class="k">${KIND[kind(m.c)]} · ${methodName(m.c)}${m.c.year ? ` · ${m.c.year}` : ''}</span>` : ''}${m.part ? html`<span class="k">Partial sum of ${m.part.n} of ${m.part.total} ${plural(m.part.total, m.part.noun)}</span>` : ''}`;
+    return html`<b>${r.name}</b><span>${fmtRow(m)}${unit}</span>${m.at ? html`<span class="k">${m.at.year}${m.at.year !== state.year ? ` (latest by ${state.year})` : ''} · from the yearly series</span>` : m.c ? html`<span class="k">${KIND[qual(m.c)]} · ${methodName(m.c)}${m.c.year ? ` · ${m.c.year}` : ''}</span>` : ''}${m.part ? html`<span class="k">Partial sum of ${m.part.n} of ${m.part.total} ${plural(m.part.total, m.part.noun)}</span>` : ''}`;
   }
   function setHover(id, x, y) {
     if (id !== state.hover) {
@@ -1285,6 +1300,7 @@ function start(B, G, GEO2) {
   // ---------- Refresh ----------
   let flyAfterLoad = null;
   function refresh(crossfade, light) {
+    if (state.any && !state.home) state.entity = state.layer !== COVERAGE && E.has('human') && hasPeople(state.place) ? 'human' : COVERAGE;
     const sub = subNeeded(state.place);
     if (sub) loadSub(sub);
     const need = packNeeded(state.place);
@@ -1327,7 +1343,7 @@ function start(B, G, GEO2) {
     renderMapNote(vals);
     renderTime();
     if (!state.home) {
-      renderThingButton();
+      renderBar();
       if (light && !focus.pending) { renderHero(R.get(state.place)); renderRank(); } else renderPanel();
     }
     const where = R.get(focus.parent)?.name || 'the world';
@@ -1339,7 +1355,7 @@ function start(B, G, GEO2) {
     const pos = vals.filter(v => v > 0);
     const lo = d3.min(pos), hi = d3.max(pos);
     const title = thingName(state.entity) + (state.bk ? ` (${bkLabel(state.bk)})` : '') + modeSuffix() + (state.year ? `, ${state.year}` : '');
-    setHtml($('#legend'), html`<p class="lt">${title}</p>${pos.length ? html`<div class="ramp"></div><div class="ends"><span>${fmtM(lo)}</span><span>${fmtM(hi)}</span></div>` : html`<p class="muted">No figures on this map yet.</p>`}<p class="keys"><span class="sw est"></span>Estimated<span class="sw none"></span>No figure${dots.some(d => d.over) ? html`<span class="sw dot"></span>Cities and towns, sized by population` : ''}</p>`);
+    setHtml($('#legend'), html`<p class="lt">${title}</p>${pos.length ? html`<div class="ramp"></div><div class="ends"><span>${fmtM(lo)}</span><span>${fmtM(hi)}</span></div>` : html`<p class="muted">No figures on this map yet.</p>`}<p class="keys"><span class="sw est"></span>Estimated<span class="sw none"></span>No figure${dots.some(d => d.over) ? html`<span class="sw dot"></span>Cities and towns, sized by population` : ''}</p>${layerSeg()}`);
     const el = $('#legend .ramp');
     if (el) el.style.background = `linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(ramp).join(', ')})`;
   }
@@ -1406,12 +1422,8 @@ function start(B, G, GEO2) {
     }, reduceMotion ? 600 : 170);
   });
 
-  function renderThingButton() {
-    const el = $('#thing');
-    el.hidden = false;
-    const e = E.get(state.entity);
-    setHtml(el, html`<span class="k">Mapping</span><span class="t">${thingName(state.entity)}</span><span class="k2">${state.entity === COVERAGE ? 'How much is known' : FAMILIES[famIndex[famOf(e)]][1]} · change</span>`);
-  }
+  // On a place page the map is shaded by people, or by how much is counted: the visitor's choice.
+  const layerSeg = () => (state.any && !state.home && E.has('human') && hasPeople(state.place) ? html`<div class="seg small" role="group" aria-label="Shade the map by"><button type="button" data-layer="" aria-pressed="${state.entity !== COVERAGE}">People</button><button type="button" data-layer="${COVERAGE}" aria-pressed="${state.entity === COVERAGE}">Things counted</button></div>` : '');
 
   // ---------- Panel ----------
   function levelNoun(r) {
@@ -1420,25 +1432,54 @@ function start(B, G, GEO2) {
     return n.charAt(0).toUpperCase() + n.slice(1);
   }
 
+  // ---------- The bar: what and where ----------
+  // Two rows of crumbs, one per axis. A crumb on one axis keeps the other: "Asia" on a page about pandas in
+  // China is pandas in Asia, and "All things" there is everything counted in China.
+  const barEl = $('#bar');
+  const hashFor = (place, thing) => `#${thing ? (place === 'earth' ? slug(thing) : `${slug(place)}--${slug(thing)}`) : slug(place)}`;
+  const thingLabel = () => thingName(state.entity) + (state.bk ? ` (${bkLabel(state.bk).toLowerCase()})` : '');
+  function renderBar() {
+    const r = R.get(state.place), e = state.any ? null : E.get(state.entity), trail = lineage(r.id);
+    const fam = e && FAMILIES[famIndex[famOf(e)]], sep = html`<span aria-hidden="true">›</span>`;
+    const what = e ? html`<button type="button" data-clear="thing" title="${r.id === 'earth' ? 'The front page: every thing' : `Everything counted in ${r.name}`}">All things</button>${sep}<button type="button" data-clear="thing" data-fam="${fam[0]}">${fam[1]}</button>${sep}<b aria-current="page">${thingLabel()}</b>`
+      : html`<b aria-current="page">All things</b>`;
+    const where = trail.map((x, i) => (i === trail.length - 1 ? html`<b aria-current="page">${x.name}</b>` : html`<button type="button" data-place="${x.id}" title="${e ? `${thingName(e.id)} in ${x.name}` : `Everything counted in ${x.name}`}">${x.name}</button>${sep}`));
+    setHtml(barEl, html`<div class="ax"><span class="axk">What</span><div class="axc">${what}</div><button type="button" class="axb" data-open="picker" aria-haspopup="dialog">${e ? 'Change' : 'Pick a thing'}</button></div>
+      <div class="ax"><span class="axk">Where</span><div class="axc">${where}</div><button type="button" class="axb" data-open="places" aria-haspopup="dialog">${r.id === 'earth' ? 'Pick a place' : 'Change'}</button></div>`);
+    // Long trails scroll sideways inside their row; the end (where you are) stays in sight.
+    barEl.querySelectorAll('.axc').forEach(x => { x.scrollLeft = x.scrollWidth; });
+  }
+
+  // ---------- Panel ----------
+  // What each kind of page shows, in reading order.
+  const SECTIONS = ['glance', 'hero', 'peers', 'rank', 'deeper', 'standout', 'related', 'here', 'source'];
+  const ORDER = { place: ['glance', 'hero', 'standout', 'rank', 'here'], thing: ['hero', 'rank', 'deeper', 'related', 'source'], pair: ['hero', 'peers', 'rank', 'related', 'source'] };
   function renderPanel() {
-    const r = R.get(state.place);
-    const trail = lineage(r.id).slice(0, -1);
-    setHtml($('#crumbs'), html`<a href="#">Front page</a>${trail.map(x => html`<span aria-hidden="true">›</span><button type="button" data-place="${x.id}">${x.id === 'earth' ? 'Earth' : x.name}</button>`)}`);
-    $('#place').textContent = r.id === 'earth' ? 'Earth' : r.name;
+    const r = R.get(state.place), view = viewOf(), e = state.any ? null : E.get(state.entity), panelEl = $('#panel');
+    document.body.dataset.view = view;
+    // The two nouns of a pair's title are doors to their own pages.
+    setHtml($('#place'), view === 'pair' ? html`<a href="${hashFor('earth', e.id)}" title="${thingName(e.id)} across the world">${thingLabel()}</a> <span>in</span> <a href="${hashFor(r.id)}" title="Everything counted in ${r.name}">${r.name}</a>` : html`${view === 'thing' ? thingLabel() : r.name}`);
     const k = coverage(r.id);
     // Places with few figures of their own (North America has none) still add up many things from their parts.
-    const parts = r.virtual ? [] : things.map(e => (cell(r.id, e.id) ? null : sumParts(r.id, e.id))).filter(Boolean);
+    const parts = view !== 'place' || r.virtual ? [] : things.map(x => (cell(r.id, x.id) ? null : sumParts(r.id, x.id))).filter(Boolean);
     const partText = parts.length ? ` · ${parts.length} more added up from its ${plural(2, parts[0].noun)}` : '';
-    $('#meta').textContent = r.id === 'earth' ? `The whole planet · ${k.direct + k.est} things counted${partText}` :
-      `${levelNoun(r)} in ${R.get(r.parent_id)?.name || ''}${r.virtual ? ' · not in CountDB yet' : ` · ${k.direct + k.est} things counted${partText}`}`;
+    const kindLine = r.id === 'earth' ? 'The whole planet' : `${levelNoun(r)} in ${R.get(r.parent_id)?.name || ''}`;
+    $('#meta').textContent = view === 'thing' ? e.description || `Counted in ${unitName(e)}.`
+      : view === 'pair' ? `${kindLine} · ${FAMILIES[famIndex[famOf(e)]][1]}`
+      : `${kindLine}${r.virtual ? ' · not in CountDB yet' : ` · ${k.direct + k.est} things counted${partText}`}`;
+    for (const id of SECTIONS) $('#' + id).hidden = !ORDER[view].includes(id);
+    const foot = panelEl.querySelector('.foot');
+    for (const id of ORDER[view]) panelEl.insertBefore($('#' + id), foot);
     if (focus.pending) {
-      // The place's counties and their figures are on their way; a half-filled panel would mislead.
-      setHtml($('#glance'), html``);
-      setHtml($('#hero'), html`<p class="what">${thingName(state.entity)} in ${r.name}</p><p class="big none">Loading…</p><p class="sub">${focus.pending === 'sub' ? `Fetching the figures for the ${(ADMIN1[countryOf(r.id)] || LEVEL.admin1)[1]} of ${R.get(R.get(r.id).level === 'country' ? r.id : countryOf(r.id))?.name || 'this country'}.` : `Fetching the ${ADMIN2[countryOf(r.id)]?.[1] || LEVEL.admin2[1]} of ${R.get(countryOf(r.id))?.name || 'this country'} and their figures.`}</p>`);
-      for (const s of ['#rank', '#standout', '#here', '#source', '#wanted']) setHtml($(s), html``);
+      // The place's parts and their figures are on their way; a half-filled panel would mislead.
+      for (const s of SECTIONS) setHtml($('#' + s), html``);
+      setHtml($('#hero'), html`<p class="big none">Loading…</p><p class="sub">${focus.pending === 'sub' ? `Fetching the figures for the ${(ADMIN1[countryOf(r.id)] || LEVEL.admin1)[1]} of ${R.get(R.get(r.id).level === 'country' ? r.id : countryOf(r.id))?.name || 'this country'}.` : `Fetching the ${ADMIN2[countryOf(r.id)]?.[1] || LEVEL.admin2[1]} of ${R.get(countryOf(r.id))?.name || 'this country'} and their figures.`}</p>`);
+      $('#hero').hidden = false;
       return;
     }
-    renderGlance(r); renderHero(r); renderRank(); renderStandout(r); renderHere(r); renderSource(r); renderWanted(r);
+    renderHero(r); renderRank();
+    if (view === 'place') { renderGlance(r); renderStandout(r); renderHere(r); }
+    else { renderRelated(r); renderSource(r); if (view === 'pair') renderPeers(r); else renderDeeper(); }
   }
 
   // The place at a glance, whatever thing is selected: how much is known, how many people, its parts, its size.
@@ -1446,13 +1487,13 @@ function start(B, G, GEO2) {
     const tiles = [];
     if (!r.virtual) {
       const k = coverage(r.id), n = k.direct + k.est;
-      tiles.push(html`<button type="button" class="tile" data-entity="${COVERAGE}" title="Map how much is known"><b>${n}<small> of ${things.length}</small></b><span>things counted here</span></button>`);
+      tiles.push(html`<button type="button" class="tile" data-jump="here" title="See them all"><b>${n}<small> of ${things.length}</small></b><span>things counted here</span></button>`);
       const h = cell(r.id, 'human'), rk = h && rankOf(r.id, 'human');
-      if (h) tiles.push(html`<button type="button" class="tile" data-entity="human" title="Map population"><b>${cf.format(h.value)}</b><span>people${rk && rk.n > 1 ? ` · ${ordinal(rk.rank)} of ${rk.n} ${plural(rk.n, rk.noun)}` : h.year ? ` · ${h.year}` : ''}</span></button>`);
+      if (h) tiles.push(html`<button type="button" class="tile" data-entity="human" title="Population of ${r.name}"><b>${cf.format(h.value)}</b><span>people${rk && rk.n > 1 ? ` · ${ordinal(rk.rank)} of ${rk.n} ${plural(rk.n, rk.noun)}` : h.year ? ` · ${h.year}` : ''}</span></button>`);
       const ps = partsOf(r.id).filter(id => !R.get(id).virtual);
       if (ps.length) {
         const known = ps.filter(id => { const c = coverage(id); return c.direct + c.est > 0; }).length;
-        tiles.push(html`<div class="tile"><b>${nf.format(ps.length)}</b><span>${plural(ps.length, nounOf(ps[0]))} · ${known === ps.length ? 'all' : nf.format(known)} with figures</span></div>`);
+        tiles.push(html`<button type="button" class="tile" data-jump="rank"><b>${nf.format(ps.length)}</b><span>${plural(ps.length, nounOf(ps[0]))} · ${known === ps.length ? 'all' : nf.format(known)} with figures</span></button>`);
       }
       const hist = things.map(e => cell(r.id, e.id)).filter(c => c?.y0);
       if (hist.length) tiles.push(html`<div class="tile"><b>${Math.min(...hist.map(c => c.y0))}</b><span>first yearly figure · ${hist.length} ${hist.length === 1 ? 'thing has' : 'things have'} a history</span></div>`);
@@ -1471,14 +1512,16 @@ function start(B, G, GEO2) {
     return html`<div class="seg" role="group" aria-label="Measure">${state.bk ? html`<button type="button" class="back" data-bk="">← All ${lower(thingName(state.entity))}</button>` : ''}${MODES.filter(([m]) => (m === 'total' || additive(state.entity)) && (m !== 'share' || state.bk)).map(([m, t]) => html`<button type="button" data-mode="${m}" aria-pressed="${state.mode === m}"${modeOK(m) ? '' : html` disabled`}>${t}</button>`)}</div>`;
   }
   // What the place does have, as figures worth clicking: people first, then the selected thing's family.
+  // How close two things are: one is a kind of the other (cattle, dairy cows), or they share a stem (vehicle.*).
+  const kinOf = (e, x) => (x.id.startsWith(e.id + '.') || e.id.startsWith(x.id + '.') ? 2 : x.id.split('.')[0] === e.id.split('.')[0] ? 1 : 0);
   function haveCards(r, e, max = 6) {
     const fam = e ? famOf(e) : null;
     const have = things.filter(x => x.id !== e?.id && cell(r.id, x.id))
       .map(x => ({ x, c: cell(r.id, x.id) }))
-      .sort((a, b) => (b.x.id === 'human') - (a.x.id === 'human') || isEstimate(a.c) - isEstimate(b.c) || (famOf(b.x) === fam) - (famOf(a.x) === fam) || (b.x.priority_weight || 0) - (a.x.priority_weight || 0) || b.c.value - a.c.value)
+      .sort((a, b) => (e ? kinOf(e, b.x) - kinOf(e, a.x) : 0) || isEstimate(a.c) - isEstimate(b.c) || (famOf(b.x) === fam) - (famOf(a.x) === fam) || (b.x.id === 'human') - (a.x.id === 'human') || (b.x.priority_weight || 0) - (a.x.priority_weight || 0) || b.c.value - a.c.value)
       .slice(0, max);
     if (!have.length) return '';
-    return html`<h3>What ${r.name} does have</h3><ul class="have">${have.map(o => html`<li><button type="button" data-entity="${o.x.id}"><b>${cf.format(o.c.value)}</b><span>${thingName(o.x.id)}${o.c.year ? html` <small>${o.c.year}</small>` : ''}</span></button></li>`)}</ul>`;
+    return html`<h3>${e ? `The nearest things counted in ${r.name}` : `What ${r.name} does have`}</h3><ul class="have">${have.map(o => html`<li><button type="button" data-entity="${o.x.id}"><b>${cf.format(o.c.value)}</b><span>${thingName(o.x.id)}${o.c.year ? html` <small>${o.c.year}</small>` : ''}</span></button></li>`)}</ul>`;
   }
 
   // Nothing here: point at the nearest figure above, where the thing is counted, and what this place does have.
@@ -1489,7 +1532,7 @@ function start(B, G, GEO2) {
       if (c) { out.push(html`<p class="hint">Nearest figure: <button type="button" data-place="${p.id}">${p.id === 'earth' ? 'Earth' : p.name}, ${lf.format(c.value)}</button></p>`); break; }
     }
     const w = worldFigure(e.id);
-    if (!out.length && w?.type === 'place' && w.place !== r.id) out.push(html`<p class="hint">Counted so far ${w.where}: <button type="button" data-place="${w.place}">${lf.format(w.v)}</button></p>`);
+    if (!out.length && w?.type === 'place' && w.place !== r.id) out.push(html`<p class="hint">The largest figure so far is ${w.where}: <button type="button" data-place="${w.place}">${lf.format(w.v)}</button></p>`);
     if (!out.length && !w) out.push(html`<p class="hint">Nobody has added a figure for this anywhere yet.</p>`);
     const cards = haveCards(r, e);
     out.push(cards || upHint(r));
@@ -1541,72 +1584,134 @@ function start(B, G, GEO2) {
     if (out && trend) out.textContent = trend.summary;
   });
   heroEl.addEventListener('click', e => { const t = trendAt(e); if (t) setYear(t.q[0]); });
-  function renderHero0(r) {
-    const el = $('#hero');
-    const here = r.id === 'earth' ? 'on Earth' : `in ${r.name}`;
-    if (state.entity === COVERAGE) {
-      const k = coverage(r.id);
-      setHtml(el, html`<p class="what">Things counted ${here}</p><p class="big">${k.direct}<span> of ${things.length}</span></p><p class="sub">${k.est ? `${k.est} more estimated from another count's share. ` : ''}The map shows how much is known about each place. Pick any thing below to map it.</p>`);
-      return;
+  // The words beside a figure that say how it was arrived at.
+  const qualHtml = c => html`<span class="kind"><i class="dot ${qual(c)}"></i>${KIND[qual(c)]}</span> · ${methodName(c)}${c.year ? ` · ${c.year}` : ''} · score ${c.score}${c.flags & FLAG.stale ? ' · due a refresh' : ''}`;
+  const softNote = c => (isTally(c) ? html`<p class="cnote">A tally of what volunteers have mapped so far. It is a floor: the true number is higher, most of all where few people map.</p>`
+    : qual(c) === 'model' ? html`<p class="cnote">An estimate from a model or an expert, not a count of each one.</p>` : '');
+  const tile = (big, text, attrs, cls = '') => (attrs ? html`<button type="button" class="tile${cls}"${attrs}><b>${big}</b><span>${text}</span></button>` : html`<div class="tile${cls}"><b>${big}</b><span>${text}</span></div>`);
+  // A ratio in the unit that keeps it readable: 0.000199 per km² is 199 per million km².
+  const scaled = (v, steps) => { const [k, u] = steps.find(s => v * s[0] >= 0.1) || steps[steps.length - 1]; return [sf.format(v * k), u]; };
+  const perPeople = v => (v >= 1 ? [sf.format(v), 'per person'] : scaled(v, [[1e3, 'per 1,000 people'], [1e6, 'per million people'], [1e9, 'per billion people']]));
+  const perArea = v => scaled(v, [[1, 'per km²'], [1e3, 'per 1,000 km²'], [1e6, 'per million km²']]);
+  // The ratio that suits the kind: things that belong to the land per km², everything else per person.
+  const basisOf = e => (!additive(e.id) ? null : e.id === 'human' || e.category === 'natural_features' || /^(gn|geo|biosphere)\.|\.wild$/.test(e.id) ? 'perkm2' : 'per1k');
+  const versus = (v, med, noun) => { const x = med > 0 ? v / med : 0; return !x ? '' : x >= 1.15 ? ` · ${sf.format(x >= 10 ? Math.round(x) : x)}× the median ${noun}` : x <= 0.87 ? ` · ${x < 0.01 ? 'under 1' : pf.format(x * 100)}% of the median ${noun}` : ` · close to the median ${noun}`; };
+  const changeTile = c => { const ch = c?.y0 && c.year > c.y0 ? changeOf(c.v0, c.value) : null; return ch ? tile(html`<i class="${ch.flat ? '' : ch.r > 1 ? 'up' : 'down'}">${arrow(ch)}</i> ${ch.text}`, `since ${c.y0}, when it was ${cf.format(c.v0)}`) : ''; };
+  // What belongs to this thing in this place and to no other page: its rank among peers, its share of the
+  // places it sits in, its ratio against the median peer, how it has moved, and how far down it is counted.
+  function pairTiles(r, e, c) {
+    const out = [], bk = state.bk, v = c.value;
+    const rk = rankOf(r.id, e.id, 'total', bk);
+    if (rk && rk.n > 1) out.push(tile(ordinal(rk.rank), `of ${nf.format(rk.n)} ${plural(rk.n, rk.noun)}${rk.among}`, html` data-jump="${focus.leaf ? 'rank' : 'peers'}" title="See the ${rk.noun[1]} around it"`));
+    if (additive(e.id)) {
+      // Its share of the nearest larger place with a figure, and of the world.
+      let n = 0;
+      for (let p = R.get(r.parent_id); p && n < 2; p = R.get(p.parent_id)) {
+        const pc = cell(p.id, e.id, bk);
+        if (!pc || !(pc.value >= v) || !(pc.value > 0) || (n && p.id !== 'earth')) continue;
+        out.push(tile(pct((100 * v) / pc.value), p.id === 'earth' ? `of the world's ${cf.format(pc.value)}` : `of ${p.name}'s ${cf.format(pc.value)}`, html` data-place="${p.id}"`));
+        n++;
+      }
+      const b = basisOf(e), rb = rankOf(r.id, e.id, b, bk), h = cell(r.id, 'human'), a = area(r.id);
+      const raw = b === 'per1k' ? (h?.value ? v / h.value : null) : a ? v / a : null;
+      if (raw != null) {
+        const [num, unit] = (b === 'per1k' ? perPeople : perArea)(raw);
+        out.push(tile(num, `${unit}${rb && rb.n > 2 ? ` · ${ordinal(rb.rank)} of ${nf.format(rb.n)}${versus(rb.v, rb.med, rb.noun[0])}` : ''}`, modeOK(b) ? html` data-mode="${b}" title="Shade the map by this"` : null));
+      }
     }
+    out.push(changeTile(c));
+    const ps = partsOf(r.id).filter(id => !R.get(id).virtual), have = ps.filter(id => cell(id, e.id, bk)).length;
+    if (have) out.push(tile(html`${nf.format(have)}<small> of ${nf.format(ps.length)}</small>`, `${plural(ps.length, nounOf(ps[0]))} have their own figure`, html` data-jump="rank"`));
+    return html`<div class="tiles">${out}</div>`;
+  }
+  // The same for a thing across the world: how widely it is counted, who has the most, how concentrated it is.
+  function thingTiles(e, w) {
+    const out = [], m = levelCounts.get(e.id) || {}, bk = state.bk;
+    const finer = [[m.admin1, 'regions'], [m.admin2, 'counties and districts'], [m.locality, 'cities and towns']].filter(x => x[0]).map(x => `${nf.format(x[0])} ${x[1]}`).join(', ');
+    if (m.country) out.push(tile(nf.format(m.country), `${plural(m.country, LEVEL.country)} have a figure${finer ? `, and ${finer}` : ''}`, html` data-jump="rank"`));
+    const top = allCountries.map(id => cell(id, e.id, bk)).filter(c => c && c.value > 0).sort((a, b) => b.value - a.value);
+    if (top.length > 1) {
+      const sum = top.reduce((s, c) => s + c.value, 0), own = w?.type === 'direct' && !bk && sum <= w.v * 1.02;
+      out.push(tile(R.get(top[0].region_id).name, `has the most: ${cf.format(top[0].value)}${additive(e.id) ? `, ${pct((100 * top[0].value) / (own ? w.v : sum))} of ${own ? 'the world' : 'the countries counted'}` : ''}`, html` data-place="${top[0].region_id}"`, ' name'));
+      if (additive(e.id) && top.length >= 8) {
+        let acc = 0, n = 0;
+        while (acc < sum / 2) acc += top[n++].value;
+        out.push(tile(nf.format(n), `${plural(n, LEVEL.country)} hold half of what the ${top.length} counted have`));
+      }
+    }
+    out.push(changeTile(cell('earth', e.id, bk)));
+    const sp = !bk && B.series_span?.[e.id];
+    if (sp) out.push(tile(String(sp[0]), `first yearly figure · ${nf.format(sp[2])} places have a history`));
+    return html`<div class="tiles">${out}</div>`;
+  }
+  const allComps = (r, e) => (r.id === 'earth' && !state.bk ? compsHtml([whereOf(e.id), ...compositionOf('earth', e.id)].filter(Boolean).slice(0, 9), e.id, 'earth') : compositionHtml(r.id, e.id));
+
+  function renderHero0(r) {
+    const el = $('#hero'), world = r.id === 'earth';
+    if (state.any) { setHtml(el, isBare(r) ? bareHtml(r) : html``); return; }
     const e = E.get(state.entity), c = cell(r.id, e.id, state.bk);
-    const label = thingName(e.id) + (state.bk ? ` (${bkLabel(state.bk)})` : '');
     if (isBare(r)) { setHtml(el, bareHtml(r)); return; }
     if (!c) {
-      const p = sumParts(r.id, e.id, state.bk);
-      if (p) {
+      const p = sumParts(r.id, e.id, state.bk), w = world && !state.bk ? worldFigure(e.id) : null;
+      if (p && !(w && w.type === 'place')) {
         const all = p.n === p.total;
-        setHtml(el, html`<p class="what">${label} ${here}</p>
-          <p class="big"><small>${all ? '' : 'at least '}</small>${nf.format(Math.round(p.sum))}<span> ${unitName(e)}</span></p>
+        setHtml(el, html`<p class="big"><small>${all ? '' : 'at least '}</small>${nf.format(Math.round(p.sum))}<span> ${unitName(e)}</span></p>
           <p class="sub"><span class="kind"><i class="dot partial"></i>${all ? 'Sum of its parts' : 'Partial sum'}</span> · added up here from ${p.n} of ${p.total} ${plural(p.total, p.noun)}${yearsText(p) ? ` · figures from ${yearsText(p)}` : ''}</p>
-          <p class="note">${r.id === 'earth' ? 'Earth' : r.name} has no figure of its own for this yet. ${all ? `Every ${p.noun[0]} has one, so this is their sum` : html`${p.missing.length} ${plural(p.missing.length, p.noun)} ${p.missing.length === 1 ? 'has' : 'have'} none, so the true total is higher: ${placeList(p.missing)}`}.${p.est ? ` ${p.est} of the figures are estimates.` : ''}</p>
-          ${toggles()}`);
+          <p class="note">${r.name} has no figure of its own for this yet. ${all ? `Every ${p.noun[0]} has one, so this is their sum` : html`${p.missing.length} ${plural(p.missing.length, p.noun)} ${p.missing.length === 1 ? 'has' : 'have'} none, so the true total is higher: ${placeList(p.missing)}`}.${p.est ? ` ${p.est} of the figures are estimates.` : ''}</p>
+          ${world ? thingTiles(e, w) : ''}${toggles()}`);
         return;
       }
-      setHtml(el, html`<p class="what">${label} ${here}</p><p class="big none">Not counted here yet</p>${emptyHints(r, e)}${state.bk ? toggles() : ''}`);
+      if (w) {
+        // Nothing for the planet and too little to add up: the largest figure there is, said to be just that.
+        setHtml(el, html`<p class="big">${nf.format(Math.round(w.v))}<span> ${unitName(e)} ${w.where}</span></p>
+          <p class="sub">${qualHtml(w.c)}</p>
+          <p class="note">There is no figure for the whole world${additive(e.id) ? ' yet, and too few countries have one to add them up' : ': the same one can be counted in several places, so places are never added up'}. This is the largest so far, <button type="button" class="link" data-place="${w.place}">${R.get(w.place).name}'s</button>.</p>
+          ${thingTiles(e, w)}`);
+        return;
+      }
+      setHtml(el, html`<p class="big none">Not counted here yet</p>${emptyHints(r, e)}${state.bk ? toggles() : ''}`);
       return;
     }
     const at = state.year ? atYear(r.id, e.id, state.bk, state.year) : null;
     const py = state.year && !at ? sumAtYear(r.id, e.id, state.bk, state.year) : null;
     if (py) {
-      setHtml(el, html`<p class="what">${label} ${here}, <b class="yr">${state.year}</b></p>
+      setHtml(el, html`<p class="what">In <b class="yr">${state.year}</b></p>
         <p class="big"><small>${py.n === py.total ? '' : 'at least '}</small>${nf.format(Math.round(py.sum))}<span> ${unitName(e)}</span></p>
         <p class="sub"><span class="kind"><i class="dot partial"></i>${py.n === py.total ? 'Sum of its parts' : 'Partial sum'}</span> · added up here from the ${py.n} of ${py.total} ${plural(py.total, py.noun)} with a figure for ${state.year} · <button type="button" class="link" data-year="">Back to the latest, ${cf.format(c.value)}</button></p>
         ${trendHtml(r.id, e.id, state.bk)}${toggles()}`);
       return;
     }
     if (state.year && !at) {
-      setHtml(el, html`<p class="what">${label} ${here}, ${state.year}</p><p class="big none">No figure for ${state.year}</p>
+      setHtml(el, html`<p class="what">In ${state.year}</p><p class="big none">No figure for ${state.year}</p>
         <p class="sub">${c.y0 ? `The yearly figures here start in ${c.y0}.` : `The one count here is for ${c.year || 'another year'}.`} <button type="button" class="link" data-year="">Back to the latest, ${cf.format(c.value)}</button></p>
         ${trendHtml(r.id, e.id, state.bk)}${toggles()}`);
       return;
     }
-    const hy = at && atYear(r.id, 'human', '', state.year);
-    const v = at ? at.v : c.value, h = at ? (hy ? { value: hy.v } : null) : cell(r.id, 'human'), a = area(r.id), k = kind(c);
-    const ratios = [], add = additive(e.id);
-    if (add && e.id !== 'human' && h?.value && !(r.id === 'earth' && perPerson(e, v))) ratios.push(`${sf.format((v / h.value) * 1000)} per 1,000 people`);
-    if (add && a) ratios.push(`${sf.format(v / a)} per km²`);
-    if (add && r.id === 'earth' && perPerson(e, v)) ratios.unshift(perPerson(e, v));
-    // Context: share of the nearest larger place with a figure, and rank among peers.
-    const context = [];
-    for (let p = add ? R.get(r.parent_id) : null; p; p = R.get(p.parent_id)) {
-      const pc = cell(p.id, e.id, state.bk);
-      if (pc && pc.value >= v && pc.value > 0) { context.push(html`<b>${pf.format((100 * v) / pc.value)}%</b> of ${p.id === 'earth' ? 'the world total' : `${p.name}'s`}`); break; }
-    }
-    if (at) context.length = 0;
-    const rk = at ? null : rankOf(r.id, e.id, 'total', state.bk), rk1 = !at && add && e.id !== 'human' ? rankOf(r.id, e.id, 'per1k', state.bk) : null;
-    if (rk && rk.n > 1) context.push(html`<b>${ordinal(rk.rank)}</b> of ${rk.n} ${plural(rk.n, rk.noun)}${rk.among}`);
-    if (rk1 && rk1.n > 1) context.push(html`<b>${ordinal(rk1.rank)}</b> per person`);
-    setHtml(el, html`<p class="what">${label} ${here}${at ? html`, <b class="yr">${at.year}</b>` : ''}</p>
-      <p class="big">${nf.format(Math.round(v))}<span> ${unitName(e)}</span></p>
+    const v = at ? at.v : c.value, one = world && additive(e.id) && !state.bk ? perPerson(e, v) : '';
+    setHtml(el, html`${at ? html`<p class="what">In <b class="yr">${at.year}</b></p>` : ''}
+      <p class="big">${nf.format(Math.round(v))}<span> ${unitName(e)}${!at && isTally(c) ? ', mapped so far' : ''}</span></p>
       ${at ? html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot counted"></i>From the yearly series</span>${sourceOf(at.src) ? ` · ${sourceOf(at.src).publisher}` : ''}${at.year !== state.year ? ` · the latest figure by ${state.year}` : ''} · <button type="button" class="link" data-year="">Back to the latest</button></p>`
-        : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot ${k}"></i>${KIND[k]}</span> · ${methodName(c)}${c.year ? ` · ${c.year}` : ''} · score ${c.score}${c.flags & FLAG.stale ? ' · due a refresh' : ''}</p>`}
-      ${context.length ? html`<p class="context">${context.map((x, i) => html`${i ? html`<span aria-hidden="true"> · </span>` : ''}<span>${x}</span>`)}</p>` : ''}
-      ${ratios.length ? html`<p class="ratios">${ratios.join(' · ')}</p>` : ''}
+        : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}${qualHtml(c)}</p>${softNote(c)}`}
+      ${one ? html`<p class="ratios">${one}</p>` : ''}
+      ${at ? '' : world ? thingTiles(e, worldFigure(e.id)) : pairTiles(r, e, c)}
       ${c.flags & FLAG.conflict ? html`<p class="warn">Sources disagree on this number. The details are under “Where this number comes from”.</p>` : ''}
       ${trendHtml(r.id, e.id, state.bk)}
       ${toggles()}
-      ${compositionHtml(r.id, e.id)}`);
+      ${allComps(r, e)}`);
+  }
+
+  // Where the place stands among its peers for this thing: the leaders, then the places just above and below it.
+  const rowHtml = (x, i, max, extra) => html`<li><button type="button" class="row${x.id === state.place ? ' sel' : ''}${x.m.est ? ' est' : ''}${x.m.part ? ' part' : ''}" data-place="${x.id}"><span class="i">${i + 1}</span><span class="n">${shortName(R.get(x.id))}</span><span class="bar"><i data-w="${Math.max(1.5, (100 * x.m.v) / max).toFixed(1)}"></i></span>${extra || ''}<span class="v">${fmtRow(x.m)}</span></button></li>`;
+  function renderPeers(r) {
+    const el = $('#peers'), peers = !focus.leaf && peersOf(r.id);
+    const rows = peers ? peers.ids.map(id => ({ id, m: metric(id) })).filter(x => x.m).sort((a, b) => b.m.v - a.m.v) : [];
+    const at = rows.findIndex(x => x.id === r.id);
+    if (at < 0 || rows.length < 2) { setHtml(el, html``); return; }
+    const keep = [...new Set([0, 1, 2, at - 2, at - 1, at, at + 1, at + 2])].filter(i => i >= 0 && i < rows.length).sort((a, b) => a - b);
+    const up = r.level === 'country' ? 'earth' : r.parent_id;
+    setHtml(el, html`<h2>${r.name} among ${nf.format(rows.length)} ${plural(rows.length, peers.noun)}${peers.among}</h2>
+      <ol class="rank">${keep.map((i, n) => html`${n && i > keep[n - 1] + 1 ? html`<li class="gap" aria-hidden="true">⋯</li>` : ''}${rowHtml(rows[i], i, rows[0].m.v)}`)}</ol>
+      <p class="exits"><button type="button" class="chip" data-place="${up}">All ${nf.format(rows.length)} ${peers.noun[1]}, with the map</button></p>`);
   }
 
   function renderRank() {
@@ -1625,6 +1730,7 @@ function start(B, G, GEO2) {
     const sp = state.entity !== COVERAGE && rows.some(x => pointsOf(x.id, state.entity, state.bk)?.length > 1);
     const title = `${thingName(state.entity)}${state.bk ? ` (${bkLabel(state.bk).toLowerCase()})` : ''}${modeSuffix()} by ${noun[0]}${pid && pid !== 'earth' ? ` in ${parent.name}` : ''}${state.year ? `, ${state.year}` : ''}`;
     const row = (x, i) => html`<li><button type="button" class="row${x.id === state.place ? ' sel' : ''}${x.m.est ? ' est' : ''}${x.m.part ? ' part' : ''}" data-place="${x.id}"><span class="i">${i + 1}</span><span class="n">${shortName(R.get(x.id))}</span><span class="bar"><i data-w="${Math.max(1.5, (100 * x.m.v) / max).toFixed(1)}"></i></span>${sp ? sparkHtml(x.id) : ''}<span class="v">${fmtRow(x.m)}${yr(x)}</span></button></li>`;
+    const tallies = rows.filter(x => x.m.c && isTally(x.m.c)).length;
     const top = rows.slice(0, 10), rest = rows.slice(10);
     // Keep the selected place visible even when it ranks below the fold.
     const selAt = rows.findIndex(x => x.id === state.place);
@@ -1642,6 +1748,7 @@ function start(B, G, GEO2) {
       ${sp ? html`<p class="muted small">The small line in each row is that place's own history, drawn to its own scale.</p>` : ''}
       ${usual && rows.length ? html`<p class="muted small">Figures are for ${usual}${yc.size > 1 ? html`, except where marked with another year (’${String([...yc.keys()].find(y => y !== usual)).slice(2)})` : ''}.</p>` : ''}
       ${anyPart ? html`<p class="muted small">≥ marks a partial sum of the places inside that have a figure.</p>` : ''}
+      ${tallies > rows.length / 2 ? html`<p class="muted small">These are tallies of what volunteers have mapped so far, so a low figure can mean few mappers rather than few ${lower(thingName(state.entity))}.</p>` : ''}
       ${missing.length && rows.length ? html`<details class="gaps"><summary>No figure yet for ${missing.length} ${plural(missing.length, noun)}</summary><p>${placeList(missing, 400)}</p></details>` : ''}
       ${focus.blank ? blankHelp() : ''}
       ${groups.length ? html`<p class="groups">Groups:${groups.map(g => html` <button type="button" class="chip" data-place="${g.id}">${g.name}</button>`)}</p>` : ''}`);
@@ -1653,7 +1760,7 @@ function start(B, G, GEO2) {
     const fam = famOf(E.get(state.entity));
     const alt = things.map(x => ({ x, n: ids.filter(id => cell(id, x.id)).length })).filter(o => o.n)
       .sort((a, b) => (famOf(a.x) === fam ? 0 : 1) - (famOf(b.x) === fam ? 0 : 1) || b.n - a.n).slice(0, 5);
-    return html`<div class="note"><b>${r.name}'s ${ids.length} ${plural(ids.length, noun)}</b> have no figure for ${lower(thingName(state.entity))} yet.${alt.length ? html` Counted by ${noun[0]} so far:<span class="chips">${alt.map(o => html`<button type="button" class="chip" data-entity="${o.x.id}">${thingName(o.x.id)} <b>${o.n}</b></button>`)}</span>` : ''}
+    return html`<div class="note"><b>${r.name}'s ${ids.length} ${plural(ids.length, noun)}</b> ${ids.length === 1 ? "has" : "have"} no figure for ${lower(thingName(state.entity))} yet.${alt.length ? html` Counted by ${noun[0]} so far:<span class="chips">${alt.map(o => html`<button type="button" class="chip" data-entity="${o.x.id}">${thingName(o.x.id)} <b>${o.n}</b></button>`)}</span>` : ''}
       <details class="gaps"><summary>Go to a ${noun[0]}</summary><p>${placeList(ids, 400)}</p></details></div>`;
   }
 
@@ -1692,21 +1799,53 @@ function start(B, G, GEO2) {
     }
     if (isBare(r)) { setHtml(el, html``); return; }
     const fams = FAMILIES.map(([cat, label]) => ({
-      label,
+      cat, label,
       items: things.filter(e => famOf(e) === cat).map(e => ({ e, c: cell(r.id, e.id) })).filter(x => x.c).sort((a, b) => b.c.value - a.c.value),
     })).filter(f => f.items.length);
     // Things with no figure here but a floor from the parts inside.
     const partial = things.map(e => ({ e, p: cell(r.id, e.id) ? null : sumParts(r.id, e.id) })).filter(x => x.p).sort((a, b) => b.p.sum - a.p.sum);
-    const none = things.filter(e => !cell(r.id, e.id) && !sumParts(r.id, e.id));
+    const seen = new Set(fams.flatMap(f => f.items.map(x => qual(x.c))));
     const item = x => {
       const rk = isEstimate(x.c) ? null : rankOf(r.id, x.e.id);
-      return html`<li><button type="button" data-entity="${x.e.id}" aria-pressed="${state.entity === x.e.id}"><i class="dot ${kind(x.c)}"></i><span class="n">${thingName(x.e.id)}${x.c.year ? html` <small>${x.c.year}</small>` : ''}</span>${rk && rk.n > 2 ? html`<span class="rk" title="Rank among ${rk.n} ${plural(rk.n, rk.noun)}">#${rk.rank}</span>` : ''}<span class="v">${cf.format(x.c.value)}</span></button></li>`;
+      return html`<li><button type="button" data-entity="${x.e.id}"><i class="dot ${qual(x.c)}"></i><span class="n">${thingName(x.e.id)}${x.c.year ? html` <small>${x.c.year}</small>` : ''}</span>${rk && rk.n > 2 ? html`<span class="rk" title="Rank among ${rk.n} ${plural(rk.n, rk.noun)}">#${rk.rank}</span>` : ''}<span class="v">${cf.format(x.c.value)}</span></button></li>`;
     };
     setHtml(el, html`<h2>${title}</h2>
-      ${fams.length ? html`<p class="key"><span><i class="dot counted"></i>Reported by a source</span><span><i class="dot calculated"></i>Calculated</span><span><i class="dot estimated"></i>Estimated</span>${partial.length ? html`<span><i class="dot partial"></i>Partial sum</span>` : ''}</p>
-      ${fams.map(f => html`<h3>${f.label}</h3><ul class="here">${f.items.map(item)}</ul>`)}` : html`<p class="muted">No direct counts here yet.</p>${upHint(r)}`}
-      ${partial.length ? html`<h3>Added up from the places inside (partial sums)</h3><ul class="here">${partial.map(x => html`<li><button type="button" data-entity="${x.e.id}" aria-pressed="${state.entity === x.e.id}"><i class="dot partial"></i><span class="n">${thingName(x.e.id)}</span><span class="rk">${x.p.n}/${x.p.total}</span><span class="v">≥ ${cf.format(x.p.sum)}</span></button></li>`)}</ul>` : ''}
-      ${none.length ? html`<details class="gaps"><summary>Not counted here yet: ${none.length} things</summary><p>${none.map((e, i) => html`${i ? ', ' : ''}<button type="button" class="link" data-entity="${e.id}">${thingName(e.id)}</button>`)}</p></details>` : ''}`);
+      ${fams.length ? html`<p class="muted small">Each one opens its own page for ${r.name}.</p>
+      ${fams.length > 2 ? html`<nav class="chips" aria-label="Jump to a category">${fams.map(f => html`<button type="button" class="chip" data-jump="hf-${f.cat}">${f.label} <b>${f.items.length}</b></button>`)}</nav>` : ''}
+      <p class="key">${['counted', 'tally', 'model', 'calculated', 'estimated'].filter(q => seen.has(q)).map(q => html`<span><i class="dot ${q}"></i>${q === 'counted' ? 'Reported by a source' : q === 'model' ? 'Model or expert estimate' : KIND[q]}</span>`)}${partial.length ? html`<span><i class="dot partial"></i>Partial sum</span>` : ''}</p>
+      ${fams.map(f => html`<h3 id="hf-${f.cat}" tabindex="-1">${f.label}</h3><ul class="here">${f.items.map(item)}</ul>`)}` : html`<p class="muted">No direct counts here yet.</p>${upHint(r)}`}
+      ${partial.length ? html`<h3>Added up from the places inside (partial sums)</h3><ul class="here">${partial.map(x => html`<li><button type="button" data-entity="${x.e.id}"><i class="dot partial"></i><span class="n">${thingName(x.e.id)}</span><span class="rk">${x.p.n}/${x.p.total}</span><span class="v">≥ ${cf.format(x.p.sum)}</span></button></li>`)}</ul>` : ''}`);
+  }
+
+  // Sideways on the "what" axis: kindred things with a figure in the same place, then the two ways up.
+  function renderRelated(r) {
+    const el = $('#related'), e = E.get(state.entity), fam = famOf(e), world = r.id === 'earth';
+    const fig = x => { if (!world) return hereFigure(r.id, x.id); const w = worldFigure(x.id); return w && { v: w.v, part: w.type === 'partial', where: w.type === 'place' ? w.where : '' }; };
+    const all = things.filter(x => x.id !== e.id && famOf(x) === fam).map(x => ({ x, f: fig(x) })).filter(o => o.f);
+    const list = [...all].sort((a, b) => kinOf(e, b.x) - kinOf(e, a.x) || (b.x.priority_weight || 0) - (a.x.priority_weight || 0) || b.f.v - a.f.v).slice(0, 8);
+    const famName = FAMILIES[famIndex[fam]][1];
+    const shown = world || cell(r.id, e.id, state.bk) || sumParts(r.id, e.id, state.bk);
+    setHtml(el, html`${list.length && shown ? html`<h2>${world ? 'Related things' : `Also counted in ${r.name}`}</h2>
+      <ul class="have">${list.map(o => html`<li><button type="button" data-entity="${o.x.id}"><b>${o.f.part ? '≥ ' : ''}${cf.format(o.f.v)}</b><span>${thingName(o.x.id)}${o.f.where ? html` <small>${o.f.where}</small>` : ''}</span></button></li>`)}</ul>` : ''}
+      <p class="exits">${world ? html`<button type="button" class="chip" data-open="picker" data-fam="${fam}">All ${all.length + 1} in ${famName}</button>`
+        : html`<button type="button" class="chip" data-clear="thing" data-fam="${fam}">Everything counted in ${r.name}</button><button type="button" class="chip" data-place="earth">${thingName(e.id)} across the world</button>`}</p>`);
+  }
+
+  // Down on the "where" axis from a thing page: the countries where it is counted below country level.
+  // data/deep.json lists them per thing; it is fetched with the first thing page.
+  function renderDeeper() {
+    const el = $('#deeper'), eid = state.entity;
+    setHtml(el, html``);
+    if (!B.deep) return;
+    const f = lazy(`data/${B.deep}`);
+    if (f.data === undefined) { f.promise.then(() => { if (viewOf() === 'thing' && state.entity === eid) renderDeeper(); }); return; }
+    const rows = (f.data?.things?.[eid] || []).map(([i, a, b]) => ({ r: B.regions[i], a, b })).filter(x => x.r && R.has(x.r.id)).sort((x, y) => y.a + y.b - (x.a + x.b));
+    if (!rows.length) return;
+    const chip = x => html`<button type="button" class="chip" data-place="${x.r.id}">${x.r.name} <b>${nf.format(x.a + x.b)}</b></button>`;
+    setHtml(el, html`<h2>Counted below country level in ${rows.length} ${plural(rows.length, LEVEL.country)}</h2>
+      <p class="muted small">The number is how many regions, districts, cities and towns inside have their own figure.</p>
+      <p class="chips">${rows.slice(0, 14).map(chip)}</p>
+      ${rows.length > 14 ? html`<details><summary>${rows.length - 14} more</summary><p class="chips">${rows.slice(14).map(chip)}</p></details>` : ''}`);
   }
 
   // An empty place points at the nearest place above it that has something.
@@ -1738,8 +1877,8 @@ function start(B, G, GEO2) {
   function renderSource(r) {
     const el = $('#source');
     const c = state.entity !== COVERAGE && cell(r.id, state.entity, state.bk);
-    if (!c) { setHtml(el, html``); return; }
     const token = ++sourceToken;
+    if (!c) { setHtml(el, html``); return; }
     const again = () => { if (token === sourceToken && !state.home) renderSource(R.get(state.place)); };
     const wait = () => setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">Loading the source…</p>`);
     const idx = lazy('data/detail/index.json'), s = sourcesFile();
@@ -1750,7 +1889,7 @@ function start(B, G, GEO2) {
     const d = n ? lazy(`data/detail/${n}.json`) : { data: null };
     if (d.data === undefined) { wait(); d.promise.then(again); return; }
     const row = d.data?.cells?.[state.entity]?.[r.id]?.[state.bk];
-    if (!row) { setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">The source record for this figure couldn't be loaded. ${KIND[kind(c)]} · ${methodName(c)}${c.year ? ` · ${c.year}` : ''}.</p>`); return; }
+    if (!row) { setHtml(el, html`<h2>Where this number comes from</h2><p class="muted">The source record for this figure couldn't be loaded. ${KIND[qual(c)]} · ${methodName(c)}${c.year ? ` · ${c.year}` : ''}.</p>`); return; }
     const m = d.data.meta[row[0]], text = (kind, i) => (i ? detailTexts(d.data, kind)[i - 1] : '');
     const b = { value: row[1], quote: text('quote', row[2]), locator: text('locator', row[3]), how: text('how', row[4]), notes: text('notes', row[5]),
       range: row[6] || null, formula: row.length > 7 ? text('formula', row[7]) : '', clocks: { start: m[0], end: m[1], reported: m[2], discovered: m[3] },
@@ -1761,12 +1900,14 @@ function start(B, G, GEO2) {
     const sc = b.score;
     const bars = [['Authority', sc[0], 30], ['Method', sc[1], 30], ['Verifiable', sc[2], 15], ['Precision', sc[3], 10], ['Corroborated', sc[4], 15]];
     const conflict = (d.data.conflicts || []).find(x => x.entity_id === state.entity && x.region_id === r.id && x.bk === state.bk);
-    const cl = b.clocks;
+    const RULE_WHY = { size: 'far from what places of its size usually have', jump: 'far from the years either side of it', twin: 'far from another figure the same source gives for that year' };
+    const cl = b.clocks, checked = B.checked?.[`${state.entity}|${r.id}|${state.bk}`];
     const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
     setHtml(el, html`<h2>Where ${at ? 'these numbers come' : 'this number comes'} from</h2>
       ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
       ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
+      ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${RULE_WHY[checked[1]] ? `: ${RULE_WHY[checked[1]]}` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
       ${conflict ? html`<p class="warn">Sources disagree by ${conflict.pairs > 1 ? 'up to ' : ''}${Math.round(conflict.divergence * 100)}%: ${conflict.values.map(v => nf.format(v)).join(' vs ')}${conflict.pairs > 1 ? ` (the widest of ${conflict.pairs} pairs of sources)` : ''}.</p>` : ''}
       <dl class="facts">
         ${b.locator ? html`<dt>Found in</dt><dd>${b.locator}</dd>` : ''}
@@ -1781,15 +1922,6 @@ function start(B, G, GEO2) {
       <div class="score"><p><b>${Math.round(sc[5])}</b> of 100 quality score${sc[6] < 1 ? html` <span class="muted">after a ${Math.round((1 - sc[6]) * 100)}% cut for being estimated</span>` : ''}</p>
       <ul>${bars.map(([nm, v, mx]) => html`<li><span>${nm}</span><span class="bar"><i data-w="${Math.min(100, (100 * v) / mx).toFixed(0)}"></i></span><span class="v">${Math.round(v * 10) / 10}/${mx}</span></li>`)}</ul></div>
       ${c.y0 && !at ? html`<p class="muted small">Counted in more than one year since ${c.y0}: every yearly figure and its source is listed under the chart at the top.</p>` : ''}`);
-  }
-
-  let wantedToken = 0;
-  function renderWanted(r) {
-    const el = $('#wanted'), f = lazy('data/frontier.json'), token = ++wantedToken;
-    if (f.data === undefined) { setHtml(el, html``); f.promise.then(() => { if (token === wantedToken && !state.home) renderWanted(R.get(state.place)); }); return; }
-    const t = (f.data?.tasks || []).filter(x => x[2] === r.id).slice(0, 3);
-    const open = f.data?.summary?.open_tasks;
-    setHtml(el, t.length ? html`<h2>Wanted next here</h2><ul class="wanted">${t.map(x => html`<li>${String(x[4] || '').replace(/\s*\([^)]*level=[^)]*\)/, '')}</li>`)}</ul>${open ? html`<p class="muted small">${nf.format(open)} open requests across the whole ledger.</p>` : ''}` : html``);
   }
 
   // ---------- Front page ----------
@@ -1825,11 +1957,12 @@ function start(B, G, GEO2) {
   function renderIntro() {
     const L = B.region_levels || {};
     const since = Math.min(...Object.values(B.series_span || {}).map(x => x[0]));
-    const stats = [[B.summary.observations || B.summary.cells, 'sourced counts'], [nPlaces, 'places'], [things.length, 'kinds of things'], [B.summary.sources, 'sources cited']];
+    const S = B.summary, stats = [[S.observations || S.cells, 'sourced counts'], [nPlaces, 'places'], [things.length, 'kinds of things'], [S.sources, 'sources cited']];
     setHtml($('#intro'), html`<p class="eyebrow">An open ledger of sourced counts</p>
       <h1 class="headline">How many of everything, <em>everywhere.</em></h1>
       <div class="stats">${stats.map(([n, t]) => html`<div><b data-n="${n || 0}">${nf.format(n || 0)}</b><span>${t}</span></div>`)}</div>
       <p class="lede">From the planet down to ${countriesWithData} ${plural(countriesWithData, LEVEL.country)}, ${nf.format(L.admin1 || 0)} states and regions, ${nf.format(L.admin2 || 0)} counties and districts and ${nf.format(L.locality || 0)} cities and towns${isFinite(since) ? `, with yearly figures back to ${since}` : ''}. Every figure is traced to its source.</p>
+      ${S.pairs ? html`<p class="honest">Counting each thing once per place, <b>${nf.format(S.pairs)}</b> pairs of a thing and a place have a figure: <b>${nf.format(S.pairs_official)}</b> from a census or an official registry, <b>${nf.format(S.pairs_tally)}</b> tallied by volunteers and still filling in, and <b>${nf.format(S.pairs_decade)}</b> followed for ten years or more.</p>` : ''}
       <div id="feat" role="group" aria-label="Featured count"></div>
       <p class="cta"><button type="button" class="primary" data-go="explore">Explore the globe</button><button type="button" class="ghost" data-open="picker">Browse all ${things.length} things</button></p>`);
     document.querySelectorAll('#intro .stats b').forEach(b => animateNumber(b, Number(b.dataset.n)));
@@ -1846,7 +1979,7 @@ function start(B, G, GEO2) {
       <p class="sub">${lf.format(w.v)} ${unitName(e)} · ${facts.join(' · ')}</p>
       ${compsHtml([...compositionOf('earth', id).filter(d => !d.kind).slice(0, 2), whereOf(id)].filter(Boolean).slice(0, 3), id)}
       <div class="featnav">
-        <button type="button" class="primary small" data-entity="${id}">Map ${lower(thingName(id))} →</button>
+        <button type="button" class="primary small" data-entity="${id}">${thingName(id)} across the world →</button>
         <span class="steps"><button type="button" data-feat="prev" aria-label="Previous featured count">‹</button><button type="button" data-feat="toggle" aria-pressed="${!feat.playing}" aria-label="${feat.playing ? 'Pause the rotation' : 'Resume the rotation'}">${feat.playing ? '❙❙' : '▶'}</button><button type="button" data-feat="next" aria-label="Next featured count">›</button><span class="muted" aria-hidden="true">${feat.i + 1} / ${featured.length}</span></span>
       </div>`);
     if (animate) animateNumber(el.querySelector('.num'), w.v);
@@ -1874,22 +2007,21 @@ function start(B, G, GEO2) {
     const rungs = BANDS.map(([min, label], i) => ({ label, items: global.filter(x => x.w.v >= min && (i === 0 || x.w.v < BANDS[i - 1][0])) })).filter(b => b.items.length);
     const card = x => {
       const { e, w } = x;
-      return html`<li><button type="button" class="card" data-entity="${e.id}"${w.type === 'place' ? html` data-at="${w.place}"` : ''}>
+      return html`<li><button type="button" class="card" data-entity="${e.id}">
         <span class="cn">${thingName(e.id)}</span>
         <span class="cv">${w.type === 'partial' ? html`<small>≥ </small>` : ''}${lf.format(w.v)}</span>
         <span class="cu">${unitName(e)} ${w.where}${w.year ? ` · ${w.year}` : ''}${w.type === 'partial' ? ' · partial sum' : ''}</span>
         <span class="mag" aria-hidden="true"><i data-w="${Math.max(2, (100 * Math.log10(Math.max(1, w.v))) / maxLog).toFixed(1)}"></i></span>
         <span class="cc">${reachText(e.id)}${B.series_span?.[e.id] ? ` · yearly since ${B.series_span[e.id][0]}` : ''}</span></button></li>`;
     };
-    const fams = FAMILIES.map(([cat, label]) => ({ cat, label, items: figs.filter(x => famOf(x.e) === cat).sort((a, b) => b.w.v - a.w.v), todo: uncounted.filter(e => famOf(e) === cat) })).filter(f => f.items.length || f.todo.length);
+    const fams = FAMILIES.map(([cat, label]) => ({ cat, label, items: figs.filter(x => famOf(x.e) === cat).sort((a, b) => b.w.v - a.w.v) })).filter(f => f.items.length);
     setHtml($('#catalog'), html`<section id="overtime" class="ladder" aria-label="The world over time"></section>
       <section class="ladder" aria-label="The scale of things"><h2>The world, in counts</h2>
-      ${lo && hi && lo !== hi ? html`<p class="range">From <button type="button" class="link" data-entity="${lo.e.id}">${nf.format(Math.round(lo.w.v))} ${lower(thingName(lo.e.id))}</button> to <button type="button" class="link" data-entity="${hi.e.id}">${lf.format(hi.w.v)} ${lower(thingName(hi.e.id))}</button>: ${global.length} worldwide figures, largest first. Pick any to see it on the map.</p>` : ''}
+      ${lo && hi && lo !== hi ? html`<p class="range">From <button type="button" class="link" data-entity="${lo.e.id}">${nf.format(Math.round(lo.w.v))} ${lower(thingName(lo.e.id))}</button> to <button type="button" class="link" data-entity="${hi.e.id}">${lf.format(hi.w.v)} ${lower(thingName(hi.e.id))}</button>: ${global.length} worldwide figures, largest first. Each opens that thing's own page.</p>` : ''}
       <ol>${rungs.map(b => html`<li><p class="lb">${b.label}<small>${b.items.length}</small></p><p class="lc">${b.items.map(x => html`<button type="button" class="lchip" data-entity="${x.e.id}" title="${thingName(x.e.id)} ${x.w.where}${x.w.year ? `, ${x.w.year}` : ''}${x.w.type === 'partial' ? ' (partial sum)' : ''}"><b>${x.w.type === 'partial' ? '≥ ' : ''}${cf.format(x.w.v)}</b> ${lower(thingName(x.e.id))}</button>`)}</p></li>`)}</ol></section>
       <nav class="catnav" aria-label="Jump to a category">${fams.map(f => html`<button type="button" class="chip" data-jump="cat-${f.cat}">${f.label} <b>${f.items.length}</b></button>`)}<button type="button" class="chip" data-entity="${COVERAGE}">How much is known where</button></nav>
       ${fams.map(f => html`<section class="fam" id="cat-${f.cat}" tabindex="-1"><h2>${f.label} <span>${f.items.length} counted</span></h2>
-        ${f.items.length ? html`<ul class="cards">${f.items.map(card)}</ul>` : ''}
-        ${f.todo.length ? html`<p class="todo"><span>Wanted, not counted yet:</span> ${f.todo.map(e => thingName(e.id)).join(' · ')}</p>` : ''}</section>`)}
+        <ul class="cards">${f.items.map(card)}</ul></section>`)}
       <p class="foot">The bar under each figure is its order of magnitude, on one scale for every card. “≥” marks a partial sum of the countries that have a figure. Generated ${day(B.generated_at)}.</p>`);
     renderOverTime();
     // The yearly files behind the charts are fetched when the section comes near the screen.
@@ -2012,7 +2144,7 @@ function start(B, G, GEO2) {
 
   // ~25,000 places once the list of counties and towns has arrived: one folded key each, built on the first search, then a plain scan per keystroke.
   const LEVEL_RANK = { global: 0, continent: 0, country: 1, macro_group: 2, admin1: 2, locality: 3, admin2: 4 };
-  function findPlaces(q, limit) {
+  function scorePlaces(q, limit) {
     const fq = fold(q.trim());
     if (!fq) return [];
     if (!placeKeys) placeKeys = [...R.values()].map(r => ({ r, name: fold(r.name), rest: fold([...(r.aliases || []), r.iso_code || ''].join('|')) }));
@@ -2023,7 +2155,37 @@ function start(B, G, GEO2) {
       const s = at === 0 ? 0 : at > 0 && /[^a-z0-9]/.test(k.name[at - 1]) ? 1 : at > 0 ? 2 : k.rest.includes(fq) ? 3 : -1;
       if (s >= 0) out.push({ r: k.r, s: s + (k.r.virtual ? 4 : 0) + (k.r.has === false ? 0.5 : 0) });
     }
-    return out.sort((a, b) => a.s - b.s || (LEVEL_RANK[a.r.level] ?? 5) - (LEVEL_RANK[b.r.level] ?? 5) || a.r.name.length - b.r.name.length || byName(a.r, b.r)).slice(0, limit).map(x => x.r);
+    return out.sort((a, b) => a.s - b.s || (LEVEL_RANK[a.r.level] ?? 5) - (LEVEL_RANK[b.r.level] ?? 5) || a.r.name.length - b.r.name.length || byName(a.r, b.r)).slice(0, limit);
+  }
+  const findPlaces = (q, limit) => scorePlaces(q, limit).map(x => x.r);
+  // The thing a few words name outright: each word starts a word of its name or of an alias ("cars", "pandas").
+  let thingKeys = null;
+  function thingNamed(words) {
+    thingKeys = thingKeys || things.map(e => ({ e, names: [thingName(e.id), e.name, ...(e.aliases || [])].map(n => fold(n)) }));
+    const whole = words.join(' ');
+    let best = null;
+    for (const k of thingKeys) {
+      let s = 0;
+      k.names.forEach((n, i) => {
+        const ws = n.split(/[^a-z0-9]+/);
+        const hit = words.every(w => ws.some(x => x.startsWith(w) || (w.length > 3 && w.endsWith('s') && x.startsWith(w.slice(0, -1)))));
+        s = Math.max(s, hit ? (i ? 2 : 3) + (ws.length === words.length ? 2 : 0) : whole.length > 3 && n.includes(whole) ? 0.5 : 0);
+      });
+      if (s && (!best || s > best.s || (s === best.s && nCells(k.e.id) > nCells(best.e.id)))) best = { e: k.e, s };
+    }
+    return best?.e || null;
+  }
+  // "cars in kenya", "pandas sichuan", "nairobi schools": every way of cutting the words into a thing and a place.
+  function findPairs(q) {
+    const words = fold(q).split(/\s+/).filter(w => w && !STOP.has(w)).slice(0, 6), out = [];
+    for (let i = 1; i < words.length; i++) for (const [tw, pw] of [[words.slice(0, i), words.slice(i)], [words.slice(i), words.slice(0, i)]]) {
+      const e = thingNamed(tw.map(w => w.replace(/[^a-z0-9]/g, '')).filter(Boolean));
+      if (!e) continue;
+      // A place named in full ("china", "new york") shuts out the ones that merely start with it (Chinandega).
+      const pq = pw.join(' '), got = scorePlaces(pq, 6).filter(x => x.s < 2 && x.r.id !== 'earth'), full = got.filter(x => fold(x.r.name).split(',')[0] === pq);
+      for (const x of (full.length ? full : got).slice(0, 2)) out.push({ r: x.r, e, s: x.s + (x.r.name.length - pq.length) * 0.01 });
+    }
+    return out.sort((a, b) => a.s - b.s);
   }
   function placeKind(r) {
     if (!['admin1', 'admin2', 'locality'].includes(r.level)) return levelNoun(r);
@@ -2032,13 +2194,26 @@ function start(B, G, GEO2) {
   }
   const qEl = $('#q'), resEl = $('#results');
   function closeResults() { resEl.hidden = true; }
+  // Search jumps anywhere: a thing's page, a place's page, or a pair. A pair comes from the words typed, or
+  // from what was typed joined to the thing or place already on screen ("kenya" while looking at cars).
   function renderResults() {
     const q = qEl.value.trim();
     if (!q) { closeResults(); return; }
-    const places = findPlaces(q, 8);
-    const found = findThings(q, 5);
-    const where = state.home || state.place === 'earth' ? null : R.get(state.place);
-    setHtml(resEl, html`${found.length ? html`<p>Things</p>${found.map(e => { const w = worldFigure(e.id), c = where && cell(where.id, e.id); return html`<button type="button" data-entity="${e.id}"><span>${thingName(e.id)}</span><small>${c ? `${cf.format(c.value)} in ${where.name}` : w ? `${cf.format(w.v)} ${w.where}` : ''}</small></button>`; })}` : ''}${places.length ? html`<p>Places</p>${places.map(r => html`<button type="button" data-place="${r.id}"><span>${r.name}</span><small>${placeKind(r)}</small></button>`)}` : ''}${found.length || places.length ? '' : html`<p>Nothing matches “${q}”.</p>`}`);
+    const places = scorePlaces(q, 8), found = findThings(q, 5);
+    const heldThing = !state.home && !state.any ? E.get(state.entity) : null, heldPlace = !state.home && state.place !== 'earth' ? R.get(state.place) : null;
+    const pairs = [], seen = new Set([`${state.place}|${heldThing?.id}`]);
+    const add = (r, e, typed) => { const k = `${r.id}|${e.id}`, c = cell(r.id, e.id); if (seen.has(k) || (!typed && !c && !R.get(r.id).fine && r.level !== 'admin1')) return; seen.add(k); pairs.push({ r, e, c }); };
+    for (const x of findPairs(q)) add(x.r, x.e, true);
+    const typed = pairs.length;
+    if (!typed && heldThing) for (const x of places.slice(0, 2)) if (x.s < 2 && x.r.id !== 'earth') add(x.r, heldThing);
+    // Only a thing named in the words is paired with the held place; a match by meaning alone is too loose.
+    const named = !typed && heldPlace ? thingNamed(fold(q).split(/[^a-z0-9]+/).filter(w => w && !STOP.has(w))) : null;
+    if (named) add(heldPlace, named);
+    const pairHtml = pairs.length ? html`<p>A thing in a place</p>${pairs.slice(0, 4).map(x => html`<button type="button" data-pp="${x.r.id}" data-pt="${x.e.id}"><span>${thingName(x.e.id)} in ${x.r.name}</span><small>${x.c ? cf.format(x.c.value) : x.r.level === 'country' || x.r.level === 'continent' ? 'no figure yet' : placeKind(x.r)}</small></button>`)}` : '';
+    // Words that are a place or a thing by themselves ("new york") come before a pair read into them.
+    const plain = places[0]?.s === 0 || found.some(e => fold(thingName(e.id)).startsWith(fold(q)));
+    const rest = html`${found.length ? html`<p>Things</p>${found.map(e => { const w = worldFigure(e.id); return html`<button type="button" data-jt="${e.id}"><span>${thingName(e.id)}</span><small>${w ? `${cf.format(w.v)} ${w.where}` : ''}</small></button>`; })}` : ''}${places.length ? html`<p>Places</p>${places.map(x => html`<button type="button" data-jp="${x.r.id}"><span>${x.r.name}</span><small>${placeKind(x.r)}</small></button>`)}` : ''}`;
+    setHtml(resEl, html`${plain ? rest : pairHtml}${plain ? pairHtml : rest}${found.length || places.length || pairs.length ? '' : html`<p>Nothing matches “${q}”.</p>`}`);
     resEl.hidden = false;
   }
   qEl.addEventListener('input', renderResults);
@@ -2061,35 +2236,62 @@ function start(B, G, GEO2) {
   // which grew by one pill per thing.
   const hereFigure = (rid, eid) => { const c = cell(rid, eid); if (c) return { v: c.value }; const p = sumParts(rid, eid); return p ? { v: p.sum, part: true } : null; };
   const picker = $('#picker'), pq = $('#pq'), plist = $('#plist'), pcats = $('#pcats');
+  let pickMode = 'thing';
+  // The "where" picker: up, inside and alongside the place on screen, each with the figure of the thing held.
+  function renderPlacePicker() {
+    const q = pq.value.trim(), here = state.home ? 'earth' : state.place, r = R.get(here);
+    const e = state.home || state.any ? null : E.get(state.entity);
+    const val = id => (e ? hereFigure(id, e.id)?.v : cell(id, 'human')?.value) ?? -1;
+    const item = id => {
+      const x = R.get(id), f = e ? hereFigure(id, e.id) : null, h = e ? null : cell(id, 'human');
+      return html`<li><button type="button" class="pi${e && !f ? ' off' : ''}" data-place="${id}" aria-current="${!state.home && id === here ? 'true' : 'false'}"><span class="n">${x.name}</span><span class="v">${f ? (f.part ? '≥ ' : '') + cf.format(f.v) : h ? cf.format(h.value) : e ? '–' : ''}</span><span class="d">${placeKind(x)}${h ? ' · people' : ''}</span></button></li>`;
+    };
+    const ranked = ids => ids.filter(id => !R.get(id).virtual).sort((a, b) => val(b) - val(a) || byName(R.get(a), R.get(b)));
+    const peers = peersOf(here);
+    const secs = q ? [['res', 'Places', findPlaces(q, 40).map(x => x.id)]] : [
+      ['up', 'Up', lineage(here).slice(0, -1).reverse().map(x => x.id)],
+      ['in', here === 'earth' ? 'Countries' : `Inside ${r.name}`, ranked(partsOf(here))],
+      here === 'earth' ? ['co', 'Continents', continents] : ['by', `Alongside ${r.name}`, peers ? ranked(peers.ids) : []],
+    ].filter(s => s[2].length);
+    setHtml(pcats, html`${secs.length > 1 ? secs.map(s => html`<button type="button" class="chip" data-jump="pk-${s[0]}">${s[1]} <b>${s[2].length}</b></button>`) : ''}`);
+    setHtml(plist, html`${secs.map(s => html`<section id="pk-${s[0]}" tabindex="-1"><h2>${s[1]}</h2><ul class="pl">${s[2].slice(0, 300).map(item)}</ul>${s[2].length > 300 ? html`<p class="muted pad">The first 300 of ${nf.format(s[2].length)}. Type a name to find the rest.</p>` : ''}</section>`)}
+      ${secs.length ? '' : html`<p class="muted pad">${q ? `No place matches “${q}”.` : 'Type a name to find a place.'}</p>`}`);
+  }
   function renderPicker() {
+    if (pickMode === 'place') { renderPlacePicker(); return; }
     const q = pq.value.trim();
     const where = state.home || state.place === 'earth' ? null : R.get(state.place);
     const match = q ? new Set(findThings(q, 200).map(e => e.id)) : null;
     const item = e => {
       const w = worldFigure(e.id), f = where && hereFigure(where.id, e.id);
-      return html`<li><button type="button" class="pi${where && !f ? ' off' : ''}" data-entity="${e.id}" aria-current="${!state.home && state.entity === e.id ? 'true' : 'false'}"><span class="n">${thingName(e.id)}</span><span class="v">${where ? (f ? (f.part ? '≥ ' : '') + cf.format(f.v) : '–') : w ? (w.type === 'partial' ? '≥ ' : '') + cf.format(w.v) : ''}</span><span class="d">${where ? (f ? `in ${where.name}${f.part ? ', partial sum' : ''}` : `no figure in ${where.name} yet`) : w ? `${unitName(e)} ${w.where}` : ''} · ${reachText(e.id)}</span></button></li>`;
+      return html`<li><button type="button" class="pi${where && !f ? ' off' : ''}" data-entity="${e.id}" aria-current="${!state.home && !state.any && state.entity === e.id ? 'true' : 'false'}"><span class="n">${thingName(e.id)}</span><span class="v">${where ? (f ? (f.part ? '≥ ' : '') + cf.format(f.v) : '–') : w ? (w.type === 'partial' ? '≥ ' : '') + cf.format(w.v) : ''}</span><span class="d">${where ? (f ? `in ${where.name}${f.part ? ', partial sum' : ''}` : `no figure in ${where.name} yet`) : w ? `${unitName(e)} ${w.where}` : ''} · ${reachText(e.id)}</span></button></li>`;
     };
-    const fams = FAMILIES.map(([cat, label]) => ({ cat, label, items: things.filter(e => famOf(e) === cat && (!match || match.has(e.id))), todo: match ? [] : uncounted.filter(e => famOf(e) === cat) }))
-      .filter(f => f.items.length || f.todo.length);
+    const fams = FAMILIES.map(([cat, label]) => ({ cat, label, items: things.filter(e => famOf(e) === cat && (!match || match.has(e.id))) })).filter(f => f.items.length);
     if (where) for (const f of fams) f.items.sort((a, b) => (hereFigure(where.id, b.id) ? 1 : 0) - (hereFigure(where.id, a.id) ? 1 : 0));
     setHtml(pcats, html`${fams.filter(f => f.items.length).map(f => html`<button type="button" class="chip" data-jump="pk-${f.cat}">${f.label} <b>${f.items.length}</b></button>`)}`);
     const total = fams.reduce((s, f) => s + f.items.length, 0);
     const spots = q ? findPlaces(q, 8) : [];
-    setHtml(plist, html`${q ? '' : html`<ul class="pl one"><li><button type="button" class="pi" data-entity="${COVERAGE}" aria-current="${!state.home && state.entity === COVERAGE ? 'true' : 'false'}"><span class="n">How much is known where</span><span class="v">${things.length}</span><span class="d">Shade each place by how many of the ${things.length} things have a figure there</span></button></li></ul>`}
-      ${fams.map(f => html`<section id="pk-${f.cat}" tabindex="-1"><h2>${f.label}</h2>${f.items.length ? html`<ul class="pl">${f.items.map(item)}</ul>` : ''}${f.todo.length ? html`<p class="todo"><span>Not counted yet:</span> ${f.todo.map(e => thingName(e.id)).join(' · ')}</p>` : ''}</section>`)}
+    setHtml(plist, html`${fams.map(f => html`<section id="pk-${f.cat}" tabindex="-1"><h2>${f.label}</h2><ul class="pl">${f.items.map(item)}</ul></section>`)}
       ${spots.length ? html`<section><h2>Places</h2><ul class="pl">${spots.map(r => html`<li><button type="button" class="pi" data-place="${r.id}"><span class="n">${r.name}</span><span class="d">${placeKind(r)}</span></button></li>`)}</ul></section>` : ''}
       ${total || spots.length ? '' : html`<p class="muted pad">Nothing matches “${q}”. Try a plainer word, or clear the filter to browse every thing.</p>`}`);
   }
-  function openPicker() {
+  function openPicker(mode = 'thing', fam) {
     if (picker.open) return;
     closeResults();
     allPlaces();
+    pickMode = mode;
     pq.value = '';
+    const r = state.home || state.place === 'earth' ? null : R.get(state.place), e = state.home || state.any ? null : thingName(state.entity);
+    // Say which axis is being changed and which is held.
+    $('#phold').textContent = mode === 'place' ? (e ? `Pick a place · ${e} stays, with its figure for each place` : 'Pick a place')
+      : r ? `Pick a thing · ${r.name} stays, with its figure for each thing` : 'Pick a thing';
+    pq.placeholder = mode === 'place' ? 'Filter places, e.g. Bavaria, Nairobi, Cook County' : 'Filter things or places, e.g. sheep, schools, Bavaria';
+    pq.setAttribute('aria-label', mode === 'place' ? 'Filter places' : 'Filter things');
     renderPicker();
     picker.showModal();
     pq.focus();
     plist.scrollTop = 0;
-    plist.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'center' });
+    if (mode !== 'place') (fam ? document.getElementById(`pk-${fam}`) : plist.querySelector('[aria-current=true]'))?.scrollIntoView({ block: fam ? 'start' : 'center' });
     search().promise.then(() => { if (picker.open && pq.value.trim()) renderPicker(); });
   }
   pq.addEventListener('input', () => { renderPicker(); plist.scrollTop = 0; });
@@ -2110,7 +2312,8 @@ function start(B, G, GEO2) {
 
   // ---------- Actions ----------
   function writeHash() {
-    const h = state.home ? '' : `#${slug(state.place)}--${slug(state.entity)}${state.mode !== 'total' ? `--${state.mode}` : ''}${state.bk ? `--${slug(state.bk)}` : ''}${state.year ? `--y${state.year}` : ''}`;
+    const mods = `${state.mode !== 'total' ? `--${state.mode}` : ''}${state.bk ? `--${slug(state.bk)}` : ''}${state.year ? `--y${state.year}` : ''}`;
+    const h = state.home ? '' : state.any ? hashFor(state.place) + (state.layer === COVERAGE ? `--${COVERAGE}` : '') : hashFor(state.place, state.entity) + mods;
     if (location.hash === h || (!h && !location.hash)) return;
     if (h) location.hash = h; else history.pushState(null, '', location.pathname + location.search);
   }
@@ -2118,62 +2321,87 @@ function start(B, G, GEO2) {
     if (state.home === on) return;
     state.home = on;
     document.body.classList.toggle('home', on);
-    $('#thing').hidden = on;
+    barEl.hidden = on;
     fade = null;
     if (on) {
       state.place = 'earth'; state.earthBy = 'country'; state.hover = null; tip.hidden = true;
-      state.entity = featured[feat.i]; state.bk = ''; state.mode = 'total'; state.year = null; stopPlay();
+      state.entity = featured[feat.i]; state.any = false; state.layer = null; state.bk = ''; state.mode = 'total'; state.year = null; stopPlay();
+      delete document.body.dataset.view;
       renderFeat(false);
-    } else {
-      lazy('data/frontier.json');
     }
     schedule();
     resize();
     window.scrollTo(0, 0);
     $('#panel').scrollTop = 0;
   }
-  function select(id) {
-    if (!R.has(id)) return;
+  // Every move ends here. A thing with a place is a pair (or the thing's own page when the place is Earth);
+  // no thing is the place's page. Moving along one axis keeps the measure, part and year chosen on the other.
+  function openPage(place, thing, mode) {
+    if (!R.has(place)) return;
+    const moved = state.home || place !== state.place;
     setHome(false);
-    state.place = id; state.hover = null; tip.hidden = true;
+    state.place = place; state.hover = null; tip.hidden = true;
+    if (thing) {
+      if (state.any || thing !== state.entity) { state.bk = ''; state.year = null; }
+      state.entity = thing; state.any = false; state.layer = null;
+      if (MODES.some(m => m[0] === mode)) state.mode = mode;
+    } else if (!state.any) { state.any = true; state.bk = ''; state.year = null; state.mode = 'total'; }
     if (!modeOK(state.mode)) state.mode = 'total';
     stopPlay();
     refresh();
     touched();
-    flyTo(targetFor(id));
+    if (moved) flyTo(targetFor(place));
     writeHash();
     $('#panel').scrollTop = 0;
+    if (!panelScrolls.matches) window.scrollTo(0, 0);
   }
-  function setThing(id, mode) {
-    const wasHome = state.home;
-    setHome(false);
-    state.entity = id; state.bk = ''; state.year = null; stopPlay();
-    state.mode = mode && MODES.some(m => m[0] === mode) ? mode : state.mode;
-    if (!modeOK(state.mode)) state.mode = 'total';
-    refresh();
-    if (wasHome) flyTo(targetFor(state.place));
-    writeHash();
+  const panelScrolls = matchMedia('(min-width: 861px)');
+  // From the map, a list or the "where" picker: go to the place, keeping the thing if there is one.
+  const select = id => openPage(id, state.home || state.any ? null : state.entity);
+  // From a list or the "what" picker: go to the thing, keeping the place (the world, from the front page).
+  const setThing = (id, mode) => openPage(state.home ? 'earth' : state.place, id, mode || (state.home ? 'total' : undefined));
+  function jump(id) {
+    const t = document.getElementById(id);
+    if (!t) return;
+    t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    t.focus({ preventScroll: true });
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
     const d = b.dataset;
     const inResults = !!b.closest('#results'), inPicker = !!b.closest('#picker');
-    if (d.jump) { const t = document.getElementById(d.jump); if (t) { t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); t.focus({ preventScroll: true }); } return; }
+    if (d.jump) { jump(d.jump); return; }
     if (d.feat) { if (d.feat === 'toggle') { feat.playing = !feat.playing; schedule(); renderFeat(false); $('#feat [data-feat=toggle]')?.focus(); } else { setFeat(feat.i + (d.feat === 'next' ? 1 : -1), true); $(`#feat [data-feat=${d.feat}]`)?.focus(); } return; }
-    if (d.open === 'picker' || b.id === 'browse' || b.id === 'thing') { openPicker(); return; }
-    if (d.go === 'explore') { setThing(state.entity); return; }
-    if (d.entity) {
-      const at = d.at;
+    if (d.open === 'picker' || b.id === 'browse') { openPicker('thing', d.fam); return; }
+    if (d.open === 'places') { openPicker('place'); return; }
+    if (d.go === 'explore') { openPage('earth', null); return; }
+    if (d.layer !== undefined) { state.layer = d.layer || null; refresh(); writeHash(); return; }
+    if (d.clear) {
+      // Drop the thing: the place's own page, or the front page when the place is the whole world.
+      if (state.place === 'earth') { setHome(true); refresh(); flyTo(targetFor('earth')); writeHash(); if (d.fam) jump(`cat-${d.fam}`); }
+      else { openPage(state.place, null); if (d.fam) jump(`hf-${d.fam}`); }
+      return;
+    }
+    if (d.pp) openPage(d.pp, d.pt);
+    else if (d.jt) openPage('earth', d.jt, 'total');
+    else if (d.jp) openPage(d.jp, null);
+    else if (d.entity) {
       if (inPicker) picker.close();
-      if (d.play) { autoPlay = true; state.place = 'earth'; }
-      setThing(d.entity, d.setmode || (state.home ? 'total' : undefined));
-      if (at) select(at);
-    } else if (d.place) { if (inPicker) picker.close(); select(d.place); }
+      if (d.entity === COVERAGE) { state.layer = COVERAGE; openPage(state.home ? 'earth' : state.place, null); }
+      else {
+        if (d.play) { autoPlay = true; state.place = 'earth'; }
+        setThing(d.entity, d.setmode);
+      }
+    } else if (d.place) {
+      if (inPicker) picker.close();
+      // On the front page a country's share of the featured figure opens that pair.
+      if (state.home && b.closest('#feat')) openPage(d.place, state.entity); else select(d.place);
+    }
     else if (d.year !== undefined) setYear(d.year ? Number(d.year) : null);
     else if (d.mode) { state.mode = d.mode; if (d.mode === 'share') state.year = null; refresh(); writeHash(); }
     else if (d.bk !== undefined) {
-      // From the front page a part opens the explorer on the featured thing, mapped by that part's share.
+      // From the front page a part opens the featured thing's page, mapped by that part's share.
       const fromHome = state.home;
       if (fromHome) setThing(state.entity);
       state.bk = state.bk === d.bk ? '' : d.bk;
@@ -2205,29 +2433,36 @@ function start(B, G, GEO2) {
     for (const [dim, spec] of Object.entries(B.dimensions || {})) for (const b of spec.buckets || []) if (slug(`${dim}=${b}`) === sl) return `${dim}=${b}`;
     return '';
   }
+  // #<thing>, #<place>, #<place>--<thing>, then the measure, part and year. The address used before the three
+  // pages existed, #<place>--<thing>, is still a pair; #earth--<thing> is sent on to the thing's own page.
   function applyHash(first) {
     if (picker.open) picker.close();
     closeResults();
-    const [p, t, ...extra] = decodeURIComponent(location.hash.slice(1)).split('--');
-    const m = extra.find(x => MODES.some(y => y[0] === x)), yr = extra.find(x => /^y\d{4}$/.test(x)), bkSlug = extra.find(x => x !== m && x !== yr);
-    const place = bySlug.get(p), thing = bySlug.get(t);
+    const toks = decodeURIComponent(location.hash.slice(1)).split('--');
+    const a = bySlug.get(toks[0]), b = bySlug.get(toks[1]);
+    let place = null, thing = null, extra = [];
+    if (a && E.has(a)) { place = 'earth'; thing = a; extra = toks.slice(1); }
+    else if (a && R.has(a)) { place = a; thing = b === COVERAGE || E.has(b) ? b : null; extra = toks.slice(thing ? 2 : 1); }
     // A county or town named in the address is only known once the list of every place has arrived.
-    if (p && !place && !allPlaces()) pendingHash = true;
-    if (!p || !place || !R.has(place)) {
-      // No place named: the front page.
+    if (toks[0] && !place && !allPlaces()) pendingHash = true;
+    if (!place) {
       const was = state.home;
       setHome(true);
       if (!was || first) { refresh(); if (!first) flyTo(targetFor('earth')); }
       return;
     }
+    if (place === 'earth' && E.has(thing) && toks[0] !== slug(thing)) { location.replace(hashFor('earth', thing) + extra.map(x => `--${x}`).join('')); return; }
     setHome(false);
     const moved = place !== state.place;
     state.place = place;
-    if (thing && (thing === COVERAGE || nCells(thing) || E.has(thing))) { if (thing !== state.entity) state.bk = ''; state.entity = thing; }
+    state.any = !E.has(thing);
+    state.layer = thing === COVERAGE ? COVERAGE : null;
+    if (!state.any) state.entity = thing;
+    const m = extra.find(x => MODES.some(y => y[0] === x)), yr = extra.find(x => /^y\d{4}$/.test(x)), bkSlug = extra.find(x => x !== m && x !== yr);
     // A breakdown named in the address (…--sex-female); one this page doesn't know yet is dropped.
-    state.bk = bkSlug ? bkFromSlug(state.entity, bkSlug) : '';
-    state.mode = MODES.some(x => x[0] === m) ? m : 'total';
-    state.year = yr ? Number(yr.slice(1)) : null;
+    state.bk = !state.any && bkSlug ? bkFromSlug(state.entity, bkSlug) : '';
+    state.mode = !state.any && m ? m : 'total';
+    state.year = !state.any && yr ? Number(yr.slice(1)) : null;
     if (!modeOK(state.mode)) state.mode = 'total';
     refresh();
     if (moved || first) flyTo(targetFor(place));
@@ -2237,7 +2472,7 @@ function start(B, G, GEO2) {
 
   // ---------- Go ----------
   $('#browseN').textContent = things.length;
-  if (matchMedia('(max-width: 520px)').matches) qEl.placeholder = 'Search';
+  if (matchMedia('(max-width: 620px)').matches) qEl.placeholder = 'Search';
   state.entity = featured[0];
   new ResizeObserver(resize).observe(stage);
   resize();
