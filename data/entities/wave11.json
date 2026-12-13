@@ -253,5 +253,188 @@
       "continent",
       "country"
     ]
+  },
+  {
+    "id": "animal.goat.dairy",
+    "name": "Dairy Goats",
+    "category": "animals_biosphere",
+    "parent_entity_id": "animal.goat",
+    "unit": "head",
+    "description": "Goats milked during the year (FAO 'milk animals' for raw goat milk), counted as live head.",
+    "aliases": [
+      "dairy goats",
+      "milk goats",
+      "milking goats"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.sheep.dairy",
+    "name": "Dairy Sheep",
+    "category": "animals_biosphere",
+    "parent_entity_id": "animal.sheep",
+    "unit": "head",
+    "description": "Ewes milked during the year (FAO 'milk animals' for raw sheep milk), counted as live head.",
+    "aliases": [
+      "dairy sheep",
+      "milk ewes",
+      "milking sheep"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.camel.dairy",
+    "name": "Dairy Camels",
+    "category": "animals_biosphere",
+    "parent_entity_id": "animal.camel",
+    "unit": "head",
+    "description": "Camels milked during the year (FAO 'milk animals' for raw camel milk), counted as live head.",
+    "aliases": [
+      "dairy camels",
+      "milk camels",
+      "milking camels"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.rd_technician",
+    "name": "Research Technicians",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Technicians and equivalent staff in research and development, headcount (not full-time equivalent). Researchers are counted separately.",
+    "aliases": [
+      "R&D technicians",
+      "research technicians",
+      "lab technicians in R&D"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.dental_assistant",
+    "name": "Dental Assistants and Therapists",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Dental assistants and dental therapists as reported to WHO's National Health Workforce Accounts. Dentists are counted separately.",
+    "aliases": [
+      "dental assistants",
+      "dental therapists",
+      "dental nurses",
+      "dental hygienists"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.pharmaceutical_technician",
+    "name": "Pharmacy Technicians",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Pharmaceutical technicians and assistants as reported to WHO's National Health Workforce Accounts. Pharmacists are counted separately.",
+    "aliases": [
+      "pharmacy technicians",
+      "pharmacy assistants",
+      "pharmaceutical assistants"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "human.environmental_health_worker",
+    "name": "Environmental Health Workers",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Environmental and occupational health and hygiene professionals and inspectors as reported to WHO's National Health Workforce Accounts.",
+    "aliases": [
+      "environmental health officers",
+      "health inspectors",
+      "sanitarians"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "economy.organic_operator",
+    "name": "Organic Producers and Processors",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "operators",
+    "description": "Operators registered under organic farming rules at the end of the year: organic producers, processors and importers (Eurostat).",
+    "aliases": [
+      "organic farms",
+      "organic producers",
+      "certified organic operators"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "continent",
+      "country"
+    ]
   }
 ]
