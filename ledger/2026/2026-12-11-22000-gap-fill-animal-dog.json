@@ -1,0 +1,1565 @@
+{
+  "changeset_id": "cs_2026_12_11_22000_gap_fill_animal_dog",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "gap-fill"
+  },
+  "summary": "Gap-fill: psychiatrists (OECD, Eurostat), Ramsar sites, US EV charging ports, dogs (FEDIAF, JPFA), wild orangutans (2016 PHVA) (animal.dog, 53 observations)",
+  "sources": [
+    {
+      "id": "src_oecd_2026_health_phys_cat",
+      "title": "OECD Health Statistics: Physicians by categories (DF_PHYS_CAT)",
+      "publisher": "OECD",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_PHYS_CAT,/all",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "license": "OECD Terms and Conditions (CC BY 4.0 for OECD Data Explorer)"
+    },
+    {
+      "id": "src_eurostat_2026_hlth_rs_physcat",
+      "title": "Eurostat: Physicians by category (hlth_rs_physcat)",
+      "publisher": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_physcat/default/table",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-07-13",
+      "license": "CC BY 4.0 (Eurostat reuse policy)"
+    },
+    {
+      "id": "src_ramsar_2026_rsis_sites",
+      "title": "Ramsar Sites Information Service: published Ramsar Sites (public GIS feature list and home page)",
+      "publisher": "Ramsar Convention Secretariat",
+      "url": "https://rsis.ramsar.org/",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_doe_afdc_2026_station_counts_by_state",
+      "title": "Alternative Fueling Station Counts by State (public stations, electric charging ports)",
+      "publisher": "U.S. Department of Energy, Alternative Fuels Data Center",
+      "url": "https://afdc.energy.gov/stations/states",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_jpfa_2024_national_dog_cat_survey",
+      "title": "全国犬猫飼育実態調査 2024 (National Survey of Dog and Cat Ownership in Japan)",
+      "publisher": "Japan Pet Food Association",
+      "url": "https://petfood.or.jp/pdf/data/2024/3.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_cpsg_2017_orangutan_phva",
+      "title": "Orangutan Population and Habitat Viability Assessment: Final Report (2016 PHVA workshop)",
+      "publisher": "IUCN SSC Conservation Planning Specialist Group",
+      "url": "https://cpsg.org/documents/2016-orangutan-phva",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2017-09-01"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_al_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:AL",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 90000,
+      "uncertainty": {
+        "low": 89500,
+        "high": 90500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Albania",
+        "verbatim_excerpt": "Albania 90,000"
+      }
+    },
+    {
+      "id": "obs_iso_at_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:AT",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 836000,
+      "uncertainty": {
+        "low": 835500,
+        "high": 836500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Austria",
+        "verbatim_excerpt": "Austria 836,000"
+      }
+    },
+    {
+      "id": "obs_iso_ba_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BA",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 184000,
+      "uncertainty": {
+        "low": 183500,
+        "high": 184500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Bosnia & Herzegovina",
+        "verbatim_excerpt": "Bosnia & Herzegovina 184,000"
+      }
+    },
+    {
+      "id": "obs_iso_be_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BE",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 2085000,
+      "uncertainty": {
+        "low": 2084500,
+        "high": 2085500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Belgium",
+        "verbatim_excerpt": "Belgium 2,085,000"
+      }
+    },
+    {
+      "id": "obs_iso_bg_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:BG",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 729000,
+      "uncertainty": {
+        "low": 728500,
+        "high": 729500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Bulgaria",
+        "verbatim_excerpt": "Bulgaria 729,000"
+      }
+    },
+    {
+      "id": "obs_iso_ch_animal_dog_2025_fediaf_2026_facts_figures",
+      "region_id": "iso:CH",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 515000,
+      "uncertainty": {
+        "low": 514500,
+        "high": 515500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. Switzerland is 2025 data with a new methodology (FEDIAF 2026 notes). 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Switzerland",
+        "verbatim_excerpt": "Switzerland 515,000"
+      }
+    },
+    {
+      "id": "obs_iso_cy_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:CY",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 179000,
+      "uncertainty": {
+        "low": 178500,
+        "high": 179500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Cyprus",
+        "verbatim_excerpt": "Cyprus 179,000"
+      }
+    },
+    {
+      "id": "obs_iso_cz_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:CZ",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 2229000,
+      "uncertainty": {
+        "low": 2228500,
+        "high": 2229500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Czechia",
+        "verbatim_excerpt": "Czechia 2,229,000"
+      }
+    },
+    {
+      "id": "obs_iso_de_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:DE",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 10500000,
+      "uncertainty": {
+        "low": 10499500,
+        "high": 10500500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Germany",
+        "verbatim_excerpt": "Germany 10,500,000"
+      }
+    },
+    {
+      "id": "obs_iso_dk_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:DK",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 618000,
+      "uncertainty": {
+        "low": 617500,
+        "high": 618500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Denmark",
+        "verbatim_excerpt": "Denmark 618,000"
+      }
+    },
+    {
+      "id": "obs_iso_ee_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:EE",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 254000,
+      "uncertainty": {
+        "low": 253500,
+        "high": 254500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Estonia",
+        "verbatim_excerpt": "Estonia 254,000"
+      }
+    },
+    {
+      "id": "obs_iso_es_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:ES",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 6962000,
+      "uncertainty": {
+        "low": 6961500,
+        "high": 6962500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Spain",
+        "verbatim_excerpt": "Spain 6,962,000"
+      }
+    },
+    {
+      "id": "obs_iso_fi_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:FI",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 798000,
+      "uncertainty": {
+        "low": 797500,
+        "high": 798500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Finland",
+        "verbatim_excerpt": "Finland 798,000"
+      }
+    },
+    {
+      "id": "obs_iso_fr_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:FR",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 9700000,
+      "uncertainty": {
+        "low": 9699500,
+        "high": 9700500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row France",
+        "verbatim_excerpt": "France 9,700,000"
+      }
+    },
+    {
+      "id": "obs_iso_gb_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:GB",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 13400000,
+      "uncertainty": {
+        "low": 13399500,
+        "high": 13400500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row United Kingdom",
+        "verbatim_excerpt": "United Kingdom 13,400,000"
+      }
+    },
+    {
+      "id": "obs_iso_gr_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:GR",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 649000,
+      "uncertainty": {
+        "low": 648500,
+        "high": 649500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Greece",
+        "verbatim_excerpt": "Greece 649,000"
+      }
+    },
+    {
+      "id": "obs_iso_hr_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:HR",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 778000,
+      "uncertainty": {
+        "low": 777500,
+        "high": 778500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Croatia",
+        "verbatim_excerpt": "Croatia 778,000"
+      }
+    },
+    {
+      "id": "obs_iso_hu_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:HU",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 2773000,
+      "uncertainty": {
+        "low": 2772500,
+        "high": 2773500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Hungary",
+        "verbatim_excerpt": "Hungary 2,773,000"
+      }
+    },
+    {
+      "id": "obs_iso_ie_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IE",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 563000,
+      "uncertainty": {
+        "low": 562500,
+        "high": 563500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Ireland",
+        "verbatim_excerpt": "Ireland 563,000"
+      }
+    },
+    {
+      "id": "obs_iso_is_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IS",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 28000,
+      "uncertainty": {
+        "low": 27500,
+        "high": 28500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Iceland",
+        "verbatim_excerpt": "Iceland 28,000"
+      }
+    },
+    {
+      "id": "obs_iso_it_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:IT",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 9000000,
+      "uncertainty": {
+        "low": 8999500,
+        "high": 9000500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Italy",
+        "verbatim_excerpt": "Italy 9,000,000"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2013_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 8714000,
+      "uncertainty": {
+        "low": 8713500,
+        "high": 8714500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2013-12-31",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2013",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2014_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 8200000,
+      "uncertainty": {
+        "low": 8199500,
+        "high": 8200500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2014-12-31",
+        "counted_at_end": "2014-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2014",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2015_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7994000,
+      "uncertainty": {
+        "low": 7993500,
+        "high": 7994500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2015-12-31",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2015",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2016_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 8008000,
+      "uncertainty": {
+        "low": 8007500,
+        "high": 8008500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2016-12-31",
+        "counted_at_end": "2016-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2016",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2017_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7682000,
+      "uncertainty": {
+        "low": 7681500,
+        "high": 7682500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2017-12-31",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2017",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2018_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7616000,
+      "uncertainty": {
+        "low": 7615500,
+        "high": 7616500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2018-12-31",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2018",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2019_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7579000,
+      "uncertainty": {
+        "low": 7578500,
+        "high": 7579500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2019-12-31",
+        "counted_at_end": "2019-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2019",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2020_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7341000,
+      "uncertainty": {
+        "low": 7340500,
+        "high": 7341500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2020-12-31",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2020",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2021_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7106000,
+      "uncertainty": {
+        "low": 7105500,
+        "high": 7106500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2021-12-31",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2021",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2022_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 7053000,
+      "uncertainty": {
+        "low": 7052500,
+        "high": 7053500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2022",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2023_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 6844000,
+      "uncertainty": {
+        "low": 6843500,
+        "high": 6844500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2023",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_jp_animal_dog_2024_jpfa_2024_national_dog_cat_s",
+      "region_id": "iso:JP",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 6796000,
+      "uncertainty": {
+        "low": 6795500,
+        "high": 6796500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "Japan Pet Food Association's annual national survey (n=50,000 respondents) expanded to a nationwide estimate of dogs kept; published in thousands.",
+        "coverage_notes": "Published as 千頭 (thousand head) and multiplied by 1,000. Owned dogs kept in households only (survey estimate), narrower than animal.dog which also includes strays and shelter dogs. Series from the 2024 survey report; earlier years as printed there (2021 onward use a revised expansion formula). Report undated; reported_at is the download date."
+      },
+      "citation": {
+        "source_id": "src_jpfa_2024_national_dog_cat_survey",
+        "locator": "JPFA 2024 survey report, p.3 time-series summary 'dog total head (expanded estimate)', year 2024",
+        "verbatim_excerpt": "調査年 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 飼育頭数 8,714千頭 8,200千頭 7,994千頭 8,008千頭 7,682千頭 7,616千頭 7,579千頭 7,341千頭 7,106千頭 7,053千頭 6,844千頭 6,796千頭",
+        "direct_url": "https://petfood.or.jp/pdf/data/2024/3.pdf"
+      }
+    },
+    {
+      "id": "obs_iso_li_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LI",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 2000,
+      "uncertainty": {
+        "low": 1500,
+        "high": 2500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Liechtenstein",
+        "verbatim_excerpt": "Liechtenstein 2,000"
+      }
+    },
+    {
+      "id": "obs_iso_lt_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LT",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 312000,
+      "uncertainty": {
+        "low": 311500,
+        "high": 312500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Lithuania",
+        "verbatim_excerpt": "Lithuania 312,000"
+      }
+    },
+    {
+      "id": "obs_iso_lu_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LU",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 47000,
+      "uncertainty": {
+        "low": 46500,
+        "high": 47500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Luxembourg",
+        "verbatim_excerpt": "Luxembourg 47,000"
+      }
+    },
+    {
+      "id": "obs_iso_lv_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:LV",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 274000,
+      "uncertainty": {
+        "low": 273500,
+        "high": 274500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Latvia",
+        "verbatim_excerpt": "Latvia 274,000"
+      }
+    },
+    {
+      "id": "obs_iso_md_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MD",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 170000,
+      "uncertainty": {
+        "low": 169500,
+        "high": 170500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Rep. of Moldova",
+        "verbatim_excerpt": "Rep. of Moldova 170,000"
+      }
+    },
+    {
+      "id": "obs_iso_me_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:ME",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 42000,
+      "uncertainty": {
+        "low": 41500,
+        "high": 42500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Montenegro",
+        "verbatim_excerpt": "Montenegro 42,000"
+      }
+    },
+    {
+      "id": "obs_iso_mk_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MK",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 98000,
+      "uncertainty": {
+        "low": 97500,
+        "high": 98500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row North Macedonia",
+        "verbatim_excerpt": "North Macedonia 98,000"
+      }
+    },
+    {
+      "id": "obs_iso_mt_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:MT",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 100000,
+      "uncertainty": {
+        "low": 99500,
+        "high": 100500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Malta",
+        "verbatim_excerpt": "Malta 100,000"
+      }
+    },
+    {
+      "id": "obs_iso_nl_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:NL",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 1667000,
+      "uncertainty": {
+        "low": 1666500,
+        "high": 1667500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Netherlands",
+        "verbatim_excerpt": "Netherlands 1,667,000"
+      }
+    },
+    {
+      "id": "obs_iso_no_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:NO",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 553000,
+      "uncertainty": {
+        "low": 552500,
+        "high": 553500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Norway",
+        "verbatim_excerpt": "Norway 553,000"
+      }
+    },
+    {
+      "id": "obs_iso_pl_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:PL",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 8282000,
+      "uncertainty": {
+        "low": 8281500,
+        "high": 8282500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Poland",
+        "verbatim_excerpt": "Poland 8,282,000"
+      }
+    },
+    {
+      "id": "obs_iso_pt_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:PT",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 3071000,
+      "uncertainty": {
+        "low": 3070500,
+        "high": 3071500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Portugal",
+        "verbatim_excerpt": "Portugal 3,071,000"
+      }
+    },
+    {
+      "id": "obs_iso_ro_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:RO",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 4258000,
+      "uncertainty": {
+        "low": 4257500,
+        "high": 4258500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Romania",
+        "verbatim_excerpt": "Romania 4,258,000"
+      }
+    },
+    {
+      "id": "obs_iso_rs_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:RS",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 513000,
+      "uncertainty": {
+        "low": 512500,
+        "high": 513500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Serbia",
+        "verbatim_excerpt": "Serbia 513,000"
+      }
+    },
+    {
+      "id": "obs_iso_se_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SE",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 1155000,
+      "uncertainty": {
+        "low": 1154500,
+        "high": 1155500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Sweden",
+        "verbatim_excerpt": "Sweden 1,155,000"
+      }
+    },
+    {
+      "id": "obs_iso_si_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SI",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 305000,
+      "uncertainty": {
+        "low": 304500,
+        "high": 305500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Slovenia",
+        "verbatim_excerpt": "Slovenia 305,000"
+      }
+    },
+    {
+      "id": "obs_iso_sk_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:SK",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 1436000,
+      "uncertainty": {
+        "low": 1435500,
+        "high": 1436500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Slovakia",
+        "verbatim_excerpt": "Slovakia 1,436,000"
+      }
+    },
+    {
+      "id": "obs_iso_tr_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:TR",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 1466000,
+      "uncertainty": {
+        "low": 1465500,
+        "high": 1466500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Türkiye",
+        "verbatim_excerpt": "Türkiye 1,466,000"
+      }
+    },
+    {
+      "id": "obs_iso_ua_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:UA",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 4536000,
+      "uncertainty": {
+        "low": 4535500,
+        "high": 4536500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Ukraine",
+        "verbatim_excerpt": "Ukraine 4,536,000"
+      }
+    },
+    {
+      "id": "obs_iso_xk_animal_dog_2024_fediaf_2026_facts_figures",
+      "region_id": "iso:XK",
+      "entity_id": "animal.dog",
+      "breakdown": {},
+      "value": 48000,
+      "uncertainty": {
+        "low": 47500,
+        "high": 48500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-05-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "FEDIAF gathers pet population data from national pet food associations and aligns it via Soulor Consulting; printed to the thousand.",
+        "coverage_notes": "FEDIAF 'European Dog Population' counts owned pet dogs only: narrower than animal.dog, which also includes shelter, working and free-ranging dogs, so it is a lower bound for all dogs. 2024 data unless stated."
+      },
+      "citation": {
+        "source_id": "src_fediaf_2026_facts_figures",
+        "locator": "FEDIAF Facts & Figures 2026, European Dog Population, row Kosovo",
+        "verbatim_excerpt": "Kosovo 48,000"
+      }
+    }
+  ]
+}
