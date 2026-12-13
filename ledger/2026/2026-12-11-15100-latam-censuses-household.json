@@ -1,0 +1,2371 @@
+{
+  "changeset_id": "cs_2026_12_11_15100_latam_censuses_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "latam-censuses"
+  },
+  "summary": "Latin American national censuses by first-level region: population by sex and age, households, internet households, schools (household, 82 observations)",
+  "sources": [
+    {
+      "id": "src_indec_2023_censo2022_provincial",
+      "title": "Censo Nacional de Población, Hogares y Viviendas 2022: resultados definitivos, cuadros por provincia",
+      "publisher": "Instituto Nacional de Estadística y Censos (INDEC)",
+      "url": "https://www.indec.gob.ar/Nivel4/Tema/2/41/165",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-01"
+    },
+    {
+      "id": "src_men_2021_sedes_educativas_simat",
+      "title": "MEN_SEDES_EDUCATIVAS_PREESCOLAR_BÁSICA_Y_MEDIA (SIMAT / Directorio Único de Establecimientos, 2019)",
+      "publisher": "Ministerio de Educación Nacional de Colombia (datos.gov.co)",
+      "url": "https://www.datos.gov.co/d/x5ay-984n",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-03-19",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "src_dane_2019_cnpv2018_cuadros",
+      "title": "Censo Nacional de Población y Vivienda 2018 (CNPV 2018): cuadros de personas (demográfico) y hogares",
+      "publisher": "Departamento Administrativo Nacional de Estadística (DANE)",
+      "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/censo-nacional-de-poblacion-y-vivenda-2018",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-02-08"
+    },
+    {
+      "id": "src_ine_uy_2026_censo2023_tabulados",
+      "title": "Censo 2023: tabulados de hogares y población (Cuadro 1: población por departamento, área y sexo)",
+      "publisher": "Instituto Nacional de Estadística (INE) Uruguay",
+      "url": "https://www.gub.uy/instituto-nacional-estadistica/politicas-y-gestion/tabulados-hogares-poblacion-censo-2023",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ine_py_2024_cnpv2022_resultados_finales",
+      "title": "Censo Nacional de Población y Viviendas 2022: Resultados finales (estructura de la población por edad y sexo; caracterización de viviendas y hogar)",
+      "publisher": "Instituto Nacional de Estadística (INE) Paraguay",
+      "url": "https://www.ine.gov.py/censo2022/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-08-21"
+    },
+    {
+      "id": "src_ine_gt_2019_censo2018_portal",
+      "title": "Portal de Resultados del Censo 2018: Persona (pirámide de población) y Hogar (equipamiento), por departamento",
+      "publisher": "Instituto Nacional de Estadística (INE) Guatemala",
+      "url": "https://censo2018.ine.gob.gt/censo2018/poblacion.php",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ine_bo_2025_censo2024_tabulados",
+      "title": "Censo de Población y Vivienda 2024: Tabulados (Población; Equipamiento del hogar; TIC en el hogar)",
+      "publisher": "Instituto Nacional de Estadística (INE) Bolivia",
+      "url": "https://cpv2024.ine.gob.bo/index.php/tabulados/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_bo_b_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-B",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126668,
+      "uncertainty": {
+        "low": 126668,
+        "high": 126668,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Beni, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Beni | 2024 Total hogares 126668 | Bicicleta Tiene 27578 | Motocicleta o cuatriciclo Tiene 85203"
+      }
+    },
+    {
+      "id": "obs_iso_bo_c_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-C",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 675064,
+      "uncertainty": {
+        "low": 675064,
+        "high": 675064,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Cochabamba, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Cochabamba | 2024 Total hogares 675064 | Bicicleta Tiene 283797 | Motocicleta o cuatriciclo Tiene 158084"
+      }
+    },
+    {
+      "id": "obs_iso_bo_h_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-H",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 184969,
+      "uncertainty": {
+        "low": 184969,
+        "high": 184969,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Chuquisaca, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Chuquisaca | 2024 Total hogares 184969 | Bicicleta Tiene 49788 | Motocicleta o cuatriciclo Tiene 36600"
+      }
+    },
+    {
+      "id": "obs_iso_bo_l_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-L",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1069838,
+      "uncertainty": {
+        "low": 1069838,
+        "high": 1069838,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, La Paz, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | 2024 Total hogares 1069838 | Bicicleta Tiene 348268 | Motocicleta o cuatriciclo Tiene 109360"
+      }
+    },
+    {
+      "id": "obs_iso_bo_n_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-N",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34943,
+      "uncertainty": {
+        "low": 34943,
+        "high": 34943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Pando, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Pando | 2024 Total hogares 34943 | Bicicleta Tiene 6953 | Motocicleta o cuatriciclo Tiene 25363"
+      }
+    },
+    {
+      "id": "obs_iso_bo_o_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-O",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 190973,
+      "uncertainty": {
+        "low": 190973,
+        "high": 190973,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Oruro, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Oruro | 2024 Total hogares 190973 | Bicicleta Tiene 101642 | Motocicleta o cuatriciclo Tiene 29385"
+      }
+    },
+    {
+      "id": "obs_iso_bo_p_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-P",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 303745,
+      "uncertainty": {
+        "low": 303745,
+        "high": 303745,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Potosí, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Potosí | 2024 Total hogares 303745 | Bicicleta Tiene 78774 | Motocicleta o cuatriciclo Tiene 35246"
+      }
+    },
+    {
+      "id": "obs_iso_bo_s_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-S",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 877257,
+      "uncertainty": {
+        "low": 877257,
+        "high": 877257,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Santa Cruz, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Santa Cruz | 2024 Total hogares 877257 | Bicicleta Tiene 337161 | Motocicleta o cuatriciclo Tiene 256201"
+      }
+    },
+    {
+      "id": "obs_iso_bo_t_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "iso:BO-T",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 160254,
+      "uncertainty": {
+        "low": 160254,
+        "high": 160254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia Censo 2024 tabulados: households by possession of the item, by department (the 'Tiene' column).",
+        "coverage_notes": "Cuadro 1 Equipamiento, 2024 block, column 'Total hogares'. Households as printed in the table (Total hogares); the file gives no census day, count window is 2024."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Cuadro 1 Equipamiento, Tarija, 2024, Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Tarija | 2024 Total hogares 160254 | Bicicleta Tiene 64092 | Motocicleta o cuatriciclo Tiene 48323"
+      }
+    },
+    {
+      "id": "obs_iso_co_ama_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-AMA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16290,
+      "uncertainty": {
+        "low": 16290,
+        "high": 16290,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"91_Amazonas\", Total hogares",
+        "verbatim_excerpt": "91_Amazonas | 16290 | 9964 | 21624 | 9652 | 5337 | 10214 | 3545 | 2441 | 5875 | 3093 | 2186 | 5535"
+      }
+    },
+    {
+      "id": "obs_iso_co_ant_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-ANT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1983566,
+      "uncertainty": {
+        "low": 1983566,
+        "high": 1983566,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"05_Antioquia\", Total hogares",
+        "verbatim_excerpt": "05_Antioquia | 1983566 | 778216 | 1173475 | 1612422 | 602855 | 873595 | 103229 | 51947 | 87075 | 267915 | 123414 | 212805"
+      }
+    },
+    {
+      "id": "obs_iso_co_ara_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-ARA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 75261,
+      "uncertainty": {
+        "low": 75261,
+        "high": 75261,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"81_Arauca\", Total hogares",
+        "verbatim_excerpt": "81_Arauca | 75261 | 39376 | 67228 | 51451 | 26349 | 43403 | 6719 | 3931 | 6861 | 17091 | 9096 | 16964"
+      }
+    },
+    {
+      "id": "obs_iso_co_atl_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-ATL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 625123,
+      "uncertainty": {
+        "low": 625123,
+        "high": 625123,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"08_Atlántico\", Total hogares",
+        "verbatim_excerpt": "08_Atlántico | 625123 | 328051 | 556253 | 594500 | 311150 | 524137 | 21426 | 12506 | 23391 | 9197 | 4395 | 8725"
+      }
+    },
+    {
+      "id": "obs_iso_co_bol_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-BOL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 542694,
+      "uncertainty": {
+        "low": 542694,
+        "high": 542694,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"13_Bolívar\", Total hogares",
+        "verbatim_excerpt": "13_Bolívar | 542694 | 290370 | 513311 | 411932 | 216620 | 365930 | 87528 | 51295 | 100487 | 43234 | 22455 | 46894"
+      }
+    },
+    {
+      "id": "obs_iso_co_boy_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-BOY",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 381868,
+      "uncertainty": {
+        "low": 381868,
+        "high": 381868,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"15_Boyacá\", Total hogares",
+        "verbatim_excerpt": "15_Boyacá | 381868 | 158874 | 252952 | 231702 | 98957 | 150702 | 9959 | 4658 | 7575 | 140207 | 55259 | 94675"
+      }
+    },
+    {
+      "id": "obs_iso_co_cal_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CAL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 309680,
+      "uncertainty": {
+        "low": 309680,
+        "high": 309680,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"17_Caldas\", Total hogares",
+        "verbatim_excerpt": "17_Caldas | 309680 | 114765 | 169983 | 238358 | 84350 | 121054 | 17980 | 7370 | 11499 | 53342 | 23045 | 37430"
+      }
+    },
+    {
+      "id": "obs_iso_co_caq_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CAQ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 116166,
+      "uncertainty": {
+        "low": 116166,
+        "high": 116166,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"18_Caquetá\", Total hogares",
+        "verbatim_excerpt": "18_Caquetá | 116166 | 59067 | 99985 | 82137 | 40558 | 65828 | 5193 | 2909 | 5176 | 28836 | 15600 | 28981"
+      }
+    },
+    {
+      "id": "obs_iso_co_cas_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CAS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 128130,
+      "uncertainty": {
+        "low": 128130,
+        "high": 128130,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"85_Casanare\", Total hogares",
+        "verbatim_excerpt": "85_Casanare | 128130 | 62410 | 99871 | 95867 | 46560 | 71992 | 5711 | 2985 | 4975 | 26552 | 12865 | 22904"
+      }
+    },
+    {
+      "id": "obs_iso_co_cau_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CAU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 432493,
+      "uncertainty": {
+        "low": 432493,
+        "high": 432493,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"19_Cauca\", Total hogares",
+        "verbatim_excerpt": "19_Cauca | 432493 | 194630 | 306779 | 171995 | 71844 | 104399 | 45613 | 20950 | 31666 | 214885 | 101836 | 170714"
+      }
+    },
+    {
+      "id": "obs_iso_co_ces_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CES",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 316717,
+      "uncertainty": {
+        "low": 316717,
+        "high": 316717,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"20_Cesar\", Total hogares",
+        "verbatim_excerpt": "20_Cesar | 316717 | 178781 | 325361 | 241889 | 135412 | 236251 | 42906 | 25558 | 49780 | 31922 | 17811 | 39330"
+      }
+    },
+    {
+      "id": "obs_iso_co_cho_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CHO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 133687,
+      "uncertainty": {
+        "low": 133687,
+        "high": 133687,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"27_Chocó\", Total hogares",
+        "verbatim_excerpt": "27_Chocó | 133687 | 74752 | 156322 | 69199 | 36530 | 66516 | 22939 | 12160 | 24811 | 41549 | 26062 | 64995"
+      }
+    },
+    {
+      "id": "obs_iso_co_cor_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-COR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 466615,
+      "uncertainty": {
+        "low": 466615,
+        "high": 466615,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"23_Córdoba\", Total hogares",
+        "verbatim_excerpt": "23_Córdoba | 466615 | 242715 | 421017 | 266240 | 135679 | 222105 | 72843 | 38420 | 68816 | 127532 | 68616 | 130096"
+      }
+    },
+    {
+      "id": "obs_iso_co_cun_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-CUN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 945586,
+      "uncertainty": {
+        "low": 945586,
+        "high": 945586,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"25_Cundinamarca\", Total hogares",
+        "verbatim_excerpt": "25_Cundinamarca | 945586 | 402700 | 613221 | 686604 | 301948 | 451903 | 53919 | 24393 | 37830 | 205063 | 76359 | 123488"
+      }
+    },
+    {
+      "id": "obs_iso_co_dc_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-DC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2514482,
+      "uncertainty": {
+        "low": 2514482,
+        "high": 2514482,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"11_Bogotá, D.C.\", Total hogares",
+        "verbatim_excerpt": "11_Bogotá, D.C. | 2514482 | 927769 | 1331282 | 2509581 | 925620 | 1327808 | 830 | 363 | 564 | 4071 | 1786 | 2910"
+      }
+    },
+    {
+      "id": "obs_iso_co_gua_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-GUA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 9953,
+      "uncertainty": {
+        "low": 9953,
+        "high": 9953,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"94_Guainía\", Total hogares",
+        "verbatim_excerpt": "94_Guainía | 9953 | 6175 | 12865 | 5575 | 3144 | 5749 | 1020 | 685 | 1496 | 3358 | 2346 | 5620"
+      }
+    },
+    {
+      "id": "obs_iso_co_guv_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-GUV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 22817,
+      "uncertainty": {
+        "low": 22817,
+        "high": 22817,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"95_Guaviare\", Total hogares",
+        "verbatim_excerpt": "95_Guaviare | 22817 | 10948 | 18408 | 14305 | 7063 | 11182 | 1436 | 746 | 1307 | 7076 | 3139 | 5919"
+      }
+    },
+    {
+      "id": "obs_iso_co_hui_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-HUI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 319750,
+      "uncertainty": {
+        "low": 319750,
+        "high": 319750,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"41_Huila\", Total hogares",
+        "verbatim_excerpt": "41_Huila | 319750 | 156084 | 253943 | 201258 | 93279 | 145199 | 22298 | 11264 | 18582 | 96194 | 51541 | 90162"
+      }
+    },
+    {
+      "id": "obs_iso_co_lag_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-LAG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 227367,
+      "uncertainty": {
+        "low": 227367,
+        "high": 227367,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"44_La Guajira\", Total hogares",
+        "verbatim_excerpt": "44_La Guajira | 227367 | 136497 | 284304 | 114060 | 63357 | 114922 | 20112 | 11955 | 24140 | 93195 | 61185 | 145242"
+      }
+    },
+    {
+      "id": "obs_iso_co_mag_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-MAG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 343790,
+      "uncertainty": {
+        "low": 343790,
+        "high": 343790,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"47_Magdalena\", Total hogares",
+        "verbatim_excerpt": "47_Magdalena | 343790 | 193857 | 362373 | 247631 | 136339 | 242618 | 66801 | 40551 | 80783 | 29358 | 16967 | 38972"
+      }
+    },
+    {
+      "id": "obs_iso_co_met_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-MET",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 304244,
+      "uncertainty": {
+        "low": 304244,
+        "high": 304244,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"50_Meta\", Total hogares",
+        "verbatim_excerpt": "50_Meta | 304244 | 139697 | 225506 | 237207 | 107502 | 167961 | 17938 | 9222 | 15694 | 49099 | 22973 | 41851"
+      }
+    },
+    {
+      "id": "obs_iso_co_nar_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-NAR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 449275,
+      "uncertainty": {
+        "low": 449275,
+        "high": 449275,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"52_Nariño\", Total hogares",
+        "verbatim_excerpt": "52_Nariño | 449275 | 196559 | 298122 | 218193 | 91693 | 132744 | 54031 | 24578 | 37395 | 177051 | 80288 | 127983"
+      }
+    },
+    {
+      "id": "obs_iso_co_nsa_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-NSA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 398300,
+      "uncertainty": {
+        "low": 398300,
+        "high": 398300,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"54_Norte de Santander\", Total hogares",
+        "verbatim_excerpt": "54_Norte de Santander | 398300 | 195782 | 325973 | 318303 | 151959 | 244153 | 17831 | 9974 | 17780 | 62166 | 33849 | 64040"
+      }
+    },
+    {
+      "id": "obs_iso_co_put_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-PUT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 107053,
+      "uncertainty": {
+        "low": 107053,
+        "high": 107053,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"86_Putumayo\", Total hogares",
+        "verbatim_excerpt": "86_Putumayo | 107053 | 47680 | 74685 | 61167 | 27030 | 40025 | 9022 | 4193 | 6630 | 36864 | 16457 | 28030"
+      }
+    },
+    {
+      "id": "obs_iso_co_qui_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-QUI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 174231,
+      "uncertainty": {
+        "low": 174231,
+        "high": 174231,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"63_Quindio\", Total hogares",
+        "verbatim_excerpt": "63_Quindio | 174231 | 62310 | 89813 | 152789 | 55070 | 78782 | 6785 | 2448 | 3562 | 14657 | 4792 | 7469"
+      }
+    },
+    {
+      "id": "obs_iso_co_ris_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-RIS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 277932,
+      "uncertainty": {
+        "low": 277932,
+        "high": 277932,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"66_Risaralda\", Total hogares",
+        "verbatim_excerpt": "66_Risaralda | 277932 | 107351 | 161210 | 222957 | 82422 | 117478 | 18294 | 8065 | 12554 | 36681 | 16864 | 31178"
+      }
+    },
+    {
+      "id": "obs_iso_co_san_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-SAN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 647157,
+      "uncertainty": {
+        "low": 647157,
+        "high": 647157,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"68_Santander\", Total hogares",
+        "verbatim_excerpt": "68_Santander | 647157 | 281284 | 437381 | 497332 | 215022 | 325607 | 26661 | 13346 | 22687 | 123164 | 52916 | 89087"
+      }
+    },
+    {
+      "id": "obs_iso_co_sap_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-SAP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16354,
+      "uncertainty": {
+        "low": 16354,
+        "high": 16354,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"88_Archipiélago de San Andrés, Providencia y Santa Catalina\", Total hogares",
+        "verbatim_excerpt": "88_Archipiélago de San Andrés, Providencia y Santa Catalina | 16354 | 6802 | 10373 | 10936 | 4492 | 6826 | 4978 | 2156 | 3299 | 440 | 154 | 248"
+      }
+    },
+    {
+      "id": "obs_iso_co_suc_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-SUC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 240068,
+      "uncertainty": {
+        "low": 240068,
+        "high": 240068,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"70_Sucre\", Total hogares",
+        "verbatim_excerpt": "70_Sucre | 240068 | 129508 | 231178 | 155724 | 83443 | 143114 | 49820 | 27697 | 52087 | 34524 | 18368 | 35977"
+      }
+    },
+    {
+      "id": "obs_iso_co_tol_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-TOL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 423353,
+      "uncertainty": {
+        "low": 423353,
+        "high": 423353,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"73_Tolima\", Total hogares",
+        "verbatim_excerpt": "73_Tolima | 423353 | 171299 | 269592 | 304173 | 119834 | 180743 | 19776 | 8421 | 13690 | 99404 | 43044 | 75159"
+      }
+    },
+    {
+      "id": "obs_iso_co_vac_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-VAC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1267039,
+      "uncertainty": {
+        "low": 1267039,
+        "high": 1267039,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"76_Valle del Cauca\", Total hogares",
+        "verbatim_excerpt": "76_Valle del Cauca | 1267039 | 496179 | 731075 | 1082762 | 419697 | 611281 | 109837 | 47238 | 71329 | 74440 | 29244 | 48465"
+      }
+    },
+    {
+      "id": "obs_iso_co_vau_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-VAU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 7020,
+      "uncertainty": {
+        "low": 7020,
+        "high": 7020,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"97_Vaupés\", Total hogares",
+        "verbatim_excerpt": "97_Vaupés | 7020 | 4447 | 10318 | 2718 | 1376 | 2502 | 275 | 167 | 401 | 4027 | 2904 | 7415"
+      }
+    },
+    {
+      "id": "obs_iso_co_vid_household_2018_dane_2019_cnpv2018_cuadros",
+      "region_id": "iso:CO-VID",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 19162,
+      "uncertainty": {
+        "low": 19162,
+        "high": 19162,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2022-02-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "DANE's CNPV 2018 census cuadros: total households (hogares) by department.",
+        "coverage_notes": "Total hogares, Cuadro 1HD (Departamental), Total column (all areas). The cuadros print only the year 2018 (census operation year), so the count window is set to 2018; reported_at is the DANE page's last-update date (2022-02-08)."
+      },
+      "citation": {
+        "source_id": "src_dane_2019_cnpv2018_cuadros",
+        "locator": "HOGARES_Cuadros_CNPV_2018.XLSX, sheet 1HD, row \"99_Vichada\", Total hogares",
+        "verbatim_excerpt": "99_Vichada | 19162 | 11741 | 26870 | 7607 | 3931 | 7102 | 688 | 347 | 724 | 10867 | 7463 | 19044"
+      }
+    },
+    {
+      "id": "obs_iso_gt_av_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-AV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 228446,
+      "uncertainty": {
+        "low": 228446,
+        "high": 228446,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 16 Alta Verapaz, Total de hogares",
+        "verbatim_excerpt": "16 Alta Verapaz | Total de hogares | 228446"
+      }
+    },
+    {
+      "id": "obs_iso_gt_bv_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-BV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 68003,
+      "uncertainty": {
+        "low": 68003,
+        "high": 68003,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 15 Baja Verapaz, Total de hogares",
+        "verbatim_excerpt": "15 Baja Verapaz | Total de hogares | 68003"
+      }
+    },
+    {
+      "id": "obs_iso_gt_cm_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-CM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126803,
+      "uncertainty": {
+        "low": 126803,
+        "high": 126803,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 04 Chimaltenango, Total de hogares",
+        "verbatim_excerpt": "04 Chimaltenango | Total de hogares | 126803"
+      }
+    },
+    {
+      "id": "obs_iso_gt_cq_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-CQ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 90917,
+      "uncertainty": {
+        "low": 90917,
+        "high": 90917,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 20 Chiquimula, Total de hogares",
+        "verbatim_excerpt": "20 Chiquimula | Total de hogares | 90917"
+      }
+    },
+    {
+      "id": "obs_iso_gt_es_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-ES",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 184274,
+      "uncertainty": {
+        "low": 184274,
+        "high": 184274,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 05 Escuintla, Total de hogares",
+        "verbatim_excerpt": "05 Escuintla | Total de hogares | 184274"
+      }
+    },
+    {
+      "id": "obs_iso_gt_gu_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-GU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 752843,
+      "uncertainty": {
+        "low": 752843,
+        "high": 752843,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 01 Guatemala, Total de hogares",
+        "verbatim_excerpt": "01 Guatemala | Total de hogares | 752843"
+      }
+    },
+    {
+      "id": "obs_iso_gt_hu_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-HU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 226029,
+      "uncertainty": {
+        "low": 226029,
+        "high": 226029,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 13 Huehuetenango, Total de hogares",
+        "verbatim_excerpt": "13 Huehuetenango | Total de hogares | 226029"
+      }
+    },
+    {
+      "id": "obs_iso_gt_iz_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-IZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 94786,
+      "uncertainty": {
+        "low": 94786,
+        "high": 94786,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 18 Izabal, Total de hogares",
+        "verbatim_excerpt": "18 Izabal | Total de hogares | 94786"
+      }
+    },
+    {
+      "id": "obs_iso_gt_ja_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-JA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73468,
+      "uncertainty": {
+        "low": 73468,
+        "high": 73468,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 21 Jalapa, Total de hogares",
+        "verbatim_excerpt": "21 Jalapa | Total de hogares | 73468"
+      }
+    },
+    {
+      "id": "obs_iso_gt_ju_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-JU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 116767,
+      "uncertainty": {
+        "low": 116767,
+        "high": 116767,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 22 Jutiapa, Total de hogares",
+        "verbatim_excerpt": "22 Jutiapa | Total de hogares | 116767"
+      }
+    },
+    {
+      "id": "obs_iso_gt_pe_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-PE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 124650,
+      "uncertainty": {
+        "low": 124650,
+        "high": 124650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 17 Petén, Total de hogares",
+        "verbatim_excerpt": "17 Petén | Total de hogares | 124650"
+      }
+    },
+    {
+      "id": "obs_iso_gt_pr_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-PR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44213,
+      "uncertainty": {
+        "low": 44213,
+        "high": 44213,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 02 El Progreso, Total de hogares",
+        "verbatim_excerpt": "02 El Progreso | Total de hogares | 44213"
+      }
+    },
+    {
+      "id": "obs_iso_gt_qc_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-QC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 170442,
+      "uncertainty": {
+        "low": 170442,
+        "high": 170442,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 14 Quiché, Total de hogares",
+        "verbatim_excerpt": "14 Quiché | Total de hogares | 170442"
+      }
+    },
+    {
+      "id": "obs_iso_gt_qz_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-QZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 174830,
+      "uncertainty": {
+        "low": 174830,
+        "high": 174830,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 09 Quetzaltenango, Total de hogares",
+        "verbatim_excerpt": "09 Quetzaltenango | Total de hogares | 174830"
+      }
+    },
+    {
+      "id": "obs_iso_gt_re_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-RE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73712,
+      "uncertainty": {
+        "low": 73712,
+        "high": 73712,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 11 Retalhuleu, Total de hogares",
+        "verbatim_excerpt": "11 Retalhuleu | Total de hogares | 73712"
+      }
+    },
+    {
+      "id": "obs_iso_gt_sa_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-SA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 76967,
+      "uncertainty": {
+        "low": 76967,
+        "high": 76967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 03 Sacatepéquez, Total de hogares",
+        "verbatim_excerpt": "03 Sacatepéquez | Total de hogares | 76967"
+      }
+    },
+    {
+      "id": "obs_iso_gt_sm_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-SM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 203694,
+      "uncertainty": {
+        "low": 203694,
+        "high": 203694,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 12 San Marcos, Total de hogares",
+        "verbatim_excerpt": "12 San Marcos | Total de hogares | 203694"
+      }
+    },
+    {
+      "id": "obs_iso_gt_so_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-SO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 85607,
+      "uncertainty": {
+        "low": 85607,
+        "high": 85607,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 07 Sololá, Total de hogares",
+        "verbatim_excerpt": "07 Sololá | Total de hogares | 85607"
+      }
+    },
+    {
+      "id": "obs_iso_gt_sr_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-SR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 98292,
+      "uncertainty": {
+        "low": 98292,
+        "high": 98292,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 06 Santa Rosa, Total de hogares",
+        "verbatim_excerpt": "06 Santa Rosa | Total de hogares | 98292"
+      }
+    },
+    {
+      "id": "obs_iso_gt_su_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-SU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 124226,
+      "uncertainty": {
+        "low": 124226,
+        "high": 124226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 10 Suchitepéquez, Total de hogares",
+        "verbatim_excerpt": "10 Suchitepéquez | Total de hogares | 124226"
+      }
+    },
+    {
+      "id": "obs_iso_gt_to_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-TO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 77530,
+      "uncertainty": {
+        "low": 77530,
+        "high": 77530,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 08 Totonicapán, Total de hogares",
+        "verbatim_excerpt": "08 Totonicapán | Total de hogares | 77530"
+      }
+    },
+    {
+      "id": "obs_iso_gt_za_household_2018_ine_gt_2019_censo2018_portal",
+      "region_id": "iso:GT-ZA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 59432,
+      "uncertainty": {
+        "low": 59432,
+        "high": 59432,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Guatemala Censo 2018 results portal: total households by department (table 5, equipamiento del hogar).",
+        "coverage_notes": "Total de hogares column of the equipment table; particular households. Count window is the year 2018 (no census day printed)."
+      },
+      "citation": {
+        "source_id": "src_ine_gt_2019_censo2018_portal",
+        "locator": "Portal Censo 2018, Hogar, tabulado 5, 19 Zacapa, Total de hogares",
+        "verbatim_excerpt": "19 Zacapa | Total de hogares | 59432"
+      }
+    },
+    {
+      "id": "obs_iso_py_1_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-1",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56837,
+      "uncertainty": {
+        "low": 56837,
+        "high": 56837,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Concepción 3.3\", Total",
+        "verbatim_excerpt": "Concepción 3.3 | Total | 56837 | 30520 | 26317"
+      }
+    },
+    {
+      "id": "obs_iso_py_10_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-10",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 219475,
+      "uncertainty": {
+        "low": 219475,
+        "high": 219475,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Alto Paraná 12.3\", Total",
+        "verbatim_excerpt": "Alto Paraná 12.3 | Total | 219475 | 134907 | 84568"
+      }
+    },
+    {
+      "id": "obs_iso_py_11_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-11",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 515646,
+      "uncertainty": {
+        "low": 515646,
+        "high": 515646,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Central 13.3\", Total",
+        "verbatim_excerpt": "Central 13.3 | Total | 515646 | 301606 | 214040"
+      }
+    },
+    {
+      "id": "obs_iso_py_12_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-12",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 26667,
+      "uncertainty": {
+        "low": 26667,
+        "high": 26667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Ñeembucú 14.3\", Total",
+        "verbatim_excerpt": "Ñeembucú 14.3 | Total | 26667 | 16533 | 10134"
+      }
+    },
+    {
+      "id": "obs_iso_py_13_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-13",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 51684,
+      "uncertainty": {
+        "low": 51684,
+        "high": 51684,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Amambay 15.3\", Total",
+        "verbatim_excerpt": "Amambay 15.3 | Total | 51684 | 25808 | 25876"
+      }
+    },
+    {
+      "id": "obs_iso_py_14_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-14",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57589,
+      "uncertainty": {
+        "low": 57589,
+        "high": 57589,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Canindeyú 16.3\", Total",
+        "verbatim_excerpt": "Canindeyú 16.3 | Total | 57589 | 35234 | 22355"
+      }
+    },
+    {
+      "id": "obs_iso_py_15_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-15",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34634,
+      "uncertainty": {
+        "low": 34634,
+        "high": 34634,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Presidente Hayes 17.3\", Total",
+        "verbatim_excerpt": "Presidente Hayes 17.3 | Total | 34634 | 20536 | 14098"
+      }
+    },
+    {
+      "id": "obs_iso_py_16_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-16",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 5199,
+      "uncertainty": {
+        "low": 5199,
+        "high": 5199,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Alto Paraguay 19.3\", Total",
+        "verbatim_excerpt": "Alto Paraguay 19.3 | Total | 5199 | 2798 | 2401"
+      }
+    },
+    {
+      "id": "obs_iso_py_19_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-19",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20398,
+      "uncertainty": {
+        "low": 20398,
+        "high": 20398,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Boquerón 18.3\", Total",
+        "verbatim_excerpt": "Boquerón 18.3 | Total | 20398 | 14284 | 6114"
+      }
+    },
+    {
+      "id": "obs_iso_py_2_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-2",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 105485,
+      "uncertainty": {
+        "low": 105485,
+        "high": 105485,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"San Pedro 4.3\", Total",
+        "verbatim_excerpt": "San Pedro 4.3 | Total | 105485 | 59375 | 46110"
+      }
+    },
+    {
+      "id": "obs_iso_py_3_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-3",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 79113,
+      "uncertainty": {
+        "low": 79113,
+        "high": 79113,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Cordillera 5.3\", Total",
+        "verbatim_excerpt": "Cordillera 5.3 | Total | 79113 | 47558 | 31555"
+      }
+    },
+    {
+      "id": "obs_iso_py_4_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-4",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56409,
+      "uncertainty": {
+        "low": 56409,
+        "high": 56409,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Guairá 6.3\", Total",
+        "verbatim_excerpt": "Guairá 6.3 | Total | 56409 | 32965 | 23444"
+      }
+    },
+    {
+      "id": "obs_iso_py_5_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-5",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 126713,
+      "uncertainty": {
+        "low": 126713,
+        "high": 126713,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Caaguazú 7.3\", Total",
+        "verbatim_excerpt": "Caaguazú 7.3 | Total | 126713 | 77400 | 49313"
+      }
+    },
+    {
+      "id": "obs_iso_py_6_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-6",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 43408,
+      "uncertainty": {
+        "low": 43408,
+        "high": 43408,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Caazapá 8.3\", Total",
+        "verbatim_excerpt": "Caazapá 8.3 | Total | 43408 | 26929 | 16479"
+      }
+    },
+    {
+      "id": "obs_iso_py_7_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-7",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 141154,
+      "uncertainty": {
+        "low": 141154,
+        "high": 141154,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Itapúa 9.3\", Total",
+        "verbatim_excerpt": "Itapúa 9.3 | Total | 141154 | 88673 | 52481"
+      }
+    },
+    {
+      "id": "obs_iso_py_8_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-8",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34516,
+      "uncertainty": {
+        "low": 34516,
+        "high": 34516,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Misiones 10.3\", Total",
+        "verbatim_excerpt": "Misiones 10.3 | Total | 34516 | 19580 | 14936"
+      }
+    },
+    {
+      "id": "obs_iso_py_9_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-9",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62338,
+      "uncertainty": {
+        "low": 62338,
+        "high": 62338,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Paraguarí 11.3\", Total",
+        "verbatim_excerpt": "Paraguarí 11.3 | Total | 62338 | 36081 | 26257"
+      }
+    },
+    {
+      "id": "obs_iso_py_asu_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "iso:PY-ASU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 133620,
+      "uncertainty": {
+        "low": 133620,
+        "high": 133620,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2024-08-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay final 2022 census table of households by sex of the household head: the total is the department's household count (one head per household).",
+        "coverage_notes": "Total of 'Jefatura de hogar por sexo' (Cuadro k.3) = households; the table counts hogares, one head each. Particular (private) households."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Caracterización de viviendas y hogar, sheet \"Asunción 2.3\", Total",
+        "verbatim_excerpt": "Asunción 2.3 | Total | 133620"
+      }
+    }
+  ]
+}
