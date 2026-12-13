@@ -1,0 +1,2944 @@
+{
+  "changeset_id": "cs_2026_12_11_36804_mexico_cities_3_human_employed_2",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mexico-cities-3"
+  },
+  "summary": "INEGI ITER 2020/2010 for Mexico's matched cities: households with car/computer/internet, labour force, employed, unemployed (human.employed, 100 observations)",
+  "observations": [
+    {
+      "id": "obs_city_mx_4005539_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005539",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 736539,
+      "uncertainty": {
+        "low": 736539,
+        "high": 736539,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Guadalajara' (entity 14, municipio 039, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 14 MUN 039 LOC 0001 (Guadalajara), variable POCUPADA",
+        "verbatim_excerpt": "14\t039\t0001\tJalisco\tGuadalajara\tGuadalajara\tPOCUPADA\t736539"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 31868,
+      "uncertainty": {
+        "low": 31868,
+        "high": 31868,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA_F",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA_F\t31868"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 57590,
+      "uncertainty": {
+        "low": 57590,
+        "high": 57590,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA_F",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA_F\t57590"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 61305,
+      "uncertainty": {
+        "low": 61305,
+        "high": 61305,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA_M",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA_M\t61305"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 81079,
+      "uncertainty": {
+        "low": 81079,
+        "high": 81079,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA_M",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA_M\t81079"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 93173,
+      "uncertainty": {
+        "low": 93173,
+        "high": 93173,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA\t93173"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005775_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005775",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 138669,
+      "uncertainty": {
+        "low": 138669,
+        "high": 138669,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Gómez Palacio' (entity 10, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 10 MUN 007 LOC 0001 (Gómez Palacio), variable POCUPADA",
+        "verbatim_excerpt": "10\t007\t0001\tDurango\tGómez Palacio\tGómez Palacio\tPOCUPADA\t138669"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005867_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005867",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 86284,
+      "uncertainty": {
+        "low": 86284,
+        "high": 86284,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad General Escobedo' (entity 19, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 021 LOC 0001 (Ciudad General Escobedo), variable POCUPADA_F",
+        "verbatim_excerpt": "19\t021\t0001\tNuevo León\tGeneral Escobedo\tCiudad General Escobedo\tPOCUPADA_F\t86284"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005867_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005867",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 137347,
+      "uncertainty": {
+        "low": 137347,
+        "high": 137347,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad General Escobedo' (entity 19, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 021 LOC 0001 (Ciudad General Escobedo), variable POCUPADA_M",
+        "verbatim_excerpt": "19\t021\t0001\tNuevo León\tGeneral Escobedo\tCiudad General Escobedo\tPOCUPADA_M\t137347"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005867_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005867",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 223631,
+      "uncertainty": {
+        "low": 223631,
+        "high": 223631,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad General Escobedo' (entity 19, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 021 LOC 0001 (Ciudad General Escobedo), variable POCUPADA",
+        "verbatim_excerpt": "19\t021\t0001\tNuevo León\tGeneral Escobedo\tCiudad General Escobedo\tPOCUPADA\t223631"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 21493,
+      "uncertainty": {
+        "low": 21493,
+        "high": 21493,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA_F",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA_F\t21493"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 29958,
+      "uncertainty": {
+        "low": 29958,
+        "high": 29958,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA_F",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA_F\t29958"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 29145,
+      "uncertainty": {
+        "low": 29145,
+        "high": 29145,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA_M",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA_M\t29145"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 35750,
+      "uncertainty": {
+        "low": 35750,
+        "high": 35750,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA_M",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA_M\t35750"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 50638,
+      "uncertainty": {
+        "low": 50638,
+        "high": 50638,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA\t50638"
+      }
+    },
+    {
+      "id": "obs_city_mx_4005937_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4005937",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 65708,
+      "uncertainty": {
+        "low": 65708,
+        "high": 65708,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'San Pedro Garza García' (entity 19, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 019 LOC 0001 (San Pedro Garza García), variable POCUPADA",
+        "verbatim_excerpt": "19\t019\t0001\tNuevo León\tSan Pedro Garza García\tSan Pedro Garza García\tPOCUPADA\t65708"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 16260,
+      "uncertainty": {
+        "low": 16260,
+        "high": 16260,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA_F",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA_F\t16260"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 27109,
+      "uncertainty": {
+        "low": 27109,
+        "high": 27109,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA_F",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA_F\t27109"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 29421,
+      "uncertainty": {
+        "low": 29421,
+        "high": 29421,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA_M",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA_M\t29421"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 38983,
+      "uncertainty": {
+        "low": 38983,
+        "high": 38983,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA_M",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA_M\t38983"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 45681,
+      "uncertainty": {
+        "low": 45681,
+        "high": 45681,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA\t45681"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006163_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006163",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 66092,
+      "uncertainty": {
+        "low": 66092,
+        "high": 66092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Fresnillo' (entity 32, municipio 010, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 32 MUN 010 LOC 0001 (Fresnillo), variable POCUPADA",
+        "verbatim_excerpt": "32\t010\t0001\tZacatecas\tFresnillo\tFresnillo\tPOCUPADA\t66092"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 47393,
+      "uncertainty": {
+        "low": 47393,
+        "high": 47393,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA_F",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA_F\t47393"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 74674,
+      "uncertainty": {
+        "low": 74674,
+        "high": 74674,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA_F",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA_F\t74674"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 72088,
+      "uncertainty": {
+        "low": 72088,
+        "high": 72088,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA_M",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA_M\t72088"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 97293,
+      "uncertainty": {
+        "low": 97293,
+        "high": 97293,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA_M",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA_M\t97293"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 119481,
+      "uncertainty": {
+        "low": 119481,
+        "high": 119481,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA\t119481"
+      }
+    },
+    {
+      "id": "obs_city_mx_4006702_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4006702",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 171967,
+      "uncertainty": {
+        "low": 171967,
+        "high": 171967,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ensenada' (entity 02, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 02 MUN 001 LOC 0001 (Ensenada), variable POCUPADA",
+        "verbatim_excerpt": "02\t001\t0001\tBaja California\tEnsenada\tEnsenada\tPOCUPADA\t171967"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 112352,
+      "uncertainty": {
+        "low": 112352,
+        "high": 112352,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA_F",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA_F\t112352"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 180492,
+      "uncertainty": {
+        "low": 180492,
+        "high": 180492,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA_F",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA_F\t180492"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 176340,
+      "uncertainty": {
+        "low": 176340,
+        "high": 176340,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA_M",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA_M\t176340"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 228535,
+      "uncertainty": {
+        "low": 228535,
+        "high": 228535,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA_M",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA_M\t228535"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 288692,
+      "uncertainty": {
+        "low": 288692,
+        "high": 288692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA\t288692"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012176_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012176",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 409027,
+      "uncertainty": {
+        "low": 409027,
+        "high": 409027,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Culiacán Rosales' (entity 25, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 25 MUN 006 LOC 0001 (Culiacán Rosales), variable POCUPADA",
+        "verbatim_excerpt": "25\t006\t0001\tSinaloa\tCuliacán\tCuliacán Rosales\tPOCUPADA\t409027"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 16177,
+      "uncertainty": {
+        "low": 16177,
+        "high": 16177,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA_F\t16177"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 28184,
+      "uncertainty": {
+        "low": 28184,
+        "high": 28184,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA_F\t28184"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 28726,
+      "uncertainty": {
+        "low": 28726,
+        "high": 28726,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA_M\t28726"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 38207,
+      "uncertainty": {
+        "low": 38207,
+        "high": 38207,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA_M\t38207"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 44903,
+      "uncertainty": {
+        "low": 44903,
+        "high": 44903,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA\t44903"
+      }
+    },
+    {
+      "id": "obs_city_mx_4012406_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4012406",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 66391,
+      "uncertainty": {
+        "low": 66391,
+        "high": 66391,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Cuauhtémoc' (entity 08, municipio 017, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 017 LOC 0001 (Cuauhtémoc), variable POCUPADA",
+        "verbatim_excerpt": "08\t017\t0001\tChihuahua\tCuauhtémoc\tCuauhtémoc\tPOCUPADA\t66391"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 47308,
+      "uncertainty": {
+        "low": 47308,
+        "high": 47308,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA_F",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA_F\t47308"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 68939,
+      "uncertainty": {
+        "low": 68939,
+        "high": 68939,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA_F",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA_F\t68939"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 75089,
+      "uncertainty": {
+        "low": 75089,
+        "high": 75089,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA_M",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA_M\t75089"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 92585,
+      "uncertainty": {
+        "low": 92585,
+        "high": 92585,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA_M",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA_M\t92585"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 122397,
+      "uncertainty": {
+        "low": 122397,
+        "high": 122397,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA\t122397"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013704_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013704",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 161524,
+      "uncertainty": {
+        "low": 161524,
+        "high": 161524,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Obregón' (entity 26, municipio 018, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 26 MUN 018 LOC 0001 (Ciudad Obregón), variable POCUPADA",
+        "verbatim_excerpt": "26\t018\t0001\tSonora\tCajeme\tCiudad Obregón\tPOCUPADA\t161524"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 176667,
+      "uncertainty": {
+        "low": 176667,
+        "high": 176667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA_F\t176667"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 320328,
+      "uncertainty": {
+        "low": 320328,
+        "high": 320328,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA_F\t320328"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 317872,
+      "uncertainty": {
+        "low": 317872,
+        "high": 317872,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA_M\t317872"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 449067,
+      "uncertainty": {
+        "low": 449067,
+        "high": 449067,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA_M\t449067"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 494539,
+      "uncertainty": {
+        "low": 494539,
+        "high": 494539,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA\t494539"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013708_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013708",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 769395,
+      "uncertainty": {
+        "low": 769395,
+        "high": 769395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Juárez' (entity 08, municipio 037, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 037 LOC 0001 (Juárez), variable POCUPADA",
+        "verbatim_excerpt": "08\t037\t0001\tChihuahua\tJuárez\tJuárez\tPOCUPADA\t769395"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 16278,
+      "uncertainty": {
+        "low": 16278,
+        "high": 16278,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA_F",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA_F\t16278"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 26013,
+      "uncertainty": {
+        "low": 26013,
+        "high": 26013,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA_F",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA_F\t26013"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 24675,
+      "uncertainty": {
+        "low": 24675,
+        "high": 24675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA_M",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA_M\t24675"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 32958,
+      "uncertainty": {
+        "low": 32958,
+        "high": 32958,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA_M",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA_M\t32958"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 40953,
+      "uncertainty": {
+        "low": 40953,
+        "high": 40953,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA\t40953"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013714_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013714",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 58971,
+      "uncertainty": {
+        "low": 58971,
+        "high": 58971,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Guzmán' (entity 14, municipio 023, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 14 MUN 023 LOC 0001 (Ciudad Guzmán), variable POCUPADA",
+        "verbatim_excerpt": "14\t023\t0001\tJalisco\tZapotlán el Grande\tCiudad Guzmán\tPOCUPADA\t58971"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 18261,
+      "uncertainty": {
+        "low": 18261,
+        "high": 18261,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA_F\t18261"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 27275,
+      "uncertainty": {
+        "low": 27275,
+        "high": 27275,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA_F\t27275"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 29430,
+      "uncertainty": {
+        "low": 29430,
+        "high": 29430,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA_M\t29430"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 35438,
+      "uncertainty": {
+        "low": 35438,
+        "high": 35438,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA_M\t35438"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 47691,
+      "uncertainty": {
+        "low": 47691,
+        "high": 47691,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA\t47691"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013720_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013720",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 62713,
+      "uncertainty": {
+        "low": 62713,
+        "high": 62713,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Delicias' (entity 08, municipio 021, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 021 LOC 0001 (Delicias), variable POCUPADA",
+        "verbatim_excerpt": "08\t021\t0001\tChihuahua\tDelicias\tDelicias\tPOCUPADA\t62713"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 18880,
+      "uncertainty": {
+        "low": 18880,
+        "high": 18880,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA_F",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA_F\t18880"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 33040,
+      "uncertainty": {
+        "low": 33040,
+        "high": 33040,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA_F",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA_F\t33040"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 33372,
+      "uncertainty": {
+        "low": 33372,
+        "high": 33372,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA_M",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA_M\t33372"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 47395,
+      "uncertainty": {
+        "low": 47395,
+        "high": 47395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA_M",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA_M\t47395"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 52252,
+      "uncertainty": {
+        "low": 52252,
+        "high": 52252,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA\t52252"
+      }
+    },
+    {
+      "id": "obs_city_mx_4013728_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4013728",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 80435,
+      "uncertainty": {
+        "low": 80435,
+        "high": 80435,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Acuña' (entity 05, municipio 002, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 05 MUN 002 LOC 0001 (Ciudad Acuña), variable POCUPADA",
+        "verbatim_excerpt": "05\t002\t0001\tCoahuila de Zaragoza\tAcuña\tCiudad Acuña\tPOCUPADA\t80435"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 132442,
+      "uncertainty": {
+        "low": 132442,
+        "high": 132442,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA_F\t132442"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 209400,
+      "uncertainty": {
+        "low": 209400,
+        "high": 209400,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA_F",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA_F\t209400"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 198274,
+      "uncertainty": {
+        "low": 198274,
+        "high": 198274,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA_M\t198274"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 265016,
+      "uncertainty": {
+        "low": 265016,
+        "high": 265016,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA_M",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA_M\t265016"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 330716,
+      "uncertainty": {
+        "low": 330716,
+        "high": 330716,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA\t330716"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014338_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014338",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 474416,
+      "uncertainty": {
+        "low": 474416,
+        "high": 474416,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Chihuahua' (entity 08, municipio 019, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 08 MUN 019 LOC 0001 (Chihuahua), variable POCUPADA",
+        "verbatim_excerpt": "08\t019\t0001\tChihuahua\tChihuahua\tChihuahua\tPOCUPADA\t474416"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 56274,
+      "uncertainty": {
+        "low": 56274,
+        "high": 56274,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA_F",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA_F\t56274"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 85195,
+      "uncertainty": {
+        "low": 85195,
+        "high": 85195,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA_F",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA_F\t85195"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 84387,
+      "uncertainty": {
+        "low": 84387,
+        "high": 84387,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA_M",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA_M\t84387"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 107419,
+      "uncertainty": {
+        "low": 107419,
+        "high": 107419,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA_M",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA_M\t107419"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 140661,
+      "uncertainty": {
+        "low": 140661,
+        "high": 140661,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA\t140661"
+      }
+    },
+    {
+      "id": "obs_city_mx_4014875_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4014875",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 192614,
+      "uncertainty": {
+        "low": 192614,
+        "high": 192614,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Celaya' (entity 11, municipio 007, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 11 MUN 007 LOC 0001 (Celaya), variable POCUPADA",
+        "verbatim_excerpt": "11\t007\t0001\tGuanajuato\tCelaya\tCelaya\tPOCUPADA\t192614"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 65810,
+      "uncertainty": {
+        "low": 65810,
+        "high": 65810,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA_F",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA_F\t65810"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 110519,
+      "uncertainty": {
+        "low": 110519,
+        "high": 110519,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA_F",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA_F\t110519"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 125203,
+      "uncertainty": {
+        "low": 125203,
+        "high": 125203,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA_M",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA_M\t125203"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 164800,
+      "uncertainty": {
+        "low": 164800,
+        "high": 164800,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA_M",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA_M\t164800"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 191013,
+      "uncertainty": {
+        "low": 191013,
+        "high": 191013,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA\t191013"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 275319,
+      "uncertainty": {
+        "low": 275319,
+        "high": 275319,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable POCUPADA",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tPOCUPADA\t275319"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 14240,
+      "uncertainty": {
+        "low": 14240,
+        "high": 14240,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA_F",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA_F\t14240"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 21171,
+      "uncertainty": {
+        "low": 21171,
+        "high": 21171,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA_F",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA_F\t21171"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 26511,
+      "uncertainty": {
+        "low": 26511,
+        "high": 26511,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA_M",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA_M\t26511"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 29599,
+      "uncertainty": {
+        "low": 29599,
+        "high": 29599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA_M",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA_M\t29599"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 40751,
+      "uncertainty": {
+        "low": 40751,
+        "high": 40751,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA\t40751"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 50770,
+      "uncertainty": {
+        "low": 50770,
+        "high": 50770,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable POCUPADA",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tPOCUPADA\t50770"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_female_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 114572,
+      "uncertainty": {
+        "low": 114572,
+        "high": 114572,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA_F",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA_F\t114572"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_female_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "female"
+      },
+      "value": 190547,
+      "uncertainty": {
+        "low": 190547,
+        "high": 190547,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed female (POCUPADA_F); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA_F",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA_F\t190547"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_male_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 175144,
+      "uncertainty": {
+        "low": 175144,
+        "high": 175144,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA_M",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA_M\t175144"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_male_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {
+        "sex": "male"
+      },
+      "value": 245817,
+      "uncertainty": {
+        "low": 245817,
+        "high": 245817,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed male (POCUPADA_M); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA_M",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA_M\t245817"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 289716,
+      "uncertainty": {
+        "low": 289716,
+        "high": 289716,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2010_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA\t289716"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_human_employed_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "human.employed",
+      "breakdown": {},
+      "value": 436364,
+      "uncertainty": {
+        "low": 436364,
+        "high": 436364,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable population aged 12 and over, employed (POCUPADA); INEGI's 12+ definition, not the ILO 15+ one. Values copied by script from the ITER CSV into mx3_iter2020_units.tsv; suppressed ('*', 'N/D') cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable POCUPADA",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tPOCUPADA\t436364"
+      }
+    }
+  ]
+}
