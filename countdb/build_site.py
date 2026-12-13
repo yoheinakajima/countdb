@@ -666,6 +666,8 @@ def compile_site(
             "id": e["id"], "name": e["name"], "category": e["category"], "unit": e["unit"],
             "description": e.get("description"), "aliases": e.get("aliases"),
             "parent_entity_id": e.get("parent_entity_id"), "priority_weight": e.get("priority_weight"),
+            # Only when false (kinds that do not add up across places), to keep the file small.
+            "additive": False if e.get("additive") is False else None,
         })
         for e in state.entities.values()
     ]

@@ -65,6 +65,11 @@ def reconcile_repository(
     cross_gap = int(policy["reconciliation"].get("cross_source_max_clock_gap_days", 90))
     proxy_margin = float(policy["reconciliation"]["proxy_uncertainty_margin"])
 
+    # Kinds that do not add up across places (a species lives in many countries; a language is spoken
+    # in many): `"additive": false` on the entity. They get no geographic rollup, residual, partition
+    # check or proxy disaggregation; breakdowns within one place are unaffected.
+    non_additive = {eid for eid, e in state.entities.items() if e.get("additive") is False}
+
     conflicts: list[dict[str, Any]] = []
     seen_conflict_keys: set[str] = set()
 
@@ -501,6 +506,8 @@ def reconcile_repository(
                         candidate_slices.add((c_eid, c_bkey))
 
                 for eid, bkey in sorted(candidate_slices):
+                    if eid in non_additive:
+                        continue
                     parent_cell = (parent_id, eid, bkey)
                     parent_rec = best_cells.get(parent_cell)
                     present_m: dict[str, dict[str, Any]] = {}
@@ -681,6 +688,8 @@ def reconcile_repository(
             if not members or len(members) == int(cp["expected_count"]):
                 continue
             for eid in sorted(state.entities):
+                if eid in non_additive:
+                    continue
                 p_rec = best_cells.get((parent_id, eid, ""))
                 if not p_rec:
                     continue
@@ -720,7 +729,7 @@ def reconcile_repository(
             if target_levels and r_level not in target_levels:
                 continue
             cell = (rid, eid, "")
-            if cell in best_cells:
+            if cell in best_cells or eid in non_additive:
                 continue
 
             proxy_chain: list[str] = []
