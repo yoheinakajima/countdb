@@ -268,8 +268,22 @@ class TestBuildSite(unittest.TestCase):
             f = self.files[f"detail/{n}.json"]
             for conflict in f["conflicts"]:
                 self.assertIn(conflict["bk"], f["cells"][conflict["entity_id"]][conflict["region_id"]])
-        self.assertEqual(sum(len(f["conflicts"]) for n, f in self.files.items() if n.startswith("detail/") and "conflicts" in f),
-                         len({(c["entity_id"], c["region_id"], json.dumps(c.get("breakdown"), sort_keys=True)) for c in self.rec["conflicts"]}))
+        # Every cell with a conflict record lists one or two disagreements: the one about the figure shown
+        # (now: 1, which also sets the conflict flag) and the widest, each with the year(s) it is about.
+        listed = {}
+        for n, f in self.files.items():
+            if n.startswith("detail/") and "conflicts" in f:
+                for c in f["conflicts"]:
+                    listed.setdefault((c["entity_id"], c["region_id"], c["bk"]), []).append(c)
+        self.assertEqual(set(listed), {(c["entity_id"], c["region_id"], canonical_breakdown_key(c.get("breakdown"))) for c in self.rec["conflicts"]})
+        core_rows = {(eid, self.core["regions"][r[0]]["id"]): r for eid, block in self.core["cells"].items() for r in unpack_rows(block)}
+        for key, entries in listed.items():
+            self.assertLessEqual(len(entries), 2, key)
+            self.assertLessEqual(sum(1 for c in entries if c.get("now")), 1, key)
+            for c in entries:
+                self.assertTrue(c["years"] and all(isinstance(y, int) for y in c["years"]), c)
+            if not key[2] and key[:2] in core_rows:
+                self.assertEqual(any(c.get("now") for c in entries), bool(core_rows[key[:2]][7] & 4), key)
         self.assertNotIn("frontier.json", self.files)  # the site no longer lists open tasks
 
     def test_honest_progress_numbers(self) -> None:
@@ -354,9 +368,14 @@ class TestBuildSite(unittest.TestCase):
             (out / "geo").mkdir()
             (out / "geo" / "big-shapes.json").write_text("x" * 2_000_000, encoding="utf-8")
             m = budget.measure(out)
-            self.assertEqual(m["files"], len(sizes) + 1)
+            data = {n: s for n, s in sizes.items() if not n.startswith("../")}
+            self.assertEqual(m["files"], len(data) + 1)
             self.assertEqual(m["core"], sizes["core.json"])
-            self.assertEqual(m["total"], sum(sizes.values()) + 2_000_000)
+            self.assertEqual(m["total"], sum(data.values()) + 2_000_000)
+            # The agent kit beside index.html counts towards the artifact's file limit and the kit's budget.
+            self.assertEqual(m["site_files"], len(sizes) + 1)
+            self.assertEqual(sum(m["kit"].values()), sum(s for n, s in sizes.items() if n.startswith(("../", "tables/"))))
+            self.assertLess(m["kit"]["ideas.json"], budget.IDEAS_MAX)
             # Map shape files are exempt from the per-file limit, so the largest file is never one.
             self.assertFalse(m["largest"][0].startswith("geo/"))
             self.assertLess(m["largest"][1], budget.FILE_MAX)
@@ -364,15 +383,17 @@ class TestBuildSite(unittest.TestCase):
 
     def test_write_site_replaces_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
-            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json", "frontier.json"):
+            out = Path(tmp) / "site" / "data"  # the agent kit writes llms.txt, agent.json and ideas.json beside it
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "tables/gone.csv", "bundle.json", "frontier.json"):
                 (out / stale).parent.mkdir(parents=True, exist_ok=True)
                 (out / stale).write_text("{}")
             (out / "geo").mkdir()
             (out / "geo" / "index.json").write_text("{}")
             sizes = write_site(self.files, out)
-            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "bundle.json", "frontier.json"):
+            for stale in ("detail/gone.json", "cells/admin2-zz.json", "series/gone.json", "parts/gone.json", "tables/gone.csv", "bundle.json", "frontier.json"):
                 self.assertFalse((out / stale).exists())
+            for name in ("llms.txt", "agent.json", "ideas.json"):
+                self.assertTrue((out.parent / name).is_file(), name)
             self.assertTrue((out / "geo" / "index.json").exists())  # map shapes are an input, not an output
             self.assertEqual(json.loads((out / "core.json").read_text())["v"], 6)
             self.assertEqual(set(sizes), set(self.files))

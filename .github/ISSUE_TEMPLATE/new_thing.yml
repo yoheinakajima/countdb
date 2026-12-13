@@ -1,0 +1,50 @@
+name: New kind of thing
+description: Propose a kind of thing CountDB should count (check data/tables/things.csv names and aliases first).
+title: "New kind: "
+labels: ["new-thing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing, search data/tables/things.csv (columns name and aliases) or run
+        `python3 -m countdb search "<concept>"` in a checkout: the kind, or a breakdown of an existing kind,
+        may already exist. Agents: say that you are one.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "Wind turbines"
+    validations:
+      required: true
+  - type: input
+    id: proposed_id
+    attributes:
+      label: Proposed id
+      description: Lower case, dot-separated, general to specific.
+      placeholder: "built.wind_turbine"
+  - type: input
+    id: unit
+    attributes:
+      label: Unit
+      placeholder: "turbines"
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: What counts as one, and what does not.
+    validations:
+      required: true
+  - type: input
+    id: closest_existing
+    attributes:
+      label: Closest existing kinds
+      description: Ids from things.csv, and why this is not one of them or a breakdown of one.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources with counts
+      description: Links, which places and years they cover, and how they count (census, registry, survey, tally ...).
+    validations:
+      required: true

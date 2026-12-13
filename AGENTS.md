@@ -2,9 +2,18 @@
 
 CountDB is an event-sourced, hierarchically reconciled ledger of anything countable across geographic regions (`earth` -> `continent` -> `country` -> `macro_group` -> `admin1` -> `admin2` -> `locality`) and structured subcategories/breakdowns. Every contribution is an attributed, source-linked observation packet.
 
+## 0. Read and Use the Data
+To read figures rather than add them, start from the built site, not the ledger (5.6 GB). The site's folder holds:
+- `llms.txt`: what you can do, by task, with exact relative addresses and what each needs: nothing (reading), a GitHub account with access to this private repository (reporting, contributing), or the owner (merging, publishing, choosing a licence).
+- `agent.json`: the manifest: every data file and address pattern, the slug rule (`animal.cattle` -> `#animal-cattle`, `iso:US-CA` -> `#iso-us-ca`), column legends, method and quality labels, flag bits, actions and cite strings.
+- `data/tables/`: `things.csv` (search names and aliases here before proposing a new kind), `places.csv`, `sources.csv` (each source's licence), `conflicts.csv` and `latest-<category>.csv`.
+- `recipes.md` (seven jobs with code) and `ideas.json` (story seeds).
+
+In a checkout with a built site, `python3 -m countdb get <thing> [<place>] --json` gives one figure with its source, quote and page address in about a second. A figure that looks wrong is reported with the `wrong_figure` issue form (the site's "Report this figure" link fills it in); new kinds, sources and ideas have forms of their own. The generated files are build outputs (rule 2); `site/recipes.md` is written by hand. No licence has been chosen for CountDB yet: each source's own terms apply.
+
 ## 1. Golden Rules
 1. **Append-Only Ledger:** Never overwrite or delete prior observations. Submit one new JSON changeset file per PR at `ledger/YYYY/YYYY-MM-DD-<slug>.json`.
-2. **Never Hand-Edit or Commit Build Outputs:** All scores, embeddings, roll-ups, residuals, proxy estimates, conflicts, frontier rankings and site data (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`) are deterministically compiled by `make all`. They are git-ignored: build them locally with `make all`, or download the site from the `countdb-build-<sha>` artifact that CI keeps for every run. CI fails if any of them is committed.
+2. **Never Hand-Edit or Commit Build Outputs:** All scores, embeddings, roll-ups, residuals, proxy estimates, conflicts, frontier rankings and site data (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`, and the agent kit `site/llms.txt`, `site/agent.json`, `site/ideas.json`) are deterministically compiled by `make all`. They are git-ignored: build them locally with `make all`, or download the site from the `countdb-build-<sha>` artifact that CI keeps for every run. CI fails if any of them is committed.
 3. **Empirical Methods Only:** Raw observations must use an empirical `methodology.type` (`census_complete`, `administrative_registry`, `remote_sensing_cv`, `statistical_sample`, `sensor_telemetry`, `hybrid_synthesis`, `model_projection`, `crowdsourced_audit`, `expert_estimate`). `inferred_*` types are reserved for `countdb reconcile`.
 4. **Deduplicate Entities via Embeddings First:** Before registering a new entity in `data/entities/`, run `python3 -m countdb search "<concept>"` to check whether a canonical entity or `breakdown_dimension` already covers it.
 

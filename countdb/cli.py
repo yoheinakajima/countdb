@@ -39,6 +39,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp_sense.add_argument("--json", action="store_true", dest="as_json", help="Print the report as JSON")
     sp_sense.add_argument("--fail-on-open", action="store_true", help="Exit 1 when any listed flag is open")
 
+    sp_get = sub.add_parser("get", help="One figure and its source, read from the built site (fast; no ledger load)")
+    sp_get.add_argument("thing", help="Thing id, page address, name or alias (animal.cattle, cattle, cows)")
+    sp_get.add_argument("place", nargs="?", default=None,
+                        help="Place id, page address, name or ISO code (iso:BR, brazil, BR); default Earth")
+    sp_get.add_argument("--breakdown", default="", help="A part instead of the total, e.g. sex=female")
+    sp_get.add_argument("--site", default=None, help="The built site folder (default <root>/site)")
+    sp_get.add_argument("--json", action="store_true", dest="as_json", help="Print the figure as JSON")
+
     sp_search = sub.add_parser("search", help="Semantic + lexical search across countable entities")
     sp_search.add_argument("query", help="Natural-language query (e.g., 'puppies', 'skyscrapers')")
     sp_search.add_argument("--top-k", type=int, default=5)
@@ -74,6 +82,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cmd == "get":
+        # Reads the built site files only, never the ledger (countdb/lookup.py).
+        from countdb.lookup import main as get_main
+        return get_main(args)
     # Every command loads lean (see load_repository). validate checks each file and each observation
     # as it is read and keeps none of them; a site build that writes no derived/ files leaves the
     # quotes in the ledger and reads back only those the site shows.
