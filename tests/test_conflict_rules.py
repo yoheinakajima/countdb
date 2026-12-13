@@ -1,0 +1,90 @@
+"""Conflict rules of reconcile on a small made-up repository: which figures are compared at all.
+
+These run on a handful of hand-written observations (no ledger), so each takes milliseconds."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from countdb.loader import RepositoryState
+from countdb.reconcile import reconcile_repository
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+POLICY = json.loads((REPO_ROOT / "policy" / "scoring_policy.json").read_text(encoding="utf-8"))
+
+ENTITY = "test.widget"
+COUNTRY = "iso:XX"
+PROVINCES = ("iso:XX-A", "iso:XX-B")
+
+
+def obs(oid, source, end, value, region=COUNTRY, breakdown=None):
+    return {
+        "id": oid,
+        "region_id": region,
+        "entity_id": ENTITY,
+        "breakdown": breakdown or {},
+        "value": value,
+        "uncertainty": {"low": value, "high": value, "precision": "exact"},
+        "clocks": {"counted_at_start": end, "counted_at_end": end, "reported_at": end, "discovered_at": "2026-12-11"},
+        "methodology": {"type": "administrative_registry", "how_summary": "Test figure."},
+        "citation": {"source_id": source, "locator": "Table 1", "verbatim_excerpt": f"{value} widgets counted"},
+    }
+
+
+def reconcile(observations, publishers=None):
+    """Reconciles the observations in a country with two provinces (a complete partition) and one
+    kind of thing with an exhaustive colour breakdown. publishers maps source ids to the source
+    registry's publisher field; sources not named get a publisher of their own."""
+    publishers = publishers or {}
+    regions = {
+        "earth": {"id": "earth", "name": "Earth", "level": "global"},
+        COUNTRY: {"id": COUNTRY, "name": "Testland", "level": "country", "parent_id": "earth",
+                  "complete_partitions": [{"group": "xx_provinces", "expected_count": len(PROVINCES)}]},
+    }
+    for rid in PROVINCES:
+        regions[rid] = {"id": rid, "name": rid, "level": "admin1", "parent_id": COUNTRY,
+                        "partition_memberships": [{"parent_id": COUNTRY, "group": "xx_provinces"}]}
+    entities = {ENTITY: {
+        "id": ENTITY, "name": "Widget", "unit": "widgets", "refresh_cadence_days": 365,
+        "breakdown_dimensions": {"colour": {"buckets": ["red", "blue"], "mutually_exclusive": True, "exhaustive": True}},
+    }}
+    sources = {}
+    for o in observations:
+        sid = o["citation"]["source_id"]
+        sources[sid] = {"id": sid, "title": sid, "publisher": publishers.get(sid, f"Publisher of {sid}"),
+                        "authority_tier": "tier_1_official", "is_primary": True}
+    state = RepositoryState(root=REPO_ROOT, policy=json.loads(json.dumps(POLICY)), schemas={},
+                            regions=regions, entities=entities, sources=sources,
+                            observations={o["id"]: o for o in observations})
+    return reconcile_repository(state, write_disk=False)
+
+
+def conflicts(observations, publishers=None, kind=None):
+    found = reconcile(observations, publishers)["conflicts"]
+    return [c for c in found if kind is None or c["type"] == kind]
+
+
+class TestConflictRules(unittest.TestCase):
+    def test_one_source_two_close_figures_compared_three_are_a_series(self) -> None:
+        # Kept as before: a source's only two figures under 300 days apart are compared ...
+        two = [obs("o1", "src_a", "2024-01-01", 1000), obs("o2", "src_a", "2024-10-01", 1500)]
+        self.assertEqual(len(conflicts(two)), 1)
+        # ... but three or more dated figures are its time series.
+        self.assertEqual(conflicts(two + [obs("o3", "src_a", "2024-12-01", 1500)]), [])
+
+    def test_cross_source_figures_compared_only_within_90_days(self) -> None:
+        base = obs("o_a", "src_a", "2020-07-01", 1000)
+        # 90 days apart: one count against another of the same period.
+        self.assertEqual(len(conflicts([base, obs("o_b", "src_b", "2020-09-29", 1200)])), 1)
+        # 91 days or a year apart: growth in between is not a disagreement.
+        self.assertEqual(conflicts([base, obs("o_b", "src_b", "2020-09-30", 1200)]), [])
+        self.assertEqual(conflicts([base, obs("o_b", "src_b", "2021-07-01", 1080)]), [])
+        # A figure for a year the other series skips has nothing of its period to be set against.
+        series = [obs(f"o_a{y}", "src_a", f"{y}-07-01", 1000 + 80 * (y - 2018)) for y in (2018, 2019, 2021, 2022)]
+        self.assertEqual(conflicts(series + [obs("o_b2020", "src_b", "2020-07-01", 5000)]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
