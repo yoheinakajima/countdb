@@ -1,0 +1,1085 @@
+{
+  "changeset_id": "cs_2026_12_11_13506_hotosm_asia_americas_osm_bank_4",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "hotosm-asia-americas"
+  },
+  "summary": "HOT OpenStreetMap exports on HDX: schools, kindergartens, colleges, universities, hospitals, clinics, doctors, dentists, pharmacies, banks, ATMs, mobile money agents and currency exchanges tallied per country and first-level region (Asia, Middle East, Latin America, Caribbean, Oceania) (osm.bank, 37 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_vn_sg_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VN-SG",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 677,
+      "uncertainty": {
+        "low": 677,
+        "high": 677,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VNM_financial_services_features.tsv, rows with amenity=bank, located in iso:VN-SG",
+        "verbatim_excerpt": "way/754576790 way bank Polygon 106.960510 10.404316 VNM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 31,
+      "uncertainty": {
+        "low": 31,
+        "high": 31,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU",
+        "verbatim_excerpt": "node/6926229385 node bank Point 169.781521 -20.233613 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_map_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-MAP",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-MAP",
+        "verbatim_excerpt": "node/6215259229 node bank Point 168.298648 -16.333362 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_pam_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-PAM",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-PAM",
+        "verbatim_excerpt": "node/3415222247 node bank Point 168.081022 -15.095823 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_sam_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-SAM",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-SAM",
+        "verbatim_excerpt": "way/402641457 way bank Polygon 167.094654 -15.642318 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_see_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-SEE",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-SEE",
+        "verbatim_excerpt": "node/5349085348 node bank Point 168.314463 -17.734011 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_tae_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-TAE",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-TAE",
+        "verbatim_excerpt": "node/6926229385 node bank Point 169.781521 -20.233613 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_vu_tob_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:VU-TOB",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "VUT_financial_services_features.tsv, rows with amenity=bank, located in iso:VU-TOB",
+        "verbatim_excerpt": "node/5926758481 node bank Point 167.554433 -13.877121 VUT",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_wf_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WF",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WLF_financial_services_features.tsv, rows with amenity=bank, located in iso:WF",
+        "verbatim_excerpt": "node/5423456124 node bank Point -178.158801 -14.293929 WLF",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_wf_sg_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WF-SG",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WLF_financial_services_features.tsv, rows with amenity=bank, located in iso:WF-SG",
+        "verbatim_excerpt": "node/5423456124 node bank Point -178.158801 -14.293929 WLF",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_wf_uv_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WF-UV",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WLF_financial_services_features.tsv, rows with amenity=bank, located in iso:WF-UV",
+        "verbatim_excerpt": "node/13717638726 node bank Point -176.186565 -13.281583 WLF",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 24,
+      "uncertainty": {
+        "low": 24,
+        "high": 24,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS",
+        "verbatim_excerpt": "way/1002076622 way bank Polygon -171.439579 -14.045861 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_al_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-AL",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-AL",
+        "verbatim_excerpt": "node/12918105230 node bank Point -171.997233 -13.832480 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_at_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-AT",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-AT",
+        "verbatim_excerpt": "way/1002076622 way bank Polygon -171.439579 -14.045861 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_fa_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-FA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-FA",
+        "verbatim_excerpt": "way/619918129 way bank Polygon -172.228060 -13.749758 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_ge_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-GE",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-GE",
+        "verbatim_excerpt": "way/1436648962 way bank Polygon -171.806431 -13.818988 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_gi_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-GI",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-GI",
+        "verbatim_excerpt": "node/995417401 node bank Point -172.374487 -13.448652 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ws_tu_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:WS-TU",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 16,
+      "uncertainty": {
+        "low": 16,
+        "high": 16,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-03) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "WSM_financial_services_features.tsv, rows with amenity=bank, located in iso:WS-TU",
+        "verbatim_excerpt": "way/187126772 way bank Polygon -171.770370 -13.829919 WSM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 240,
+      "uncertainty": {
+        "low": 240,
+        "high": 240,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE",
+        "verbatim_excerpt": "node/13744846379 node bank Point 46.853106 14.526442 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ab_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-AB",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-AB",
+        "verbatim_excerpt": "node/6139607185 node bank Point 45.389874 13.130898 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ad_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-AD",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 29,
+      "uncertainty": {
+        "low": 29,
+        "high": 29,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-AD",
+        "verbatim_excerpt": "node/4324794095 node bank Point 44.890491 12.757223 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_am_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-AM",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-AM",
+        "verbatim_excerpt": "node/9951450319 node bank Point 43.890956 15.582106 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ba_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-BA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-BA",
+        "verbatim_excerpt": "node/13809447321 node bank Point 45.450969 14.105234 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_da_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-DA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-DA",
+        "verbatim_excerpt": "node/6345915486 node bank Point 44.704054 13.849875 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_dh_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-DH",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-DH",
+        "verbatim_excerpt": "node/1552187838 node bank Point 44.392376 14.552188 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hd_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-HD",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 33,
+      "uncertainty": {
+        "low": 33,
+        "high": 33,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-HD",
+        "verbatim_excerpt": "node/6937224207 node bank Point 49.132504 14.530741 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hj_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-HJ",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-HJ",
+        "verbatim_excerpt": "node/3653528139 node bank Point 43.604781 15.689720 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hu_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-HU",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 21,
+      "uncertainty": {
+        "low": 21,
+        "high": 21,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-HU",
+        "verbatim_excerpt": "node/7883423989 node bank Point 43.312130 14.357810 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ib_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-IB",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-IB",
+        "verbatim_excerpt": "node/5747771922 node bank Point 44.135893 13.761767 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_la_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-LA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-LA",
+        "verbatim_excerpt": "node/9712367362 node bank Point 44.118107 12.648155 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ma_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-MA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-MA",
+        "verbatim_excerpt": "node/8403643302 node bank Point 45.320903 15.459437 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_mr_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-MR",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-MR",
+        "verbatim_excerpt": "node/8807099119 node bank Point 52.200924 16.193688 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ra_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-RA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-RA",
+        "verbatim_excerpt": "node/4642700690 node bank Point 43.598150 14.704341 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sa_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-SA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 87,
+      "uncertainty": {
+        "low": 87,
+        "high": 87,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-SA",
+        "verbatim_excerpt": "node/7702811534 node bank Point 44.178934 15.399237 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sh_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-SH",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-SH",
+        "verbatim_excerpt": "node/13744846379 node bank Point 46.853106 14.526442 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sn_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-SN",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 17,
+      "uncertainty": {
+        "low": 17,
+        "high": 17,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-SN",
+        "verbatim_excerpt": "node/8383195818 node bank Point 44.244235 15.384317 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ta_osm_bank_2026_hotosm_hdx_2026_osm_exports",
+      "region_id": "iso:YE-TA",
+      "entity_id": "osm.bank",
+      "breakdown": {},
+      "value": 25,
+      "uncertainty": {
+        "low": 25,
+        "high": 25,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the features (points and building outlines) in the HOT OpenStreetMap export (financial services, 2026-12-02) tagged amenity=bank that fall in the region.",
+        "coverage_notes": "OpenStreetMap is edited by volunteers, so counts reflect what has been mapped, not what exists; completeness differs between countries. Every feature of the export with this amenity value is counted once, whether mapped as a point or as a building outline (polygon). Position of a polygon = mean of its exterior-ring vertices (closing vertex dropped; for a MultiPolygon, its largest ring by vertex count), rounded to 6 decimals; the derived TSV in raw/ was written from the saved HOT GeoJSON zip. The export is clipped to the country boundary buffered by 2 km, so features are assigned to the country by point-in-polygon on the atlas boundary. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few features near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_hdx_2026_osm_exports_asia_americas",
+        "locator": "YEM_financial_services_features.tsv, rows with amenity=bank, located in iso:YE-TA",
+        "verbatim_excerpt": "node/8748314422 node bank Point 44.120035 13.214720 YEM",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_financial_services"
+      }
+    }
+  ]
+}
