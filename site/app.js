@@ -306,6 +306,9 @@ function start(B, G, GEO2) {
   const levelCounts = new Map(Object.entries(B.by_level || {}));
   const cell = (rid, eid, bk = '') => cellsOf.get(eid)?.get(bk)?.get(rid);
   const nCells = eid => Object.values(B.by_level?.[eid] || {}).reduce((a, b) => a + b, 0);
+  // Kinds that do not add up across places (a species lives in many countries, a language is spoken in many)
+  // carry `additive: false`. They get no sums of places, shares of a larger place or per-capita / per-area ratios.
+  const additive = eid => E.get(eid)?.additive !== false;
   const dimsOf = bk => (bk ? bk.split('&').map(p => p.split('=')[0]).join('&') : '');
 
   // ---------- Data that arrives later ----------
@@ -549,6 +552,7 @@ function start(B, G, GEO2) {
   // It is computed here, labelled as partial everywhere it appears, and never written back.
   const sumCache = new Map();
   function sumParts(rid, eid, bk = '') {
+    if (!additive(eid)) return null;
     const key = `${rid}|${eid}|${bk}`;
     if (sumCache.has(key)) return sumCache.get(key);
     const ids = partsOf(rid).filter(id => !R.get(id).virtual);
@@ -580,7 +584,8 @@ function start(B, G, GEO2) {
       else {
         let top = null;
         for (const x of cellsOf.get(eid)?.get('')?.values() || []) if (!top || x.value > top.value) top = x;
-        if (top) out = { v: top.value, where: `in ${R.get(top.region_id).name}`, year: top.year, c: top, type: 'place', place: top.region_id };
+        // A kind that does not add up has no sum to offer: the biggest place's own figure, said to be just that.
+        if (top) out = { v: top.value, where: additive(eid) ? `in ${R.get(top.region_id).name}` : `in ${R.get(top.region_id).name}, the most of any place`, year: top.year, c: top, type: 'place', place: top.region_id };
       }
     }
     worldCache.set(eid, out);
@@ -671,6 +676,7 @@ function start(B, G, GEO2) {
   }
   // The biggest countries' share of a worldwide figure, in the same shape as a breakdown.
   function whereOf(eid, max = 3) {
+    if (!additive(eid)) return null;
     const w = worldFigure(eid);
     if (!w || w.type === 'place') return null;
     const top = allCountries.map(id => cell(id, eid)).filter(c => c && c.value > 0).sort((a, b) => b.value - a.value);
@@ -854,7 +860,7 @@ function start(B, G, GEO2) {
 
   // ---------- State ----------
   const state = { home: true, place: 'earth', entity: 'human', bk: '', mode: 'total', year: null, hover: null, earthBy: 'country' };
-  const modeOK = m => m === 'total' || (state.entity !== COVERAGE && (m === 'share' ? !!state.bk : m === 'perkm2' || state.entity !== 'human'));
+  const modeOK = m => m === 'total' || (state.entity !== COVERAGE && additive(state.entity) && (m === 'share' ? !!state.bk : m === 'perkm2' || state.entity !== 'human'));
   const modeSuffix = () => (state.mode === 'per1k' ? ' per 1,000 people' : state.mode === 'perkm2' ? ' per km²' : state.mode === 'share' ? ', share of total' : '');
   const fmtM = v => (state.entity === COVERAGE ? String(v) : state.mode === 'total' ? cf.format(v) : state.mode === 'share' ? pct(v) : sf.format(v));
   const fmtRow = m => (m.part ? '≥ ' : '') + fmtM(m.v);
@@ -873,6 +879,7 @@ function start(B, G, GEO2) {
   }
   // A place with no figure of its own for a year still has a floor: its parts that have one.
   function sumAtYear(rid, eid, bk, year) {
+    if (!additive(eid)) return null;
     const ids = partsOf(rid).filter(id => !R.get(id).virtual);
     let sum = 0, n = 0;
     const missing = [];
@@ -1457,7 +1464,7 @@ function start(B, G, GEO2) {
   }
 
   function toggles() {
-    return html`<div class="seg" role="group" aria-label="Measure">${state.bk ? html`<button type="button" class="back" data-bk="">← All ${lower(thingName(state.entity))}</button>` : ''}${MODES.filter(([m]) => m !== 'share' || state.bk).map(([m, t]) => html`<button type="button" data-mode="${m}" aria-pressed="${state.mode === m}"${modeOK(m) ? '' : html` disabled`}>${t}</button>`)}</div>`;
+    return html`<div class="seg" role="group" aria-label="Measure">${state.bk ? html`<button type="button" class="back" data-bk="">← All ${lower(thingName(state.entity))}</button>` : ''}${MODES.filter(([m]) => (m === 'total' || additive(state.entity)) && (m !== 'share' || state.bk)).map(([m, t]) => html`<button type="button" data-mode="${m}" aria-pressed="${state.mode === m}"${modeOK(m) ? '' : html` disabled`}>${t}</button>`)}</div>`;
   }
   // What the place does have, as figures worth clicking: people first, then the selected thing's family.
   function haveCards(r, e, max = 6) {
@@ -1572,18 +1579,18 @@ function start(B, G, GEO2) {
     }
     const hy = at && atYear(r.id, 'human', '', state.year);
     const v = at ? at.v : c.value, h = at ? (hy ? { value: hy.v } : null) : cell(r.id, 'human'), a = area(r.id), k = kind(c);
-    const ratios = [];
-    if (e.id !== 'human' && h?.value && !(r.id === 'earth' && perPerson(e, v))) ratios.push(`${sf.format((v / h.value) * 1000)} per 1,000 people`);
-    if (a) ratios.push(`${sf.format(v / a)} per km²`);
-    if (r.id === 'earth' && perPerson(e, v)) ratios.unshift(perPerson(e, v));
+    const ratios = [], add = additive(e.id);
+    if (add && e.id !== 'human' && h?.value && !(r.id === 'earth' && perPerson(e, v))) ratios.push(`${sf.format((v / h.value) * 1000)} per 1,000 people`);
+    if (add && a) ratios.push(`${sf.format(v / a)} per km²`);
+    if (add && r.id === 'earth' && perPerson(e, v)) ratios.unshift(perPerson(e, v));
     // Context: share of the nearest larger place with a figure, and rank among peers.
     const context = [];
-    for (let p = R.get(r.parent_id); p; p = R.get(p.parent_id)) {
+    for (let p = add ? R.get(r.parent_id) : null; p; p = R.get(p.parent_id)) {
       const pc = cell(p.id, e.id, state.bk);
       if (pc && pc.value >= v && pc.value > 0) { context.push(html`<b>${pf.format((100 * v) / pc.value)}%</b> of ${p.id === 'earth' ? 'the world total' : `${p.name}'s`}`); break; }
     }
     if (at) context.length = 0;
-    const rk = at ? null : rankOf(r.id, e.id, 'total', state.bk), rk1 = !at && e.id !== 'human' ? rankOf(r.id, e.id, 'per1k', state.bk) : null;
+    const rk = at ? null : rankOf(r.id, e.id, 'total', state.bk), rk1 = !at && add && e.id !== 'human' ? rankOf(r.id, e.id, 'per1k', state.bk) : null;
     if (rk && rk.n > 1) context.push(html`<b>${ordinal(rk.rank)}</b> of ${rk.n} ${plural(rk.n, rk.noun)}${rk.among}`);
     if (rk1 && rk1.n > 1) context.push(html`<b>${ordinal(rk1.rank)}</b> per person`);
     setHtml(el, html`<p class="what">${label} ${here}${at ? html`, <b class="yr">${at.year}</b>` : ''}</p>
@@ -1655,7 +1662,7 @@ function start(B, G, GEO2) {
       const c = cell(r.id, e.id);
       if (!c || isEstimate(c)) continue;
       const opts = [['total', rankOf(r.id, e.id, 'total')]];
-      if (e.id !== 'human') opts.push(['per1k', rankOf(r.id, e.id, 'per1k')]);
+      if (e.id !== 'human' && additive(e.id)) opts.push(['per1k', rankOf(r.id, e.id, 'per1k')]);
       const best = opts.filter(o => o[1] && o[1].n >= 8).sort((a, b) => a[1].rank / a[1].n - b[1].rank / b[1].n)[0];
       if (best && (best[1].rank <= 10 || best[1].rank / best[1].n <= 0.1)) found.push({ e, mode: best[0], rk: best[1] });
     }
@@ -1829,7 +1836,7 @@ function start(B, G, GEO2) {
     if (!el) return;
     const id = featured[feat.i], e = E.get(id), w = worldFigure(id);
     const n = levelCounts.get(id)?.country || 0;
-    const facts = [perPerson(e, w.v), w.c ? `${methodName(w.c)}${w.year ? `, ${w.year}` : ''}` : `Partial sum of ${w.p.n} countries`, n ? `mapped in ${n} ${plural(n, LEVEL.country)}` : 'one figure for the whole planet'].filter(Boolean);
+    const facts = [additive(id) ? perPerson(e, w.v) : '', w.c ? `${methodName(w.c)}${w.year ? `, ${w.year}` : ''}` : `Partial sum of ${w.p.n} countries`, n ? `mapped in ${n} ${plural(n, LEVEL.country)}` : 'one figure for the whole planet'].filter(Boolean);
     setHtml(el, html`<p class="what">${thingName(id)} ${w.where}</p>
       <p class="big"><span class="num">${nf.format(Math.round(w.v))}</span></p>
       <p class="sub">${lf.format(w.v)} ${unitName(e)} · ${facts.join(' · ')}</p>
@@ -1900,6 +1907,7 @@ function start(B, G, GEO2) {
   // A worldwide line: Earth's own yearly figures, or else the countries added up for the years nearly all of them report.
   function worldSeries(eid) {
     const own = pointsOf('earth', eid), sum = new Map(), cnt = new Map();
+    if (!additive(eid)) return own && own.length >= 3 ? { pts: own, label: 'Earth' } : null;
     for (const id of allCountries) for (const [y, v] of pointsOf(id, eid) || []) { sum.set(y, (sum.get(y) || 0) + v); cnt.set(y, (cnt.get(y) || 0) + 1); }
     const most = Math.max(0, ...cnt.values());
     const pts = [...sum.keys()].filter(y => cnt.get(y) >= most * 0.85).sort((a, b) => a - b).map(y => [y, sum.get(y)]);

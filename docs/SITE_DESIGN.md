@@ -156,6 +156,13 @@ The site used to open on a population map. It now opens on a front page (`body.h
   (shown as "≥", labelled "partial sum"; needs at least 5 countries); otherwise the biggest place that has
   one, named ("131 million households in United States"). Things registered but not yet counted are
   listed per family as "Wanted, not counted yet" rather than shown as empty cards.
+- **Kinds that do not add up** (`additive: false` on the entity, carried in the bundle's entity
+  definitions: species, languages): the same item is counted in every place it occurs, so the page never
+  adds places up. No partial sums anywhere (world headline, cards, place pages, "added up from the places
+  inside"); the worldwide figure is Earth's own, else the biggest place's, labelled "the most of any place".
+  No "Share of total", per-1,000-people or per-km² measures (the buttons are hidden and a selected one falls
+  back to Total), no ratio lines, no "share of the nearest larger place" and no "Where in the world" bars of
+  the biggest countries' share. Ranks among peers and compositions within one place are unchanged.
 
 Credibility rule: nothing on the front page is decorative. Every number is a cell from the ledger or a
 labelled sum of cells.
