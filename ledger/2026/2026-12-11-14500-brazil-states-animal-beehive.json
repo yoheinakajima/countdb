@@ -1,0 +1,965 @@
+{
+  "changeset_id": "cs_2026_12_11_14500_brazil_states_animal_beehive",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "brazil-states"
+  },
+  "summary": "Brazil's 27 states: IBGE Census 2022 (sex x age, urban/rural, washing machines), Agricultural Census 2017, PPM donkeys/mules 1974-2012, SENATRAN fleet Dec 2013-2025 (animal.beehive, 27 observations)",
+  "sources": [
+    {
+      "id": "src_ibge_2022_censo2022_sidra9923",
+      "title": "Censo Demográfico 2022: População residente, por situação do domicílio (SIDRA table 9923)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/9923",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2022_censo2022_sidra9935",
+      "title": "Censo Demográfico 2022: Domicílios particulares permanentes ocupados, por presença de máquina de lavar roupas (SIDRA table 9935)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/9935",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2017_censoagro_sidra6753",
+      "title": "Censo Agropecuário 2017 (resultados definitivos): Número de estabelecimentos agropecuários e área, por tipologia (SIDRA table 6753)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/6753",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2017_censoagro_sidra6869",
+      "title": "Censo Agropecuário 2017 (resultados definitivos): Estabelecimentos com tratores e número de tratores (SIDRA table 6869)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/6869",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2017_censoagro_sidra6935",
+      "title": "Censo Agropecuário 2017 (resultados definitivos): Estabelecimentos com apicultura e caixas de colmeias (SIDRA table 6935)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/6935",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2017_censoagro_sidra6922",
+      "title": "Censo Agropecuário 2017 (resultados definitivos): Estabelecimentos com asininos e cabeças de asininos (SIDRA table 6922)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/6922",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2017_censoagro_sidra6924",
+      "title": "Censo Agropecuário 2017 (resultados definitivos): Estabelecimentos com muares e cabeças de muares (SIDRA table 6924)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/6924",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2013_ppm_sidra73",
+      "title": "Pesquisa da Pecuária Municipal: Efetivo dos rebanhos, por tipo de rebanho (série encerrada, SIDRA table 73)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/73",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_inep_2024_censo_escolar_sinopse",
+      "title": "Sinopse Estatística da Educação Básica 2024 (Censo Escolar), table 3.1",
+      "publisher": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP)",
+      "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2013_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2013",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2013",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2014_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2014",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2014",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2015_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2015",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2015",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2016_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2016",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2016",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2017_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2017",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2017",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2018_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2018",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2018",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2019_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2019",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2019",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2020_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2020",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2020",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2021_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2021",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2021",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2022_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2022",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2022",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2023_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2023",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2023",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_senatran_2024_frota_uf_tipo_dez",
+      "title": "Frota de veículos, por tipo e com placa, segundo as Grandes Regiões e Unidades da Federação - DEZ/2024",
+      "publisher": "Ministério dos Transportes, SENATRAN (RENAVAM)",
+      "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2024",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_br_ac_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-AC",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 1271,
+      "uncertainty": {
+        "low": 1271,
+        "high": 1271,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 12 Acre, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"1271\", \"D1C\": \"12\", \"D1N\": \"Acre\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_al_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-AL",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 6895,
+      "uncertainty": {
+        "low": 6895,
+        "high": 6895,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 27 Alagoas, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"6895\", \"D1C\": \"27\", \"D1N\": \"Alagoas\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_am_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-AM",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 7730,
+      "uncertainty": {
+        "low": 7730,
+        "high": 7730,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 13 Amazonas, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"7730\", \"D1C\": \"13\", \"D1N\": \"Amazonas\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ap_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-AP",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 513,
+      "uncertainty": {
+        "low": 513,
+        "high": 513,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 16 Amapá, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"513\", \"D1C\": \"16\", \"D1N\": \"Amapá\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ba_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-BA",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 186843,
+      "uncertainty": {
+        "low": 186843,
+        "high": 186843,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 29 Bahia, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"186843\", \"D1C\": \"29\", \"D1N\": \"Bahia\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ce_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-CE",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 134296,
+      "uncertainty": {
+        "low": 134296,
+        "high": 134296,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 23 Ceará, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"134296\", \"D1C\": \"23\", \"D1N\": \"Ceará\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_df_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-DF",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 745,
+      "uncertainty": {
+        "low": 745,
+        "high": 745,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 53 Distrito Federal, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"745\", \"D1C\": \"53\", \"D1N\": \"Distrito Federal\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_es_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-ES",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 25225,
+      "uncertainty": {
+        "low": 25225,
+        "high": 25225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 32 Espírito Santo, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"25225\", \"D1C\": \"32\", \"D1N\": \"Espírito Santo\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_go_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-GO",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 11463,
+      "uncertainty": {
+        "low": 11463,
+        "high": 11463,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 52 Goiás, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"11463\", \"D1C\": \"52\", \"D1N\": \"Goiás\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ma_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-MA",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 34978,
+      "uncertainty": {
+        "low": 34978,
+        "high": 34978,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 21 Maranhão, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"34978\", \"D1C\": \"21\", \"D1N\": \"Maranhão\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_mg_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-MG",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 197500,
+      "uncertainty": {
+        "low": 197500,
+        "high": 197500,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 31 Minas Gerais, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"197500\", \"D1C\": \"31\", \"D1N\": \"Minas Gerais\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ms_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-MS",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 24061,
+      "uncertainty": {
+        "low": 24061,
+        "high": 24061,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 50 Mato Grosso do Sul, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"24061\", \"D1C\": \"50\", \"D1N\": \"Mato Grosso do Sul\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_mt_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-MT",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 15885,
+      "uncertainty": {
+        "low": 15885,
+        "high": 15885,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 51 Mato Grosso, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"15885\", \"D1C\": \"51\", \"D1N\": \"Mato Grosso\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_pa_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-PA",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 19308,
+      "uncertainty": {
+        "low": 19308,
+        "high": 19308,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 15 Pará, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"19308\", \"D1C\": \"15\", \"D1N\": \"Pará\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_pb_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-PB",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 12146,
+      "uncertainty": {
+        "low": 12146,
+        "high": 12146,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 25 Paraíba, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"12146\", \"D1C\": \"25\", \"D1N\": \"Paraíba\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_pe_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-PE",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 17530,
+      "uncertainty": {
+        "low": 17530,
+        "high": 17530,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 26 Pernambuco, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"17530\", \"D1C\": \"26\", \"D1N\": \"Pernambuco\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_pi_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-PI",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 251686,
+      "uncertainty": {
+        "low": 251686,
+        "high": 251686,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 22 Piauí, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"251686\", \"D1C\": \"22\", \"D1N\": \"Piauí\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_pr_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-PR",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 260851,
+      "uncertainty": {
+        "low": 260851,
+        "high": 260851,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 41 Paraná, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"260851\", \"D1C\": \"41\", \"D1N\": \"Paraná\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_rj_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-RJ",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 9854,
+      "uncertainty": {
+        "low": 9854,
+        "high": 9854,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 33 Rio de Janeiro, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"9854\", \"D1C\": \"33\", \"D1N\": \"Rio de Janeiro\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_rn_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-RN",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 24602,
+      "uncertainty": {
+        "low": 24602,
+        "high": 24602,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 24 Rio Grande do Norte, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"24602\", \"D1C\": \"24\", \"D1N\": \"Rio Grande do Norte\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_ro_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-RO",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 3290,
+      "uncertainty": {
+        "low": 3290,
+        "high": 3290,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 11 Rondônia, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"3290\", \"D1C\": \"11\", \"D1N\": \"Rondônia\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_rr_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-RR",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 3085,
+      "uncertainty": {
+        "low": 3085,
+        "high": 3085,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 14 Roraima, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"3085\", \"D1C\": \"14\", \"D1N\": \"Roraima\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_rs_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-RS",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 486858,
+      "uncertainty": {
+        "low": 486858,
+        "high": 486858,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 43 Rio Grande do Sul, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"486858\", \"D1C\": \"43\", \"D1N\": \"Rio Grande do Sul\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_sc_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-SC",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 297843,
+      "uncertainty": {
+        "low": 297843,
+        "high": 297843,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 42 Santa Catarina, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"297843\", \"D1C\": \"42\", \"D1N\": \"Santa Catarina\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_se_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-SE",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 5210,
+      "uncertainty": {
+        "low": 5210,
+        "high": 5210,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 28 Sergipe, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"5210\", \"D1C\": \"28\", \"D1N\": \"Sergipe\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_sp_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-SP",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 116145,
+      "uncertainty": {
+        "low": 116145,
+        "high": 116145,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 35 São Paulo, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"116145\", \"D1C\": \"35\", \"D1N\": \"São Paulo\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    },
+    {
+      "id": "obs_iso_br_to_animal_beehive_2017_ibge_2017_censoagro_sidra693",
+      "region_id": "iso:BR-TO",
+      "entity_id": "animal.beehive",
+      "breakdown": {},
+      "value": 3101,
+      "uncertainty": {
+        "low": 3101,
+        "high": 3101,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE Censo Agropecuário 2017 (definitive results): complete enumeration of agricultural establishments, tabulated by UF in SIDRA.",
+        "coverage_notes": "Number of hive boxes (caixas de colmeias) on agricultural establishments with beekeeping; all typologies, tenure, activity groups and area groups (Total). Counts hive boxes, not colonies. Census year 2017 (field work Oct 2017 - Feb 2018); IBGE's reference date for stocks is within 2017, so the year is recorded as 2017-01-01 to 2017-12-31."
+      },
+      "citation": {
+        "source_id": "src_ibge_2017_censoagro_sidra6935",
+        "locator": "SIDRA table 6935, variable 9508, UF 17 Tocantins, 2017, all categories Total",
+        "verbatim_excerpt": "\"V\": \"3101\", \"D1C\": \"17\", \"D1N\": \"Tocantins\", \"D2C\": \"9508\", \"D2N\": \"Número de caixas de colmeias nos estabelecimentos agropecuários\", \"D3C\": \"2017\", \"D3N\": \"2017\", \"D4C\": \"46302\", \"D4N\": \"Total\", \"D5C\": \"46502\", \"D5N\": \"Total\", \"D6C\": \"113601\", \"D6N\": \"Total\", \"D7C\": \"110085\", \"D7N\": \"Total\"",
+        "direct_url": "https://apisidra.ibge.gov.br/values/t/6935/n3/all/v/9508/p/2017/c829/46302/c218/46502/c12517/113601/c220/110085"
+      }
+    }
+  ]
+}
