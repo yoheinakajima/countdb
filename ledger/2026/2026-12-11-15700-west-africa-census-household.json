@@ -1,0 +1,4164 @@
+{
+  "changeset_id": "cs_2026_12_11_15700_west_africa_census_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "west-africa-census"
+  },
+  "summary": "National census and statistical yearbook tables by first-level region for West and North Africa (household, 145 observations)",
+  "sources": [
+    {
+      "id": "src_gss_2021_phc_general_report_3b",
+      "title": "2021 Population and Housing Census General Report Volume 3B: Age and Sex Profile",
+      "publisher": "Ghana Statistical Service",
+      "url": "https://census2021.statsghana.gov.gh/dissemination_details.php?disseminatereport=MjYzOTE0MjAuMzc2NQ==&Publications",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-11-18"
+    },
+    {
+      "id": "src_gss_2021_phc_general_report_3k",
+      "title": "2021 Population and Housing Census General Report Volume 3K: Housing Characteristics",
+      "publisher": "Ghana Statistical Service",
+      "url": "https://census2021.statsghana.gov.gh/dissemination_details.php?disseminatereport=MjYzOTE0MjAuMzc2NQ==&Publications",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-02-24"
+    },
+    {
+      "id": "src_ansd_2025_rgph5_rapport_definitif",
+      "title": "RGPH-5 2023 Rapport définitif, Chapitre 1: Etat et structure de la population",
+      "publisher": "Agence Nationale de la Statistique et de la Démographie (Sénégal)",
+      "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-1_ETAT-STRUCTURE-POPULATION-Rapport-def-RGPH-5.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-07-01"
+    },
+    {
+      "id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+      "title": "RGPH-5 2023 Rapport définitif, Chapitre 8: Habitat et conditions de vie des ménages",
+      "publisher": "Agence Nationale de la Statistique et de la Démographie (Sénégal)",
+      "url": "https://www.ansd.sn/sites/default/files/recensements/rapport/Chapitre-8_HABITAT-Rapport-def-RGPH-5.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-07-01"
+    },
+    {
+      "id": "src_insd_2022_rgph5_resultats_definitifs",
+      "title": "5e RGPH 2019 Résultats définitifs (rapport)",
+      "publisher": "Institut national de la statistique et de la démographie (Burkina Faso)",
+      "url": "https://www.insd.bf/sites/default/files/2022-07/Rapport%20resultats%20definitifs%20RGPH%202019.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-30"
+    },
+    {
+      "id": "src_lisgis_2024_census2022_final_results",
+      "title": "2022 Liberia Population and Housing Census: Final Results",
+      "publisher": "Liberia Institute of Statistics and Geo-Information Services (LISGIS)",
+      "url": "https://www.lisgis.gov.lr/uploads/publications/liberia-census-2022-final-results.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-01-19"
+    },
+    {
+      "id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+      "title": "Recensement Général de la Population et de l'Habitat 2024: Bilan démographique",
+      "publisher": "Institut National de la Statistique (Tunisie)",
+      "url": "https://www.ins.tn/sites/default/files-ftp3/files/2025-05/Bilan_D%C3%A9mographique.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-05-17"
+    },
+    {
+      "id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+      "title": "RGPH3 2014 résultats définitifs: distribution de l'effectif et du nombre de ménages (note technique et tableaux)",
+      "publisher": "Institut National de la Statistique (Guinée)",
+      "url": "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH3/INS_RGPH_2014_decret.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2016-01-08"
+    },
+    {
+      "id": "src_instat_ml_2024_rgph5_resultats_globaux",
+      "title": "RGPH5 2022: Rapport des résultats globaux",
+      "publisher": "Institut National de la Statistique (Mali)",
+      "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-resultats-globaux-rgph5_rgph.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-01-12"
+    },
+    {
+      "id": "src_fme_2024_nigeria_education_digest_2022",
+      "title": "Nigeria Education Digest 2022 (Annual School Census 2021/2022)",
+      "publisher": "Federal Ministry of Education, Nigeria (NEMIS)",
+      "url": "https://nemis.education.gov.ng/reports/NIGERIA%20EDUCATION%20DIGEST%202022%20current.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-04-12"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_bf_bal_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BAL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 61685,
+      "uncertainty": {
+        "low": 61685,
+        "high": 61685,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Balé, ligne Ensemble",
+        "verbatim_excerpt": "Balé Ensemble | 61 685 | 297 468 | 148 040 | 149 428 | 99"
+      }
+    },
+    {
+      "id": "obs_iso_bf_bam_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BAM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 83092,
+      "uncertainty": {
+        "low": 83092,
+        "high": 83092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Bam, ligne Ensemble",
+        "verbatim_excerpt": "Bam Ensemble | 83 092 | 476 054 | 230 860 | 245 194 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_ban_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BAN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62892,
+      "uncertainty": {
+        "low": 62892,
+        "high": 62892,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Banwa, ligne Ensemble",
+        "verbatim_excerpt": "Banwa Ensemble | 62 892 | 346 989 | 169 820 | 177 169 | 96"
+      }
+    },
+    {
+      "id": "obs_iso_bf_baz_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BAZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49324,
+      "uncertainty": {
+        "low": 49324,
+        "high": 49324,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Bazéga, ligne Ensemble",
+        "verbatim_excerpt": "Bazéga Ensemble | 49 324 | 280 870 | 131 925 | 148 945 | 89"
+      }
+    },
+    {
+      "id": "obs_iso_bf_bgr_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BGR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 30403,
+      "uncertainty": {
+        "low": 30403,
+        "high": 30403,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Bougouriba, ligne Ensemble",
+        "verbatim_excerpt": "Bougouriba Ensemble | 30 403 | 153 653 | 75 001 | 78 652 | 95"
+      }
+    },
+    {
+      "id": "obs_iso_bf_blg_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BLG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 146862,
+      "uncertainty": {
+        "low": 146862,
+        "high": 146862,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Boulgou, ligne Ensemble",
+        "verbatim_excerpt": "Boulgou Ensemble | 146 862 | 737 843 | 337 960 | 399 883 | 85"
+      }
+    },
+    {
+      "id": "obs_iso_bf_blk_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-BLK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 125916,
+      "uncertainty": {
+        "low": 125916,
+        "high": 125916,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Boulkiemdé, ligne Ensemble",
+        "verbatim_excerpt": "Boulkiemdé Ensemble | 125 916 | 689 709 | 309 020 | 380 689 | 81"
+      }
+    },
+    {
+      "id": "obs_iso_bf_com_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-COM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 114022,
+      "uncertainty": {
+        "low": 114022,
+        "high": 114022,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Comoé, ligne Ensemble",
+        "verbatim_excerpt": "Comoé Ensemble | 114 022 | 633 043 | 306 851 | 326 192 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_gan_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-GAN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 81557,
+      "uncertainty": {
+        "low": 81557,
+        "high": 81557,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Ganzourgou, ligne Ensemble",
+        "verbatim_excerpt": "Ganzourgou Ensemble | 81 557 | 482 763 | 224 894 | 257 869 | 87"
+      }
+    },
+    {
+      "id": "obs_iso_bf_gna_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-GNA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 113063,
+      "uncertainty": {
+        "low": 113063,
+        "high": 113063,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Gnagna, ligne Ensemble",
+        "verbatim_excerpt": "Gnagna Ensemble | 113 063 | 676 476 | 329 534 | 346 942 | 95"
+      }
+    },
+    {
+      "id": "obs_iso_bf_gou_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-GOU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73169,
+      "uncertainty": {
+        "low": 73169,
+        "high": 73169,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Gourma, ligne Ensemble",
+        "verbatim_excerpt": "Gourma Ensemble | 73 169 | 437 310 | 211 335 | 225 975 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_hou_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-HOU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 310022,
+      "uncertainty": {
+        "low": 310022,
+        "high": 310022,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Houet, ligne Ensemble",
+        "verbatim_excerpt": "Houet Ensemble | 310 022 | 1 510 638 | 738 768 | 771 870 | 96"
+      }
+    },
+    {
+      "id": "obs_iso_bf_iob_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-IOB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56174,
+      "uncertainty": {
+        "low": 56174,
+        "high": 56174,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Ioba, ligne Ensemble",
+        "verbatim_excerpt": "Ioba Ensemble | 56 174 | 265 956 | 130 361 | 135 595 | 96"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kad_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KAD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 718272,
+      "uncertainty": {
+        "low": 718272,
+        "high": 718272,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kadiogo, ligne Ensemble",
+        "verbatim_excerpt": "Kadiogo Ensemble | 718 272 | 3 030 384 | 1 489 512 | 1 540 872 | 97"
+      }
+    },
+    {
+      "id": "obs_iso_bf_ken_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KEN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 73338,
+      "uncertainty": {
+        "low": 73338,
+        "high": 73338,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kénédougou, ligne Ensemble",
+        "verbatim_excerpt": "Kénédougou Ensemble | 73 338 | 399 949 | 193 286 | 206 663 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kmd_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KMD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18908,
+      "uncertainty": {
+        "low": 18908,
+        "high": 18908,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Komandjoari, ligne Ensemble",
+        "verbatim_excerpt": "Komandjoari Ensemble | 18 908 | 105 604 | 53 671 | 51 933 | 103"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kmp_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KMP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20889,
+      "uncertainty": {
+        "low": 20889,
+        "high": 20889,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kompienga, ligne Ensemble",
+        "verbatim_excerpt": "Kompienga Ensemble | 20 889 | 117 682 | 58 389 | 59 293 | 98"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kop_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KOP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 61319,
+      "uncertainty": {
+        "low": 61319,
+        "high": 61319,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Koulpélogo, ligne Ensemble",
+        "verbatim_excerpt": "Koulpélogo Ensemble | 61 319 | 362 644 | 174 780 | 187 864 | 93"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kos_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KOS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70619,
+      "uncertainty": {
+        "low": 70619,
+        "high": 70619,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kossi, ligne Ensemble",
+        "verbatim_excerpt": "Kossi Ensemble | 70 619 | 357 089 | 180 802 | 176 287 | 103"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kot_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KOT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 85219,
+      "uncertainty": {
+        "low": 85219,
+        "high": 85219,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kouritenga, ligne Ensemble",
+        "verbatim_excerpt": "Kouritenga Ensemble | 85 219 | 480 021 | 222 145 | 257 876 | 86"
+      }
+    },
+    {
+      "id": "obs_iso_bf_kow_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-KOW",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 30977,
+      "uncertainty": {
+        "low": 30977,
+        "high": 30977,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Kourwéogo, ligne Ensemble",
+        "verbatim_excerpt": "Kourwéogo Ensemble | 30 977 | 181 242 | 83 272 | 97 970 | 85"
+      }
+    },
+    {
+      "id": "obs_iso_bf_ler_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-LER",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31548,
+      "uncertainty": {
+        "low": 31548,
+        "high": 31548,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Léraba, ligne Ensemble",
+        "verbatim_excerpt": "Léraba Ensemble | 31 548 | 179 423 | 85 055 | 94 368 | 90"
+      }
+    },
+    {
+      "id": "obs_iso_bf_lor_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-LOR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 32482,
+      "uncertainty": {
+        "low": 32482,
+        "high": 32482,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Loroum, ligne Ensemble",
+        "verbatim_excerpt": "Loroum Ensemble | 32 482 | 198 192 | 96 647 | 101 545 | 95"
+      }
+    },
+    {
+      "id": "obs_iso_bf_mou_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-MOU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 75273,
+      "uncertainty": {
+        "low": 75273,
+        "high": 75273,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Mouhoun, ligne Ensemble",
+        "verbatim_excerpt": "Mouhoun Ensemble | 75 273 | 391 561 | 194 617 | 196 944 | 99"
+      }
+    },
+    {
+      "id": "obs_iso_bf_nam_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-NAM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 82815,
+      "uncertainty": {
+        "low": 82815,
+        "high": 82815,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Namentenga, ligne Ensemble",
+        "verbatim_excerpt": "Namentenga Ensemble | 82 815 | 513 796 | 244 053 | 269 743 | 90"
+      }
+    },
+    {
+      "id": "obs_iso_bf_nao_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-NAO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 40602,
+      "uncertainty": {
+        "low": 40602,
+        "high": 40602,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Nahouri, ligne Ensemble",
+        "verbatim_excerpt": "Nahouri Ensemble | 40 602 | 195 816 | 95 844 | 99 972 | 96"
+      }
+    },
+    {
+      "id": "obs_iso_bf_nay_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-NAY",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 37282,
+      "uncertainty": {
+        "low": 37282,
+        "high": 37282,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Nayala, ligne Ensemble",
+        "verbatim_excerpt": "Nayala Ensemble | 37 282 | 223 151 | 110 674 | 112 477 | 98"
+      }
+    },
+    {
+      "id": "obs_iso_bf_nou_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-NOU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18227,
+      "uncertainty": {
+        "low": 18227,
+        "high": 18227,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Noumbiel, ligne Ensemble",
+        "verbatim_excerpt": "Noumbiel Ensemble | 18 227 | 98 915 | 49 272 | 49 643 | 99"
+      }
+    },
+    {
+      "id": "obs_iso_bf_oub_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-OUB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55775,
+      "uncertainty": {
+        "low": 55775,
+        "high": 55775,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Oubritenga, ligne Ensemble",
+        "verbatim_excerpt": "Oubritenga Ensemble | 55 775 | 314 609 | 150 421 | 164 188 | 92"
+      }
+    },
+    {
+      "id": "obs_iso_bf_oud_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-OUD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45724,
+      "uncertainty": {
+        "low": 45724,
+        "high": 45724,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Oudalan, ligne Ensemble",
+        "verbatim_excerpt": "Oudalan Ensemble | 45 724 | 158 206 | 87 166 | 71 040 | 123"
+      }
+    },
+    {
+      "id": "obs_iso_bf_pas_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-PAS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 75130,
+      "uncertainty": {
+        "low": 75130,
+        "high": 75130,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Passoré, ligne Ensemble",
+        "verbatim_excerpt": "Passoré Ensemble | 75 130 | 457 930 | 212 580 | 245 350 | 87"
+      }
+    },
+    {
+      "id": "obs_iso_bf_pon_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-PON",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 71071,
+      "uncertainty": {
+        "low": 71071,
+        "high": 71071,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Poni, ligne Ensemble",
+        "verbatim_excerpt": "Poni Ensemble | 71 071 | 356 918 | 168 544 | 188 374 | 89"
+      }
+    },
+    {
+      "id": "obs_iso_bf_sen_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SEN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 87822,
+      "uncertainty": {
+        "low": 87822,
+        "high": 87822,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Séno, ligne Ensemble",
+        "verbatim_excerpt": "Séno Ensemble | 87 822 | 404 716 | 201 069 | 203 647 | 99"
+      }
+    },
+    {
+      "id": "obs_iso_bf_sis_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SIS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 57703,
+      "uncertainty": {
+        "low": 57703,
+        "high": 57703,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Sissili, ligne Ensemble",
+        "verbatim_excerpt": "Sissili Ensemble | 57 703 | 337 078 | 163 452 | 173 626 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_smt_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SMT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 151106,
+      "uncertainty": {
+        "low": 151106,
+        "high": 151106,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Sanmatenga, ligne Ensemble",
+        "verbatim_excerpt": "Sanmatenga Ensemble | 151 106 | 884 819 | 412 501 | 472 318 | 87"
+      }
+    },
+    {
+      "id": "obs_iso_bf_sng_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SNG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 65254,
+      "uncertainty": {
+        "low": 65254,
+        "high": 65254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Sanguié, ligne Ensemble",
+        "verbatim_excerpt": "Sanguié Ensemble | 65 254 | 391 617 | 180 492 | 211 125 | 85"
+      }
+    },
+    {
+      "id": "obs_iso_bf_som_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SOM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66075,
+      "uncertainty": {
+        "low": 66075,
+        "high": 66075,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Soum, ligne Ensemble",
+        "verbatim_excerpt": "Soum Ensemble | 66 075 | 363 661 | 180 411 | 183 250 | 98"
+      }
+    },
+    {
+      "id": "obs_iso_bf_sor_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-SOR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 51306,
+      "uncertainty": {
+        "low": 51306,
+        "high": 51306,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Sourou, ligne Ensemble",
+        "verbatim_excerpt": "Sourou Ensemble | 51 306 | 285 011 | 142 230 | 142 781 | 100"
+      }
+    },
+    {
+      "id": "obs_iso_bf_tap_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-TAP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 90962,
+      "uncertainty": {
+        "low": 90962,
+        "high": 90962,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Tapoa, ligne Ensemble",
+        "verbatim_excerpt": "Tapoa Ensemble | 90 962 | 605 733 | 299 750 | 305 983 | 98"
+      }
+    },
+    {
+      "id": "obs_iso_bf_tui_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-TUI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 64915,
+      "uncertainty": {
+        "low": 64915,
+        "high": 64915,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Tuy, ligne Ensemble",
+        "verbatim_excerpt": "Tuy Ensemble | 64 915 | 329 253 | 162 046 | 167 207 | 97"
+      }
+    },
+    {
+      "id": "obs_iso_bf_yag_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-YAG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 35355,
+      "uncertainty": {
+        "low": 35355,
+        "high": 35355,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Yagha, ligne Ensemble",
+        "verbatim_excerpt": "Yagha Ensemble | 35 355 | 171 594 | 88 190 | 83 404 | 106"
+      }
+    },
+    {
+      "id": "obs_iso_bf_yat_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-YAT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 148051,
+      "uncertainty": {
+        "low": 148051,
+        "high": 148051,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Yatenga, ligne Ensemble",
+        "verbatim_excerpt": "Yatenga Ensemble | 148 051 | 825 975 | 401 110 | 424 865 | 94"
+      }
+    },
+    {
+      "id": "obs_iso_bf_zir_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-ZIR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 40675,
+      "uncertainty": {
+        "low": 40675,
+        "high": 40675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Ziro, ligne Ensemble",
+        "verbatim_excerpt": "Ziro Ensemble | 40 675 | 241 731 | 115 623 | 126 108 | 92"
+      }
+    },
+    {
+      "id": "obs_iso_bf_zon_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-ZON",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 39254,
+      "uncertainty": {
+        "low": 39254,
+        "high": 39254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Zondoma, ligne Ensemble",
+        "verbatim_excerpt": "Zondoma Ensemble | 39 254 | 240 018 | 112 405 | 127 613 | 88"
+      }
+    },
+    {
+      "id": "obs_iso_bf_zou_household_2019_insd_2022_rgph5_resultats_de",
+      "region_id": "iso:BF-ZOU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56718,
+      "uncertainty": {
+        "low": 56718,
+        "high": 56718,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-11-16",
+        "counted_at_end": "2019-12-15",
+        "reported_at": "2022-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Burkina Faso 5th Population and Housing Census (RGPH 2019, enumeration 16 Nov to 15 Dec 2019), final results report by INSD; resident population and households by province.",
+        "coverage_notes": "Nombre de ménages (ordinary households of resident population)."
+      },
+      "citation": {
+        "source_id": "src_insd_2022_rgph5_resultats_definitifs",
+        "locator": "Tableau 59, province Zoundwéogo, ligne Ensemble",
+        "verbatim_excerpt": "Zoundwéogo Ensemble | 56 718 | 312 045 | 146 469 | 165 576 | 88"
+      }
+    },
+    {
+      "id": "obs_iso_gh_aa_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-AA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1702160,
+      "uncertainty": {
+        "low": 1702160,
+        "high": 1702160,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Greater Accra\"",
+        "verbatim_excerpt": "Greater Accra | 5,455,692 | 5,384,268 | 1,702,160 | 3.2 | 1,144,373 | 1,007,775 | 136,598 | 88.1 | 19.5 | 474,621 | 141.1"
+      }
+    },
+    {
+      "id": "obs_iso_gh_af_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-AF",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 152801,
+      "uncertainty": {
+        "low": 152801,
+        "high": 152801,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Ahafo\"",
+        "verbatim_excerpt": "Ahafo | 564,668 | 549,089 | 152,801 | 3.6 | 115,615 | 41,697 | 73,918 | 36.1 | 2.0 | 71,783 | 61.1"
+      }
+    },
+    {
+      "id": "obs_iso_gh_ah_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-AH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1523101,
+      "uncertainty": {
+        "low": 1523101,
+        "high": 1523101,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Ashanti\"",
+        "verbatim_excerpt": "Ashanti | 5,440,463 | 5,247,870 | 1,523,101 | 3.4 | 929,298 | 463,387 | 465,911 | 49.9 | 15.9 | 574,066 | 61.9"
+      }
+    },
+    {
+      "id": "obs_iso_gh_be_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-BE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 288725,
+      "uncertainty": {
+        "low": 288725,
+        "high": 288725,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Bono East\"",
+        "verbatim_excerpt": "Bono East | 1,203,400 | 1,184,634 | 288,725 | 4.1 | 227,371 | 92,716 | 134,655 | 40.8 | 3.9 | 133,077 | 70.9"
+      }
+    },
+    {
+      "id": "obs_iso_gh_bo_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-BO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 317994,
+      "uncertainty": {
+        "low": 317994,
+        "high": 317994,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Bono\"",
+        "verbatim_excerpt": "Bono | 1,208,649 | 1,174,830 | 317,994 | 3.7 | 209,809 | 101,597 | 108,212 | 48.4 | 3.6 | 127,107 | 65.1"
+      }
+    },
+    {
+      "id": "obs_iso_gh_cp_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-CP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 838493,
+      "uncertainty": {
+        "low": 838493,
+        "high": 838493,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Central\"",
+        "verbatim_excerpt": "Central | 2,859,821 | 2,771,486 | 838,493 | 3.3 | 587,600 | 288,426 | 299,174 | 49.1 | 10.0 | 346,699 | 69.5"
+      }
+    },
+    {
+      "id": "obs_iso_gh_ep_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-EP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 881328,
+      "uncertainty": {
+        "low": 881328,
+        "high": 881328,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Eastern\"",
+        "verbatim_excerpt": "Eastern | 2,925,653 | 2,820,760 | 881,328 | 3.2 | 628,324 | 261,464 | 366,860 | 41.6 | 10.7 | 431,697 | 45.5"
+      }
+    },
+    {
+      "id": "obs_iso_gh_ne_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-NE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 108088,
+      "uncertainty": {
+        "low": 108088,
+        "high": 108088,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"North East\"",
+        "verbatim_excerpt": "North East | 658,946 | 651,083 | 108,088 | 6.0 | 73,065 | 25,219 | 47,846 | 34.5 | 1.2 | 44,979 | 62.4"
+      }
+    },
+    {
+      "id": "obs_iso_gh_np_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-NP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 437934,
+      "uncertainty": {
+        "low": 437934,
+        "high": 437934,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Northern\"",
+        "verbatim_excerpt": "Northern | 2,310,939 | 2,275,197 | 437,934 | 5.2 | 264,615 | 126,608 | 138,007 | 47.8 | 4.5 | 150,103 | 76.3"
+      }
+    },
+    {
+      "id": "obs_iso_gh_ot_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-OT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 174031,
+      "uncertainty": {
+        "low": 174031,
+        "high": 174031,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Oti\"",
+        "verbatim_excerpt": "Oti | 747,248 | 732,747 | 174,031 | 4.2 | 148,942 | 39,543 | 109,399 | 26.5 | 2.5 | 109,396 | 36.1"
+      }
+    },
+    {
+      "id": "obs_iso_gh_sv_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-SV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 133114,
+      "uncertainty": {
+        "low": 133114,
+        "high": 133114,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Savannah\"",
+        "verbatim_excerpt": "Savannah | 653,266 | 646,781 | 133,114 | 4.9 | 122,434 | 30,857 | 91,577 | 25.2 | 2.1 | 62,229 | 96.7"
+      }
+    },
+    {
+      "id": "obs_iso_gh_tv_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-TV",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 491373,
+      "uncertainty": {
+        "low": 491373,
+        "high": 491373,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Volta\"",
+        "verbatim_excerpt": "Volta | 1,659,040 | 1,600,939 | 491,373 | 3.3 | 420,757 | 144,242 | 276,515 | 34.3 | 7.2 | 290,557 | 44.8"
+      }
+    },
+    {
+      "id": "obs_iso_gh_ue_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-UE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 264404,
+      "uncertainty": {
+        "low": 264404,
+        "high": 264404,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Upper East\"",
+        "verbatim_excerpt": "Upper East | 1,301,226 | 1,272,072 | 264,404 | 4.8 | 172,545 | 43,480 | 129,065 | 25.2 | 2.9 | 114,034 | 51.3"
+      }
+    },
+    {
+      "id": "obs_iso_gh_uw_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-UW",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 190193,
+      "uncertainty": {
+        "low": 190193,
+        "high": 190193,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Upper West\"",
+        "verbatim_excerpt": "Upper West | 901,502 | 875,474 | 190,193 | 4.6 | 157,778 | 35,509 | 122,269 | 22.5 | 2.7 | 82,293 | 91.7"
+      }
+    },
+    {
+      "id": "obs_iso_gh_wn_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-WN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 240086,
+      "uncertainty": {
+        "low": 240086,
+        "high": 240086,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Western North\"",
+        "verbatim_excerpt": "Western North | 880,921 | 869,756 | 240,086 | 3.6 | 217,549 | 44,617 | 172,932 | 20.5 | 3.7 | 124,549 | 74.7"
+      }
+    },
+    {
+      "id": "obs_iso_gh_wp_household_2021_gss_2021_phc_general_report",
+      "region_id": "iso:GH-WP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 621349,
+      "uncertainty": {
+        "low": 621349,
+        "high": 621349,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-06-27",
+        "counted_at_end": "2021-06-27",
+        "reported_at": "2022-02-24",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Ghana 2021 Population and Housing Census (census night 27 June 2021), General Report Volume 3K: Housing Characteristics, Table 5.1 households by region.",
+        "coverage_notes": "Number of households (private and institutional households as the table's 'Number of households' column)."
+      },
+      "citation": {
+        "source_id": "src_gss_2021_phc_general_report_3k",
+        "locator": "Table 5.1, row \"Western\"",
+        "verbatim_excerpt": "Western | 2,060,585 | 2,022,816 | 621,349 | 3.3 | 442,815 | 178,036 | 264,779 | 40.2 | 7.6 | 255,555 | 73.3"
+      }
+    },
+    {
+      "id": "obs_iso_gn_be_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-BE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 38089,
+      "uncertainty": {
+        "low": 38089,
+        "high": 38089,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture BEYLA",
+        "verbatim_excerpt": "BEYLA | 38 089 | 159 859 | 166 223 | 326 082"
+      }
+    },
+    {
+      "id": "obs_iso_gn_bf_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-BF",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 27799,
+      "uncertainty": {
+        "low": 27799,
+        "high": 27799,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture BOFFA",
+        "verbatim_excerpt": "BOFFA | 27 799 | 104 347 | 108 236 | 212 583"
+      }
+    },
+    {
+      "id": "obs_iso_gn_bk_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-BK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 61107,
+      "uncertainty": {
+        "low": 61107,
+        "high": 61107,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture BOKE",
+        "verbatim_excerpt": "BOKE | 61 107 | 222 124 | 228 154 | 450 278"
+      }
+    },
+    {
+      "id": "obs_iso_gn_co_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-CO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 35892,
+      "uncertainty": {
+        "low": 35892,
+        "high": 35892,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture COYAH",
+        "verbatim_excerpt": "COYAH | 35 892 | 127 108 | 136 753 | 263 861"
+      }
+    },
+    {
+      "id": "obs_iso_gn_db_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-DB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 25297,
+      "uncertainty": {
+        "low": 25297,
+        "high": 25297,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture DABOLA",
+        "verbatim_excerpt": "DABOLA | 25 297 | 85 392 | 95 745 | 181 137"
+      }
+    },
+    {
+      "id": "obs_iso_gn_di_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-DI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 26827,
+      "uncertainty": {
+        "low": 26827,
+        "high": 26827,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture DINGUIRAYE",
+        "verbatim_excerpt": "DINGUIRAYE | 26 827 | 94 387 | 102 082 | 196 469"
+      }
+    },
+    {
+      "id": "obs_iso_gn_dl_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-DL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 27158,
+      "uncertainty": {
+        "low": 27158,
+        "high": 27158,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture DALABA",
+        "verbatim_excerpt": "DALABA | 27 158 | 59 852 | 73 825 | 133 677"
+      }
+    },
+    {
+      "id": "obs_iso_gn_du_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-DU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45650,
+      "uncertainty": {
+        "low": 45650,
+        "high": 45650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture DUBREKA",
+        "verbatim_excerpt": "DUBREKA | 45 650 | 162 656 | 167 892 | 330 548"
+      }
+    },
+    {
+      "id": "obs_iso_gn_fa_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-FA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 34403,
+      "uncertainty": {
+        "low": 34403,
+        "high": 34403,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture FARANAH",
+        "verbatim_excerpt": "FARANAH | 34 403 | 134 663 | 145 507 | 280 170"
+      }
+    },
+    {
+      "id": "obs_iso_gn_fo_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-FO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 32716,
+      "uncertainty": {
+        "low": 32716,
+        "high": 32716,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture FORECARIAH",
+        "verbatim_excerpt": "FORECARIAH | 32 716 | 116 500 | 126 442 | 242 942"
+      }
+    },
+    {
+      "id": "obs_iso_gn_fr_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-FR",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 15784,
+      "uncertainty": {
+        "low": 15784,
+        "high": 15784,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture FRIA",
+        "verbatim_excerpt": "FRIA | 15 784 | 46 077 | 50 623 | 96 700"
+      }
+    },
+    {
+      "id": "obs_iso_gn_ga_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-GA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 28199,
+      "uncertainty": {
+        "low": 28199,
+        "high": 28199,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture GAOUAL",
+        "verbatim_excerpt": "GAOUAL | 28 199 | 91 204 | 102 408 | 193 612"
+      }
+    },
+    {
+      "id": "obs_iso_gn_gu_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-GU",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45455,
+      "uncertainty": {
+        "low": 45455,
+        "high": 45455,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture GUECKEDOU",
+        "verbatim_excerpt": "GUECKEDOU | 45 455 | 138 407 | 152 204 | 290 611"
+      }
+    },
+    {
+      "id": "obs_iso_gn_kb_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 16633,
+      "uncertainty": {
+        "low": 16633,
+        "high": 16633,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KOUBIA",
+        "verbatim_excerpt": "KOUBIA | 16 633 | 45 533 | 54 637 | 100 170"
+      }
+    },
+    {
+      "id": "obs_iso_gn_kd_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62872,
+      "uncertainty": {
+        "low": 62872,
+        "high": 62872,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KINDIA",
+        "verbatim_excerpt": "KINDIA | 62 872 | 212 994 | 226 620 | 439 614"
+      }
+    },
+    {
+      "id": "obs_iso_gn_ke_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 27838,
+      "uncertainty": {
+        "low": 27838,
+        "high": 27838,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KEROUANE",
+        "verbatim_excerpt": "KEROUANE | 27 838 | 102 126 | 105 421 | 207 547"
+      }
+    },
+    {
+      "id": "obs_iso_gn_kn_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 17635,
+      "uncertainty": {
+        "low": 17635,
+        "high": 17635,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KOUNDARA",
+        "verbatim_excerpt": "KOUNDARA | 17 635 | 63 167 | 66 807 | 129 974"
+      }
+    },
+    {
+      "id": "obs_iso_gn_ko_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 29148,
+      "uncertainty": {
+        "low": 29148,
+        "high": 29148,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KOUROUSSA",
+        "verbatim_excerpt": "KOUROUSSA | 29 148 | 130 558 | 138 072 | 268 630"
+      }
+    },
+    {
+      "id": "obs_iso_gn_ks_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-KS",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 39375,
+      "uncertainty": {
+        "low": 39375,
+        "high": 39375,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture KISSIDOUGOU",
+        "verbatim_excerpt": "KISSIDOUGOU | 39 375 | 136 381 | 147 397 | 283 778"
+      }
+    },
+    {
+      "id": "obs_iso_gn_la_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-LA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 56600,
+      "uncertainty": {
+        "low": 56600,
+        "high": 56600,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture LABE",
+        "verbatim_excerpt": "LABE | 56 600 | 143 583 | 175 355 | 318 938"
+      }
+    },
+    {
+      "id": "obs_iso_gn_le_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-LE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 29714,
+      "uncertainty": {
+        "low": 29714,
+        "high": 29714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture LELOUMA",
+        "verbatim_excerpt": "LELOUMA | 29 714 | 68 998 | 94 071 | 163 069"
+      }
+    },
+    {
+      "id": "obs_iso_gn_lo_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-LO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 28232,
+      "uncertainty": {
+        "low": 28232,
+        "high": 28232,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture LOLA",
+        "verbatim_excerpt": "LOLA | 28 232 | 81 654 | 89 907 | 171 561"
+      }
+    },
+    {
+      "id": "obs_iso_gn_mc_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-MC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44230,
+      "uncertainty": {
+        "low": 44230,
+        "high": 44230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture MACENTA",
+        "verbatim_excerpt": "MACENTA | 44 230 | 133 045 | 145 411 | 278 456"
+      }
+    },
+    {
+      "id": "obs_iso_gn_md_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-MD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 22760,
+      "uncertainty": {
+        "low": 22760,
+        "high": 22760,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture MANDIANA",
+        "verbatim_excerpt": "MANDIANA | 22 760 | 167 873 | 168 126 | 335 999"
+      }
+    },
+    {
+      "id": "obs_iso_gn_ml_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-ML",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 42168,
+      "uncertainty": {
+        "low": 42168,
+        "high": 42168,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture MALI",
+        "verbatim_excerpt": "MALI | 42 168 | 134 957 | 153 044 | 288 001"
+      }
+    },
+    {
+      "id": "obs_iso_gn_mm_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-MM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 58139,
+      "uncertainty": {
+        "low": 58139,
+        "high": 58139,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture MAMOU",
+        "verbatim_excerpt": "MAMOU | 58 139 | 148 157 | 170 824 | 318 981"
+      }
+    },
+    {
+      "id": "obs_iso_gn_nz_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-NZ",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 60970,
+      "uncertainty": {
+        "low": 60970,
+        "high": 60970,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture NZEREKORE",
+        "verbatim_excerpt": "NZEREKORE | 60 970 | 194 055 | 202 894 | 396 949"
+      }
+    },
+    {
+      "id": "obs_iso_gn_pi_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-PI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 54182,
+      "uncertainty": {
+        "low": 54182,
+        "high": 54182,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture PITA",
+        "verbatim_excerpt": "PITA | 54 182 | 123 999 | 154 531 | 278 530"
+      }
+    },
+    {
+      "id": "obs_iso_gn_si_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-SI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 64044,
+      "uncertainty": {
+        "low": 64044,
+        "high": 64044,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture SIGUIRI",
+        "verbatim_excerpt": "SIGUIRI | 64 044 | 346 276 | 340 726 | 687 002"
+      }
+    },
+    {
+      "id": "obs_iso_gn_te_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-TE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49153,
+      "uncertainty": {
+        "low": 49153,
+        "high": 49153,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture TELIMELE",
+        "verbatim_excerpt": "TELIMELE | 49 153 | 129 954 | 154 455 | 284 409"
+      }
+    },
+    {
+      "id": "obs_iso_gn_to_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-TO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 21472,
+      "uncertainty": {
+        "low": 21472,
+        "high": 21472,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture TOUGUE",
+        "verbatim_excerpt": "TOUGUE | 21 472 | 55 788 | 68 492 | 124 280"
+      }
+    },
+    {
+      "id": "obs_iso_gn_yo_household_2014_ins_gn_2014_rgph3_resultats",
+      "region_id": "iso:GN-YO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 18089,
+      "uncertainty": {
+        "low": 18089,
+        "high": 18089,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-03-01",
+        "counted_at_end": "2014-04-02",
+        "reported_at": "2016-01-08",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Guinea 3rd General Population and Housing Census (RGPH3, 1 Mar to 2 Apr 2014), final results note by INS; resident population by prefecture.",
+        "coverage_notes": "Ménages (households) of the resident population."
+      },
+      "citation": {
+        "source_id": "src_ins_gn_2014_rgph3_resultats_definitifs",
+        "locator": "Tableau 1, préfecture YOMOU",
+        "verbatim_excerpt": "YOMOU | 18 089 | 55 261 | 59 110 | 114 371"
+      }
+    },
+    {
+      "id": "obs_iso_lr_bg_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-BG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 110118,
+      "uncertainty": {
+        "low": 110118,
+        "high": 110118,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Bong",
+        "verbatim_excerpt": "Bong | 467,561 | 110,118 | 4.2"
+      }
+    },
+    {
+      "id": "obs_iso_lr_bm_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-BM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 38599,
+      "uncertainty": {
+        "low": 38599,
+        "high": 38599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Bomi",
+        "verbatim_excerpt": "Bomi | 133,705 | 38,599 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_lr_cm_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-CM",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45179,
+      "uncertainty": {
+        "low": 45179,
+        "high": 45179,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Grand Cape Mount",
+        "verbatim_excerpt": "Grand Cape Mount | 178,867 | 45,179 | 4"
+      }
+    },
+    {
+      "id": "obs_iso_lr_gb_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-GB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 69296,
+      "uncertainty": {
+        "low": 69296,
+        "high": 69296,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Grand Bassa",
+        "verbatim_excerpt": "Grand Bassa | 293,689 | 69,296 | 4.2"
+      }
+    },
+    {
+      "id": "obs_iso_lr_gg_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-GG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 43674,
+      "uncertainty": {
+        "low": 43674,
+        "high": 43674,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Grand Gedeh",
+        "verbatim_excerpt": "Grand Gedeh | 216,692 | 43,674 | 5"
+      }
+    },
+    {
+      "id": "obs_iso_lr_gk_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-GK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 20613,
+      "uncertainty": {
+        "low": 20613,
+        "high": 20613,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Grand Kru",
+        "verbatim_excerpt": "Grand Kru | 109,342 | 20,613 | 5.3"
+      }
+    },
+    {
+      "id": "obs_iso_lr_gp_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-GP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 22416,
+      "uncertainty": {
+        "low": 22416,
+        "high": 22416,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Gbarpolu",
+        "verbatim_excerpt": "Gbarpolu | 95,995 | 22,416 | 4.3"
+      }
+    },
+    {
+      "id": "obs_iso_lr_lo_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-LO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 75273,
+      "uncertainty": {
+        "low": 75273,
+        "high": 75273,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Lofa",
+        "verbatim_excerpt": "Lofa | 367,376 | 75,273 | 4.9"
+      }
+    },
+    {
+      "id": "obs_iso_lr_mg_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-MG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 72295,
+      "uncertainty": {
+        "low": 72295,
+        "high": 72295,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Margibi",
+        "verbatim_excerpt": "Margibi | 304,946 | 72,295 | 4.2"
+      }
+    },
+    {
+      "id": "obs_iso_lr_mo_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-MO",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 449989,
+      "uncertainty": {
+        "low": 449989,
+        "high": 449989,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Montserrado",
+        "verbatim_excerpt": "Montserrado | 1,920,965 | 449,989 | 4.3"
+      }
+    },
+    {
+      "id": "obs_iso_lr_my_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-MY",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 37231,
+      "uncertainty": {
+        "low": 37231,
+        "high": 37231,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Maryland",
+        "verbatim_excerpt": "Maryland | 172,587 | 37,231 | 4.6"
+      }
+    },
+    {
+      "id": "obs_iso_lr_ni_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-NI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 127978,
+      "uncertainty": {
+        "low": 127978,
+        "high": 127978,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Nimba",
+        "verbatim_excerpt": "Nimba | 621,841 | 127,978 | 4.9"
+      }
+    },
+    {
+      "id": "obs_iso_lr_rg_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-RG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 23912,
+      "uncertainty": {
+        "low": 23912,
+        "high": 23912,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county River Gee",
+        "verbatim_excerpt": "River Gee | 124,653 | 23,912 | 5.2"
+      }
+    },
+    {
+      "id": "obs_iso_lr_ri_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-RI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 21091,
+      "uncertainty": {
+        "low": 21091,
+        "high": 21091,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Rivercess",
+        "verbatim_excerpt": "Rivercess | 90,819 | 21,091 | 4.3"
+      }
+    },
+    {
+      "id": "obs_iso_lr_si_household_2022_lisgis_2024_census2022_final",
+      "region_id": "iso:LR-SI",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 29850,
+      "uncertainty": {
+        "low": 29850,
+        "high": 29850,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-11-11",
+        "counted_at_end": "2022-11-11",
+        "reported_at": "2024-01-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Liberia 2022 Population and Housing Census (census night 11 Nov 2022), final results report by LISGIS; county tables in the appendix.",
+        "coverage_notes": "Households as the census tabulates them (Table A10, 'Households' column)."
+      },
+      "citation": {
+        "source_id": "src_lisgis_2024_census2022_final_results",
+        "locator": "Table A10, county Sinoe",
+        "verbatim_excerpt": "Sinoe | 151,149 | 29,850 | 5.1"
+      }
+    },
+    {
+      "id": "obs_iso_sn_db_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-DB",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 194789,
+      "uncertainty": {
+        "low": 194789,
+        "high": 194789,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Diourbel, colonne Effectif total",
+        "verbatim_excerpt": "Diourbel | 12,1 | 2,2 | 76,9 | 8,7 | 0,0 | 0,1 | 100,0 | 194 789"
+      }
+    },
+    {
+      "id": "obs_iso_sn_dk_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-DK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 632581,
+      "uncertainty": {
+        "low": 632581,
+        "high": 632581,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Dakar, colonne Effectif total",
+        "verbatim_excerpt": "Dakar | 1,1 | 1,1 | 37,2 | 54,5 | 4,6 | 1,5 | 100,0 | 632 581"
+      }
+    },
+    {
+      "id": "obs_iso_sn_fk_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-FK",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 87978,
+      "uncertainty": {
+        "low": 87978,
+        "high": 87978,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Fatick, colonne Effectif total",
+        "verbatim_excerpt": "Fatick | 11,9 | 0,9 | 84,7 | 2,4 | 0,0 | 0,1 | 100,0 | 87 978"
+      }
+    },
+    {
+      "id": "obs_iso_sn_ka_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-KA",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 71844,
+      "uncertainty": {
+        "low": 71844,
+        "high": 71844,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Kaffrine, colonne Effectif total",
+        "verbatim_excerpt": "Kaffrine | 39,5 | 1,2 | 58,1 | 1,1 | 0,0 | 0,1 | 100,0 | 71 844"
+      }
+    },
+    {
+      "id": "obs_iso_sn_kd_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-KD",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 86200,
+      "uncertainty": {
+        "low": 86200,
+        "high": 86200,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Kolda, colonne Effectif total",
+        "verbatim_excerpt": "Kolda | 30,8 | 1,2 | 65 | 2,6 | 0,0 | 0,3 | 100,0 | 86 200"
+      }
+    },
+    {
+      "id": "obs_iso_sn_ke_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-KE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31378,
+      "uncertainty": {
+        "low": 31378,
+        "high": 31378,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Kédougou, colonne Effectif total",
+        "verbatim_excerpt": "Kédougou | 53 | 1,2 | 42,9 | 2 | 0,0 | 1 | 100,0 | 31 378"
+      }
+    },
+    {
+      "id": "obs_iso_sn_kl_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-KL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 123141,
+      "uncertainty": {
+        "low": 123141,
+        "high": 123141,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Kaolack, colonne Effectif total",
+        "verbatim_excerpt": "Kaolack | 8,3 | 2,2 | 83,3 | 5,8 | 0,0 | 0,3 | 100,0 | 123 141"
+      }
+    },
+    {
+      "id": "obs_iso_sn_lg_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-LG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 120330,
+      "uncertainty": {
+        "low": 120330,
+        "high": 120330,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Louga, colonne Effectif total",
+        "verbatim_excerpt": "Louga | 23,2 | 1,4 | 70,1 | 5,1 | 0,0 | 0,2 | 100,0 | 120 330"
+      }
+    },
+    {
+      "id": "obs_iso_sn_mt_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-MT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 70365,
+      "uncertainty": {
+        "low": 70365,
+        "high": 70365,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Matam, colonne Effectif total",
+        "verbatim_excerpt": "Matam | 26,8 | 2,6 | 67 | 3,2 | 0,0 | 0,4 | 100,0 | 70 365"
+      }
+    },
+    {
+      "id": "obs_iso_sn_se_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-SE",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48883,
+      "uncertainty": {
+        "low": 48883,
+        "high": 48883,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Sédhiou, colonne Effectif total",
+        "verbatim_excerpt": "Sédhiou | 4,8 | 1,4 | 91,6 | 1,9 | 0,0 | 0,3 | 100,0 | 48 883"
+      }
+    },
+    {
+      "id": "obs_iso_sn_sl_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-SL",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 138130,
+      "uncertainty": {
+        "low": 138130,
+        "high": 138130,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Saint-Louis, colonne Effectif total",
+        "verbatim_excerpt": "Saint-Louis | 16,6 | 1,5 | 71,7 | 9,9 | 0,0 | 0,3 | 100,0 | 138 130"
+      }
+    },
+    {
+      "id": "obs_iso_sn_tc_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-TC",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 86294,
+      "uncertainty": {
+        "low": 86294,
+        "high": 86294,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Tambacounda, colonne Effectif total",
+        "verbatim_excerpt": "Tambacounda | 40,6 | 1,8 | 53,8 | 3,6 | 0,0 | 0,2 | 100,0 | 86 294"
+      }
+    },
+    {
+      "id": "obs_iso_sn_th_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-TH",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 265939,
+      "uncertainty": {
+        "low": 265939,
+        "high": 265939,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Thiès, colonne Effectif total",
+        "verbatim_excerpt": "Thiès | 3,8 | 1,4 | 79,4 | 15,2 | 0,0 | 0,2 | 100,0 | 265 939"
+      }
+    },
+    {
+      "id": "obs_iso_sn_zg_household_2023_ansd_2025_rgph5_rapport_defi",
+      "region_id": "iso:SN-ZG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 87584,
+      "uncertainty": {
+        "low": 87584,
+        "high": 87584,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2025-07-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Sénégal RGPH-5 (2023) final report, Habitat et conditions de vie des ménages chapter: number of households by region (Effectif total column).",
+        "coverage_notes": "Households counted in the habitat table (denominator of the percentage distribution); ordinary households as the chapter defines."
+      },
+      "citation": {
+        "source_id": "src_ansd_2025_rgph5_rapport_definitif_habitat",
+        "locator": "Tableau VIII-2, région Ziguinchor, colonne Effectif total",
+        "verbatim_excerpt": "Ziguinchor | 1,5 | 1,2 | 89,5 | 7,5 | 0,0 | 0,3 | 100,0 | 87 584"
+      }
+    },
+    {
+      "id": "obs_iso_tn_11_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-11",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 360332,
+      "uncertainty": {
+        "low": 360332,
+        "high": 360332,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Tunis",
+        "verbatim_excerpt": "Nombre de ménage | Taille de ménage Tunis | 360332 | 3.0"
+      }
+    },
+    {
+      "id": "obs_iso_tn_13_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-13",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 219302,
+      "uncertainty": {
+        "low": 219302,
+        "high": 219302,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Ben Arous",
+        "verbatim_excerpt": "Ariana | 207279 | 3.2 Ben Arous | 219302 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tn_14_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-14",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 121092,
+      "uncertainty": {
+        "low": 121092,
+        "high": 121092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Manouba",
+        "verbatim_excerpt": "Ben Arous | 219302 | 3.3 Manouba | 121092 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_tn_21_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-21",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 260375,
+      "uncertainty": {
+        "low": 260375,
+        "high": 260375,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Nabeul",
+        "verbatim_excerpt": "Manouba | 121092 | 3.5 Nabeul | 260375 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tn_22_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-22",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 55880,
+      "uncertainty": {
+        "low": 55880,
+        "high": 55880,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Zaghouan",
+        "verbatim_excerpt": "Nabeul | 260375 | 3.3 Zaghouan | 55880 | 3.6"
+      }
+    },
+    {
+      "id": "obs_iso_tn_23_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-23",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 180168,
+      "uncertainty": {
+        "low": 180168,
+        "high": 180168,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Bizerte",
+        "verbatim_excerpt": "Zaghouan | 55880 | 3.6 Bizerte | 180168 | 3.4"
+      }
+    },
+    {
+      "id": "obs_iso_tn_31_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-31",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 91712,
+      "uncertainty": {
+        "low": 91712,
+        "high": 91712,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Béja",
+        "verbatim_excerpt": "Bizerte | 180168 | 3.4 Béja | 91712 | 3.4"
+      }
+    },
+    {
+      "id": "obs_iso_tn_32_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-32",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 122134,
+      "uncertainty": {
+        "low": 122134,
+        "high": 122134,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Jendouba",
+        "verbatim_excerpt": "Béja | 91712 | 3.4 Jendouba | 122134 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tn_33_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-33",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 72747,
+      "uncertainty": {
+        "low": 72747,
+        "high": 72747,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, El Kef",
+        "verbatim_excerpt": "Jendouba | 122134 | 3.3 El Kef | 72747 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tn_34_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-34",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62246,
+      "uncertainty": {
+        "low": 62246,
+        "high": 62246,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Siliana",
+        "verbatim_excerpt": "El Kef | 72747 | 3.3 Siliana | 62246 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_tn_41_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-41",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 162280,
+      "uncertainty": {
+        "low": 162280,
+        "high": 162280,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Kairouan",
+        "verbatim_excerpt": "Mahdia | 123099 | 3.7 Kairouan | 162280 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tn_42_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-42",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 124025,
+      "uncertainty": {
+        "low": 124025,
+        "high": 124025,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Kasserine",
+        "verbatim_excerpt": "Kairouan | 162280 | 3.7 Kasserine | 124025 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_tn_43_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-43",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 125472,
+      "uncertainty": {
+        "low": 125472,
+        "high": 125472,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Sidi Bouzid",
+        "verbatim_excerpt": "Kasserine | 124025 | 4.0 Sidi Bouzid | 125472 | 3.9"
+      }
+    },
+    {
+      "id": "obs_iso_tn_51_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-51",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 228513,
+      "uncertainty": {
+        "low": 228513,
+        "high": 228513,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Sousse",
+        "verbatim_excerpt": "Siliana | 62246 | 3.5 Sousse | 228513 | 3.3"
+      }
+    },
+    {
+      "id": "obs_iso_tn_52_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-52",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 169582,
+      "uncertainty": {
+        "low": 169582,
+        "high": 169582,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Monastir",
+        "verbatim_excerpt": "Sousse | 228513 | 3.3 Monastir | 169582 | 3.5"
+      }
+    },
+    {
+      "id": "obs_iso_tn_53_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-53",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 123099,
+      "uncertainty": {
+        "low": 123099,
+        "high": 123099,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Mahdia",
+        "verbatim_excerpt": "Monastir | 169582 | 3.5 Mahdia | 123099 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tn_61_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-61",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 304562,
+      "uncertainty": {
+        "low": 304562,
+        "high": 304562,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Sfax",
+        "verbatim_excerpt": "Sidi Bouzid | 125472 | 3.9 Sfax | 304562 | 3.4"
+      }
+    },
+    {
+      "id": "obs_iso_tn_71_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-71",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 103939,
+      "uncertainty": {
+        "low": 103939,
+        "high": 103939,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Gafsa",
+        "verbatim_excerpt": "Sfax | 304562 | 3.4 Gafsa | 103939 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tn_72_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-72",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31619,
+      "uncertainty": {
+        "low": 31619,
+        "high": 31619,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Tozeur",
+        "verbatim_excerpt": "Gafsa | 103939 | 3.7 Tozeur | 31619 | 3.8"
+      }
+    },
+    {
+      "id": "obs_iso_tn_73_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-73",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 45837,
+      "uncertainty": {
+        "low": 45837,
+        "high": 45837,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Kébili",
+        "verbatim_excerpt": "Tataouine | 41368 | 3.9 Kébili | 45837 | 4.0"
+      }
+    },
+    {
+      "id": "obs_iso_tn_81_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-81",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 109805,
+      "uncertainty": {
+        "low": 109805,
+        "high": 109805,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Gabes",
+        "verbatim_excerpt": "Tozeur | 31619 | 3.8 Gabes | 109805 | 3.7"
+      }
+    },
+    {
+      "id": "obs_iso_tn_82_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-82",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 148820,
+      "uncertainty": {
+        "low": 148820,
+        "high": 148820,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Médenine",
+        "verbatim_excerpt": "Gabes | 109805 | 3.7 Médenine | 148820 | 3.6"
+      }
+    },
+    {
+      "id": "obs_iso_tn_83_household_2024_ins_tn_2025_rgph2024_bilan_d",
+      "region_id": "iso:TN-83",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 41368,
+      "uncertainty": {
+        "low": 41368,
+        "high": 41368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-11-06",
+        "counted_at_end": "2024-11-06",
+        "reported_at": "2025-05-17",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tunisia population and housing census (RGPH 2024, reference date 6 Nov 2024), INS 'Bilan démographique': number of households by governorate.",
+        "coverage_notes": "Number of households at the 2024 census."
+      },
+      "citation": {
+        "source_id": "src_ins_tn_2025_rgph2024_bilan_demographique",
+        "locator": "Nombre de ménages et taille de ménage par gouvernorat, Tataouine",
+        "verbatim_excerpt": "Médenine | 148820 | 3.6 Tataouine | 41368 | 3.9"
+      }
+    }
+  ]
+}
