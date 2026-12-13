@@ -301,7 +301,9 @@ def _round(v: Any) -> Any:
     """A value for ideas.json: whole numbers stay whole; others to four significant digits."""
     if isinstance(v, int) or (isinstance(v, float) and v.is_integer() and abs(v) < 2**53):
         return int(v)
-    return float(f"{float(v):.4g}")
+    r = float(f"{float(v):.4g}")
+    # 1002.04 rounds to 1002.0: write it as the whole number it now is, not "1002.0".
+    return int(r) if r.is_integer() and abs(r) < 2**53 else r
 
 
 def _ideas(entities: dict[str, Any], by_thing: dict[str, list[tuple]], people: dict[str, Any],

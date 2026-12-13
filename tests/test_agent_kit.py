@@ -234,6 +234,16 @@ class TestKitFiles(unittest.TestCase):
                 write_site({"../../escape.txt": "x"}, data)
 
 
+class TestIdeasRounding(unittest.TestCase):
+    def test_rounded_values_that_become_whole_are_written_whole(self):
+        self.assertEqual(agent_kit._round(1002.04), 1002)
+        self.assertIsInstance(agent_kit._round(1002.04), int)
+        self.assertIsInstance(agent_kit._round(3826.0), int)
+        self.assertEqual(agent_kit._round(165.5), 165.5)
+        self.assertEqual(agent_kit._round(0.000527123), 0.0005271)
+        self.assertEqual(f"{agent_kit._round(1002.04):,}", "1,002")
+
+
 class TestReportLink(unittest.TestCase):
     def test_values_are_percent_encoded(self) -> None:
         fields = {"thing": "animal.cattle", "place": "iso:BR", "breakdown": "age=0-4&sex=female", "value": 234251041,
