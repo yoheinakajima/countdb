@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import os
 import io
 import json
 import shutil
@@ -40,12 +41,16 @@ class TestCountDB(unittest.TestCase):
     def setUpClass(cls) -> None:
         # The whole ledger is validated the lean way `countdb validate` does it (schemas checked as
         # each file is read, one copy of each observation) and only its sizes are kept.
-        checker = SchemaChecker(REPO_ROOT)
-        full = load_repository(REPO_ROOT, keep_raw=False, check_file=checker)
-        cls.report = validate_repository(full, schema_checker=checker)
-        cls.full_sizes = {"regions": len(full.regions), "entities": len(full.entities),
-                          "observations": len(full.observations)}
-        del full
+        # `make all` and CI validate the whole ledger in the step before the tests and say so with
+        # COUNTDB_LEDGER_VALIDATED=1; validating it again here only doubled the time a run takes.
+        cls.report = cls.full_sizes = None
+        if os.environ.get("COUNTDB_LEDGER_VALIDATED") != "1":
+            checker = SchemaChecker(REPO_ROOT)
+            full = load_repository(REPO_ROOT, keep_raw=False, check_file=checker)
+            cls.report = validate_repository(full, schema_checker=checker)
+            cls.full_sizes = {"regions": len(full.regions), "entities": len(full.entities),
+                              "observations": len(full.observations)}
+            del full
         cls.state = load_seed()
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
@@ -54,6 +59,13 @@ class TestCountDB(unittest.TestCase):
         cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False, keep_tasks=FRONTIER_TASK_LIMIT)
 
     def test_01_repository_validates_cleanly(self) -> None:
+        if self.report is None:  # the whole ledger was validated before the tests; check the seed
+            seed_report = validate_repository(self.state)
+            self.assertTrue(seed_report.ok, f"Validation errors: {seed_report.errors}")
+            self.assertGreaterEqual(len(self.state.regions), 20)
+            self.assertGreaterEqual(len(self.state.entities), 10)
+            self.assertGreaterEqual(len(self.state.observations), 30)
+            return
         self.assertTrue(self.report.ok, f"Validation errors: {self.report.errors}")
         self.assertGreaterEqual(self.full_sizes["regions"], 20)
         self.assertGreaterEqual(self.full_sizes["entities"], 10)

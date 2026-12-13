@@ -54,8 +54,10 @@ from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
 FORMAT_VERSION = 4
-# Target sizes. No data file may exceed 1.5 MB; the targets leave room for a last group.
-DETAIL_FILE_BYTES = 1_400_000
+# Target sizes. No data file may exceed 2 MB (scripts/check_site_budget.py); the targets leave room for a
+# last group. Detail files are larger than the rest because there are many of them and the atlas holds at
+# most 512 files.
+DETAIL_FILE_BYTES = 1_700_000
 PACK_FILE_BYTES = 900_000
 SERIES_FILE_BYTES = 1_100_000
 # Levels whose regions and cells live in country packs rather than the core.
@@ -780,13 +782,19 @@ def write_site(files: dict[str, Any], out_dir: Path) -> dict[str, int]:
     return writer.sizes
 
 
-def build_site_bundle(state: RepositoryState, as_of: str | None = None) -> dict[str, Any]:
+def build_site_bundle(state: RepositoryState, as_of: str | None = None, write_derived: bool = True) -> dict[str, Any]:
+    """write_derived=False skips derived/ and queue/ (over ten gigabytes at three million counts), for
+    CI, which keeps only site/data; the site itself is compiled from memory either way."""
     as_of_date = as_of or state.policy.get("as_of_default", "2026-12-11")
-    emb = build_entity_embeddings(state, write_disk=True)
-    rec = reconcile_repository(state, as_of=as_of_date, write_disk=True)
+    emb = build_entity_embeddings(state, write_disk=write_derived)
+    rec = reconcile_repository(state, as_of=as_of_date, write_disk=write_derived)
     # The site lists only the first tasks; the rest are on disk (queue/frontier.jsonl).
-    plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=True, keep_tasks=FRONTIER_TASK_LIMIT)
+    plan = generate_frontier(state, reconciled=rec, as_of=as_of_date, write_disk=write_derived, keep_tasks=FRONTIER_TASK_LIMIT)
     gc.collect()
+    if not write_derived:  # the queue summary is small and CI keeps it with the site
+        (state.root / "queue").mkdir(parents=True, exist_ok=True)
+        (state.root / "queue" / "summary.json").write_text(
+            json.dumps(plan["summary"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     writer = SiteWriter(state.root / "site" / "data")
     compile_site(state, rec, plan, emb, as_of_date, sink=writer)

@@ -1,0 +1,236 @@
+{
+  "changeset_id": "cs_2026_12_11_30402_latam_cities_household_with_internet",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "latam-cities"
+  },
+  "summary": "Latin American registered cities matched to census units (Argentina INDEC 2022 and others): population, sex, age, households (household.with_internet, 8 observations)",
+  "observations": [
+    {
+      "id": "obs_city_ar_3435910_household_with_internet_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3435910",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1266072,
+      "uncertainty": {
+        "low": 1266072,
+        "high": 1266072,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit '(CABA total)' (whole Ciudad Autonoma de Buenos Aires) in iso:AR-C, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households with internet in the dwelling (Tiene internet en la vivienda, total)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro 7.1, (CABA total), Total row, Tiene internet en la vivienda",
+        "verbatim_excerpt": "Cuadro 7.1 | Total | 1406735 | 1266072 | 1100360 | 165712 | 140663 | 25485 | 115178"
+      }
+    },
+    {
+      "id": "obs_city_ar_3837213_household_with_internet_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3837213",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 32358,
+      "uncertainty": {
+        "low": 32358,
+        "high": 32358,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit 'Capital' (department/partido) in iso:AR-J, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households with internet in the dwelling (Tiene internet en la vivienda, total)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro7.18.4, Capital, Total row, Tiene internet en la vivienda",
+        "verbatim_excerpt": "Cuadro7.18.4 | Total | 42112 | 32358 | 25215 | 7143 | 9754 | 1941 | 7813"
+      }
+    },
+    {
+      "id": "obs_city_ar_3844421_household_with_internet_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3844421",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 40549,
+      "uncertainty": {
+        "low": 40549,
+        "high": 40549,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit 'Capital' (department/partido) in iso:AR-M, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households with internet in the dwelling (Tiene internet en la vivienda, total)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro 7.13.1, Capital, Total row, Tiene internet en la vivienda",
+        "verbatim_excerpt": "Cuadro 7.13.1 | Total | 48953 | 40549 | 32366 | 8183 | 8404 | 1584 | 6820"
+      }
+    },
+    {
+      "id": "obs_city_bo_12498284_household_with_internet_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-12498284",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 13038,
+      "uncertainty": {
+        "low": 13038,
+        "high": 13038,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'El Alto' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Households with internet service ('Servicio de Internet', Tiene). 2024 not recorded: the 2024 table splits fixed and mobile internet and its combined internet column is not used."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "TIC Cuadro 1, La Paz/El Alto, 2012 Servicio de Internet Tiene",
+        "verbatim_excerpt": "Cuadro 1 TIC | La Paz | Murillo | El Alto | El Alto | 2012 Servicio de Internet Tiene: 13038"
+      }
+    },
+    {
+      "id": "obs_city_bo_3904906_household_with_internet_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3904906",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 84642,
+      "uncertainty": {
+        "low": 84642,
+        "high": 84642,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Santa Cruz de la Sierra' (department Santa Cruz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Households with internet service ('Servicio de Internet', Tiene). 2024 not recorded: the 2024 table splits fixed and mobile internet and its combined internet column is not used."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "TIC Cuadro 1, Santa Cruz/Santa Cruz de la Sierra, 2012 Servicio de Internet Tiene",
+        "verbatim_excerpt": "Cuadro 1 TIC | Santa Cruz | Andrés Ibáñez | Santa Cruz de la Sierra | Santa Cruz de la Sierra | 2012 Servicio de Internet Tiene: 84642"
+      }
+    },
+    {
+      "id": "obs_city_bo_3909234_household_with_internet_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3909234",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 9019,
+      "uncertainty": {
+        "low": 9019,
+        "high": 9019,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Oruro' (department Oruro) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Households with internet service ('Servicio de Internet', Tiene). 2024 not recorded: the 2024 table splits fixed and mobile internet and its combined internet column is not used."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "TIC Cuadro 1, Oruro/Oruro, 2012 Servicio de Internet Tiene",
+        "verbatim_excerpt": "Cuadro 1 TIC | Oruro | Cercado | Oruro | Oruro | 2012 Servicio de Internet Tiene: 9019"
+      }
+    },
+    {
+      "id": "obs_city_bo_3911925_household_with_internet_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3911925",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 50394,
+      "uncertainty": {
+        "low": 50394,
+        "high": 50394,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Nuestra Señora de La Paz' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Households with internet service ('Servicio de Internet', Tiene). 2024 not recorded: the 2024 table splits fixed and mobile internet and its combined internet column is not used."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "TIC Cuadro 1, La Paz/Nuestra Señora de La Paz, 2012 Servicio de Internet Tiene",
+        "verbatim_excerpt": "Cuadro 1 TIC | La Paz | Murillo | Nuestra Señora de La Paz | Nuestra Señora de La Paz | 2012 Servicio de Internet Tiene: 50394"
+      }
+    },
+    {
+      "id": "obs_city_bo_3919968_household_with_internet_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3919968",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 31499,
+      "uncertainty": {
+        "low": 31499,
+        "high": 31499,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Cochabamba' (department Cochabamba) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Households with internet service ('Servicio de Internet', Tiene). 2024 not recorded: the 2024 table splits fixed and mobile internet and its combined internet column is not used."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "TIC Cuadro 1, Cochabamba/Cochabamba, 2012 Servicio de Internet Tiene",
+        "verbatim_excerpt": "Cuadro 1 TIC | Cochabamba | Cercado | Cochabamba | Cochabamba | 2012 Servicio de Internet Tiene: 31499"
+      }
+    }
+  ]
+}

@@ -1,0 +1,856 @@
+{
+  "changeset_id": "cs_2026_12_11_32400_africa_oceania_cities_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "africa-oceania-cities"
+  },
+  "summary": "Census figures for Australian, New Zealand and African cities matched to registered city: places (population by sex/age, households, dwellings) (household, 28 observations)",
+  "sources": [
+    {
+      "id": "src_abs_2022_census2021_gcp_g04_lga",
+      "title": "Census 2021 General Community Profile G04 Age by sex, Local Government Area 2021 (ABS Data API C21_G04_LGA)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G04_LGA/all",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-28",
+      "license": "CC BY 4.0 (ABS)"
+    },
+    {
+      "id": "src_abs_2022_census2021_gcp_g35_lga",
+      "title": "Census 2021 General Community Profile G35 Household composition by number of persons usually resident, Local Government Area 2021 (ABS Data API C21_G35_LGA)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G35_LGA/all",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-28",
+      "license": "CC BY 4.0 (ABS)"
+    },
+    {
+      "id": "src_abs_2022_census2021_gcp_g36_lga",
+      "title": "Census 2021 General Community Profile G36 Dwelling structure, Local Government Area 2021 (ABS Data API C21_G36_LGA)",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,C21_G36_LGA/all",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-06-28",
+      "license": "CC BY 4.0 (ABS)"
+    },
+    {
+      "id": "src_statsnz_2024_census2023_counts",
+      "title": "2023 Census national and subnational usually resident population counts (by ethnic group, age, and Māori descent) and dwelling counts",
+      "publisher": "Stats NZ",
+      "url": "https://www.stats.govt.nz/assets/Uploads/2023-Census-population-counts-by-ethnic-group-age-and-Maori-descent-and-dwelling-counts/Downloads/2023-Census-national-and-subnational-usually-resident-population-counts-and-dwelling-counts.xlsx",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-05-29",
+      "license": "CC BY 4.0 (Stats NZ)"
+    },
+    {
+      "id": "src_zimstat_2022_phc_preliminary",
+      "title": "2022 Population and Housing Census: Preliminary Report on Population Figures",
+      "publisher": "Zimbabwe National Statistics Agency (ZimStat)",
+      "url": "https://zimbabwe.unfpa.org/sites/default/files/pub-pdf/2022_population_and_housing_census_preliminary_report_on_population_figures.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-07-31"
+    },
+    {
+      "id": "src_instat_mg_2020_rgph3_tome2",
+      "title": "RGPH-3 Résultats globaux, Tome 2: Tableaux statistiques (December 2020)",
+      "publisher": "Institut National de la Statistique (INSTAT), Madagascar",
+      "url": "https://www.instat.mg/documents/upload/main/INSTAT_RGPH3-Definitif-ResultatsGlogaux-Tome2_17-2021.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2020-12-31"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_city_au_10630449_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-10630449",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 127927,
+      "uncertainty": {
+        "low": 127927,
+        "high": 127927,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Sunshine Coast', same state, and the population test (existing 2021=346648); LGA code 36720."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 36720 (Sunshine Coast), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,36720,LGA2021,3,2021,127927"
+      }
+    },
+    {
+      "id": "obs_city_au_2146142_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2146142",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 69892,
+      "uncertainty": {
+        "low": 69892,
+        "high": 69892,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Townsville', same state, and the population test (existing 2021=195515); LGA code 37010."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 37010 (Townsville), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,37010,LGA2021,3,2021,69892"
+      }
+    },
+    {
+      "id": "obs_city_au_2146268_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2146268",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 64650,
+      "uncertainty": {
+        "low": 64650,
+        "high": 64650,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Toowoomba', same state, and the population test (existing 2021=175316); LGA code 36910."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 36910 (Toowoomba), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,36910,LGA2021,3,2021,64650"
+      }
+    },
+    {
+      "id": "obs_city_au_2155472_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2155472",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 66129,
+      "uncertainty": {
+        "low": 66129,
+        "high": 66129,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Newcastle', same state, and the population test (existing 2021=169317); LGA code 15900."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 15900 (Newcastle), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,15900,LGA2021,1,2021,66129"
+      }
+    },
+    {
+      "id": "obs_city_au_2165087_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2165087",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 228913,
+      "uncertainty": {
+        "low": 228913,
+        "high": 228913,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Gold Coast', same state, and the population test (existing 2021=633764); LGA code 33430."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 33430 (Gold Coast), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,33430,LGA2021,3,2021,228913"
+      }
+    },
+    {
+      "id": "obs_city_au_2165798_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2165798",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 103508,
+      "uncertainty": {
+        "low": 103508,
+        "high": 103508,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Greater Geelong', same state, and the population test (existing 2021=270776); LGA code 22750."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 22750 (Greater Geelong), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,22750,LGA2021,2,2021,103508"
+      }
+    },
+    {
+      "id": "obs_city_au_2171507_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2171507",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 80658,
+      "uncertainty": {
+        "low": 80658,
+        "high": 80658,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Wollongong', same state, and the population test (existing 2021=214657); LGA code 18450."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 18450 (Wollongong), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,18450,LGA2021,1,2021,80658"
+      }
+    },
+    {
+      "id": "obs_city_au_2172797_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2172797",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 60318,
+      "uncertainty": {
+        "low": 60318,
+        "high": 60318,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Cairns', same state, and the population test (existing 2021=169312); LGA code 32080."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 32080 (Cairns), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,32080,LGA2021,3,2021,60318"
+      }
+    },
+    {
+      "id": "obs_city_au_2174003_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2174003",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 465124,
+      "uncertainty": {
+        "low": 465124,
+        "high": 465124,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Brisbane', same state, and the population test (existing 2021=1264024); LGA code 31000."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 31000 (Brisbane), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,31000,LGA2021,3,2021,465124"
+      }
+    },
+    {
+      "id": "obs_city_au_2176187_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2176187",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 46599,
+      "uncertainty": {
+        "low": 46599,
+        "high": 46599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Greater Bendigo', same state, and the population test (existing 2021=121221); LGA code 22620."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 22620 (Greater Bendigo), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,22620,LGA2021,2,2021,46599"
+      }
+    },
+    {
+      "id": "obs_city_au_2177091_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-2177091",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 44654,
+      "uncertainty": {
+        "low": 44654,
+        "high": 44654,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Ballarat', same state, and the population test (existing 2021=113482); LGA code 20570."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 20570 (Ballarat), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,20570,LGA2021,2,2021,44654"
+      }
+    },
+    {
+      "id": "obs_city_au_8310663_household_2021_abs_2022_census2021_gcp_g35",
+      "region_id": "city:au-8310663",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 131713,
+      "uncertainty": {
+        "low": 131713,
+        "high": 131713,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-08-10",
+        "counted_at_end": "2021-08-10",
+        "reported_at": "2022-06-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "ABS 2021 Census count of households (occupied private dwellings with persons usually resident), Local Government Area.",
+        "coverage_notes": "ABS Census 2021 (usual residence, Census night 10 Aug 2021), dataflow C21_G35_LGA, LGA 2021 boundaries; matched to the registered city by name 'Central Coast (NSW)', same state, and the population test (existing 2021=348379); LGA code 11650."
+      },
+      "citation": {
+        "source_id": "src_abs_2022_census2021_gcp_g35_lga",
+        "locator": "ABS Data API C21_G35_LGA, REGION 11650 (Central Coast (NSW)), NPRD _T, HHCD _T (all households)",
+        "verbatim_excerpt": "ABS:C21_G35_LGA(1.0.0),_T,_T,11650,LGA2021,1,2021,131713"
+      }
+    },
+    {
+      "id": "obs_city_mg_1053384_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1053384",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 88368,
+      "uncertainty": {
+        "low": 88368,
+        "high": 88368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Toamasina I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=325857); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Toamasina I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4851 | Toamasina I | households (ensemble, both sexes of head) 88368"
+      }
+    },
+    {
+      "id": "obs_city_mg_1055429_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1055429",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 40209,
+      "uncertainty": {
+        "low": 40209,
+        "high": 40209,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Toliara-I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=168756); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Toliara-I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4915 | Toliara-I | households (ensemble, both sexes of head) 40209"
+      }
+    },
+    {
+      "id": "obs_city_mg_1062663_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1062663",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 67842,
+      "uncertainty": {
+        "low": 67842,
+        "high": 67842,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Mahajanga I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=246022); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Mahajanga I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4882 | Mahajanga I | households (ensemble, both sexes of head) 67842"
+      }
+    },
+    {
+      "id": "obs_city_mg_1064890_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1064890",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48014,
+      "uncertainty": {
+        "low": 48014,
+        "high": 48014,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Fianarantsoa I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=191776); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Fianarantsoa I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4791 | Fianarantsoa I | households (ensemble, both sexes of head) 48014"
+      }
+    },
+    {
+      "id": "obs_city_mg_1069129_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1069129",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 41709,
+      "uncertainty": {
+        "low": 41709,
+        "high": 41709,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Antsiranana I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=129320); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Antsiranana I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4956 | Antsiranana I | households (ensemble, both sexes of head) 41709"
+      }
+    },
+    {
+      "id": "obs_city_mg_1069166_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1069166",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 63916,
+      "uncertainty": {
+        "low": 63916,
+        "high": 63916,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Antsirabe I' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=246354); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Antsirabe I\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4773 | Antsirabe I | households (ensemble, both sexes of head) 63916"
+      }
+    },
+    {
+      "id": "obs_city_mg_1070940_household_2018_instat_mg_2020_rgph3_tome2",
+      "region_id": "city:mg-1070940",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 324372,
+      "uncertainty": {
+        "low": 324372,
+        "high": 324372,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2020-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INSTAT Madagascar RGPH-3 census count of ordinary households in the district.",
+        "coverage_notes": "Madagascar RGPH-3 (census year 2018; exact enumeration dates not printed in the volume), urban district 'Antananarivo Renivohitra' as published in Tome 2 Tableau 8 (resident population by sex, by district); a single-commune urban district; matched by name and the population test (existing 2018=1274225); communes/fokontany not summed."
+      },
+      "citation": {
+        "source_id": "src_instat_mg_2020_rgph3_tome2",
+        "locator": "Tome 2 Tableau 12, district \"Antananarivo Renivohitra\", Ensemble column",
+        "verbatim_excerpt": "Tableau 12 | line 4764 | Antananarivo Renivohitra | households (ensemble, both sexes of head) 324372"
+      }
+    },
+    {
+      "id": "obs_city_rw_201521_household_2022_nisr_2025_rphc5_main_indicat",
+      "region_id": "city:rw-201521",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 119387,
+      "uncertainty": {
+        "low": 119387,
+        "high": 119387,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-15",
+        "counted_at_end": "2022-08-15",
+        "reported_at": "2025-02-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Rwanda 2022 census count of private households.",
+        "coverage_notes": "NISR 5th Population and Housing Census 2022 (reference 15 Aug 2022), unit 'Musanze' (district or province-level city) as published in the Main Indicators tables; matched by name and the population test (existing 2022=476522); sectors not summed."
+      },
+      "citation": {
+        "source_id": "src_nisr_2025_rphc5_main_indicators",
+        "locator": "Main Indicators Table 58, row \"Musanze\", total",
+        "verbatim_excerpt": "Table 58 | | Musanze | 119387 | 58426 | 60961"
+      }
+    },
+    {
+      "id": "obs_city_rw_201830_household_2022_nisr_2025_rphc5_main_indicat",
+      "region_id": "city:rw-201830",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 93241,
+      "uncertainty": {
+        "low": 93241,
+        "high": 93241,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-15",
+        "counted_at_end": "2022-08-15",
+        "reported_at": "2025-02-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Rwanda 2022 census count of private households.",
+        "coverage_notes": "NISR 5th Population and Housing Census 2022 (reference 15 Aug 2022), unit 'Muhanga' (district or province-level city) as published in the Main Indicators tables; matched by name and the population test (existing 2022=358433); sectors not summed."
+      },
+      "citation": {
+        "source_id": "src_nisr_2025_rphc5_main_indicators",
+        "locator": "Main Indicators Table 58, row \"Muhanga\", total",
+        "verbatim_excerpt": "Table 58 | | Muhanga | 93241 | 21089 | 72152"
+      }
+    },
+    {
+      "id": "obs_city_rw_202061_household_2022_nisr_2025_rphc5_main_indicat",
+      "region_id": "city:rw-202061",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 488868,
+      "uncertainty": {
+        "low": 488868,
+        "high": 488868,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-15",
+        "counted_at_end": "2022-08-15",
+        "reported_at": "2025-02-04",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Rwanda 2022 census count of private households.",
+        "coverage_notes": "NISR 5th Population and Housing Census 2022 (reference 15 Aug 2022), unit 'City of Kigali' (district or province-level city) as published in the Main Indicators tables; matched by name and the population test (existing 2022=1745555); sectors not summed."
+      },
+      "citation": {
+        "source_id": "src_nisr_2025_rphc5_main_indicators",
+        "locator": "Main Indicators Table 58, row \"City of Kigali\", total",
+        "verbatim_excerpt": "Table 58 | | City of Kigali | 488868 | 432432 | 56436"
+      }
+    },
+    {
+      "id": "obs_city_tz_149606_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-149606",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 98870,
+      "uncertainty": {
+        "low": 98870,
+        "high": 98870,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), council as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 2816 of the text extraction); matched by name and the population test (existing 2022=393429); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Tanga City\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 2816 | Tanga City | total 393,429 | male 192,194 | female 201,235 | households 98,870"
+      }
+    },
+    {
+      "id": "obs_city_tz_152224_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-152224",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 153226,
+      "uncertainty": {
+        "low": 153226,
+        "high": 153226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), council as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 7384 of the text extraction); matched by name and the population test (existing 2022=594834); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Mwanza City\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 7384 | Mwanza City | total 594,834 | male 282,342 | female 312,492 | households 153,226"
+      }
+    },
+    {
+      "id": "obs_city_tz_154380_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-154380",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 154431,
+      "uncertainty": {
+        "low": 154431,
+        "high": 154431,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), council as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 5358 of the text extraction); matched by name and the population test (existing 2022=541603); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Mbeya City\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 5358 | Mbeya City | total 541,603 | male 253,813 | female 287,790 | households 154,431"
+      }
+    },
+    {
+      "id": "obs_city_tz_160196_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-160196",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 214330,
+      "uncertainty": {
+        "low": 214330,
+        "high": 214330,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), council as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 1851 of the text extraction); matched by name and the population test (existing 2022=765179); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Dodoma City\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 1851 | Dodoma City | total 765,179 | male 373,440 | female 391,739 | households 214,330"
+      }
+    },
+    {
+      "id": "obs_city_tz_160263_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-160263",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1550066,
+      "uncertainty": {
+        "low": 1550066,
+        "high": 1550066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), region as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 1652 of the text extraction); matched by name and the population test (existing 2022=5383728); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Dar es Salaam\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 1652 | Dar es Salaam | total 5,383,728 | male 2,600,018 | female 2,783,710 | households 1,550,066"
+      }
+    },
+    {
+      "id": "obs_city_tz_161325_household_2022_nbs_2022_census2022_admin_un",
+      "region_id": "city:tz-161325",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 180576,
+      "uncertainty": {
+        "low": 180576,
+        "high": 180576,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-22",
+        "counted_at_end": "2022-08-23",
+        "reported_at": "2022-12-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Tanzania 2022 census number of households in the council.",
+        "coverage_notes": "Tanzania 2022 Population and Housing Census (night of 22/23 Aug 2022), council as published in the Administrative Units Population Distribution Report, Mainland, Volume 1B (summary table line 2215 of the text extraction); matched by name and the population test (existing 2022=617631); wards not summed."
+      },
+      "citation": {
+        "source_id": "src_nbs_2022_census2022_admin_units_mainland",
+        "locator": "Vol 1B council/region summary table, row \"Arusha City\", number of households",
+        "verbatim_excerpt": "Vol1B summary | line 2215 | Arusha City | total 617,631 | male 292,771 | female 324,860 | households 180,576"
+      }
+    }
+  ]
+}
