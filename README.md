@@ -22,7 +22,7 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 
 ## Build Outputs Are Not Committed
 `make all` (`python3 -m countdb validate`, then `build-site`, then the tests) writes everything derived from the ledger:
-`derived/` (reconciled cells, inferred records, conflicts, scored observations, embeddings), `queue/frontier.jsonl`, `queue/summary.json` and the explorer's data under `site/data/`.
+`derived/` (reconciled cells, inferred records, conflicts, scored observations, embeddings), `queue/frontier.jsonl`, `queue/summary.json`, the sense-check report `queue/sense.json` and the explorer's data under `site/data/`.
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
@@ -33,7 +33,7 @@ CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to 
 run=$(gh run list --repo <owner>/countdb --workflow ci.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
 gh run download "$run" --repo <owner>/countdb --dir build
 ```
-It unpacks to `build/countdb-build-<sha>/`, which holds `queue/summary.json` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
+It unpacks to `build/countdb-build-<sha>/`, which holds `queue/summary.json`, `queue/sense.json` and the whole `site/` folder, ready to serve with `python3 -m http.server -d build/countdb-build-<sha>/site`.
 
 ## Memory on a Large Ledger
 CI runs on a machine with about 8 GB of memory, so the commands it runs never hold more of the ledger than they need:
@@ -42,6 +42,14 @@ CI runs on a machine with about 8 GB of memory, so the commands it runs never ho
 - The task planner keeps only the 1,500 tasks the site lists when it writes no `queue/frontier.jsonl`; every task is still counted.
 
 At 3.83 million observations this took validation from about 6 GB to 1.6 GB, and the site build from 8.7 GB to 5.9 GB at its peak (measured on macOS), with byte-identical output. `make all` still loads every text, because `derived/` contains them all. CI prints each step's peak memory at the end of its log.
+
+## Sense Check
+`python3 -m countdb sense` flags figures far from what the rest of the ledger leads one to expect, with three rules (`countdb/sense.py`, settings in the policy's `sense_check`):
+- **size:** among the places of one level, a kind's latest figure far from what population predicts, after each country's own level (a thousands slip, a wrong column). Kinds population does not predict, crowdsourced tallies and, below country level, farms, herds and nature are left out.
+- **jump:** one figure 100x off the neighbouring years of the same source's series, when those years agree.
+- **twin:** two figures from the same source for one place and year, 30x apart.
+
+Each flag is reviewed in `data/reviews/sense.json`: `real` or `definition` keeps the figure; `source_error` or `ingestion_error` withdraws it from reconciliation (never shown or summed; the append-only ledger keeps it). Every build writes the report to `queue/sense.json` (open flags first), which CI keeps with the site; on a pull request CI also prints the flags for the ledger files it adds. Check a new batch before it lands with `python3 -m countdb sense --changeset ledger/2026/<file>.json --fail-on-open`.
 
 ## GitHub Setup
 1. Initialize git and push to GitHub (`gh repo create <owner>/countdb --public --source=. --remote=origin --push`).

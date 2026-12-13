@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countdb.org/schemas/review.schema.json",
+  "title": "CountDB Sense-Check Review",
+  "description": "A person's or agent's verdict on figures the sense check flagged (countdb/sense.py). source_error and ingestion_error withdraw the figures from reconciliation; the ledger keeps them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["observation_ids", "verdict", "note", "reviewed_at"],
+  "properties": {
+    "observation_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^obs_[a-z0-9_-]+$"}
+    },
+    "verdict": {"enum": ["real", "definition", "source_error", "ingestion_error"]},
+    "note": {"type": "string", "minLength": 20},
+    "reviewed_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "rule": {"enum": ["size", "jump", "twin"]},
+    "evidence_url": {"type": "string", "pattern": "^https?://.+"}
+  }
+}

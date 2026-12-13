@@ -17,7 +17,7 @@ jobs:
         run: pip install jsonschema pyyaml
       - name: Refuse committed build outputs
         run: |
-          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json site/data | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
+          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json queue/sense.json site/data | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
           if [ -n "$tracked" ]; then
             echo "::error::Build outputs are committed. They are built here instead; untrack them with 'git rm -r --cached <path>':"
             echo "$tracked"
@@ -49,6 +49,24 @@ jobs:
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
           $T python3 -m countdb build-site --no-derived 2> >(tee build-time.log >&2)
+      - name: Sense-check the ledger files this pull request adds or changes
+        # The build wrote queue/sense.json for the whole ledger; list the flags that involve this
+        # pull request's files, as warnings (review them in data/reviews/sense.json; README).
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
+          git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- ledger/ > changed-ledger.txt || true
+          python3 - <<'PY'
+          import json
+          changed = {l.strip() for l in open("changed-ledger.txt") if l.strip()}
+          flags = [f for f in json.load(open("queue/sense.json"))["flags"]
+                   if f["verdict"] is None and changed.intersection(f["ledger_files"])]
+          print(f"{len(changed)} ledger files changed; {len(flags)} open sense-check flags involve them.")
+          for f in flags[:200]:
+              exp = "" if f["expected"] is None else f", expected about {f['expected']:,.0f}"
+              print(f"::warning file={f['ledger_files'][0]}::sense {f['rule']}: {f['region_id']} {f['entity_id']} "
+                    f"[{f['breakdown']}] {f['counted_at_end']} = {f['value']:,.6g}{exp} ({f['observation_id'] or ', '.join(f['observation_ids'])})")
+          PY
       - name: Run unit and reconciliation test suite
         env:
           COUNTDB_LEDGER_VALIDATED: "1"  # the validate step above checked the whole ledger
@@ -68,6 +86,7 @@ jobs:
           name: countdb-build-${{ github.sha }}
           path: |
             queue/summary.json
+            queue/sense.json
             site/
           retention-days: ${{ github.event_name == 'push' && 14 || 3 }}
           if-no-files-found: error
