@@ -182,7 +182,7 @@ const BUCKET = {
 // How a breakdown is introduced, and the order its parts read in. Anything not listed is named from its key
 // and ordered by size.
 const DIM = {
-  sex: 'By sex', age_group_broad: 'By age', age_bracket: 'By age', urbanization: 'Urban and rural', settlement_type: 'By settlement',
+  origin_country: 'By country of origin', sex: 'By sex', age_group_broad: 'By age', age_bracket: 'By age', urbanization: 'Urban and rural', settlement_type: 'By settlement',
   fuel: 'By fuel', primary_fuel: 'By fuel', category: 'By kind', powertrain: 'By powertrain', occupancy_status: 'By occupancy',
   structure_type: 'By building type', living_arrangement: 'By living arrangement', species: 'By species', pet_ownership: 'By pet ownership',
   naics_sector: 'By industry', nace_section: 'By industry', sector_broad: 'By sector', age_group_5yr: 'By age', fuel_type: 'By fuel',
@@ -244,8 +244,11 @@ function span(a, b) {
   return `${day(a)} – ${day(b)}`;
 }
 const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return nf.format(n) + (s[(v - 20) % 10] || s[v] || s[0]); };
-function partLabel(v) {
+// Country names for breakdowns keyed by ISO code (migrants by country of origin); set when the atlas starts.
+let countryName = () => null;
+function partLabel(v, dim) {
   const k = String(v);
+  if (dim === 'origin_country') return countryName(k) || k.toUpperCase();
   if (BUCKET[k]) return BUCKET[k];
   const sa = /^(female|male)_age_(\d+)_(\d+|plus)$/.exec(k);
   if (sa) return `${sa[1] === 'female' ? 'Women' : 'Men'}, ${sa[3] === 'plus' ? `${+sa[2]} and over` : `${+sa[2]} to ${+sa[3]}`}`;
@@ -255,7 +258,7 @@ function partLabel(v) {
   if (nace && BUCKET[nace[1]]) return BUCKET[nace[1]];
   return k.replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase());
 }
-const bkLabel = bk => bk.split('&').map(p => partLabel(p.split('=')[1] || p)).join(', ');
+const bkLabel = bk => bk.split('&').map(p => { const [d, v] = p.split('='); return v === undefined ? partLabel(p) : partLabel(v, d); }).join(', ');
 const dimLabel = d => DIM[d] || `By ${d.replace(/_/g, ' ')}`;
 // Search ignores case and accents: "munchen" finds München.
 const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -274,6 +277,7 @@ function tidyName(name) {
 function start(B, G, GEO2) {
   // ---------- Model ----------
   const R = new Map(B.regions.map(r => [r.id, { ...r }]));
+  countryName = code => R.get(`iso:${String(code).toUpperCase()}`)?.name || null;
   const E = new Map(B.entities.map(e => [e.id, e]));
   if (R.has('earth')) { const er = R.get('earth'); er.aliases = [...(er.aliases || []), er.name]; er.name = 'Earth'; }
   // cells: entity -> breakdown key -> region -> { value, y0, v0, method, year, score, flags }
@@ -439,7 +443,7 @@ function start(B, G, GEO2) {
   // ---------- Packs: a region's counties, districts and towns, with their figures ----------
   // A country's fine places are filed by first-level region and packed into a few files. The file holding
   // a region is fetched (with the country's outlines and town coordinates) the first time it is opened.
-  const DOTS = { 'iso:US': 'places-us.json' };
+  const DOTS = GEO2.dots || { 'iso:US': 'places-us.json' };
   const geoFeatures = new Map();
   // [country, group, file number] for a place whose counties (or which itself) live in a pack, or null.
   function groupOf(id) {
@@ -639,12 +643,12 @@ function start(B, G, GEO2) {
       const long = dim === 'age_group_5yr' ? 'profile' : list.length > 6 ? 'ranked' : '';
       if (long && !lone) {
         out.push({ dim, kind: long, lone: false, sum, year: yrs.length === 1 ? yrs[0] : 0, off: drift,
-          parts: got.map(p => ({ bk: p.bk, val: p.val, label: partLabel(p.val), v: p.c.value, share: (100 * p.c.value) / base, cls: 'c0', est: isEstimate(p.c) })) });
+          parts: got.map(p => ({ bk: p.bk, val: p.val, label: partLabel(p.val, dim), v: p.c.value, share: (100 * p.c.value) / base, cls: 'c0', est: isEstimate(p.c) })) });
         continue;
       }
       // More parts than colours: the smallest here fold into "Other".
       const MAXP = 5;
-      let parts = got.map(p => ({ bk: p.bk, label: partLabel(p.val), v: p.c.value, share: (100 * p.c.value) / base, cls: ORDINAL.has(dim) ? `o${Math.min(p.i, 4)}` : p.i < MAXP ? `c${p.i}` : 'cx', est: isEstimate(p.c) }));
+      let parts = got.map(p => ({ bk: p.bk, label: partLabel(p.val, dim), v: p.c.value, share: (100 * p.c.value) / base, cls: ORDINAL.has(dim) ? `o${Math.min(p.i, 4)}` : p.i < MAXP ? `c${p.i}` : 'cx', est: isEstimate(p.c) }));
       const tail = parts.filter(p => p.cls === 'cx');
       if (tail.length > 1) {
         const v = tail.reduce((s, p) => s + p.v, 0);
