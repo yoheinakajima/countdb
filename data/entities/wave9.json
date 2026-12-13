@@ -68,6 +68,224 @@
     ]
   },
   {
+    "id": "osm.place.city",
+    "name": "Cities mapped in OpenStreetMap",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Settlements tagged place=city (point or area). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "cities"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.place.town",
+    "name": "Towns mapped in OpenStreetMap",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Settlements tagged place=town (point or area). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "towns"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.place.village",
+    "name": "Villages mapped in OpenStreetMap",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Settlements tagged place=village (point or area). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "villages"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.place.hamlet",
+    "name": "Hamlets mapped in OpenStreetMap",
+    "category": "housing_built_env",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Settlements tagged place=hamlet (point or area). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "hamlets",
+      "small settlements"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.place_of_worship",
+    "name": "Places of worship mapped in OpenStreetMap",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Churches, mosques, temples and other places of worship (amenity=place_of_worship). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "churches",
+      "mosques",
+      "temples",
+      "places of worship"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.marketplace",
+    "name": "Marketplaces mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "markets",
+    "description": "Marketplaces (amenity=marketplace). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "markets",
+      "bazaars"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.fuel_station",
+    "name": "Fuel stations mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "stations",
+    "description": "Fuel and petrol stations (amenity=fuel). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "petrol stations",
+      "gas stations",
+      "filling stations"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.police_station",
+    "name": "Police stations mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "stations",
+    "description": "Police stations (amenity=police). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "police stations"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.fire_station",
+    "name": "Fire stations mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "stations",
+    "description": "Fire stations (amenity=fire_station). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "fire stations",
+      "firehouses"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.post_office",
+    "name": "Post offices mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "offices",
+    "description": "Post offices (amenity=post_office). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "post offices"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
     "id": "sport.football_club",
     "name": "Football clubs",
     "category": "culture_tourism",
@@ -197,6 +415,118 @@
     ]
   },
   {
+    "id": "osm.restaurant",
+    "name": "Restaurants mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Restaurants (amenity=restaurant). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "restaurants",
+      "eateries"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.cafe",
+    "name": "Cafés mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Cafés and coffee shops (amenity=cafe). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "cafes",
+      "coffee shops"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.fast_food",
+    "name": "Fast-food outlets mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Fast-food outlets (amenity=fast_food). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "fast food",
+      "takeaways",
+      "taquerias"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.bar",
+    "name": "Bars and pubs mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Bars and pubs (amenity=bar or amenity=pub). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "bars",
+      "pubs"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "osm.internet_cafe",
+    "name": "Internet cafés mapped in OpenStreetMap",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "places",
+    "description": "Internet cafés and gaming rooms (amenity=internet_cafe). Counted from OpenStreetMap exports published by the Humanitarian OpenStreetMap Team (HOT) on HDX: features mapped by volunteers, not an official register, so completeness differs between countries and provinces.",
+    "aliases": [
+      "internet cafes",
+      "cybercafes",
+      "PC bangs"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
     "id": "animal.giraffe.wild",
     "name": "Wild giraffes",
     "category": "animals_biosphere",
@@ -278,6 +608,57 @@
       "continent",
       "country",
       "admin1"
+    ]
+  },
+  {
+    "id": "culture.congregation",
+    "name": "Religious congregations",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "congregations",
+    "description": "Local religious congregations of every faith (churches, mosques, synagogues, temples and other worshipping communities), as counted by a religious census.",
+    "aliases": [
+      "congregations",
+      "churches",
+      "places of worship",
+      "houses of worship"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 3650,
+    "target_levels": [
+      "global",
+      "country",
+      "admin1",
+      "admin2"
+    ]
+  },
+  {
+    "id": "institution.health_facility.public",
+    "name": "Public health facilities",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "facilities",
+    "description": "Health facilities run by the public sector (government, and faith-based or NGO facilities managed as part of the public system): hospitals, health centres, clinics, dispensaries and health posts, as listed in a national or regional facility inventory.",
+    "inclusion_criteria": "Facilities listed in an official or peer-reviewed inventory of public-sector health facilities; private for-profit facilities are excluded.",
+    "aliases": [
+      "public health facilities",
+      "health centres",
+      "health centers",
+      "clinics",
+      "dispensaries",
+      "health posts"
+    ],
+    "proxy_entity_id": "human",
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 1825,
+    "target_levels": [
+      "continent",
+      "country",
+      "admin1",
+      "admin2"
     ]
   }
 ]
