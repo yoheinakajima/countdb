@@ -1,0 +1,222 @@
+{
+  "changeset_id": "cs_2026_12_11_30403_latam_cities_housing_unit",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "latam-cities"
+  },
+  "summary": "Latin American registered cities matched to census units (Argentina INDEC 2022 and others): population, sex, age, households (housing_unit, 7 observations)",
+  "observations": [
+    {
+      "id": "obs_city_py_3437056_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437056",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 60769,
+      "uncertainty": {
+        "low": 60769,
+        "high": 60769,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'San Lorenzo' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.1, San Lorenzo, Total",
+        "verbatim_excerpt": "Central 13.1 | San Lorenzo | 60769 | 51716 | 643 | 3287 | 4700 | 83 | 340"
+      }
+    },
+    {
+      "id": "obs_city_py_3437665_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437665",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 30183,
+      "uncertainty": {
+        "low": 30183,
+        "high": 30183,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Ñemby' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.1, Ñemby, Total",
+        "verbatim_excerpt": "Central 13.1 | Ñemby | 30183 | 26827 | 443 | 403 | 2268 | 64 | 178"
+      }
+    },
+    {
+      "id": "obs_city_py_3437842_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437842",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 37502,
+      "uncertainty": {
+        "low": 37502,
+        "high": 37502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Limpio' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.1, Limpio, Total",
+        "verbatim_excerpt": "Central 13.1 | Limpio | 37502 | 33034 | 2317 | 151 | 1357 | 343 | 300"
+      }
+    },
+    {
+      "id": "obs_city_py_3438115_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3438115",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 30644,
+      "uncertainty": {
+        "low": 30644,
+        "high": 30644,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Fernando de la Mora' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.1, Fernando de la Mora, Total",
+        "verbatim_excerpt": "Central 13.1 | Fernando de la Mora | 30644 | 24165 | 201 | 3231 | 2898 | 26 | 123"
+      }
+    },
+    {
+      "id": "obs_city_py_3439101_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439101",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 91335,
+      "uncertainty": {
+        "low": 91335,
+        "high": 91335,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Ciudad del Este' (departamento Alto Paraná) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Alto Paraná 12.1, Ciudad del Este, Total",
+        "verbatim_excerpt": "Alto Paraná 12.1 | Ciudad del Este | 91335 | 71699 | 4712 | 6194 | 7818 | 173 | 739"
+      }
+    },
+    {
+      "id": "obs_city_py_3439214_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439214",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 63236,
+      "uncertainty": {
+        "low": 63236,
+        "high": 63236,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Capiatá' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.1, Capiatá, Total",
+        "verbatim_excerpt": "Central 13.1 | Capiatá | 63236 | 57498 | 1499 | 545 | 3137 | 178 | 379"
+      }
+    },
+    {
+      "id": "obs_city_py_3439389_housing_unit_occupied_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439389",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 129806,
+      "uncertainty": {
+        "low": 129806,
+        "high": 129806,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: occupied private dwellings by type for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Asunción' (departamento Asunción) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Viviendas particulares ocupadas (occupied private dwellings); collective dwellings not included."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Asunción 2.1, Asunción, Total",
+        "verbatim_excerpt": "Asunción 2.1 | Total | 129806 | 100"
+      }
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "changeset_id": "cs_2026_12_11_30400_latam_cities_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "latam-cities"
+  },
+  "summary": "Latin American registered cities matched to census units (Argentina INDEC 2022 and others): population, sex, age, households (household, 25 observations)",
+  "sources": [
+    {
+      "id": "src_inei_pe_2018_censos2017_poblacion_distritos",
+      "title": "Metodología y Procedimientos Estadísticos de Estimación de la Población Total a Nivel de Provincias y Distritos (Anexo 5: población censada y total, según departamento, provincia y distrito, Censos Nacionales 2017)",
+      "publisher": "Instituto Nacional de Estadística e Informática (INEI), Peru",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1604/Libro03.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_city_ar_3435910_household_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3435910",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 1406735,
+      "uncertainty": {
+        "low": 1406735,
+        "high": 1406735,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit '(CABA total)' (whole Ciudad Autonoma de Buenos Aires) in iso:AR-C, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households = Total de hogares (excludes people living on the street)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro 7.1, (CABA total), Total row, Total de hogares",
+        "verbatim_excerpt": "Cuadro 7.1 | Total | 1406735 | 1266072 | 1100360 | 165712 | 140663 | 25485 | 115178"
+      }
+    },
+    {
+      "id": "obs_city_ar_3837213_household_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3837213",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 42112,
+      "uncertainty": {
+        "low": 42112,
+        "high": 42112,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit 'Capital' (department/partido) in iso:AR-J, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households = Total de hogares (excludes people living on the street)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro7.18.4, Capital, Total row, Total de hogares",
+        "verbatim_excerpt": "Cuadro7.18.4 | Total | 42112 | 32358 | 25215 | 7143 | 9754 | 1941 | 7813"
+      }
+    },
+    {
+      "id": "obs_city_ar_3844421_household_2022_indec_2024_censo2022_hogares",
+      "region_id": "city:ar-3844421",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 48953,
+      "uncertainty": {
+        "low": 48953,
+        "high": 48953,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-05-18",
+        "counted_at_end": "2022-05-18",
+        "reported_at": "2024-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INDEC's definitive 2022 census table of households by internet in the dwelling, for the department/partido.",
+        "coverage_notes": "INDEC unit 'Capital' (department/partido) in iso:AR-M, matched to this city by name/alias and the population test in raw/ar_city_match.tsv; the unit may be larger than the built-up city. Excludes people living on the street. Census day 18 May 2022. Households = Total de hogares (excludes people living on the street)."
+      },
+      "citation": {
+        "source_id": "src_indec_2024_censo2022_hogares",
+        "locator": "Cuadro 7.13.1, Capital, Total row, Total de hogares",
+        "verbatim_excerpt": "Cuadro 7.13.1 | Total | 48953 | 40549 | 32366 | 8183 | 8404 | 1584 | 6820"
+      }
+    },
+    {
+      "id": "obs_city_bo_12498284_household_2001_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-12498284",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 165320,
+      "uncertainty": {
+        "low": 165320,
+        "high": 165320,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2001-01-01",
+        "counted_at_end": "2001-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'El Alto' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/El Alto, 2001 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | El Alto | El Alto | 2001 Total hogares: 165320"
+      }
+    },
+    {
+      "id": "obs_city_bo_12498284_household_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-12498284",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 256852,
+      "uncertainty": {
+        "low": 256852,
+        "high": 256852,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'El Alto' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/El Alto, 2012 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | El Alto | El Alto | 2012 Total hogares: 256852"
+      }
+    },
+    {
+      "id": "obs_city_bo_12498284_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-12498284",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 297898,
+      "uncertainty": {
+        "low": 297898,
+        "high": 297898,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'El Alto' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/El Alto, 2024 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | El Alto | El Alto | 2024 Total hogares: 297898"
+      }
+    },
+    {
+      "id": "obs_city_bo_3904906_household_2001_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3904906",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 251342,
+      "uncertainty": {
+        "low": 251342,
+        "high": 251342,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2001-01-01",
+        "counted_at_end": "2001-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Santa Cruz de la Sierra' (department Santa Cruz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Santa Cruz/Santa Cruz de la Sierra, 2001 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Santa Cruz | Andrés Ibáñez | Santa Cruz de la Sierra | Santa Cruz de la Sierra | 2001 Total hogares: 251342"
+      }
+    },
+    {
+      "id": "obs_city_bo_3904906_household_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3904906",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 360441,
+      "uncertainty": {
+        "low": 360441,
+        "high": 360441,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Santa Cruz de la Sierra' (department Santa Cruz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Santa Cruz/Santa Cruz de la Sierra, 2012 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Santa Cruz | Andrés Ibáñez | Santa Cruz de la Sierra | Santa Cruz de la Sierra | 2012 Total hogares: 360441"
+      }
+    },
+    {
+      "id": "obs_city_bo_3904906_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3904906",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 453158,
+      "uncertainty": {
+        "low": 453158,
+        "high": 453158,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Santa Cruz de la Sierra' (department Santa Cruz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Santa Cruz/Santa Cruz de la Sierra, 2024 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Santa Cruz | Andrés Ibáñez | Santa Cruz de la Sierra | Santa Cruz de la Sierra | 2024 Total hogares: 453158"
+      }
+    },
+    {
+      "id": "obs_city_bo_3909234_household_2001_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3909234",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 49436,
+      "uncertainty": {
+        "low": 49436,
+        "high": 49436,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2001-01-01",
+        "counted_at_end": "2001-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Oruro' (department Oruro) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Oruro/Oruro, 2001 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Oruro | Cercado | Oruro | Oruro | 2001 Total hogares: 49436"
+      }
+    },
+    {
+      "id": "obs_city_bo_3909234_household_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3909234",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 76724,
+      "uncertainty": {
+        "low": 76724,
+        "high": 76724,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Oruro' (department Oruro) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Oruro/Oruro, 2012 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Oruro | Cercado | Oruro | Oruro | 2012 Total hogares: 76724"
+      }
+    },
+    {
+      "id": "obs_city_bo_3909234_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3909234",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 96123,
+      "uncertainty": {
+        "low": 96123,
+        "high": 96123,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Oruro' (department Oruro) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Oruro/Oruro, 2024 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Oruro | Cercado | Oruro | Oruro | 2024 Total hogares: 96123"
+      }
+    },
+    {
+      "id": "obs_city_bo_3911925_household_2001_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3911925",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 205254,
+      "uncertainty": {
+        "low": 205254,
+        "high": 205254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2001-01-01",
+        "counted_at_end": "2001-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Nuestra Señora de La Paz' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/Nuestra Señora de La Paz, 2001 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | Nuestra Señora de La Paz | Nuestra Señora de La Paz | 2001 Total hogares: 205254"
+      }
+    },
+    {
+      "id": "obs_city_bo_3911925_household_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3911925",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 226458,
+      "uncertainty": {
+        "low": 226458,
+        "high": 226458,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Nuestra Señora de La Paz' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/Nuestra Señora de La Paz, 2012 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | Nuestra Señora de La Paz | Nuestra Señora de La Paz | 2012 Total hogares: 226458"
+      }
+    },
+    {
+      "id": "obs_city_bo_3911925_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3911925",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 250931,
+      "uncertainty": {
+        "low": 250931,
+        "high": 250931,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Nuestra Señora de La Paz' (department La Paz) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, La Paz/Nuestra Señora de La Paz, 2024 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | La Paz | Murillo | Nuestra Señora de La Paz | Nuestra Señora de La Paz | 2024 Total hogares: 250931"
+      }
+    },
+    {
+      "id": "obs_city_bo_3919968_household_2001_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3919968",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 123477,
+      "uncertainty": {
+        "low": 123477,
+        "high": 123477,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2001-01-01",
+        "counted_at_end": "2001-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Cochabamba' (department Cochabamba) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Cochabamba/Cochabamba, 2001 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Cochabamba | Cercado | Cochabamba | Cochabamba | 2001 Total hogares: 123477"
+      }
+    },
+    {
+      "id": "obs_city_bo_3919968_household_2012_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3919968",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 177376,
+      "uncertainty": {
+        "low": 177376,
+        "high": 177376,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2013-01-01",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Cochabamba' (department Cochabamba) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Cochabamba/Cochabamba, 2012 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Cochabamba | Cercado | Cochabamba | Cochabamba | 2012 Total hogares: 177376"
+      }
+    },
+    {
+      "id": "obs_city_bo_3919968_household_2024_ine_bo_2025_censo2024_tabula",
+      "region_id": "city:bo-3919968",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 212273,
+      "uncertainty": {
+        "low": 212273,
+        "high": 212273,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Bolivia census tables: households and household equipment/ICT for each municipality, censuses 2001, 2012 and 2024.",
+        "coverage_notes": "INE Bolivia municipality 'Cochabamba' (department Cochabamba) matched to this city by name and the population test in raw/bo_city_match.tsv; the municipality can be larger than the built-up city. The tables give no census day, so the count window is the calendar year. Total hogares as printed."
+      },
+      "citation": {
+        "source_id": "src_ine_bo_2025_censo2024_tabulados",
+        "locator": "Equipamiento Cuadro 1, Cochabamba/Cochabamba, 2024 Total hogares",
+        "verbatim_excerpt": "Cuadro 1 Equipamiento | Cochabamba | Cercado | Cochabamba | Cochabamba | 2024 Total hogares: 212273"
+      }
+    },
+    {
+      "id": "obs_city_py_3437056_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437056",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 62387,
+      "uncertainty": {
+        "low": 62387,
+        "high": 62387,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'San Lorenzo' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.3, San Lorenzo, Total",
+        "verbatim_excerpt": "Central 13.3 | San Lorenzo | 62387 | 36494 | 25893"
+      }
+    },
+    {
+      "id": "obs_city_py_3437665_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437665",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 30823,
+      "uncertainty": {
+        "low": 30823,
+        "high": 30823,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Ñemby' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.3, Ñemby, Total",
+        "verbatim_excerpt": "Central 13.3 | Ñemby | 30823 | 18716 | 12107"
+      }
+    },
+    {
+      "id": "obs_city_py_3437842_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3437842",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 37846,
+      "uncertainty": {
+        "low": 37846,
+        "high": 37846,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Limpio' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.3, Limpio, Total",
+        "verbatim_excerpt": "Central 13.3 | Limpio | 37846 | 21790 | 16056"
+      }
+    },
+    {
+      "id": "obs_city_py_3438115_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3438115",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 31761,
+      "uncertainty": {
+        "low": 31761,
+        "high": 31761,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Fernando de la Mora' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.3, Fernando de la Mora, Total",
+        "verbatim_excerpt": "Central 13.3 | Fernando de la Mora | 31761 | 18452 | 13309"
+      }
+    },
+    {
+      "id": "obs_city_py_3439101_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439101",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 92435,
+      "uncertainty": {
+        "low": 92435,
+        "high": 92435,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Ciudad del Este' (departamento Alto Paraná) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Alto Paraná 12.3, Ciudad del Este, Total",
+        "verbatim_excerpt": "Alto Paraná 12.3 | Ciudad del Este | 92435 | 55067 | 37368"
+      }
+    },
+    {
+      "id": "obs_city_py_3439214_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439214",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 64350,
+      "uncertainty": {
+        "low": 64350,
+        "high": 64350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Capiatá' (departamento Central) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Central 13.3, Capiatá, Total",
+        "verbatim_excerpt": "Central 13.3 | Capiatá | 64350 | 37860 | 26490"
+      }
+    },
+    {
+      "id": "obs_city_py_3439389_household_2022_ine_py_2024_cnpv2022_resulta",
+      "region_id": "city:py-3439389",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 133620,
+      "uncertainty": {
+        "low": 133620,
+        "high": 133620,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INE Paraguay's final 2022 census results: households by sex of the household head for each distrito.",
+        "coverage_notes": "INE Paraguay distrito 'Asunción' (departamento Asunción) matched to this city by name and the population test in raw/py_city_match.tsv. Census 2022 (results finales); the files give no census day, so the count window is the calendar year. Households counted as the total of 'Jefatura de hogar' (one head per household)."
+      },
+      "citation": {
+        "source_id": "src_ine_py_2024_cnpv2022_resultados_finales",
+        "locator": "Asunción 2.3, Asunción, Total",
+        "verbatim_excerpt": "Asunción 2.3 | Total | 133620"
+      }
+    }
+  ]
+}
