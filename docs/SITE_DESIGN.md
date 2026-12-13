@@ -73,7 +73,7 @@ figures are the coordinator's measurement of the previous builder.
 | --- | --- | --- | --- |
 | `core.json` | 3 MB | | 0.97 MB (0.26 MB gzipped) |
 | First view (page, libraries, font, core, world shapes, population parts, search vectors) | 4 MB | | 2.24 MB |
-| All of `site/data` | 150 MB | 392 MB | 95.4 MB (provenance 77.2, packs 9.1, series 4.4, shapes 2.0, places 1.0, core 1.0, parts 0.4) |
+| All of `site/data` | 150 MB (250 MB from 12 December) | 392 MB | 95.4 MB (provenance 77.2, packs 9.1, series 4.4, shapes 2.0, places 1.0, core 1.0, parts 0.4) |
 | Files | 600 | | 246 (110 provenance, 90 series, 17 parts, 15 packs) |
 | Largest file, map shapes aside | 1.5 MB | | 1.02 MB (`places.json`); largest provenance file 0.91 MB, pack 0.89 MB, series 0.32 MB |
 | `countdb build-site` peak memory | 4 GB | 3.9 GB | 3.19 GB |
@@ -82,6 +82,10 @@ figures are the coordinator's measurement of the previous builder.
 `make all` (validate, build, budget check, 23 tests) took 17 min 9 s there, most of it the tests
 reloading the ledger. At 754,443 observations the same builder wrote 71.5 MB in 190 files in 2 min 41 s
 with a 2.73 GB peak, so size grows a little slower than the ledger (yearly points pack well).
+
+At about 2.5 million observations the provenance files alone passed 117 MB, so the total budget is now
+250 MB in at most 900 files. Nothing the visitor loads changes: the first view, the core and the
+largest file keep their budgets, and provenance is still fetched one file of about 0.8 MB at a time.
 
 Checked in a browser at 1440x900 and 375 px against a 82,000-cell sample of the ledger: front page,
 `#earth--human` with the scrubber and `--y1975`, `#earth--animal-chicken` playing, `#iso-de--human`,
