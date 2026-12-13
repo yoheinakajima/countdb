@@ -3,7 +3,8 @@
 # (iso:JP, iso:US-CA, iso:MX-CMX, nuts:AT13, fips:53033 ...):
 #   site/data/geo.json             countries, continents, first-level regions and city points (loaded at start)
 #   site/data/geo/admin2-<cc>.json  second-level regions of one country (loaded when that country is opened)
-#   site/data/geo/index.json        which countries have an admin2 file
+#   site/data/geo/index.json        which countries have an admin2 file, and ("dots") a city points file
+#   site/data/geo/places-<cc>.json  world city points, from scripts/world_cities.csv (scripts/build_city_points.py)
 #
 # Only needed when boundaries change; the outputs are committed. Needs Node (npx).
 #   scripts/build_geo.sh [cache-dir]
@@ -143,6 +144,8 @@ for cc in DE FR IT ES PL; do
     -o "$OUT2/admin2-$(echo $cc | tr A-Z a-z).json" format=topojson quantization=100000 id-field=id
 done
 printf '{"iso:US": "admin2-us.json", "iso:DE": "admin2-de.json", "iso:FR": "admin2-fr.json", "iso:IT": "admin2-it.json", "iso:ES": "admin2-es.json", "iso:PL": "admin2-pl.json"}\n' > "$OUT2/index.json"
+# World city points (site/data/geo/places-<cc>.json) and their entry in index.json.
+python3 "$ROOT/scripts/build_city_points.py"
 
 # City points: CountDB regions have no coordinates, so localities are listed in scripts/places.csv.
 "${MS[@]}" -i "$ROOT/scripts/places.csv" -points x=lon y=lat -filter-fields id,name -o places.geojson format=geojson

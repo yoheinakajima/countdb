@@ -1,0 +1,2506 @@
+{
+  "changeset_id": "cs_2026_12_11_16806_wikidata_round3_culture_library_3",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wikidata-round3"
+  },
+  "summary": "Counts of museums, libraries, archaeological sites, cinemas, concert halls, race tracks, bridges and glaciers recorded in Wikidata (SPARQL), by world, country and first-level region (culture.library, 86 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_ua_23_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-23",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Zaporizhzhia.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Zaporizhzhia (iso:UA-23)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q4186891,3.5166666666667E1,4.7826111111111E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_26_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-26",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Ivano-Frankivsk.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Ivano-Frankivsk (iso:UA-26)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12132677,2.4697092E1,4.8929896E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_30_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-30",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 56,
+      "uncertainty": {
+        "low": 56,
+        "high": 56,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kyiv Municipality.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kyiv Municipality (iso:UA-30)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q195975,3.0508633E1,5.0396937E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_46_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-46",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Lviv.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Lviv (iso:UA-46)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q1992023,2.4032702E1,4.9836752E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_48_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-48",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mykolaiv.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mykolaiv (iso:UA-48)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q4314542,3.19954799E1,4.69742656E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_51_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-51",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Odessa.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Odessa (iso:UA-51)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q4331411,3.07251E1,4.64831E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_53_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-53",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Poltava.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Poltava (iso:UA-53)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12168406,3.3424936E1,4.908321E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_56_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-56",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Rivne.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Rivne (iso:UA-56)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12149645,2.6246154E1,5.0617946E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_59_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-59",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Sumy.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Sumy (iso:UA-59)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q4140313,3.3909246E1,5.1677357E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_61_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-61",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 23,
+      "uncertainty": {
+        "low": 23,
+        "high": 23,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Ternopil.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Ternopil (iso:UA-61)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12111633,2.5953888888889E1,4.8961944444444E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_63_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-63",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kharkiv.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kharkiv (iso:UA-63)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q4496246,3.6234383E1,4.9990769E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_65_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-65",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kherson.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kherson (iso:UA-65)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12167191,3.260972222E1,4.663222222E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_68_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-68",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Khmelnytskyi.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Khmelnytskyi (iso:UA-68)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q16722102,2.69895777E1,4.94216823E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_71_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-71",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Cherkasy.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Cherkasy (iso:UA-71)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q116698205,3.0205555555556E1,4.8758333333333E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_74_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-74",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Chernihiv.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Chernihiv (iso:UA-74)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12170056,3.1292333333333E1,5.149675E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ua_77_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UA-77",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Chernivtsi.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Chernivtsi (iso:UA-77)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q12170023,2.59388E1,4.828699E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 65,
+      "uncertainty": {
+        "low": 65,
+        "high": 65,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code UG.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = UG",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618252,UG",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_102_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-102",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kampala.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kampala (iso:UG-102)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618252,3.25747E1,3.228E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_103_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-103",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kiboga.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kiboga (iso:UG-103)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360371,3.20546934E1,7.314072E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_108_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-108",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mukono.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mukono (iso:UG-108)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653128,3.2827213E1,2.29611E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_113_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-113",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Wakiso.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Wakiso (iso:UG-113)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652862,3.2560818E1,3.7961E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_114_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-114",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mityana.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mityana (iso:UG-114)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653298,3.2181696E1,3.65763E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_115_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-115",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Nakaseke.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Nakaseke (iso:UG-115)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653037,3.2397633E1,7.19038E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_117_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-117",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Buikwe.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Buikwe (iso:UG-117)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360105,3.30253808E1,3.08365E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_124_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-124",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Lwengo.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Lwengo (iso:UG-124)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131359961,3.15756915E1,-4.160483E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_201_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-201",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Bugiri.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Bugiri (iso:UG-201)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131361033,3.37443505E1,5.731635E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_202_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-202",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Busia.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Busia (iso:UG-202)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653137,3.4010488E1,3.71151E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_203_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-203",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Iganga.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Iganga (iso:UG-203)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q67773172,3.3569180555556E1,5.6546111111111E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_204_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-204",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Jinja.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Jinja (iso:UG-204)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653135,3.3164436E1,5.14907E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_205_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-205",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kamuli.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kamuli (iso:UG-205)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653412,3.3125692E1,9.42257E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_209_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-209",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mbale.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mbale (iso:UG-209)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q67784154,3.41834396E1,1.0713795E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_210_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-210",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Pallisa.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Pallisa (iso:UG-210)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360294,3.37100326E1,1.1685445E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_214_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-214",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mayuge.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mayuge (iso:UG-214)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653110,3.3663375E1,3.59006E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_307_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-307",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Lira.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Lira (iso:UG-307)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653086,3.2899608E1,2.248165E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_401_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-401",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Bundibugyo.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Bundibugyo (iso:UG-401)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q67783109,3.00619603E1,7.071646E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_403_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-403",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Hoima.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Hoima (iso:UG-403)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653046,3.1348275E1,1.434604E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_404_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-404",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kabale.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kabale (iso:UG-404)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360339,3.0224167E1,-1.2345479E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_405_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-405",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kabarole.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kabarole (iso:UG-405)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360572,3.02636083E1,6.521569E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_410_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-410",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mbarara.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mbarara (iso:UG-410)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q67783632,3.0658574E1,-6.088952E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_413_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-413",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Kamwenge.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Kamwenge (iso:UG-413)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360350,3.04543433E1,1.860449E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_417_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-417",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Isingiro.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Isingiro (iso:UG-417)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360357,3.09485708E1,-7.818386E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ug_425_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UG-425",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Sheema.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Sheema (iso:UG-425)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q131360481,3.032257E1,-6.041724E-1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uy_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UY",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 28,
+      "uncertainty": {
+        "low": 28,
+        "high": 28,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code UY.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = UY",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q3308862,UY",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uy_ca_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UY-CA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Canelones.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Canelones (iso:UY-CA)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q42959230,-5.627885E1,-3.4524E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uy_co_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UY-CO",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Colonia.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Colonia (iso:UY-CO)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q16488673,-5.8288309813896E1,-3.3999585181758E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uy_mo_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UY-MO",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 18,
+      "uncertainty": {
+        "low": 18,
+        "high": 18,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Montevideo.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Montevideo (iso:UY-MO)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q3308862,-5.6177512694761E1,-3.4902664643822E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uy_pa_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UY-PA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Paysandú.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Paysandú (iso:UY-PA)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q118742227,-5.8082372528134E1,-3.2319002503234E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uz_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UZ",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code UZ.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = UZ",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6974177,UZ",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uz_sa_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UZ-SA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Samarqand.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Samarqand (iso:UZ-SA)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q122885062,6.6952089E1,3.965096E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_uz_tk_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:UZ-TK",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Tashkent.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Tashkent (iso:UZ-TK)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6974177,6.92747E1,4.13172E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_va_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code VA.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = VA",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q213678,VA",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ve_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VE",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 27,
+      "uncertainty": {
+        "low": 27,
+        "high": 27,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code VE.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = VE",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q610753,VE",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ve_a_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VE-A",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Capital.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Capital (iso:VE-A)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q610753,-6.69124E1,1.0512E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ve_f_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VE-F",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Bolívar.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Bolívar (iso:VE-F)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q137162834,-6.27116266E1,8.2968035E0",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ve_m_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VE-M",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Miranda.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Miranda (iso:VE-M)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q5727829,-6.6785244958328E1,1.0499025932572E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ve_v_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VE-V",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Zulia.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Zulia (iso:VE-V)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q5728086,-7.1599361111111E1,1.0648972222222E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_vn_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VN",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 93,
+      "uncertainty": {
+        "low": 93,
+        "high": 93,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code VN.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = VN",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618661,VN",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_vn_hn_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VN-HN",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Hanoi.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Hanoi (iso:VN-HN)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618661,1.0584927946703E2,2.1026088867511E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_vn_sg_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VN-SG",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Ho Chi Minh.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Ho Chi Minh (iso:VN-SG)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q56101301,1.06698956E2,1.0774934E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_vu_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VU",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code VU.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = VU",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618517,VU",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_vu_see_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:VU-SEE",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Shefa.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Shefa (iso:VU-SEE)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618517,1.683175E2,-1.77452E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ws_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:WS",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code WS.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = WS",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q621932,WS",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ws_fa_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:WS-FA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Fa'asaleleaga.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Fa'asaleleaga (iso:WS-FA)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q621945,-1.7222035E2,-1.3738253E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_xk_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:XK",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code XK.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = XK",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q856462,XK",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ye_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:YE",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code YE.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = YE",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618450,YE",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hd_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:YE-HD",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Hadhramaut.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Hadhramaut (iso:YE-HD)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q20383644,4.9135070942505E1,1.4530820372902E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sa_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:YE-SA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Amanat Al Asimah (Sana'a city).",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Amanat Al Asimah (Sana'a city) (iso:YE-SA)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q618450,4.42025E1,1.5350833333333E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 156,
+      "uncertainty": {
+        "low": 156,
+        "high": 156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code ZA.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = ZA",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q211497,ZA",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_ec_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-EC",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Eastern Cape.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Eastern Cape (iso:ZA-EC)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6051762,2.6518761E1,-3.3310801E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_gt_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-GT",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 86,
+      "uncertainty": {
+        "low": 86,
+        "high": 86,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Gauteng.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Gauteng (iso:ZA-GT)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6217148,2.8038587E1,-2.6204789E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_lp_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-LP",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Limpopo.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Limpopo (iso:ZA-LP)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q122175006,3.04465E1,-2.29761E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_mp_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-MP",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Mpumalanga.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Mpumalanga (iso:ZA-MP)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q137798888,3.0141925E1,-2.7355922222222E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_nl_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-NL",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside KwaZulu-Natal.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside KwaZulu-Natal (iso:ZA-NL)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q114876076,3.038033E1,-2.960088E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_nw_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-NW",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside North West.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside North West (iso:ZA-NW)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652412,2.3274509E1,-2.5268535E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_za_wc_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZA-WC",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 16,
+      "uncertainty": {
+        "low": 16,
+        "high": 16,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Western Cape.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Western Cape (iso:ZA-WC)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q211497,1.84187E1,-3.39253E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 30,
+      "uncertainty": {
+        "low": 30,
+        "high": 30,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code ZM.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = ZM",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q615527,ZM",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_01_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-01",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Western.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Western (iso:ZM-01)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652693,2.3133755E1,-1.5263374E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_03_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-03",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Eastern.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Eastern (iso:ZM-03)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652602,3.2645034E1,-1.364023E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_04_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-04",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Luapula.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Luapula (iso:ZM-04)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652593,2.8889073E1,-1.1201674E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_05_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-05",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Northern.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Northern (iso:ZM-05)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652600,3.1187269E1,-1.0206335E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_06_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-06",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Northwestern.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Northwestern (iso:ZM-06)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652676,2.4202608E1,-1.3596769E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_07_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-07",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Southern.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Southern (iso:ZM-07)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68652590,2.6981239E1,-1.6809459E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_08_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-08",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Copperbelt.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Copperbelt (iso:ZM-08)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q68653362,2.8419676E1,-1.3137642E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zm_09_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZM-09",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Lusaka.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Lusaka (iso:ZM-09)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q615527,2.8331043888889E1,-1.5394408055556E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zw_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZW",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 13,
+      "uncertainty": {
+        "low": 13,
+        "high": 13,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the Wikidata items (instances of library, wd:Q7075, and subclasses) whose country (P17) has ISO 3166-1 alpha-2 code ZW.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. An item located in two countries is counted in both."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query A (library_A.csv), rows with iso = ZW",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6974180,ZW",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Fiso+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+wdt%3AP17+%3Fc+.%0A++%3Fc+wdt%3AP297+%3Fiso+.%0A%7D"
+      }
+    },
+    {
+      "id": "obs_iso_zw_bu_culture_library_2026_wikidata_2026_q7075_librarie",
+      "region_id": "iso:ZW-BU",
+      "entity_id": "culture.library",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-11",
+        "counted_at_end": "2026-12-11",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the points in the list (one coordinate per Wikidata item, instances of library and subclasses) that fall inside Bulawayo.",
+        "coverage_notes": "Items recorded in Wikidata as library (including subclasses); coverage is uneven between countries, so this is a lower bound, not an official count. Queried live on 2026-12-12 (clock date capped at 2026-12-11); items with a Wikidata end date (P576) excluded. Excluded subclasses: wd:Q19860854, wd:Q55097243, wd:Q15893266. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders; items without coordinates are not counted at province level."
+      },
+      "citation": {
+        "source_id": "src_wikidata_2026_q7075_libraries",
+        "locator": "Wikidata SPARQL query B (library_B.csv), points inside Bulawayo (iso:ZW-BU)",
+        "verbatim_excerpt": "http://www.wikidata.org/entity/Q6974180,2.85919E1,-2.01623E1",
+        "direct_url": "https://query.wikidata.org/sparql?query=SELECT+DISTINCT+%3Fitem+%3Flon+%3Flat+WHERE+%7B%0A++%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ7075+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+wdt%3AP576+%3Fended+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ19860854+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ55097243+.+%7D%0A++MINUS+%7B+%3Fitem+wdt%3AP31%2Fwdt%3AP279%2A+wd%3AQ15893266+.+%7D%0A++%3Fitem+p%3AP625+%3Fst+.%0A++%3Fst+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv+.%0A++%3Fcv+wikibase%3AgeoLongitude+%3Flon+%3B+wikibase%3AgeoLatitude+%3Flat+.%0A++FILTER+NOT+EXISTS+%7B+%3Fitem+p%3AP625+%3Fst2+.+%3Fst2+a+wikibase%3ABestRank+%3B+psv%3AP625+%3Fcv2+.+FILTER%28STR%28%3Fcv2%29+%3C+STR%28%3Fcv%29%29+%7D%0A%7D"
+      }
+    }
+  ]
+}

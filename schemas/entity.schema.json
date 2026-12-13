@@ -47,6 +47,10 @@
       "type": "string",
       "minLength": 1
     },
+    "additive": {
+      "type": "boolean",
+      "description": "Whether counts of this kind add up across places. Default true when absent. False for kinds where the same item is counted in several places (a species lives in many countries, a language is spoken in many): reconcile then never sums children into a parent, infers a missing child as parent minus siblings, or splits a total by a proxy share, and the site shows no partial sums, shares or per-capita ratios for it."
+    },
     "description": {
       "type": "string",
       "minLength": 10

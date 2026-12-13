@@ -1,0 +1,972 @@
+{
+  "changeset_id": "cs_2026_12_11_9300_census_households_household_with_bicycle",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "census-households"
+  },
+  "summary": "Census household amenities and population characteristics by first-level region (household.with_bicycle, 33 observations)",
+  "sources": [
+    {
+      "id": "src_inegi_2013_censo_2010_iter",
+      "title": "Censo de Población y Vivienda 2010, Principales resultados por localidad (ITER), state and national totals",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/ccpv/2010/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2013-06-26"
+    },
+    {
+      "id": "src_ibge_2012_censo_2010_sidra",
+      "title": "Censo Demográfico 2010, Resultados Gerais da Amostra (SIDRA tables 3392 and 3326)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/3392",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_ibge_2024_censo_2022_sidra",
+      "title": "Censo Demográfico 2022, SIDRA tables 9936 (households with internet) and 10130 (persons with disability)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://sidra.ibge.gov.br/tabela/9936",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_knbs_2019_phc_vol4",
+      "title": "2019 Kenya Population and Housing Census, Volume IV: Distribution of Population by Socio-Economic Characteristics",
+      "publisher": "Kenya National Bureau of Statistics (KNBS)",
+      "url": "https://www.knbs.or.ke/2019-kenya-population-and-housing-census-reports/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2020-02-21"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_mx_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 7469168,
+      "uncertainty": {
+        "low": 7469168,
+        "high": 7469168,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Total nacional."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=00 Total nacional, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "16651199,16340788,4227460,7469168,23772973"
+      }
+    },
+    {
+      "id": "obs_iso_mx_agu_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 105752,
+      "uncertainty": {
+        "low": 105752,
+        "high": 105752,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Aguascalientes."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=01 Aguascalientes, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "238571,240381,45642,105752,312002"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 155157,
+      "uncertainty": {
+        "low": 155157,
+        "high": 155157,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Baja California."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=02 Baja California, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "730313,800176,66156,155157,740452"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 28452,
+      "uncertainty": {
+        "low": 28452,
+        "high": 28452,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Baja California Sur."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=03 Baja California Sur, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "115666,161315,18099,28452,142908"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 62159,
+      "uncertainty": {
+        "low": 62159,
+        "high": 62159,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Campeche."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=04 Campeche, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "86222,89762,64350,62159,136266"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 125791,
+      "uncertainty": {
+        "low": 125791,
+        "high": 125791,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Chihuahua."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=08 Chihuahua, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "822240,783621,77198,125791,795328"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 187556,
+      "uncertainty": {
+        "low": 187556,
+        "high": 187556,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Chiapas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=07 Chiapas, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "245672,284758,153101,187556,734149"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 550349,
+      "uncertainty": {
+        "low": 550349,
+        "high": 550349,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Ciudad de México."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=09 Ciudad de México, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "1843092,1289361,214550,550349,2165974"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-COA",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 167028,
+      "uncertainty": {
+        "low": 167028,
+        "high": 167028,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Coahuila de Zaragoza."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=05 Coahuila de Zaragoza, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "574724,554420,67634,167028,642682"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-COL",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 41614,
+      "uncertainty": {
+        "low": 41614,
+        "high": 41614,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Colima."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=06 Colima, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "98535,117854,36845,41614,155254"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 128226,
+      "uncertainty": {
+        "low": 128226,
+        "high": 128226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Durango."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=10 Durango, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "273963,273559,58736,128226,317430"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 87178,
+      "uncertainty": {
+        "low": 87178,
+        "high": 87178,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Guerrero."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=12 Guerrero, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "196137,234609,102923,87178,470329"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 582048,
+      "uncertainty": {
+        "low": 582048,
+        "high": 582048,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Guanajuato."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=11 Guanajuato, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "808648,803507,294365,582048,1133149"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-HID",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 192405,
+      "uncertainty": {
+        "low": 192405,
+        "high": 192405,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Hidalgo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=13 Hidalgo, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "297266,378990,86059,192405,579898"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 604756,
+      "uncertainty": {
+        "low": 604756,
+        "high": 604756,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Jalisco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=14 Jalisco, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "1325678,1303944,391395,604756,1697894"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 1186929,
+      "uncertainty": {
+        "low": 1186929,
+        "high": 1186929,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for México."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=15 México, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "2260210,1943484,465964,1186929,3377753"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 277661,
+      "uncertainty": {
+        "low": 277661,
+        "high": 277661,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Michoacán de Ocampo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=16 Michoacán de Ocampo, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "543288,617989,234914,277661,856942"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 101999,
+      "uncertainty": {
+        "low": 101999,
+        "high": 101999,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Morelos."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=17 Morelos, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "232525,234837,77104,101999,389920"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 84018,
+      "uncertainty": {
+        "low": 84018,
+        "high": 84018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Nayarit."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=18 Nayarit, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "150052,164221,82182,84018,225455"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 190686,
+      "uncertainty": {
+        "low": 190686,
+        "high": 190686,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Nuevo León."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=19 Nuevo León, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "1072793,967690,95689,190686,1130889"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 199837,
+      "uncertainty": {
+        "low": 199837,
+        "high": 199837,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Oaxaca."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=20 Oaxaca, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "220657,278781,147417,199837,650517"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 450879,
+      "uncertainty": {
+        "low": 450879,
+        "high": 450879,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Puebla."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=21 Puebla, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "555735,606174,146307,450879,1207892"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 115638,
+      "uncertainty": {
+        "low": 115638,
+        "high": 115638,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Querétaro."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=22 Querétaro, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "373352,392533,50989,115638,478800"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 150328,
+      "uncertainty": {
+        "low": 150328,
+        "high": 150328,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Quintana Roo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=23 Quintana Roo, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "223563,220338,107092,150328,331680"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 188691,
+      "uncertainty": {
+        "low": 188691,
+        "high": 188691,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Sinaloa."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=25 Sinaloa, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "414109,489427,159343,188691,490436"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 233051,
+      "uncertainty": {
+        "low": 233051,
+        "high": 233051,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for San Luis Potosí."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=24 San Luis Potosí, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "359166,386940,130422,233051,520051"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SON",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 155499,
+      "uncertainty": {
+        "low": 155499,
+        "high": 155499,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Sonora."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=26 Sonora, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "506681,563154,69204,155499,579876"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 142809,
+      "uncertainty": {
+        "low": 142809,
+        "high": 142809,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Tabasco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=27 Tabasco, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "183733,187066,116610,142809,344130"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 166721,
+      "uncertainty": {
+        "low": 166721,
+        "high": 166721,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Tamaulipas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=28 Tamaulipas, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "533911,627184,70494,166721,653216"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 108373,
+      "uncertainty": {
+        "low": 108373,
+        "high": 108373,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Tlaxcala."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=29 Tlaxcala, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "104917,134337,28213,108373,246504"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-VER",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 302473,
+      "uncertainty": {
+        "low": 302473,
+        "high": 302473,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Veracruz de Ignacio de la Llave."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=30 Veracruz de Ignacio de la Llave, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "752604,690480,320707,302473,1516111"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 258750,
+      "uncertainty": {
+        "low": 258750,
+        "high": 258750,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Yucatán."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=31 Yucatán, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "273848,252625,156990,258750,434551"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_household_with_bicycle_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "household.with_bicycle",
+      "breakdown": {},
+      "value": 136355,
+      "uncertainty": {
+        "low": 136355,
+        "high": 136355,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_BICI: viviendas particulares habitadas con bicicleta como medio de transporte; INEGI treats each occupied private dwelling as one census household. Total row for Zacatecas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=32 Zacatecas, MUN=000, LOC=0000 (total), column VPH_BICI",
+        "verbatim_excerpt": "233328,267271,90766,136355,314535"
+      }
+    }
+  ]
+}

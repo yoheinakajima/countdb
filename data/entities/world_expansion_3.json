@@ -71,6 +71,91 @@
           "t_households_as_employers",
           "u_extraterritorial"
         ]
+      },
+      "age_group_labour": {
+        "label": "Age (labour force groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_plus"
+        ],
+        "description": "Five-year age groups from 15, as ILO labour statistics publish them."
+      },
+      "occupation_isco08": {
+        "label": "Occupation (ISCO-08 major group)",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "managers",
+          "professionals",
+          "technicians_associate_professionals",
+          "clerical_support",
+          "service_sales",
+          "skilled_agricultural",
+          "craft_trades",
+          "plant_machine_operators",
+          "elementary_occupations",
+          "armed_forces"
+        ],
+        "description": "ISCO-08 major groups; workers not classifiable by occupation are left out."
+      },
+      "status_in_employment": {
+        "label": "Status in employment",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "employees",
+          "employers",
+          "own_account_workers",
+          "contributing_family_workers"
+        ],
+        "description": "ICSE-93 status groups; workers not classifiable by status are left out."
+      },
+      "sector_aggregate": {
+        "label": "Sector (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "agriculture",
+          "manufacturing",
+          "construction",
+          "mining_utilities",
+          "trade_transport_business",
+          "public_social_services"
+        ],
+        "description": "ILO's aggregate economic activities: agriculture; manufacturing; construction; mining, quarrying and utilities; trade, transport, accommodation, food and business services; public administration, community, social and other services."
+      },
+      "education_aggregate": {
+        "label": "Education level (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "less_than_basic",
+          "basic",
+          "intermediate",
+          "advanced",
+          "level_not_stated"
+        ],
+        "description": "ILO's aggregate education levels (ISCED-11: less than basic = no schooling or below primary; basic = primary and lower secondary; intermediate = upper and post-secondary non-tertiary; advanced = tertiary)."
+      },
+      "urbanization": {
+        "label": "Urban or rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
+        ]
       }
     }
   },
@@ -105,6 +190,59 @@
           "female",
           "male"
         ]
+      },
+      "age_group_labour": {
+        "label": "Age (labour force groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_plus"
+        ],
+        "description": "Five-year age groups from 15, as ILO labour statistics publish them."
+      },
+      "education_aggregate": {
+        "label": "Education level (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "less_than_basic",
+          "basic",
+          "intermediate",
+          "advanced",
+          "level_not_stated"
+        ],
+        "description": "ILO's aggregate education levels (ISCED-11: less than basic = no schooling or below primary; basic = primary and lower secondary; intermediate = upper and post-secondary non-tertiary; advanced = tertiary)."
+      },
+      "unemployment_duration": {
+        "label": "Duration of unemployment",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "months_00_06",
+          "months_06_12",
+          "months_12_plus",
+          "duration_not_stated"
+        ],
+        "description": "ILO's aggregate durations: under 6 months, 6 to under 12 months, 12 months or more (long-term), not stated."
+      },
+      "urbanization": {
+        "label": "Urban or rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
+        ]
       }
     }
   },
@@ -128,7 +266,18 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.undernourished",
@@ -160,6 +309,7 @@
     "category": "animals_biosphere",
     "parent_entity_id": null,
     "unit": "species",
+    "additive": false,
     "description": "Native mammal species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
     "aliases": [
       "endangered mammals",
@@ -181,6 +331,7 @@
     "category": "animals_biosphere",
     "parent_entity_id": null,
     "unit": "species",
+    "additive": false,
     "description": "Native bird species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
     "aliases": [
       "endangered birds",
@@ -202,6 +353,7 @@
     "category": "animals_biosphere",
     "parent_entity_id": null,
     "unit": "species",
+    "additive": false,
     "description": "Native fish species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
     "aliases": [
       "endangered fish",
@@ -223,6 +375,7 @@
     "category": "animals_biosphere",
     "parent_entity_id": null,
     "unit": "species",
+    "additive": false,
     "description": "Native higher-plant species assessed as Critically Endangered, Endangered or Vulnerable on the IUCN Red List.",
     "aliases": [
       "endangered plants",
@@ -435,7 +588,8 @@
       "global",
       "country",
       "admin1",
-      "admin2"
+      "admin2",
+      "locality"
     ],
     "breakdown_dimensions": {
       "fuel_type": {
@@ -475,7 +629,8 @@
     "target_levels": [
       "global",
       "country",
-      "admin1"
+      "admin1",
+      "locality"
     ]
   },
   {
@@ -497,7 +652,8 @@
     "target_levels": [
       "global",
       "country",
-      "admin1"
+      "admin1",
+      "locality"
     ]
   },
   {
@@ -519,7 +675,8 @@
     "target_levels": [
       "global",
       "country",
-      "admin1"
+      "admin1",
+      "locality"
     ]
   },
   {

@@ -1,0 +1,978 @@
+{
+  "changeset_id": "cs_2026_12_11_14800_latam_mexico_economy_farm",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "latam-mexico"
+  },
+  "summary": "Mexico state-level counts from INEGI and SEP: census 2020 population by sex and age, economic and agricultural censuses, schools (economy.farm, 32 observations)",
+  "sources": [
+    {
+      "id": "src_inegi_2021_censo_2020_tabulados_basico_edad_sexo",
+      "title": "Censo de Población y Vivienda 2020, Tabulados del Cuestionario Básico: Población 02 (sexo y grupos quinquenales de edad por municipio)",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/ccpv/2020/#tabulados",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-01-25"
+    },
+    {
+      "id": "src_inegi_2023_censo_agropecuario_2022",
+      "title": "Censo Agropecuario 2022, tabulados: Cuadro ca2022_03, Unidades de producción agropecuaria y forestal por entidad federativa",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/ca/2022/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-21"
+    },
+    {
+      "id": "src_inegi_2026_denue_11_2026",
+      "title": "Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2026, state CSV downloads",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/programas/denue/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-25"
+    },
+    {
+      "id": "src_sep_2025_estadistica_educativa_entidades",
+      "title": "Estadística educativa por entidad federativa, ciclo escolar 2025-2026",
+      "publisher": "Secretaría de Educación Pública, Dirección General de Planeación, Programación y Estadística Educativa",
+      "url": "https://planeacion.sep.gob.mx/EntidadFederativa25.aspx",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-09-04"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_mx_agu_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 19648,
+      "uncertainty": {
+        "low": 19648,
+        "high": 19648,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Aguascalientes\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Aguascalientes\t24340\t19648\t12\t4680",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 7777,
+      "uncertainty": {
+        "low": 7777,
+        "high": 7777,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Baja California\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Baja California\t11191\t7777\t39\t3375",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 4606,
+      "uncertainty": {
+        "low": 4606,
+        "high": 4606,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Baja California Sur\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Baja California Sur\t6337\t4606\t25\t1706",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 53018,
+      "uncertainty": {
+        "low": 53018,
+        "high": 53018,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Campeche\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Campeche\t55120\t53018\t75\t2027",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 85628,
+      "uncertainty": {
+        "low": 85628,
+        "high": 85628,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Chihuahua\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Chihuahua\t101708\t85628\t202\t15878",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 492046,
+      "uncertainty": {
+        "low": 492046,
+        "high": 492046,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Chiapas\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Chiapas\t507377\t492046\t47\t15284",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 11410,
+      "uncertainty": {
+        "low": 11410,
+        "high": 11410,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Ciudad de México\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Ciudad de México\t13263\t11410\t24\t1829",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-COA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 26189,
+      "uncertainty": {
+        "low": 26189,
+        "high": 26189,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Coahuila de Zaragoza\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Coahuila de Zaragoza\t37536\t26189\t37\t11310",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-COL",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 14476,
+      "uncertainty": {
+        "low": 14476,
+        "high": 14476,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Colima\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Colima\t15496\t14476\t3\t1017",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 91425,
+      "uncertainty": {
+        "low": 91425,
+        "high": 91425,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Durango\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Durango\t103857\t91425\t789\t11643",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 299587,
+      "uncertainty": {
+        "low": 299587,
+        "high": 299587,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Guerrero\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Guerrero\t326472\t299587\t156\t26729",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 159838,
+      "uncertainty": {
+        "low": 159838,
+        "high": 159838,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Guanajuato\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Guanajuato\t215490\t159838\t39\t55613",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-HID",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 214374,
+      "uncertainty": {
+        "low": 214374,
+        "high": 214374,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Hidalgo\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Hidalgo\t242145\t214374\t153\t27618",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 179732,
+      "uncertainty": {
+        "low": 179732,
+        "high": 179732,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Jalisco\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Jalisco\t190657\t179732\t137\t10788",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 399260,
+      "uncertainty": {
+        "low": 399260,
+        "high": 399260,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"México\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "México\t473484\t399260\t389\t73835",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 228603,
+      "uncertainty": {
+        "low": 228603,
+        "high": 228603,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Michoacán de Ocampo\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Michoacán de Ocampo\t260419\t228603\t517\t31299",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 63768,
+      "uncertainty": {
+        "low": 63768,
+        "high": 63768,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Morelos\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Morelos\t67559\t63768\t53\t3738",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 74702,
+      "uncertainty": {
+        "low": 74702,
+        "high": 74702,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Nayarit\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Nayarit\t82494\t74702\t62\t7730",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 28097,
+      "uncertainty": {
+        "low": 28097,
+        "high": 28097,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Nuevo León\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Nuevo León\t44191\t28097\t66\t16028",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 380061,
+      "uncertainty": {
+        "low": 380061,
+        "high": 380061,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Oaxaca\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Oaxaca\t409554\t380061\t146\t29347",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 457612,
+      "uncertainty": {
+        "low": 457612,
+        "high": 457612,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Puebla\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Puebla\t490925\t457612\t260\t33053",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 42471,
+      "uncertainty": {
+        "low": 42471,
+        "high": 42471,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Querétaro\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Querétaro\t59664\t42471\t46\t17147",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 27295,
+      "uncertainty": {
+        "low": 27295,
+        "high": 27295,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Quintana Roo\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Quintana Roo\t28197\t27295\t104\t798",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 95201,
+      "uncertainty": {
+        "low": 95201,
+        "high": 95201,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Sinaloa\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Sinaloa\t108401\t95201\t20\t13180",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 138109,
+      "uncertainty": {
+        "low": 138109,
+        "high": 138109,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"San Luis Potosí\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "San Luis Potosí\t203256\t138109\t60\t65087",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-SON",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 38039,
+      "uncertainty": {
+        "low": 38039,
+        "high": 38039,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Sonora\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Sonora\t39788\t38039\t18\t1731",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 125011,
+      "uncertainty": {
+        "low": 125011,
+        "high": 125011,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Tabasco\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Tabasco\t132432\t125011\t4\t7417",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 65328,
+      "uncertainty": {
+        "low": 65328,
+        "high": 65328,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Tamaulipas\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Tamaulipas\t82599\t65328\t59\t17212",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 88466,
+      "uncertainty": {
+        "low": 88466,
+        "high": 88466,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Tlaxcala\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Tlaxcala\t95747\t88466\t46\t7235",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-VER",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 521503,
+      "uncertainty": {
+        "low": 521503,
+        "high": 521503,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Veracruz de Ignacio de la Llave\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Veracruz de Ignacio de la Llave\t551221\t521503\t91\t29627",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 58036,
+      "uncertainty": {
+        "low": 58036,
+        "high": 58036,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Yucatán\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Yucatán\t60315\t58036\t47\t2232",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_economy_farm_2022_inegi_2023_censo_agropecuari",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "economy.farm",
+      "breakdown": {},
+      "value": 137818,
+      "uncertainty": {
+        "low": 137818,
+        "high": 137818,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-10-01",
+        "counted_at_end": "2022-09-30",
+        "reported_at": "2023-11-21",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo Agropecuario 2022 enumerated every agricultural, livestock and forestry production unit in Mexico over October 2021 to September 2022; the state tabulado gives active agricultural production units per state.",
+        "coverage_notes": "Column B 'Unidades de producción agropecuaria activas' (active agricultural and livestock production units). Excludes forestry-only units and units wholly at rest, which the table lists separately and are not added. Reference period 1 Oct 2021 to 30 Sep 2022. Data rows extracted verbatim from the tabulado (first five columns) into the .tsv."
+      },
+      "citation": {
+        "source_id": "src_inegi_2023_censo_agropecuario_2022",
+        "locator": "Cuadro ca2022_03, row \"Zacatecas\", column B (Unidades de producción: Activas agropecuarias)",
+        "verbatim_excerpt": "Zacatecas\t153107\t137818\t37\t15252",
+        "direct_url": "https://www.inegi.org.mx/contenidos/programas/ca/2022/tabulados/ca2022_03.xlsx"
+      }
+    }
+  ]
+}

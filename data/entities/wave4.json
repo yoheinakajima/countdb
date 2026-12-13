@@ -38,7 +38,8 @@
     "target_levels": [
       "global",
       "continent",
-      "country"
+      "country",
+      "admin1"
     ],
     "inclusion_criteria": "UNHCR 'IDPs of concern' or IDMC stock figures; say which in coverage_notes."
   },
@@ -103,7 +104,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.teacher.pre_primary",
@@ -125,7 +137,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.teacher.tertiary",
@@ -148,7 +171,18 @@
       "continent",
       "country",
       "admin1"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.physiotherapist",
@@ -875,28 +909,6 @@
     "aliases": [
       "civil aircraft register",
       "N-numbered aircraft"
-    ],
-    "proxy_entity_id": "human",
-    "fill_phase": 2,
-    "priority_weight": 1.0,
-    "refresh_cadence_days": 365,
-    "target_levels": [
-      "country",
-      "admin1",
-      "admin2"
-    ]
-  },
-  {
-    "id": "infrastructure.communication_tower",
-    "name": "Registered Antenna Towers",
-    "category": "technology_communications",
-    "parent_entity_id": null,
-    "unit": "structures",
-    "description": "Antenna structures registered with the national telecom regulator (US: FCC Antenna Structure Registration).",
-    "aliases": [
-      "cell towers",
-      "radio towers",
-      "antenna structures"
     ],
     "proxy_entity_id": "human",
     "fill_phase": 2,

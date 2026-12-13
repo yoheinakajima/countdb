@@ -15,14 +15,6 @@ def _days_between(d1: str, d2: str) -> int:
     return abs((date.fromisoformat(d1) - date.fromisoformat(d2)).days)
 
 
-def _neighbours(end: str, items: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
-    """The latest of items counted before `end` and the earliest after it, each within 545 days, or None."""
-    before = [o for o in items if o["clocks"]["counted_at_end"] < end and _days_between(end, o["clocks"]["counted_at_end"]) <= 545]
-    after = [o for o in items if o["clocks"]["counted_at_end"] > end and _days_between(end, o["clocks"]["counted_at_end"]) <= 545]
-    return (max(before, key=lambda o: o["clocks"]["counted_at_end"]) if before else None,
-            min(after, key=lambda o: o["clocks"]["counted_at_end"]) if after else None)
-
-
 def _intervals_overlap(low1: float, high1: float, low2: float, high2: float) -> bool:
     return max(low1, low2) <= min(high1, high2)
 
@@ -30,6 +22,25 @@ def _intervals_overlap(low1: float, high1: float, low2: float, high2: float) -> 
 def _inherited_pts(inputs: list[dict[str, Any]], field: str, default: float) -> float:
     vals = [float(inp["score"][field]) for inp in inputs if "score" in inp]
     return round(sum(vals) / len(vals), 2) if vals else default
+
+
+def _one_count(records: list[dict[str, Any]]) -> bool:
+    """True when a total and its known parts come from one count: direct observations citing the same
+    source, or different publications of one complete enumeration (a census and a statistics office's
+    tables built from it, all dated the census day). A residual is only as good as the agreement between
+    the total and its parts; parts and total from different counts (a survey's age bands under a modelled
+    national total) differ by more than the piece left over, so the gap would be reported as that piece.
+    For the same reason parts that do not add up to a total are a conflict only when they are one count."""
+    sources, ends, complete = set(), set(), True
+    for r in records:
+        if r.get("is_inferred"):
+            return False
+        sources.add((r.get("citation") or {}).get("source_id"))
+        ends.add(r["clocks"]["counted_at_end"])
+        complete = complete and (r.get("methodology") or {}).get("type") == "census_complete"
+    if None in sources:
+        return False
+    return len(sources) == 1 or (complete and len(ends) == 1)
 
 
 def reconcile_repository(
@@ -41,7 +52,23 @@ def reconcile_repository(
     as_of_date = as_of or policy.get("as_of_default", "2026-12-11")
     tol = float(policy["reconciliation"]["conflict_relative_tolerance"])
     max_spread = int(policy["reconciliation"]["rollup_max_clock_spread_days"])
+    # A residual subtracts known parts from a total, so figures from different dates would count the
+    # change between those dates as part of the missing piece (a year of population growth read as
+    # people over 85). Residuals therefore need their inputs dated much closer together than sums do.
+    residual_spread = int(policy["reconciliation"].get("residual_max_clock_spread_days", max_spread))
+    # Parts and a total that agree corroborate each other across up to max_spread days, but a
+    # disagreement is only reported when both describe the same period: a 2021 age breakdown under
+    # a 2024 total differs by three years of growth, which is not a conflict between sources.
+    sum_conflict_spread = int(policy["reconciliation"].get("sum_conflict_max_clock_spread_days", max_spread))
+    # Two sources' figures are compared only when they were counted at most this far apart: a year
+    # of growth, ageing between age bands or a release revision is not a disagreement between sources.
+    cross_gap = int(policy["reconciliation"].get("cross_source_max_clock_gap_days", 90))
     proxy_margin = float(policy["reconciliation"]["proxy_uncertainty_margin"])
+
+    # Kinds that do not add up across places (a species lives in many countries; a language is spoken
+    # in many): `"additive": false` on the entity. They get no geographic rollup, residual, partition
+    # check or proxy disaggregation; breakdowns within one place are unaffected.
+    non_additive = {eid for eid, e in state.entities.items() if e.get("additive") is False}
 
     conflicts: list[dict[str, Any]] = []
     seen_conflict_keys: set[str] = set()
@@ -65,26 +92,43 @@ def reconcile_repository(
     obs_corr_status: dict[str, str] = {}
     cell_has_conflict: set[tuple[str, str, str]] = set()
 
+    publisher_keys: dict[str, str | None] = {}
+
+    def publisher_key(source_id: str) -> str | None:
+        """The source registry's publisher, ignoring case and spacing (None when it has none)."""
+        if source_id not in publisher_keys:
+            pub = (state.sources.get(source_id) or {}).get("publisher")
+            key = " ".join(pub.split()).casefold() if isinstance(pub, str) else ""
+            publisher_keys[source_id] = key or None
+        return publisher_keys[source_id]
+
     def comparable_pairs(items: list[dict[str, Any]]):
         """Pairs of figures for one cell that ought to agree.
 
-        One source's figures under ~10 months apart (a revision, a second table) are compared;
-        a year or more apart they are a time series. Across sources, each figure is set against
-        the other source's figure closest in time, so two long yearly series are compared year by
-        year rather than every year against its neighbours, where growth alone looks like
-        disagreement. A figure in a year the other series skips is set against the years on both
-        sides of it (the third item: those two figures, else None).
+        One source's figures for the same date (a revision, a second table) are compared. So are a
+        source's only two figures under ~10 months apart (a compendium quoting two surveys); once a
+        source has three or more dated figures for the cell it publishes a series, and figures for
+        different dates are its time series, however close (IOM displacement rounds come weeks
+        apart). Across sources, each figure is set against the other source's figure closest in
+        time, so two long yearly series are compared year by year rather than every year against
+        its neighbours, and only when the two were counted at most `cross_gap` days apart: a
+        figure for a year the other source skips has nothing of the same period to be set against.
+        Two sources with the same publisher (successive releases of a yearbook, each registered as
+        a source of its own) are one series: compared for the same date (a revision), never across
+        dates, where the later release's figure is simply the series' next value.
         """
         by_src: dict[str, list[dict[str, Any]]] = {}
         for o in items:
             by_src.setdefault(o["citation"]["source_id"], []).append(o)
-        seen: set[tuple[str, ...]] = set()
+        seen: set[tuple[str, str]] = set()
         for src_items in by_src.values():
+            few = len(src_items) == 2
             for i in range(len(src_items)):
                 for j in range(i + 1, len(src_items)):
                     o1, o2 = src_items[i], src_items[j]
-                    if _days_between(o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]) < 300:
-                        yield o1, o2, None
+                    e1, e2 = o1["clocks"]["counted_at_end"], o2["clocks"]["counted_at_end"]
+                    if e1 == e2 or (few and _days_between(e1, e2) < 300):
+                        yield o1, o2
         srcs = sorted(by_src)
         span = {s: (min(o["clocks"]["counted_at_end"] for o in v), max(o["clocks"]["counted_at_end"] for o in v))
                 for s, v in by_src.items()}
@@ -95,57 +139,36 @@ def reconcile_repository(
                 # begins) are one series with a break, not two sources disagreeing.
                 if len(by_src[srcs[a]]) > 1 and len(by_src[srcs[b]]) > 1 and (a1 < b0 or b1 < a0):
                     continue
+                pub = publisher_key(srcs[a])
+                max_gap = 0 if pub is not None and pub == publisher_key(srcs[b]) else cross_gap
                 for xs, ys in ((by_src[srcs[a]], by_src[srcs[b]]), (by_src[srcs[b]], by_src[srcs[a]])):
                     for o1 in xs:
                         end1 = o1["clocks"]["counted_at_end"]
                         o2 = min(ys, key=lambda o: _days_between(end1, o["clocks"]["counted_at_end"]))
-                        gap = _days_between(end1, o2["clocks"]["counted_at_end"])
-                        if gap > 545:
+                        if _days_between(end1, o2["clocks"]["counted_at_end"]) > max_gap:
                             continue
-                        # A figure for a year the other series skips (one before it and one after, none
-                        # within six months) is set against both neighbours, not against one of them:
-                        # a year's growth alone would otherwise look like disagreement.
-                        if gap > 180:
-                            ob, oa = _neighbours(end1, ys)
-                            if ob and oa:
-                                key = (o1["id"], ob["id"], oa["id"])
-                                if key not in seen:
-                                    seen.add(key)
-                                    yield o1, o2, (ob, oa)
-                                continue
-                            # The other way round: o2 sits in a year o1's series skips, or nearer another
-                            # of its figures; that comparison is made from o2's side.
-                            end2 = o2["clocks"]["counted_at_end"]
-                            if all(_neighbours(end2, xs)) or min(_days_between(end2, x["clocks"]["counted_at_end"]) for x in xs) < gap:
-                                continue
                         pair = (o1["id"], o2["id"]) if o1["id"] < o2["id"] else (o2["id"], o1["id"])
                         if pair not in seen:
                             seen.add(pair)
-                            yield o1, o2, None
+                            yield o1, o2
 
     for cell, items in cell_raw.items():
         if len(items) < 2:
             continue
         # One conflict per cell and pair of sources, however many of their years disagree.
         groups: dict[tuple[str, str], list[tuple[float, dict[str, Any], dict[str, Any]]]] = {}
-        for o1, o2, bracket in comparable_pairs(items):
+        for o1, o2 in comparable_pairs(items):
             u1, u2 = o1["uncertainty"], o2["uncertainty"]
             v1, v2 = float(o1["value"]), float(o2["value"])
-            if bracket:
-                # Consistent when it lies between the neighbours; otherwise as far off as the nearer bound.
-                lo = min(float(o["value"]) for o in bracket)
-                hi = max(float(o["value"]) for o in bracket)
-                v2 = min(max(v1, lo), hi)
-                # Report it against the neighbour it is nearer to, so the two figures shown give the percentage.
-                o2 = min(bracket, key=lambda o: abs(float(o["value"]) - v1))
-                rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
-                overlap = _intervals_overlap(u1["low"], u1["high"], min(float(o["uncertainty"]["low"]) for o in bracket),
-                                             max(float(o["uncertainty"]["high"]) for o in bracket))
-            else:
-                rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
-                overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
+            rel_diff = abs(v1 - v2) / max(1.0, min(v1, v2))
+            overlap = _intervals_overlap(u1["low"], u1["high"], u2["low"], u2["high"])
             s1, s2 = o1["citation"]["source_id"], o2["citation"]["source_id"]
             if not overlap and rel_diff > tol:
+                # A zero against a count is more often a missing figure recorded as 0 than a
+                # disagreement, and between two counts under 100 a few items more or fewer make a
+                # large percentage: neither is tested for divergence (agreement still corroborates).
+                if v1 == 0 or v2 == 0 or (v1 < 100 and v2 < 100):
+                    continue
                 obs_corr_status[o1["id"]] = "conflicted"
                 obs_corr_status[o2["id"]] = "conflicted"
                 groups.setdefault((min(s1, s2), max(s1, s2)), []).append((rel_diff, o1, o2))
@@ -215,7 +238,9 @@ def reconcile_repository(
             if _days_between(r["clocks"]["counted_at_end"], newest_date) <= 365
         ]
         candidates.sort(key=lambda r: (r["score"]["effective_score"], r["clocks"]["counted_at_end"]), reverse=True)
-        best_cells[cell] = dict(candidates[0])
+        # The best record itself, not a copy: the only later change to it (a corroborated score) is
+        # made to the observation's own record anyway.
+        best_cells[cell] = candidates[0]
 
     inferred_records: list[dict[str, Any]] = []
 
@@ -353,7 +378,8 @@ def reconcile_repository(
                                 inferred_records.append(rec)
                                 changed = True
                             elif total_rec and (total_rec.get("lineage") or {}).get("dimension") != dim_key:
-                                gap = _days_between(max(ends), total_rec["clocks"]["counted_at_end"])
+                                t_end = total_rec["clocks"]["counted_at_end"]
+                                gap = _days_between(max(ends), t_end)
                                 if gap <= max_spread:
                                     t_val = float(total_rec["value"])
                                     rel_diff = abs(v_sum - t_val) / max(1.0, t_val)
@@ -365,7 +391,12 @@ def reconcile_repository(
                                         mark_corroborated(total_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    else:
+                                    # A disagreement is a conflict only between a total and its own
+                                    # parts: one count, as for a residual (a modelled total over a
+                                    # survey's buckets differs by definition), with the earliest
+                                    # bucket as well as the latest counted near the total.
+                                    elif (max(gap, _days_between(min(ends), t_end)) <= sum_conflict_spread
+                                          and _one_count([total_rec] + inputs)):
                                         cell_has_conflict.add(total_cell)
                                         add_conflict(
                                             "breakdown_sum_mismatch",
@@ -393,7 +424,8 @@ def reconcile_repository(
                         all_dates = [total_rec["clocks"]["counted_at_end"]] + [
                             inp["clocks"]["counted_at_end"] for inp in known_inputs
                         ]
-                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                        if (_days_between(min(all_dates), max(all_dates)) <= residual_spread
+                                and _one_count([total_rec] + known_inputs)):
                             known_sum = sum(float(inp["value"]) for inp in known_inputs)
                             res_val = float(total_rec["value"]) - known_sum
                             if res_val < 0:
@@ -474,6 +506,8 @@ def reconcile_repository(
                         candidate_slices.add((c_eid, c_bkey))
 
                 for eid, bkey in sorted(candidate_slices):
+                    if eid in non_additive:
+                        continue
                     parent_cell = (parent_id, eid, bkey)
                     parent_rec = best_cells.get(parent_cell)
                     present_m: dict[str, dict[str, Any]] = {}
@@ -534,7 +568,8 @@ def reconcile_repository(
                                 inferred_records.append(rec)
                                 changed = True
                             elif parent_rec and (parent_rec.get("lineage") or {}).get("partition_group") != grp:
-                                gap = _days_between(max(ends), parent_rec["clocks"]["counted_at_end"])
+                                p_end = parent_rec["clocks"]["counted_at_end"]
+                                gap = _days_between(max(ends), p_end)
                                 if gap <= max_spread:
                                     p_val = float(parent_rec["value"])
                                     rel_diff = abs(v_sum - p_val) / max(1.0, p_val)
@@ -546,7 +581,10 @@ def reconcile_repository(
                                         mark_corroborated(parent_rec)
                                         for inp in inputs:
                                             mark_corroborated(inp)
-                                    else:
+                                    # As for breakdowns: only children from the parent's own count,
+                                    # the earliest as well as the latest counted near the parent.
+                                    elif (max(gap, _days_between(min(ends), p_end)) <= sum_conflict_spread
+                                          and _one_count([parent_rec] + inputs)):
                                         cell_has_conflict.add(parent_cell)
                                         add_conflict(
                                             "geo_partition_mismatch",
@@ -575,7 +613,8 @@ def reconcile_repository(
                         all_dates = [parent_rec["clocks"]["counted_at_end"]] + [
                             inp["clocks"]["counted_at_end"] for inp in known_inputs
                         ]
-                        if _days_between(min(all_dates), max(all_dates)) <= max_spread:
+                        if (_days_between(min(all_dates), max(all_dates)) <= residual_spread
+                                and _one_count([parent_rec] + known_inputs)):
                             known_sum = sum(float(inp["value"]) for inp in known_inputs)
                             res_val = float(parent_rec["value"]) - known_sum
                             if res_val < 0:
@@ -649,6 +688,8 @@ def reconcile_repository(
             if not members or len(members) == int(cp["expected_count"]):
                 continue
             for eid in sorted(state.entities):
+                if eid in non_additive:
+                    continue
                 p_rec = best_cells.get((parent_id, eid, ""))
                 if not p_rec:
                     continue
@@ -688,7 +729,7 @@ def reconcile_repository(
             if target_levels and r_level not in target_levels:
                 continue
             cell = (rid, eid, "")
-            if cell in best_cells:
+            if cell in best_cells or eid in non_additive:
                 continue
 
             proxy_chain: list[str] = []

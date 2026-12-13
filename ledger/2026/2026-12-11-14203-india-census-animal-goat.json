@@ -1,0 +1,40 @@
+{
+  "changeset_id": "cs_2026_12_11_14203_india_census_animal_goat",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "india-census"
+  },
+  "summary": "India states and UTs: Census 2011 household assets, lighting, population by sex/age/residence, and UDISE+ 2023-24 schools and enrolment by sex (animal.goat, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_in_dl_animal_goat_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-DL",
+      "entity_id": "animal.goat",
+      "breakdown": {},
+      "value": 30470,
+      "uncertainty": {
+        "low": 30470,
+        "high": 30470,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). Fills Delhi, which the ledger lacked for this source."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, row \"Delhi\", column Goats",
+        "verbatim_excerpt": "10 Delhi 86433 162142 932 30470 76346 2694 136 1087 157 0 0 360397 43831"
+      }
+    }
+  ]
+}

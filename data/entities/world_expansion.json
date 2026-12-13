@@ -20,7 +20,18 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.international_migrant",
@@ -43,7 +54,286 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      },
+      "age_group_migrant": {
+        "label": "Age (UN migrant stock groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_00_04",
+          "age_05_09",
+          "age_10_14",
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_69",
+          "age_70_74",
+          "age_75_plus"
+        ],
+        "description": "Five-year age groups to 70-74 and 75 or older, as the UN's International Migrant Stock publishes them."
+      },
+      "origin_country": {
+        "label": "Country of origin",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "ad",
+          "ae",
+          "af",
+          "ag",
+          "ai",
+          "al",
+          "am",
+          "ao",
+          "aq",
+          "ar",
+          "as",
+          "at",
+          "au",
+          "aw",
+          "ax",
+          "az",
+          "ba",
+          "bb",
+          "bd",
+          "be",
+          "bf",
+          "bg",
+          "bh",
+          "bi",
+          "bj",
+          "bl",
+          "bm",
+          "bn",
+          "bo",
+          "br",
+          "bs",
+          "bt",
+          "bw",
+          "by",
+          "bz",
+          "ca",
+          "cd",
+          "cf",
+          "cg",
+          "ch",
+          "ci",
+          "ck",
+          "cl",
+          "cm",
+          "cn",
+          "co",
+          "cr",
+          "cu",
+          "cv",
+          "cw",
+          "cy",
+          "cz",
+          "de",
+          "dj",
+          "dk",
+          "dm",
+          "do",
+          "dz",
+          "ec",
+          "ee",
+          "eg",
+          "eh",
+          "er",
+          "es",
+          "et",
+          "fi",
+          "fj",
+          "fk",
+          "fm",
+          "fo",
+          "fr",
+          "ga",
+          "gb",
+          "gd",
+          "ge",
+          "gg",
+          "gh",
+          "gl",
+          "gm",
+          "gn",
+          "gq",
+          "gr",
+          "gs",
+          "gt",
+          "gu",
+          "gw",
+          "gy",
+          "hk",
+          "hm",
+          "hn",
+          "hr",
+          "ht",
+          "hu",
+          "id",
+          "ie",
+          "il",
+          "im",
+          "in",
+          "io",
+          "iq",
+          "ir",
+          "is",
+          "it",
+          "je",
+          "jm",
+          "jo",
+          "jp",
+          "ke",
+          "kg",
+          "kh",
+          "ki",
+          "km",
+          "kn",
+          "kp",
+          "kr",
+          "kw",
+          "ky",
+          "kz",
+          "la",
+          "lb",
+          "lc",
+          "li",
+          "lk",
+          "lr",
+          "ls",
+          "lt",
+          "lu",
+          "lv",
+          "ly",
+          "ma",
+          "mc",
+          "md",
+          "me",
+          "mf",
+          "mg",
+          "mh",
+          "mk",
+          "ml",
+          "mm",
+          "mn",
+          "mo",
+          "mp",
+          "mr",
+          "ms",
+          "mt",
+          "mu",
+          "mv",
+          "mw",
+          "mx",
+          "my",
+          "mz",
+          "na",
+          "nc",
+          "ne",
+          "nf",
+          "ng",
+          "ni",
+          "nl",
+          "no",
+          "np",
+          "nr",
+          "nu",
+          "nz",
+          "om",
+          "pa",
+          "pe",
+          "pf",
+          "pg",
+          "ph",
+          "pk",
+          "pl",
+          "pm",
+          "pn",
+          "pr",
+          "ps",
+          "pt",
+          "pw",
+          "py",
+          "qa",
+          "ro",
+          "rs",
+          "ru",
+          "rw",
+          "sa",
+          "sb",
+          "sc",
+          "sd",
+          "se",
+          "sg",
+          "sh",
+          "si",
+          "sk",
+          "sl",
+          "sm",
+          "sn",
+          "so",
+          "sr",
+          "ss",
+          "st",
+          "sv",
+          "sx",
+          "sy",
+          "sz",
+          "tc",
+          "td",
+          "tf",
+          "tg",
+          "th",
+          "tj",
+          "tl",
+          "tm",
+          "tn",
+          "to",
+          "tr",
+          "tt",
+          "tv",
+          "tw",
+          "tz",
+          "ua",
+          "ug",
+          "us",
+          "uy",
+          "uz",
+          "va",
+          "vc",
+          "ve",
+          "vg",
+          "vi",
+          "vn",
+          "vu",
+          "wf",
+          "ws",
+          "xk",
+          "ye",
+          "za",
+          "zm",
+          "zw"
+        ]
+      }
+    }
   },
   {
     "id": "human.labor_force",
@@ -76,6 +366,47 @@
         "buckets": [
           "female",
           "male"
+        ]
+      },
+      "age_group_labour": {
+        "label": "Age (labour force groups)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "age_15_19",
+          "age_20_24",
+          "age_25_29",
+          "age_30_34",
+          "age_35_39",
+          "age_40_44",
+          "age_45_49",
+          "age_50_54",
+          "age_55_59",
+          "age_60_64",
+          "age_65_plus"
+        ],
+        "description": "Five-year age groups from 15, as ILO labour statistics publish them."
+      },
+      "education_aggregate": {
+        "label": "Education level (ILO aggregate)",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "less_than_basic",
+          "basic",
+          "intermediate",
+          "advanced",
+          "level_not_stated"
+        ],
+        "description": "ILO's aggregate education levels (ISCED-11: less than basic = no schooling or below primary; basic = primary and lower secondary; intermediate = upper and post-secondary non-tertiary; advanced = tertiary)."
+      },
+      "urbanization": {
+        "label": "Urban or rural",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "urban",
+          "rural"
         ]
       }
     }
@@ -123,8 +454,20 @@
       "global",
       "continent",
       "country",
-      "admin1"
-    ]
+      "admin1",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.student.secondary",
@@ -146,8 +489,30 @@
       "global",
       "continent",
       "country",
-      "admin1"
-    ]
+      "admin1",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      },
+      "secondary_level": {
+        "label": "Secondary level",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "lower_secondary",
+          "upper_secondary"
+        ],
+        "description": "ISCED 2 (lower secondary) and ISCED 3 (upper secondary)."
+      }
+    }
   },
   {
     "id": "human.student.tertiary",
@@ -170,8 +535,32 @@
       "global",
       "continent",
       "country",
-      "admin1"
-    ]
+      "admin1",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      },
+      "tertiary_level": {
+        "label": "Tertiary level",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "short_cycle",
+          "bachelor",
+          "master",
+          "doctoral"
+        ],
+        "description": "ISCED 5 short-cycle tertiary, 6 bachelor's or equivalent, 7 master's or equivalent, 8 doctoral or equivalent."
+      }
+    }
   },
   {
     "id": "human.teacher.primary",
@@ -193,8 +582,20 @@
       "global",
       "continent",
       "country",
-      "admin1"
-    ]
+      "admin1",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
   },
   {
     "id": "human.teacher.secondary",
@@ -215,8 +616,30 @@
       "global",
       "continent",
       "country",
-      "admin1"
-    ]
+      "admin1",
+      "locality"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      },
+      "secondary_level": {
+        "label": "Secondary level",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "lower_secondary",
+          "upper_secondary"
+        ],
+        "description": "ISCED 2 (lower secondary) and ISCED 3 (upper secondary)."
+      }
+    }
   },
   {
     "id": "human.nurse_midwife",
@@ -310,27 +733,6 @@
     ]
   },
   {
-    "id": "human.billionaire",
-    "name": "Billionaires",
-    "category": "demographics",
-    "parent_entity_id": "human",
-    "unit": "persons",
-    "description": "People with a net worth of at least US$1 billion on the Forbes World's Billionaires list, counted by country of citizenship.",
-    "aliases": [
-      "billionaires",
-      "the ultra rich",
-      "richest people"
-    ],
-    "proxy_entity_id": null,
-    "fill_phase": 3,
-    "priority_weight": 0.6,
-    "refresh_cadence_days": 365,
-    "target_levels": [
-      "global",
-      "country"
-    ]
-  },
-  {
     "id": "human.prison_population",
     "name": "People in Prison",
     "category": "demographics",
@@ -395,7 +797,8 @@
     "target_levels": [
       "global",
       "continent",
-      "country"
+      "country",
+      "admin1"
     ]
   },
   {
@@ -985,7 +1388,21 @@
       "global",
       "continent",
       "country"
-    ]
+    ],
+    "breakdown_dimensions": {
+      "ship_type": {
+        "label": "Ship type",
+        "mutually_exclusive": true,
+        "exhaustive": false,
+        "buckets": [
+          "oil_tankers",
+          "bulk_carriers",
+          "general_cargo",
+          "container_ships",
+          "other_types"
+        ]
+      }
+    }
   },
   {
     "id": "built.nuclear_reactor",

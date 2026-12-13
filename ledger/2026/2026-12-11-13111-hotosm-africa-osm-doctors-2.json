@@ -1,0 +1,563 @@
+{
+  "changeset_id": "cs_2026_12_11_13111_hotosm_africa_osm_doctors_2",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "hotosm-africa"
+  },
+  "summary": "HOT OpenStreetMap exports (HDX) for African countries: schools, health, banking points tallied per country and first-level region (osm.doctors, 19 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_za_lp_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZA-LP",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 21,
+      "uncertainty": {
+        "low": 21,
+        "high": 21,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zaf_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZAF_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZA-LP",
+        "verbatim_excerpt": "node/6372621130\tnode\tdoctors\tPoint\t29.137373\t-23.284434",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_za_mp_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZA-MP",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zaf_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZAF_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZA-MP",
+        "verbatim_excerpt": "node/506947537\tnode\tdoctors\tPoint\t31.129497\t-25.343877",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_za_nl_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZA-NL",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 28,
+      "uncertainty": {
+        "low": 28,
+        "high": 28,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zaf_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZAF_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZA-NL",
+        "verbatim_excerpt": "node/323137825\tnode\tdoctors\tPoint\t30.839461\t-29.796213",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_za_nw_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZA-NW",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 21,
+      "uncertainty": {
+        "low": 21,
+        "high": 21,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zaf_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZAF_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZA-NW",
+        "verbatim_excerpt": "node/7248420577\tnode\tdoctors\tPoint\t25.170739\t-27.912074",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_za_wc_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZA-WC",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 113,
+      "uncertainty": {
+        "low": 113,
+        "high": 113,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zaf_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZAF_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZA-WC",
+        "verbatim_excerpt": "node/14411496905\tnode\tdoctors\tPoint\t18.823266\t-34.069023",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zm_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZM",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 8,
+      "uncertainty": {
+        "low": 8,
+        "high": 8,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zmb_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered by 2 km, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZMB_health_features.tsv, features (points and polygons) with amenity=doctors inside iso:ZM",
+        "verbatim_excerpt": "way/773701282\tway\tdoctors\tPolygon\t28.261699\t-15.508433",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zmb_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zm_04_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZM-04",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zmb_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZMB_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZM-04",
+        "verbatim_excerpt": "node/11736455070\tnode\tdoctors\tPoint\t29.516972\t-11.756217",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zmb_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zm_07_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZM-07",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zmb_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZMB_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZM-07",
+        "verbatim_excerpt": "way/510562324\tway\tdoctors\tPolygon\t27.547952\t-16.02567",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zmb_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zm_09_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZM-09",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zmb_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZMB_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZM-09",
+        "verbatim_excerpt": "way/773701282\tway\tdoctors\tPolygon\t28.261699\t-15.508433",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zmb_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 59,
+      "uncertainty": {
+        "low": 59,
+        "high": 59,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered by 2 km, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors inside iso:ZW",
+        "verbatim_excerpt": "node/12324515965\tnode\tdoctors\tPoint\t30.208606\t-17.360627",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_bu_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-BU",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-BU",
+        "verbatim_excerpt": "node/4160550190\tnode\tdoctors\tPoint\t28.611519\t-20.216195",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_ha_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-HA",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 15,
+      "uncertainty": {
+        "low": 15,
+        "high": 15,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-HA",
+        "verbatim_excerpt": "node/10841419246\tnode\tdoctors\tPoint\t31.055949\t-17.782318",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_ma_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MA",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MA",
+        "verbatim_excerpt": "node/6476264895\tnode\tdoctors\tPoint\t32.631947\t-20.226981",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_mc_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MC",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MC",
+        "verbatim_excerpt": "node/5701123224\tnode\tdoctors\tPoint\t31.575332\t-16.775302",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_me_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-ME",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-ME",
+        "verbatim_excerpt": "node/4217260990\tnode\tdoctors\tPoint\t31.242201\t-17.833453",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_mi_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MI",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MI",
+        "verbatim_excerpt": "node/10846696073\tnode\tdoctors\tPoint\t29.820806\t-19.457912",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_mn_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MN",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MN",
+        "verbatim_excerpt": "node/4566329391\tnode\tdoctors\tPoint\t26.50915\t-18.333632",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_mv_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MV",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MV",
+        "verbatim_excerpt": "node/6476264888\tnode\tdoctors\tPoint\t32.146965\t-20.718962",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    },
+    {
+      "id": "obs_iso_zw_mw_osm_doctors_2026_hotosm_2026_hdx_osm_health",
+      "region_id": "iso:ZW-MW",
+      "entity_id": "osm.doctors",
+      "breakdown": {},
+      "value": 27,
+      "uncertainty": {
+        "low": 27,
+        "high": 27,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and polygons) with amenity=doctors that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_zwe_health_facilities); the saved TSV lists every feature of the GeoJSON, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity=doctors only; a place mapped twice (node and building) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_health",
+        "locator": "ZWE_health_features.tsv, features (points and polygons) with amenity=doctors located in iso:ZW-MW",
+        "verbatim_excerpt": "node/12324515965\tnode\tdoctors\tPoint\t30.208606\t-17.360627",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_zwe_health_facilities"
+      }
+    }
+  ]
+}

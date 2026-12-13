@@ -1,0 +1,969 @@
+{
+  "changeset_id": "cs_2026_12_11_18950_hotosm_places_asia_americas_osm_post_office_4",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "hotosm-places-asia-americas"
+  },
+  "summary": "HOT OpenStreetMap exports (HDX): populated places and amenity points of interest tallied per country and first-level region for Asia, Oceania and Latin America and the Caribbean (osm.post_office, 33 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_vn_73_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-73",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-73",
+        "verbatim_excerpt": "node/5177506192\tnode\tpost_office\tPoint\t105.765816\t10.0432",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vn_ct_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-CT",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-CT",
+        "verbatim_excerpt": "node/1274146513\tnode\tpost_office\tPoint\t105.767281\t10.290482",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vn_dn_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-DN",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 7,
+      "uncertainty": {
+        "low": 7,
+        "high": 7,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-DN",
+        "verbatim_excerpt": "way/1561310632\tway\tpost_office\tPolygon\t108.23348\t16.054339",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vn_hn_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-HN",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 111,
+      "uncertainty": {
+        "low": 111,
+        "high": 111,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-HN",
+        "verbatim_excerpt": "node/7856622552\tnode\tpost_office\tPoint\t105.423484\t21.199278",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vn_hp_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-HP",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 14,
+      "uncertainty": {
+        "low": 14,
+        "high": 14,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-HP",
+        "verbatim_excerpt": "way/242194243\tway\tpost_office\tPolygon\t106.714727\t20.861677",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vn_sg_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VN-SG",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 61,
+      "uncertainty": {
+        "low": 61,
+        "high": 61,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vnm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-01. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VNM_poi_osm.post_office.tsv (features of VNM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VN-SG",
+        "verbatim_excerpt": "way/1544394450\tway\tpost_office\tPolygon\t106.515048\t10.941789",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vnm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office inside iso:VU",
+        "verbatim_excerpt": "way/334438331\tway\tpost_office\tPolygon\t167.416043\t-16.099737",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_map_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU-MAP",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VU-MAP",
+        "verbatim_excerpt": "way/334438331\tway\tpost_office\tPolygon\t167.416043\t-16.099737",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_pam_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU-PAM",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VU-PAM",
+        "verbatim_excerpt": "node/4047358615\tnode\tpost_office\tPoint\t167.989916\t-15.286427",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_sam_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU-SAM",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VU-SAM",
+        "verbatim_excerpt": "node/3058689664\tnode\tpost_office\tPoint\t167.179924\t-15.513489",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_see_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU-SEE",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 4,
+      "uncertainty": {
+        "low": 4,
+        "high": 4,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VU-SEE",
+        "verbatim_excerpt": "node/1211001893\tnode\tpost_office\tPoint\t168.31704\t-17.732134",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_vu_tae_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:VU-TAE",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_vut_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/VUT_poi_osm.post_office.tsv (features of VUT_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:VU-TAE",
+        "verbatim_excerpt": "node/3274118466\tnode\tpost_office\tPoint\t169.264397\t-19.530193",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_vut_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_wf_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WF",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wlf_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WLF_poi_osm.post_office.tsv (features of WLF_poi_features.tsv), features (points and areas) with amenity=post_office inside iso:WF",
+        "verbatim_excerpt": "node/5423405222\tnode\tpost_office\tPoint\t-178.160855\t-14.291966",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_wf_sg_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WF-SG",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wlf_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WLF_poi_osm.post_office.tsv (features of WLF_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WF-SG",
+        "verbatim_excerpt": "node/5423405222\tnode\tpost_office\tPoint\t-178.160855\t-14.291966",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_wf_uv_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WF-UV",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wlf_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WLF_poi_osm.post_office.tsv (features of WLF_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WF-UV",
+        "verbatim_excerpt": "node/5680516722\tnode\tpost_office\tPoint\t-176.173854\t-13.284107",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wlf_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 5,
+      "uncertainty": {
+        "low": 5,
+        "high": 5,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office inside iso:WS",
+        "verbatim_excerpt": "node/6656094285\tnode\tpost_office\tPoint\t-172.595606\t-13.716534",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_fa_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS-FA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WS-FA",
+        "verbatim_excerpt": "node/3777914743\tnode\tpost_office\tPoint\t-172.176983\t-13.667661",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_ge_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS-GE",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WS-GE",
+        "verbatim_excerpt": "node/3777914730\tnode\tpost_office\tPoint\t-172.355336\t-13.441102",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_pa_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS-PA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WS-PA",
+        "verbatim_excerpt": "node/6656094285\tnode\tpost_office\tPoint\t-172.595606\t-13.716534",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_tu_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS-TU",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WS-TU",
+        "verbatim_excerpt": "way/187126086\tway\tpost_office\tPolygon\t-171.767668\t-13.831324",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ws_vs_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:WS-VS",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-03",
+        "counted_at_end": "2026-12-03",
+        "reported_at": "2026-12-03",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_wsm_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/WSM_poi_osm.post_office.tsv (features of WSM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:WS-VS",
+        "verbatim_excerpt": "node/995417370\tnode\tpost_office\tPoint\t-172.642822\t-13.518586",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_wsm_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 78,
+      "uncertainty": {
+        "low": 78,
+        "high": 78,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall inside the country.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Country tally keeps only points inside the country's boundary (the HOT export boundary is buffered, so border points of neighbours are excluded)."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office inside iso:YE",
+        "verbatim_excerpt": "node/4298024679\tnode\tpost_office\tPoint\t49.132796\t14.530579",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ad_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-AD",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 12,
+      "uncertainty": {
+        "low": 12,
+        "high": 12,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-AD",
+        "verbatim_excerpt": "node/4324794094\tnode\tpost_office\tPoint\t44.891059\t12.757663",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_da_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-DA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-DA",
+        "verbatim_excerpt": "node/6172847489\tnode\tpost_office\tPoint\t44.735534\t13.704653",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_dh_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-DH",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-DH",
+        "verbatim_excerpt": "node/6419113304\tnode\tpost_office\tPoint\t44.399811\t14.528063",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hd_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-HD",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-HD",
+        "verbatim_excerpt": "node/4298024679\tnode\tpost_office\tPoint\t49.132796\t14.530579",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_hu_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-HU",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 6,
+      "uncertainty": {
+        "low": 6,
+        "high": 6,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-HU",
+        "verbatim_excerpt": "node/4298024676\tnode\tpost_office\tPoint\t42.954858\t14.770965",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ib_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-IB",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 2,
+      "uncertainty": {
+        "low": 2,
+        "high": 2,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-IB",
+        "verbatim_excerpt": "node/1869275616\tnode\tpost_office\tPoint\t44.377889\t14.304197",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_la_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-LA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-LA",
+        "verbatim_excerpt": "node/4343434673\tnode\tpost_office\tPoint\t44.894602\t12.975506",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ra_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-RA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-RA",
+        "verbatim_excerpt": "node/12736832201\tnode\tpost_office\tPoint\t43.6082\t14.710434",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sa_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-SA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 30,
+      "uncertainty": {
+        "low": 30,
+        "high": 30,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-SA",
+        "verbatim_excerpt": "node/4382249691\tnode\tpost_office\tPoint\t44.222025\t15.425146",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_sn_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-SN",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-SN",
+        "verbatim_excerpt": "node/4346532185\tnode\tpost_office\tPoint\t44.245552\t15.370222",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    },
+    {
+      "id": "obs_iso_ye_ta_osm_post_office_2026_hotosm_2026_hdx_osm_poi",
+      "region_id": "iso:YE-TA",
+      "entity_id": "osm.post_office",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 10,
+        "high": 10,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-02",
+        "counted_at_end": "2026-12-02",
+        "reported_at": "2026-12-02",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "crowdsourced_audit",
+        "how_summary": "Tally of the HOT/OpenStreetMap export's features (points and areas) with amenity=post_office that fall in the region.",
+        "coverage_notes": "OpenStreetMap is volunteer-mapped, so counts reflect what has been mapped, not what exists, and completeness differs between countries and provinces. Export from HOT's raw-data API listed on HDX (dataset hotosm_yem_points_of_interest); the saved TSV (raw/split/, one file per kind, lines copied unchanged from the country TSV that features.py wrote from the GeoJSON) lists every feature of the GeoJSON whose amenity is one of this kind's values, one line each, points and (multi)polygons; a Point uses its coordinates, a Polygon the mean of its exterior-ring vertices (closing vertex dropped), a MultiPolygon the same for its ring with most vertices, rounded to 6 decimals; snapshot 2026-12-02. Features with amenity = post_office only; a place mapped twice (node and area) counts twice. Assignment is by point-in-polygon on the atlas's first-level boundaries, which can misplace a few points near borders."
+      },
+      "citation": {
+        "source_id": "src_hotosm_2026_hdx_osm_poi",
+        "locator": "split/YEM_poi_osm.post_office.tsv (features of YEM_poi_features.tsv), features (points and areas) with amenity=post_office located in iso:YE-TA",
+        "verbatim_excerpt": "node/8215557523\tnode\tpost_office\tPoint\t44.297981\t13.377449",
+        "direct_url": "https://data.humdata.org/dataset/hotosm_yem_points_of_interest"
+      }
+    }
+  ]
+}

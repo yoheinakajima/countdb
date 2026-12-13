@@ -37,7 +37,7 @@ the page as it was; where they name data files, this section wins.
 | `data/sub/<continent>.json` | when a country or region in that continent is opened | the first-level regions' figures there, totals and breakdowns, as rows indexed into the core's regions. A region's rows stay in the core (and `parts/`) for a thing its country has no total of its own, so the world map can still show that country as the sum of its regions. `core.sub` maps each continent to its file |
 | `data/parts/<thing>.json` | when that thing is mapped | its breakdown cells (sex, age, sector ...) for the places in the core, regions aside (see `sub/`); `core.parts[thing]` lists the dimensions of both |
 | `data/series/<thing>.json`, `series/<thing>~<dimension>[.n].json` | with the thing, or when a part is opened | yearly values: runs of `[place, source, first year, [values]]` |
-| `data/cells/<cc>-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
+| `data/cells/w-<n>.json` | when a state or region of that country is opened | its counties, districts and towns: names, latest cells, parts and yearly runs. `core.packs[country].groups` says which file holds which state |
 | `data/places.json` | on first search | every county, district and town: id, name, parent, whether it has figures |
 | `data/detail/index.json`, `detail/<n>.json` | when a figure's source card opens | provenance for the latest figure of each cell, filed by thing and by parent place |
 | `data/geo.json`, `geo/*` | at start / when opened | map shapes and `geo/places-us.json` (town points); inputs, not written by the build |
@@ -73,7 +73,7 @@ figures are the coordinator's measurement of the previous builder.
 | --- | --- | --- | --- |
 | `core.json` | 3 MB | | 0.97 MB (0.26 MB gzipped) |
 | First view (page, libraries, font, core, world shapes, population parts, search vectors) | 4 MB | | 2.24 MB |
-| All of `site/data` | 150 MB | 392 MB | 95.4 MB (provenance 77.2, packs 9.1, series 4.4, shapes 2.0, places 1.0, core 1.0, parts 0.4) |
+| All of `site/data` | 150 MB (250 MB from 12 December) | 392 MB | 95.4 MB (provenance 77.2, packs 9.1, series 4.4, shapes 2.0, places 1.0, core 1.0, parts 0.4) |
 | Files | 600 | | 246 (110 provenance, 90 series, 17 parts, 15 packs) |
 | Largest file, map shapes aside | 1.5 MB | | 1.02 MB (`places.json`); largest provenance file 0.91 MB, pack 0.89 MB, series 0.32 MB |
 | `countdb build-site` peak memory | 4 GB | 3.9 GB | 3.19 GB |
@@ -82,6 +82,12 @@ figures are the coordinator's measurement of the previous builder.
 `make all` (validate, build, budget check, 23 tests) took 17 min 9 s there, most of it the tests
 reloading the ledger. At 754,443 observations the same builder wrote 71.5 MB in 190 files in 2 min 41 s
 with a 2.73 GB peak, so size grows a little slower than the ledger (yearly points pack well).
+
+At about 2.5 million observations the provenance files alone passed 117 MB, so the total budget is now
+250 MB in at most 480 files (a claude.ai artifact holds at most 512). To stay under it, country packs
+share files (`cells/w-<n>.json`, numbered across countries), provenance files are about 1.4 MB (no file over 2 MB), and world
+city points are one file (`geo/places-world.json`). Nothing the visitor loads changes: the first view, the core and the
+largest file keep their budgets, and provenance is still fetched one file of about 0.8 MB at a time.
 
 Checked in a browser at 1440x900 and 375 px against a 82,000-cell sample of the ledger: front page,
 `#earth--human` with the scrubber and `--y1975`, `#earth--animal-chicken` playing, `#iso-de--human`,
@@ -150,6 +156,13 @@ The site used to open on a population map. It now opens on a front page (`body.h
   (shown as "≥", labelled "partial sum"; needs at least 5 countries); otherwise the biggest place that has
   one, named ("131 million households in United States"). Things registered but not yet counted are
   listed per family as "Wanted, not counted yet" rather than shown as empty cards.
+- **Kinds that do not add up** (`additive: false` on the entity, carried in the bundle's entity
+  definitions: species, languages): the same item is counted in every place it occurs, so the page never
+  adds places up. No partial sums anywhere (world headline, cards, place pages, "added up from the places
+  inside"); the worldwide figure is Earth's own, else the biggest place's, labelled "the most of any place".
+  No "Share of total", per-1,000-people or per-km² measures (the buttons are hidden and a selected one falls
+  back to Total), no ratio lines, no "share of the nearest larger place" and no "Where in the world" bars of
+  the biggest countries' share. Ranks among peers and compositions within one place are unchanged.
 
 Credibility rule: nothing on the front page is decorative. Every number is a cell from the ledger or a
 labelled sum of cells.

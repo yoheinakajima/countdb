@@ -23,10 +23,9 @@ from countdb.build_site import (
     yearly_series,
 )
 from countdb.embed import build_entity_embeddings
-from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
-from test_countdb import seed_state
+from test_countdb import load_seed
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 # Small enough that the seed data is split into several provenance, pack and series files.
@@ -42,10 +41,10 @@ class TestBuildSite(unittest.TestCase):
     def setUpClass(cls) -> None:
         # The seed changesets with today's registries: the build step already compiles the full
         # ledger, so running it again here would only double the time and memory a check needs.
-        cls.state = seed_state(load_repository(REPO_ROOT))
+        cls.state = load_seed()
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
-        cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
+        cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False, keep_tasks=FRONTIER_TASK_LIMIT)
         cls.files = compile_site(cls.state, cls.rec, cls.plan, cls.emb, cls.rec["as_of"], limits=SMALL)
         cls.core = cls.files["core.json"]
 
@@ -80,10 +79,15 @@ class TestBuildSite(unittest.TestCase):
                         take(region["id"], eid, bk, row)
         for country_id, info in core["packs"].items():
             seen_groups = set()
-            for n in range(1, info["files"] + 1):
+            # Pack files are shared between countries; a country's groups say which files hold them.
+            numbers = sorted(set(info["groups"].values()))
+            self.assertEqual(len(numbers), info["files"])
+            for n in numbers:
                 pack = self.files[f"{info['prefix']}{n}.json"]
-                self.assertEqual(pack["country"], country_id)
+                self.assertIn(country_id, pack["countries"])
                 for group_id, group in pack["groups"].items():
+                    if group_id not in info["groups"]:
+                        continue  # another country's group in a shared file
                     self.assertEqual(info["groups"][group_id], n)
                     seen_groups.add(group_id)
                     for eid, by_bk in group["cells"].items():
@@ -210,8 +214,10 @@ class TestBuildSite(unittest.TestCase):
                         for ri, points in series_points(rows, f["sources"]).items():
                             got.setdefault((core["regions"][ri]["id"], eid, bk), []).extend(points)
         for info in core["packs"].values():
-            for n in range(1, info["files"] + 1):
-                for group in self.files[f"{info['prefix']}{n}.json"]["groups"].values():
+            for n in sorted(set(info["groups"].values())):
+                for group_id, group in self.files[f"{info['prefix']}{n}.json"]["groups"].items():
+                    if group_id not in info["groups"]:
+                        continue
                     for eid, by_bk in group["series"].items():
                         for bk, rows in by_bk.items():
                             for li, points in series_points(rows, group["sources"]).items():
@@ -267,7 +273,7 @@ class TestBuildSite(unittest.TestCase):
         # every county and town listed.
         self.assertLess(max(packs.values()), 150_000, max(packs, key=packs.get))
         self.assertGreater(len(packs), 6)
-        # Full-ledger budgets (150 MB, 600 files, 1.5 MB a file) are checked by scripts/check_site_budget.py.
+        # Full-ledger budgets (250 MB, 480 files, 2 MB a file) are checked by scripts/check_site_budget.py.
 
     def test_budget_script_measures_a_built_site(self) -> None:
         import importlib.util

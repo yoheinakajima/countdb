@@ -1,0 +1,1833 @@
+{
+  "changeset_id": "cs_2026_12_11_22300_vn_th_provinces_household",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "vn-th-provinces"
+  },
+  "summary": "Vietnam and Thailand provinces: census, yearbook and registration tables by first-level region (household, 64 observations)",
+  "sources": [
+    {
+      "id": "src_nso_vn_2020_census2019_completed_results",
+      "title": "Completed Results of the 2019 Viet Nam Population and Housing Census (provincial tables)",
+      "publisher": "General Statistics Office of Viet Nam (now National Statistics Office)",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2019/12/Ket-qua-toan-bo-Tong-dieu-tra-dan-so-va-nha-o-2019.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2020-10-07"
+    },
+    {
+      "id": "src_nso_th_2025_statistical_yearbook_2025",
+      "title": "Statistical Yearbook Thailand 2025 (provincial tables: population and houses from registration, registered vehicles)",
+      "publisher": "National Statistical Office of Thailand",
+      "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/Page_SYB_EN.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-09-07"
+    },
+    {
+      "id": "src_nso_th_2024_statistical_yearbook_2024",
+      "title": "Statistical Yearbook Thailand 2024 (provincial tables: houses from registration, registered vehicles)",
+      "publisher": "National Statistical Office of Thailand",
+      "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2024_webPage/Page_SYB_EN.html",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-10-30"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_vn_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 26870079,
+      "uncertainty": {
+        "low": 26870079,
+        "high": 26870079,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Whole country, census day 1 April 2019."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "TOÀN QUỐC - ENTIRE COUNTRY | 26 870 079 | 2 790 087 | 4 882 893 | 5 438 135 | 7 010 509 | 3 848 276 | 1 762 048 | 1 138 131 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_01_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-01",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 101010,
+      "uncertainty": {
+        "low": 101010,
+        "high": 101010,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Lai Châu | 101 010 | 4 286 | 8 861 | 14 857 | 27 191 | 19 974 | 12 199 | 13 642 | 4,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_02_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-02",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 175034,
+      "uncertainty": {
+        "low": 175034,
+        "high": 175034,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Lào Cai | 175 034 | 9 316 | 21 843 | 31 042 | 49 957 | 29 739 | 17 377 | 15 760 | 4,1"
+      }
+    },
+    {
+      "id": "obs_iso_vn_03_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-03",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 190777,
+      "uncertainty": {
+        "low": 190777,
+        "high": 190777,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hà Giang | 190 777 | 8 220 | 18 011 | 30 226 | 49 627 | 36 510 | 24 837 | 23 346 | 4,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_04_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-04",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 137802,
+      "uncertainty": {
+        "low": 137802,
+        "high": 137802,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Cao Bằng | 137 802 | 10 305 | 20 727 | 29 315 | 32 874 | 25 065 | 12 329 | 7 187 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_05_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-05",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 289516,
+      "uncertainty": {
+        "low": 289516,
+        "high": 289516,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Sơn La | 289 516 | 10 667 | 30 820 | 49 989 | 84 598 | 50 851 | 34 714 | 27 877 | 4,3"
+      }
+    },
+    {
+      "id": "obs_iso_vn_06_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-06",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 214184,
+      "uncertainty": {
+        "low": 214184,
+        "high": 214184,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Yên Bái | 214 184 | 13 764 | 34 350 | 42 736 | 61 381 | 32 742 | 17 515 | 11 696 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_07_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-07",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 210831,
+      "uncertainty": {
+        "low": 210831,
+        "high": 210831,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Tuyên Quang | 210 831 | 13 803 | 34 695 | 44 898 | 60 083 | 32 712 | 16 946 | 7 694 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_09_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-09",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 198805,
+      "uncertainty": {
+        "low": 198805,
+        "high": 198805,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Lạng Sơn | 198 805 | 9 515 | 26 100 | 43 420 | 54 993 | 37 535 | 18 703 | 8 539 | 3,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_13_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-13",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 368727,
+      "uncertainty": {
+        "low": 368727,
+        "high": 368727,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Quảng Ninh | 368 727 | 31 360 | 65 385 | 77 090 | 109 978 | 52 324 | 22 084 | 10 506 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_14_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-14",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 220630,
+      "uncertainty": {
+        "low": 220630,
+        "high": 220630,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hoà Bình | 220 630 | 12 420 | 32 521 | 46 091 | 60 905 | 37 047 | 21 720 | 9 926 | 3,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_18_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-18",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 296369,
+      "uncertainty": {
+        "low": 296369,
+        "high": 296369,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Ninh Bình | 296 369 | 34 186 | 63 657 | 60 639 | 77 871 | 42 625 | 12 586 | 4 805 | 3,3"
+      }
+    },
+    {
+      "id": "obs_iso_vn_20_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-20",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 606947,
+      "uncertainty": {
+        "low": 606947,
+        "high": 606947,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Thái Bình | 606 947 | 93 093 | 151 821 | 120 503 | 148 608 | 65 278 | 20 897 | 6 747 | 3,1"
+      }
+    },
+    {
+      "id": "obs_iso_vn_21_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-21",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 979951,
+      "uncertainty": {
+        "low": 979951,
+        "high": 979951,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Thanh Hoá | 979 951 | 79 387 | 168 743 | 186 524 | 264 445 | 157 604 | 80 332 | 42 916 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_22_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-22",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 848977,
+      "uncertainty": {
+        "low": 848977,
+        "high": 848977,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Nghệ An | 848 977 | 65 250 | 120 605 | 149 121 | 224 461 | 158 708 | 79 154 | 51 678 | 3,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_23_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-23",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 378648,
+      "uncertainty": {
+        "low": 378648,
+        "high": 378648,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hà Tĩnh | 378 648 | 44 758 | 80 146 | 74 577 | 87 911 | 59 091 | 22 290 | 9 875 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_24_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-24",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 244277,
+      "uncertainty": {
+        "low": 244277,
+        "high": 244277,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Quảng Bình | 244 277 | 22 902 | 40 167 | 47 303 | 63 700 | 42 755 | 17 870 | 9 580 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_25_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-25",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 168495,
+      "uncertainty": {
+        "low": 168495,
+        "high": 168495,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Quảng Trị | 168 495 | 14 033 | 28 558 | 33 055 | 40 713 | 29 760 | 13 749 | 8 627 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_26_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-26",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 305905,
+      "uncertainty": {
+        "low": 305905,
+        "high": 305905,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Thừa Thiên Huế | 305 905 | 37 370 | 46 873 | 53 520 | 76 698 | 53 171 | 22 938 | 15 335 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_27_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-27",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 422950,
+      "uncertainty": {
+        "low": 422950,
+        "high": 422950,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Quảng Nam | 422 950 | 50 166 | 75 382 | 81 232 | 107 598 | 65 012 | 27 153 | 16 407 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_28_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-28",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 137699,
+      "uncertainty": {
+        "low": 137699,
+        "high": 137699,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Kon Tum | 137 699 | 9 542 | 18 717 | 28 591 | 39 430 | 22 702 | 9 163 | 9 554 | 3,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_29_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-29",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 358015,
+      "uncertainty": {
+        "low": 358015,
+        "high": 358015,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Quảng Ngãi | 358 015 | 38 974 | 69 266 | 74 415 | 95 861 | 50 509 | 18 901 | 10 089 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_30_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-30",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 374512,
+      "uncertainty": {
+        "low": 374512,
+        "high": 374512,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Gia Lai | 374 512 | 20 034 | 46 602 | 73 487 | 107 365 | 69 229 | 31 089 | 26 706 | 4,0"
+      }
+    },
+    {
+      "id": "obs_iso_vn_31_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-31",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 434379,
+      "uncertainty": {
+        "low": 434379,
+        "high": 434379,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bình Định | 434 379 | 45 143 | 88 045 | 92 885 | 113 719 | 60 522 | 22 521 | 11 544 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_32_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-32",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 260436,
+      "uncertainty": {
+        "low": 260436,
+        "high": 260436,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Phú Yên | 260 436 | 25 604 | 51 194 | 60 868 | 76 129 | 32 389 | 9 460 | 4 792 | 3,3"
+      }
+    },
+    {
+      "id": "obs_iso_vn_33_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-33",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 487951,
+      "uncertainty": {
+        "low": 487951,
+        "high": 487951,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Đắk Lắk | 487 951 | 31 414 | 73 756 | 102 784 | 137 373 | 81 902 | 34 345 | 26 377 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_34_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-34",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 332697,
+      "uncertainty": {
+        "low": 332697,
+        "high": 332697,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Khánh Hoà | 332 697 | 26 679 | 51 765 | 73 061 | 96 102 | 49 837 | 20 447 | 14 806 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_35_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-35",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 358753,
+      "uncertainty": {
+        "low": 358753,
+        "high": 358753,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Lâm Đồng | 358 753 | 34 550 | 61 212 | 75 370 | 99 767 | 51 992 | 20 938 | 14 924 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_36_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-36",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 161013,
+      "uncertainty": {
+        "low": 161013,
+        "high": 161013,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Ninh Thuận | 161 013 | 13 208 | 25 907 | 35 947 | 44 454 | 24 670 | 9 862 | 6 965 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_37_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-37",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 334827,
+      "uncertainty": {
+        "low": 334827,
+        "high": 334827,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Tây Ninh | 334 827 | 35 362 | 61 371 | 76 158 | 86 295 | 43 156 | 19 626 | 12 859 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_39_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-39",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 871133,
+      "uncertainty": {
+        "low": 871133,
+        "high": 871133,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Đồng Nai | 871 133 | 94 290 | 162 113 | 178 522 | 228 219 | 118 869 | 50 500 | 38 620 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_40_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-40",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 329086,
+      "uncertainty": {
+        "low": 329086,
+        "high": 329086,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bình Thuận | 329 086 | 25 558 | 50 055 | 68 841 | 92 808 | 53 979 | 22 878 | 14 967 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_41_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-41",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 478494,
+      "uncertainty": {
+        "low": 478494,
+        "high": 478494,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Long An | 478 494 | 51 194 | 87 920 | 104 170 | 121 542 | 60 383 | 32 009 | 21 276 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_43_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-43",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 321007,
+      "uncertainty": {
+        "low": 321007,
+        "high": 321007,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bà Rịa - Vũng Tàu | 321 007 | 31 651 | 55 180 | 70 868 | 88 976 | 43 117 | 17 744 | 13 471 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_44_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-44",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 525656,
+      "uncertainty": {
+        "low": 525656,
+        "high": 525656,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "An Giang | 525 656 | 49 884 | 87 675 | 118 802 | 131 442 | 74 971 | 38 188 | 24 694 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_45_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-45",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 446228,
+      "uncertainty": {
+        "low": 446228,
+        "high": 446228,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Đồng Tháp | 446 228 | 42 240 | 76 341 | 101 943 | 115 177 | 60 409 | 30 963 | 19 155 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_46_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-46",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 501766,
+      "uncertainty": {
+        "low": 501766,
+        "high": 501766,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Tiền Giang | 501 766 | 55 312 | 91 294 | 112 248 | 122 188 | 64 098 | 35 149 | 21 477 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_47_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-47",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 456773,
+      "uncertainty": {
+        "low": 456773,
+        "high": 456773,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Kiên Giang | 456 773 | 35 669 | 68 909 | 96 348 | 128 914 | 70 074 | 32 760 | 24 099 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_49_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-49",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 298391,
+      "uncertainty": {
+        "low": 298391,
+        "high": 298391,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Vĩnh Long | 298 391 | 35 644 | 58 434 | 69 650 | 68 721 | 34 809 | 18 942 | 12 191 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_50_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-50",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 402860,
+      "uncertainty": {
+        "low": 402860,
+        "high": 402860,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bến Tre | 402 860 | 51 522 | 90 847 | 102 651 | 87 990 | 41 097 | 19 477 | 9 276 | 3,2"
+      }
+    },
+    {
+      "id": "obs_iso_vn_51_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-51",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 284675,
+      "uncertainty": {
+        "low": 284675,
+        "high": 284675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Trà Vinh | 284 675 | 29 007 | 49 089 | 66 890 | 73 468 | 36 805 | 18 130 | 11 286 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_52_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-52",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 319732,
+      "uncertainty": {
+        "low": 319732,
+        "high": 319732,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Sóc Trăng | 319 732 | 24 728 | 49 814 | 70 352 | 86 532 | 48 021 | 23 740 | 16 545 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_53_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-53",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 82835,
+      "uncertainty": {
+        "low": 82835,
+        "high": 82835,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bắc Kạn | 82 835 | 4 735 | 12 938 | 19 457 | 21 434 | 14 018 | 7 007 | 3 246 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_54_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-54",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 478834,
+      "uncertainty": {
+        "low": 478834,
+        "high": 478834,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bắc Giang | 478 834 | 38 900 | 78 934 | 86 150 | 129 886 | 79 185 | 43 802 | 21 977 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_55_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-55",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 223024,
+      "uncertainty": {
+        "low": 223024,
+        "high": 223024,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bạc Liêu | 223 024 | 14 272 | 25 552 | 42 566 | 64 528 | 37 327 | 20 606 | 18 173 | 4,1"
+      }
+    },
+    {
+      "id": "obs_iso_vn_56_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-56",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 424623,
+      "uncertainty": {
+        "low": 424623,
+        "high": 424623,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bắc Ninh | 424 623 | 93 956 | 84 262 | 58 935 | 86 704 | 57 938 | 28 036 | 14 792 | 3,2"
+      }
+    },
+    {
+      "id": "obs_iso_vn_57_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-57",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 832087,
+      "uncertainty": {
+        "low": 832087,
+        "high": 832087,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "8 | Bình Dương | 832 087 | 148 217 | 245 149 | 176 264 | 164 819 | 58 263 | 22 242 | 17 133 | 2,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_58_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-58",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 273399,
+      "uncertainty": {
+        "low": 273399,
+        "high": 273399,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Bình Phước | 273 399 | 23 235 | 46 342 | 59 264 | 77 849 | 40 515 | 15 943 | 10 251 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_59_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-59",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 305290,
+      "uncertainty": {
+        "low": 305290,
+        "high": 305290,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Cà Mau | 305 290 | 19 155 | 41 193 | 64 314 | 86 071 | 48 970 | 26 405 | 19 182 | 3,9"
+      }
+    },
+    {
+      "id": "obs_iso_vn_61_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-61",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 585432,
+      "uncertainty": {
+        "low": 585432,
+        "high": 585432,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "7 | Hải Dương | 585 432 | 74 629 | 136 338 | 114 377 | 152 239 | 72 863 | 25 807 | 9 179 | 3,2"
+      }
+    },
+    {
+      "id": "obs_iso_vn_63_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-63",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 269692,
+      "uncertainty": {
+        "low": 269692,
+        "high": 269692,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hà Nam | 269 692 | 39 985 | 63 850 | 50 389 | 66 807 | 34 347 | 10 385 | 3 929 | 3,2"
+      }
+    },
+    {
+      "id": "obs_iso_vn_66_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-66",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 377582,
+      "uncertainty": {
+        "low": 377582,
+        "high": 377582,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hưng Yên | 377 582 | 50 091 | 83 898 | 65 863 | 96 633 | 52 541 | 20 566 | 7 990 | 3,3"
+      }
+    },
+    {
+      "id": "obs_iso_vn_67_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-67",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 570901,
+      "uncertainty": {
+        "low": 570901,
+        "high": 570901,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Nam Định | 570 901 | 77 496 | 152 155 | 112 573 | 127 875 | 71 206 | 21 944 | 7 652 | 3,1"
+      }
+    },
+    {
+      "id": "obs_iso_vn_68_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-68",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 402618,
+      "uncertainty": {
+        "low": 402618,
+        "high": 402618,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Phú Thọ | 402 618 | 33 396 | 74 497 | 77 588 | 109 016 | 62 846 | 30 994 | 14 281 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_69_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-69",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 359236,
+      "uncertainty": {
+        "low": 359236,
+        "high": 359236,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Thái Nguyên | 359 236 | 45 228 | 61 146 | 69 842 | 94 009 | 51 260 | 26 413 | 11 338 | 3,5"
+      }
+    },
+    {
+      "id": "obs_iso_vn_70_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-70",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 308251,
+      "uncertainty": {
+        "low": 308251,
+        "high": 308251,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Vĩnh Phúc | 308 251 | 26 458 | 52 868 | 52 894 | 83 252 | 54 611 | 25 300 | 12 868 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_71_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-71",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 134273,
+      "uncertainty": {
+        "low": 134273,
+        "high": 134273,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Điện Biên | 134 273 | 6 091 | 14 380 | 22 547 | 33 692 | 25 053 | 14 726 | 17 784 | 4,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_72_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-72",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 162061,
+      "uncertainty": {
+        "low": 162061,
+        "high": 162061,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Đắk Nông | 162 061 | 10 953 | 22 969 | 33 029 | 46 687 | 29 044 | 11 399 | 7 980 | 3,8"
+      }
+    },
+    {
+      "id": "obs_iso_vn_73_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-73",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 201970,
+      "uncertainty": {
+        "low": 201970,
+        "high": 201970,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hậu Giang | 201 970 | 17 302 | 33 976 | 46 072 | 53 756 | 27 955 | 14 138 | 8 771 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_ct_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-CT",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 359375,
+      "uncertainty": {
+        "low": 359375,
+        "high": 359375,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Cần Thơ | 359 375 | 55 901 | 64 814 | 73 301 | 81 679 | 43 649 | 22 884 | 17 147 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_dn_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-DN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 300501,
+      "uncertainty": {
+        "low": 300501,
+        "high": 300501,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Đà Nẵng | 300 501 | 31 568 | 45 986 | 56 457 | 79 670 | 48 723 | 20 386 | 17 711 | 3,7"
+      }
+    },
+    {
+      "id": "obs_iso_vn_hn_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-HN",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2224107,
+      "uncertainty": {
+        "low": 2224107,
+        "high": 2224107,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hà Nội | 2 224 107 | 232 749 | 377 457 | 408 242 | 623 297 | 349 176 | 154 536 | 78 650 | 3,6"
+      }
+    },
+    {
+      "id": "obs_iso_vn_hp_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-HP",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 599156,
+      "uncertainty": {
+        "low": 599156,
+        "high": 599156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "Hải Phòng | 599 156 | 64 582 | 121 754 | 123 273 | 168 997 | 77 287 | 30 645 | 12 618 | 3,4"
+      }
+    },
+    {
+      "id": "obs_iso_vn_sg_household_2019_nso_vn_2020_census2019_compl",
+      "region_id": "iso:VN-SG",
+      "entity_id": "household",
+      "breakdown": {},
+      "value": 2558914,
+      "uncertainty": {
+        "low": 2558914,
+        "high": 2558914,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-04-01",
+        "counted_at_end": "2019-04-01",
+        "reported_at": "2020-10-07",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Vietnam's 2019 Population and Housing Census enumerated the whole population on 1 April 2019 (complete count with a sample long form); the completed-results volume prints provincial tables.",
+        "coverage_notes": "Private households by province on census day 1 April 2019 ('Tổng số - Total (Households)' column); 63 provinces as organised then."
+      },
+      "citation": {
+        "source_id": "src_nso_vn_2020_census2019_completed_results",
+        "locator": "Completed results of the 2019 Viet Nam Population and Housing Census, Table 8 (Number of households by household size, urban/rural, socio-economic region and province/city, 01/4/2019), column Total (households)",
+        "verbatim_excerpt": "TP. Hồ Chí Minh | 2 558 914 | 309 178 | 497 664 | 553 749 | 635 545 | 289 456 | 135 659 | 137 663 | 3,5"
+      }
+    }
+  ]
+}

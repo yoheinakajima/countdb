@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from countdb.build_site import build_site_bundle
+from countdb.build_site import FRONTIER_TASK_LIMIT, build_site_bundle
 from countdb.cli import main as cli_main
 from countdb.embed import CONCEPT_DIM, build_entity_embeddings, embed_text, search_entities
 from countdb.loader import load_repository
@@ -19,7 +19,7 @@ from countdb.planner import generate_frontier
 from countdb.query import query_cells
 from countdb.reconcile import reconcile_repository
 from countdb.scoring import score_observation
-from countdb.validate import validate_repository
+from countdb.validate import SchemaChecker, validate_repository
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 # The four changesets of the original import. The value tests below check exact figures
@@ -28,33 +28,36 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SEED_LEDGER_PREFIX = "ledger/2026/2026-12-10-"
 
 
-def seed_state(full):
-    """A shallow copy of the repository keeping only the seed changesets' observations."""
-    seed = copy.copy(full)
-    seed.observations = {k: o for k, o in full.observations.items()
-                         if o["_ledger_file"].startswith(SEED_LEDGER_PREFIX)}
-    seed.superseded_by = {old: new for old, new in full.superseded_by.items() if new in seed.observations}
-    seed.changesets = [c for c in full.changesets if c["_file"].startswith(SEED_LEDGER_PREFIX)]
-    seed.raw_files = [rf for rf in full.raw_files
-                      if rf[0] != "changeset" or str(rf[1].relative_to(full.root)).startswith(SEED_LEDGER_PREFIX)]
-    return seed
+def load_seed():
+    """The repository with today's registries but only the seed changesets' observations (and
+    their raw files, so validate_repository can schema-check modified copies). Loading only
+    these keeps the tests' memory flat however large the ledger grows."""
+    return load_repository(REPO_ROOT, keep_observations=lambda rel: rel.startswith(SEED_LEDGER_PREFIX))
 
 
 class TestCountDB(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.full_state = load_repository(REPO_ROOT)
-        cls.report = validate_repository(cls.full_state)
-        cls.state = seed_state(cls.full_state)
+        # The whole ledger is validated the lean way `countdb validate` does it (schemas checked as
+        # each file is read, one copy of each observation) and only its sizes are kept.
+        checker = SchemaChecker(REPO_ROOT)
+        full = load_repository(REPO_ROOT, keep_raw=False, check_file=checker)
+        cls.report = validate_repository(full, schema_checker=checker)
+        cls.full_sizes = {"regions": len(full.regions), "entities": len(full.entities),
+                          "observations": len(full.observations)}
+        del full
+        cls.state = load_seed()
         cls.emb = build_entity_embeddings(cls.state, write_disk=False)
         cls.rec = reconcile_repository(cls.state, write_disk=False)
-        cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False)
+        # With only the seed observations every registered kind is missing almost everywhere (close to
+        # a million tasks): keep the first ones in queue order, as the site build does.
+        cls.plan = generate_frontier(cls.state, reconciled=cls.rec, write_disk=False, keep_tasks=FRONTIER_TASK_LIMIT)
 
     def test_01_repository_validates_cleanly(self) -> None:
         self.assertTrue(self.report.ok, f"Validation errors: {self.report.errors}")
-        self.assertGreaterEqual(len(self.full_state.regions), 20)
-        self.assertGreaterEqual(len(self.full_state.entities), 10)
-        self.assertGreaterEqual(len(self.full_state.observations), 30)
+        self.assertGreaterEqual(self.full_sizes["regions"], 20)
+        self.assertGreaterEqual(self.full_sizes["entities"], 10)
+        self.assertGreaterEqual(self.full_sizes["observations"], 30)
         self.assertGreaterEqual(len(self.state.observations), 30)  # the seed the value tests use
 
     def test_02_three_clocks_and_empirical_guardrails(self) -> None:
@@ -80,11 +83,14 @@ class TestCountDB(unittest.TestCase):
         hits_dogs = search_entities(self.state, "puppies", top_k=2, embedding_index=self.emb)
         self.assertIn(hits_dogs[0]["entity_id"], {"animal.dog", "animal.dog.pet"})
 
-        hits_bld = search_entities(self.state, "skyscrapers", top_k=1, embedding_index=self.emb)
+        # Skyscrapers have a kind of their own; a word that names no kind still finds buildings.
+        hits_sky = search_entities(self.state, "skyscrapers", top_k=1, embedding_index=self.emb)
+        self.assertEqual(hits_sky[0]["entity_id"], "built.skyscraper")
+        hits_bld = search_entities(self.state, "edifices", top_k=1, embedding_index=self.emb)
         self.assertEqual(hits_bld[0]["entity_id"], "building.footprint")
 
         hits_ev = search_entities(self.state, "electric cars", top_k=1, embedding_index=self.emb)
-        self.assertIn(hits_ev[0]["entity_id"], {"vehicle.road", "vehicle.car"})
+        self.assertIn(hits_ev[0]["entity_id"], {"vehicle.car.electric", "vehicle.road", "vehicle.car"})
 
     def test_04_scoring_and_freshness_decay(self) -> None:
         obs = self.state.observations["obs_us_human_2020_census"]
@@ -310,10 +316,11 @@ class TestCountDB(unittest.TestCase):
         handover = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y <= 2020]
         handover += [variant(f"obs_b_{y}", "src_t_b", y, round(v * 1.2)) for y, v in growing.items() if y > 2020]
         self.assertEqual(conflicts(handover), [])
-        # A figure for a year the other series skips is compared with the years on both sides of it.
+        # A figure for a year the other series skips has nothing within 90 days to be compared with:
+        # its neighbours are a year away, however far it lies outside them.
         gap = [variant(f"obs_a_{y}", "src_t_a", y, v) for y, v in growing.items() if y != 2020]
         self.assertEqual(conflicts(gap + [variant("obs_b_2020", "src_t_b", 2020, growing[2020])]), [])
-        self.assertEqual(len(conflicts(gap + [variant("obs_b_2020", "src_t_b", 2020, round(growing[2022] * 1.2))])), 1)
+        self.assertEqual(conflicts(gap + [variant("obs_b_2020", "src_t_b", 2020, round(growing[2022] * 1.2))]), [])
 
 if __name__ == "__main__":
     unittest.main()

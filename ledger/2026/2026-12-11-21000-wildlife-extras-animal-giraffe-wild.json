@@ -1,0 +1,523 @@
+{
+  "changeset_id": "cs_2026_12_11_21000_wildlife_extras_animal_giraffe_wild",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wildlife-extras"
+  },
+  "summary": "Giraffe, Grevy's zebra, polar bear and herded reindeer counts from GCF, Great Grevy's Rally, IUCN PBSG, Statistics Norway, Norwegian Agriculture Agency and Finnish Reindeer Herders' Association (animal.giraffe.wild, 15 observations)",
+  "sources": [
+    {
+      "id": "src_gcf_2025_state_of_giraffe",
+      "title": "State of Giraffe 2025: An update from the Giraffe Africa Database (GAD)",
+      "publisher": "Giraffe Conservation Foundation",
+      "url": "https://giraffeconservation.org/wp-content/uploads/2025/06/State-of-Giraffe-2025-Report-v5.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2025-06-30"
+    },
+    {
+      "id": "src_gcf_2026_giraffe_conservation_status_page",
+      "title": "Giraffe Conservation Status",
+      "publisher": "Giraffe Conservation Foundation",
+      "url": "https://giraffeconservation.org/giraffe-conservation-status/",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true
+    },
+    {
+      "id": "src_rubenstein_2018_great_grevys_rally",
+      "title": "The State of Kenya's Grevy's Zebras and Reticulated Giraffes: Results of the Great Grevy's Rally 2018",
+      "publisher": "Rubenstein et al. (Princeton University, Mpala Research Centre, Kenya Wildlife Service and partners)",
+      "url": "https://www.marwell.org.uk/wp-content/uploads/2022/04/Great-Grevys-Report-2018v.4.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": true,
+      "published_at": "2018-06-24"
+    },
+    {
+      "id": "src_iucn_pbsg_2024_status_report",
+      "title": "Status Report on the World's Polar Bear Subpopulations (October 2024)",
+      "publisher": "IUCN/SSC Polar Bear Specialist Group",
+      "url": "https://www.iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2024-10-31"
+    },
+    {
+      "id": "src_ssb_2026_table_06828_reindeer_spring_herd",
+      "title": "Table 06828: Number of reindeer in spring herd at 31 March, by region",
+      "publisher": "Statistics Norway (SSB)",
+      "url": "https://data.ssb.no/api/v0/en/table/06828",
+      "authority_tier": "tier_1_official",
+      "is_primary": true
+    },
+    {
+      "id": "src_landbruksdirektoratet_2022_ressursregnskap_reindrift",
+      "title": "Ressursregnskap for reindriftsnæringen (driftsåret 2021/22), Rapport 2022-44",
+      "publisher": "Landbruksdirektoratet (Norwegian Agriculture Agency)",
+      "url": "https://www.landbruksdirektoratet.no/nb/filarkiv/rapporter/Statistikk%20for%20arealbruk%20i%20reinbeitedistrikter%20Rapport%202022%2039.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2022-11-29"
+    },
+    {
+      "id": "src_landbruksdirektoratet_2025_ressursregnskap_reindrift",
+      "title": "Ressursregnskap for reindriftsnæringen 2024/2025",
+      "publisher": "Landbruksdirektoratet (Norwegian Agriculture Agency)",
+      "url": "https://www.landbruksdirektoratet.no/nb/nyhetsrom/nyhetsarkiv/ressursregnskap-for-reindriftsnaeringen-20242025/_/attachment/inline/1ae9ced9-7fc6-4bfe-9ef7-8cdb0db892df:1872b8a339d0076173bfb3cad5e6200e2106c612/Ressursregnskap%20for%20reindriftsn%C3%A6ringen%202024-2025.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-12-01"
+    },
+    {
+      "id": "src_paliskuntain_yhdistys_2026_tilastokatsaus_2024_2025",
+      "title": "Porotalouden tilastokatsaus 2024-2025",
+      "publisher": "Paliskuntain yhdistys (Reindeer Herders' Association, Finland)",
+      "url": "https://paliskunnat.fi/py/wp-content/uploads/2026/07/Porotalouden-tilastokatsaus-2024-2025.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-06-30"
+    },
+    {
+      "id": "src_landbruksdirektoratet_2023_ressursregnskap_reindrift",
+      "title": "Ressursregnskap for reindriftsnæringen 2022/2023",
+      "publisher": "Landbruksdirektoratet (Norwegian Agriculture Agency)",
+      "url": "https://www.landbruksdirektoratet.no/nb/filarkiv/rapporter/Ressursregnskap%20for%20reindriftsn%C3%A6ringen%202022-2023.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-12-11"
+    },
+    {
+      "id": "src_landbruksdirektoratet_2024_ressursregnskap_reindrift",
+      "title": "Ressursregnskap for reindriftsnæringen 2023/2024 (revidert mai 2025)",
+      "publisher": "Landbruksdirektoratet (Norwegian Agriculture Agency)",
+      "url": "https://landir-xpprod.enonic.cloud/nb/nyhetsrom/rapporter/ressursregnskapet-for-reindriftsnaeringen/_/attachment/inline/4bcdfd47-c252-4617-a157-7d61b509a79c:58ce3bd9b5d23c4de0e562c13f13513432b4e3f2/Ressursregnskap%20for%20reindriftsn%C3%A6ringen%202023-2024%20revidert%20mai%202025.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-05-23"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_cont_africa_animal_giraffe_wild_2025_gcf_2026_giraffe_conservatio",
+      "region_id": "cont:africa",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 139500,
+        "high": 140500,
+        "precision": "rounded_thousands"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "GCF states its estimate of the combined African giraffe population, based on its State of Giraffe 2025 assessment.",
+        "coverage_notes": "Published as \"approximately 140,000\". Page is undated; reported_at is the download date. The State of Giraffe 2025 report itself prints no continental total, and species totals were not added."
+      },
+      "citation": {
+        "source_id": "src_gcf_2026_giraffe_conservation_status_page",
+        "locator": "Giraffe Conservation Status page, paragraph on the combined African population",
+        "verbatim_excerpt": "now rebounded to approximately 140,000 individuals remaining today"
+      }
+    },
+    {
+      "id": "obs_iso_cd_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:CD",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 106,
+      "uncertainty": {
+        "low": 106,
+        "high": 106,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Kordofan) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"DRC\" (Kordofan giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "1,657 1,050 – 2,679 1,325 947 890 Increasing 25 86 DRC 106"
+      }
+    },
+    {
+      "id": "obs_iso_cf_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:CF",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 10,
+      "uncertainty": {
+        "low": 8,
+        "high": 12,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Kordofan) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"CAF\" (Kordofan giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "617 526 – 738 760 680 1,600 Decreasing -19 -61 CAF 10"
+      }
+    },
+    {
+      "id": "obs_iso_cm_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:CM",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 617,
+      "uncertainty": {
+        "low": 526,
+        "high": 738,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Kordofan) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Cameroon\" (Kordofan giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "– 9,011 5,919 4,813 23,771 Increasing 19 -70 Cameroon 617"
+      }
+    },
+    {
+      "id": "obs_iso_mw_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:MW",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 37,
+      "uncertainty": {
+        "low": 33,
+        "high": 41,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (South African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Malawi\" (South African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "416 416 – 416 250 250 Increasing 66 66 Malawi 37"
+      }
+    },
+    {
+      "id": "obs_iso_mz_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:MZ",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 1108,
+      "uncertainty": {
+        "low": 808,
+        "high": 1609,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (South African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Mozambique\" (South African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "South African giraffe G. g. giraffa 53,174 Mozambique 1,108"
+      }
+    },
+    {
+      "id": "obs_iso_ne_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:NE",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 669,
+      "uncertainty": {
+        "low": 669,
+        "high": 669,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (West African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Niger\" (West African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "-48 -98 West African giraffe G. c. peralta 669 Niger 669"
+      },
+      "notes": "Table prints range 537-613 that does not contain the estimate 669; range not used."
+    },
+    {
+      "id": "obs_iso_rw_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:RW",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 163,
+      "uncertainty": {
+        "low": 136,
+        "high": 190,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Masai (G. t. tippelskirchi)) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Rwanda\" (Masai (G. t. tippelskirchi) giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "-10 -55 Masai giraffe G. t. tippelskirchi 43,162 Rwanda 163"
+      }
+    },
+    {
+      "id": "obs_iso_so_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:SO",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 54,
+      "uncertainty": {
+        "low": 27,
+        "high": 81,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Reticulated) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Somalia\" (Reticulated giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "– 32,863 15,785 8,561 35,860 Increasing 31 -42 Somalia 54"
+      }
+    },
+    {
+      "id": "obs_iso_sz_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:SZ",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 416,
+      "uncertainty": {
+        "low": 416,
+        "high": 416,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (South African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Eswatini\" (South African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "– 14,230 8,200 8,000 10,500 Increasing 40 9 Eswatini 416"
+      }
+    },
+    {
+      "id": "obs_iso_td_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:TD",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 1657,
+      "uncertainty": {
+        "low": 1050,
+        "high": 2679,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Kordofan) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Chad\" (Kordofan giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "-80 -99 Kordofan giraffe G. c. antiquorum 2,391 Chad 1,657"
+      }
+    },
+    {
+      "id": "obs_iso_tz_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:TZ",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 28820,
+      "uncertainty": {
+        "low": 27994,
+        "high": 31676,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Masai (G. t. tippelskirchi)) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Tanzania\" (Masai (G. t. tippelskirchi) giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "163 136 – 190 95 79 20 Increasing 72 715 Tanzania 28,820"
+      }
+    },
+    {
+      "id": "obs_iso_ug_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:UG",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 1986,
+      "uncertainty": {
+        "low": 1748,
+        "high": 2106,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (Nubian) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Uganda\" (Nubian giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "giraffe G. c. camelopardalis 3,977 Uganda 1,986"
+      }
+    },
+    {
+      "id": "obs_iso_za_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:ZA",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 29536,
+      "uncertainty": {
+        "low": 21744,
+        "high": 39859,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (South African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"South Africa\" (South African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "200 – 320 250 100 Decreasing -20 100 South Africa 29,536"
+      }
+    },
+    {
+      "id": "obs_iso_zw_animal_giraffe_wild_2025_gcf_2025_state_of_giraffe",
+      "region_id": "iso:ZW",
+      "entity_id": "animal.giraffe.wild",
+      "breakdown": {},
+      "value": 9201,
+      "uncertainty": {
+        "low": 7517,
+        "high": 11751,
+        "precision": "range_estimate"
+      },
+      "clocks": {
+        "counted_at_start": "2025-06-30",
+        "counted_at_end": "2025-06-30",
+        "reported_at": "2025-06-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "GCF Giraffe Africa Database compiles the best available survey estimate per country and subspecies; Table 1 gives the June 2025 estimate with range.",
+        "coverage_notes": "Country appears under a single subspecies row (South African) in Table 1, so the figure is the whole published country figure; no subspecies were added. Table excludes extralimital populations. Compiled from surveys of various years up to 2025; counted date set to the report month (June 2025); reported_at is the report date (DOI 10.5281/zenodo.15688798, June 2025)."
+      },
+      "citation": {
+        "source_id": "src_gcf_2025_state_of_giraffe",
+        "locator": "State of Giraffe 2025, Table 1, row \"Zimbabwe\" (South African giraffe, only subspecies row for this country)",
+        "verbatim_excerpt": "806 238 – 1,374 350 260 Increasing 130 210 Zimbabwe 9,201"
+      }
+    }
+  ]
+}

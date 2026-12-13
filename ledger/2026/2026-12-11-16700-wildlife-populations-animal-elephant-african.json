@@ -1,0 +1,689 @@
+{
+  "changeset_id": "cs_2026_12_11_16700_wildlife_populations_animal_elephant_african",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wildlife-populations"
+  },
+  "summary": "National population estimates of wild elephants, rhinos, tigers, snow leopards and lions from IUCN, IRF, GTF, GSLEP and PIB reports (animal.elephant.african, 22 observations)",
+  "sources": [
+    {
+      "id": "src_asersm_2017_asian_elephant_range_states_meeting",
+      "title": "Asian Elephant Range States Meeting 2017 Final Report (Jakarta, 18-20 April 2017)",
+      "publisher": "IUCN SSC Asian Elephant Specialist Group",
+      "url": "https://www.asesg.org/PDFfiles/2017/AsERSM%202017_Final%20Report.pdf",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true,
+      "published_at": "2017-04-20"
+    },
+    {
+      "id": "src_irf_2026_state_of_the_rhino",
+      "title": "State of the Rhino 2026",
+      "publisher": "International Rhino Foundation",
+      "url": "https://rhinos.org/wp-content/uploads/2026/09/State-of-the-Rhino-2026_FINAL.pdf",
+      "authority_tier": "tier_3_institutional_research",
+      "is_primary": false,
+      "cites_source_id": "src_iucn_2025_rhino_status_press_release",
+      "notes": "Compiles IUCN SSC African and Asian Rhino Specialist Group / TRAFFIC 2025 country estimates."
+    },
+    {
+      "id": "src_gslep_snow_leopard_habitat_page",
+      "title": "Snow Leopard Habitat: estimated area inhabited and population size of snow leopards in the 12 range countries",
+      "publisher": "Global Snow Leopard and Ecosystem Protection Program (GSLEP)",
+      "url": "https://globalsnowleopard.org/the-snow-leopard/cat-facts/snow-leopard-habitat/",
+      "authority_tier": "tier_2_multilateral_peer_reviewed",
+      "is_primary": true
+    },
+    {
+      "id": "src_pib_2025_world_lion_day",
+      "title": "World Lion Day 2025: Union Minister lauds remarkable rise in India's lion population to 891",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2154818",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-08-10"
+    },
+    {
+      "id": "src_pib_2024_snow_leopard_status_report",
+      "title": "Shri Bhupender Yadav releases the Status Report of Snow Leopards in India",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2000545&reg=48&lang=2",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-01-30"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_ao_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:AO",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 3396,
+      "uncertainty": {
+        "low": 1834,
+        "high": 4958,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 96-111 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Angola\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "E S T I M AT E ± 95% CL MIN MAX A R E A ( km²) % REGIONAL % ASSESSED Angola 3,396"
+      }
+    },
+    {
+      "id": "obs_iso_bf_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:BF",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 6850,
+      "uncertainty": {
+        "low": 4727,
+        "high": 8973,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 67-69 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Burkina Faso\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Benin 2,984 1,460 0 0 9,112 6% 99 % 3 .66 Burkina Faso 6,850"
+      }
+    },
+    {
+      "id": "obs_iso_bj_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:BJ",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 2984,
+      "uncertainty": {
+        "low": 1524,
+        "high": 4444,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 0-0 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Benin\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "E S T I M AT E ± 95% CL MIN MAX A R E A ( km²) % REGIONAL % ASSESSED Benin 2,984"
+      }
+    },
+    {
+      "id": "obs_iso_cd_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:CD",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 1794,
+      "uncertainty": {
+        "low": 1741,
+        "high": 1847,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 7,803-9,557 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Democratic Republic\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Congo 6,057 1,222 20,924 26,942 150,937 19 % 57 % 1 0.1 Democratic Republic 1,794"
+      }
+    },
+    {
+      "id": "obs_iso_cf_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:CF",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 702,
+      "uncertainty": {
+        "low": 457,
+        "high": 947,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 699-826 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Central African Republic\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Cameroon 6,830 944 1,985 2,134 89,718 11 % 68 % 2 0.47 Central African Republic 702"
+      }
+    },
+    {
+      "id": "obs_iso_cg_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:CG",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 6057,
+      "uncertainty": {
+        "low": 4835,
+        "high": 7279,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 20,924-26,942 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Congo\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Chad 794 0 273 353 61,490 8% 46 % 2 0.32 Congo 6,057"
+      }
+    },
+    {
+      "id": "obs_iso_ci_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:CI",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 189,
+      "uncertainty": {
+        "low": 54,
+        "high": 324,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 647-652 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Cote D'ivoire\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Burkina Faso 6,850 2,123 67 69 15,110 11 % 80 % 3 .61 Cote D'ivoire 189"
+      }
+    },
+    {
+      "id": "obs_iso_cm_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:CM",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 6830,
+      "uncertainty": {
+        "low": 5886,
+        "high": 7774,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 1,985-2,134 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Cameroon\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "E S T I M AT E ± 95% CL MIN MAX A R E A ( km²) % REGIONAL % ASSESSED Cameroon 6,830"
+      }
+    },
+    {
+      "id": "obs_iso_et_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:ET",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 1017,
+      "uncertainty": {
+        "low": 1017,
+        "high": 1017,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 1,160-1,160 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Ethiopia\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Eritrea 0 0 100 120 5,275 1% 100 % 3 0 Ethiopia 1,017"
+      }
+    },
+    {
+      "id": "obs_iso_ga_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:GA",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 7058,
+      "uncertainty": {
+        "low": 4755,
+        "high": 9361,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 59,057-67,094 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Gabon\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Equatorial Guinea 884 676 0 0 19,701 3% 100 % 2 0.57 Gabon 7,058"
+      }
+    },
+    {
+      "id": "obs_iso_gh_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:GH",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 994,
+      "uncertainty": {
+        "low": 927,
+        "high": 1061,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 238-288 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Ghana\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Cote D'ivoire 189 135 647 652 14,578 10 % 92 % 2 .18 Ghana 994"
+      }
+    },
+    {
+      "id": "obs_iso_gq_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:GQ",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 884,
+      "uncertainty": {
+        "low": 208,
+        "high": 1560,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 0-0 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Equatorial Guinea\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "of Congo Equatorial Guinea 884"
+      }
+    },
+    {
+      "id": "obs_iso_lr_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:LR",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 124,
+      "uncertainty": {
+        "low": 25,
+        "high": 223,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 1,425-1,425 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Liberia\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Guinea Bissau 0 0 7 7 1,346 1% 100 % 3 0 Liberia 124"
+      }
+    },
+    {
+      "id": "obs_iso_ml_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:ML",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 253,
+      "uncertainty": {
+        "low": 253,
+        "high": 253,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 51-51 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Mali\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Liberia 124 99 1,425 1,425 28,950 20 % 45 % 2 .03 Mali 253"
+      }
+    },
+    {
+      "id": "obs_iso_mw_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:MW",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 1307,
+      "uncertainty": {
+        "low": 1307,
+        "high": 1307,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 398-398 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Malawi\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Botswana 131,626 12,508 0 0 228,073 17 % 56 % 1 .52 Malawi 1,307"
+      }
+    },
+    {
+      "id": "obs_iso_ng_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:NG",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 94,
+      "uncertainty": {
+        "low": 94,
+        "high": 94,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 169-463 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Nigeria\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Niger 0 0 17 17 2,333 2% 100 % 3 0 Nigeria 94"
+      }
+    },
+    {
+      "id": "obs_iso_rw_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:RW",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 88,
+      "uncertainty": {
+        "low": 88,
+        "high": 88,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 37-37 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Rwanda\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Kenya 22,809 0 8,023 8,090 130,725 15 % 80 % 2 0.59 Rwanda 88"
+      }
+    },
+    {
+      "id": "obs_iso_sn_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:SN",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 1,
+      "uncertainty": {
+        "low": 1,
+        "high": 1,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 9-14 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Senegal\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Nigeria 94 0 169 463 20,088 14 % 56 % 2 .09 Senegal 1"
+      }
+    },
+    {
+      "id": "obs_iso_ss_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:SS",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 7103,
+      "uncertainty": {
+        "low": 1192,
+        "high": 13014,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 0-0 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"South Sudan\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Somalia 0 0 70 70 4,525 1% 68 % 3 0 South Sudan 7,103"
+      }
+    },
+    {
+      "id": "obs_iso_sz_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:SZ",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 42,
+      "uncertainty": {
+        "low": 42,
+        "high": 42,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 0-0 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Swaziland\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "South Africa 18,841 0 8,425 8,435 30,651 2% 92 % 2 .64 Swaziland 42"
+      }
+    },
+    {
+      "id": "obs_iso_td_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:TD",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 794,
+      "uncertainty": {
+        "low": 794,
+        "high": 794,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 273-353 for unsurveyed range are not included. Reports survey data through 2015. Source prints a +/-95% CL of 0 (total count)."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Chad\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Central African Republic 702 245 699 826 24,619 3% 89 % 2 0.35 Chad 794"
+      }
+    },
+    {
+      "id": "obs_iso_ug_animal_elephant_african_2015_iucn_2016_african_elephant_s",
+      "region_id": "iso:UG",
+      "entity_id": "animal.elephant.african",
+      "breakdown": {},
+      "value": 4923,
+      "uncertainty": {
+        "low": 2911,
+        "high": 6935,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2006-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2016-09-23",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IUCN African Elephant Database estimate from aerial and dung surveys, with 95% confidence limit; informed guesses for unsurveyed range are excluded.",
+        "coverage_notes": "Estimate from surveys only (\"Totals 2015\" basis); informed guesses of 653-653 for unsurveyed range are not included. Reports survey data through 2015."
+      },
+      "citation": {
+        "source_id": "src_iucn_2016_african_elephant_status_report",
+        "locator": "AESR 2016, country estimates table, row \"Uganda\" (# of elephants, estimate and +/-95% CL)",
+        "verbatim_excerpt": "Tanzania 50,433 8,502 1,930 1,930 389,921 44 % 70 % 1 0.58 Uganda 4,923"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "changeset_id": "cs_2026_12_11_21001_wildlife_extras_animal_polar_bear_wild",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "wildlife-extras"
+  },
+  "summary": "Giraffe, Grevy's zebra, polar bear and herded reindeer counts from GCF, Great Grevy's Rally, IUCN PBSG, Statistics Norway, Norwegian Agriculture Agency and Finnish Reindeer Herders' Association (animal.polar_bear.wild, 1 observations)",
+  "observations": [
+    {
+      "id": "obs_earth_animal_polar_bear_wild_2024_iucn_pbsg_2024_status_report",
+      "region_id": "earth",
+      "entity_id": "animal.polar_bear.wild",
+      "breakdown": {},
+      "value": 26000,
+      "uncertainty": {
+        "low": 22000,
+        "high": 31000,
+        "precision": "confidence_interval_95",
+        "confidence_level": 0.95
+      },
+      "clocks": {
+        "counted_at_start": "2024-10-01",
+        "counted_at_end": "2024-10-31",
+        "reported_at": "2024-10-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "expert_estimate",
+        "how_summary": "IUCN/SSC Polar Bear Specialist Group reports its most recent global abundance estimate (from Regehr et al. 2016) in its October 2024 status report.",
+        "coverage_notes": "Global estimate is the sum of subpopulation estimates as assessed by the PBSG (Regehr et al. 2016); counted dates set to the report assessment month (October 2024), reported_at to the report date (October 2024, no day printed). No country totals are printed by the PBSG, so none are recorded."
+      },
+      "citation": {
+        "source_id": "src_iucn_pbsg_2024_status_report",
+        "locator": "Status Report on the World's Polar Bear Subpopulations, October 2024, Introduction (global abundance paragraph)",
+        "verbatim_excerpt": "global abundance is 26,000 (95% Confidence Interval [CI] = 22,000–31,000; Regehr et al. 2016)"
+      }
+    }
+  ]
+}

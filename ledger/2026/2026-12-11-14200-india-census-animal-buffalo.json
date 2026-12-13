@@ -1,0 +1,78 @@
+{
+  "changeset_id": "cs_2026_12_11_14200_india_census_animal_buffalo",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "india-census"
+  },
+  "summary": "India states and UTs: Census 2011 household assets, lighting, population by sex/age/residence, and UDISE+ 2023-24 schools and enrolment by sex (animal.buffalo, 1 observations)",
+  "sources": [
+    {
+      "id": "src_orgi_2011_census_hh12_assets",
+      "title": "Census of India 2011, Houselisting table HH-12 (HL-12): households availing banking services and having each of the specified assets, India and States/UTs",
+      "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI)",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/9038",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-01-19"
+    },
+    {
+      "id": "src_orgi_2011_census_hh07_lighting",
+      "title": "Census of India 2011, Houselisting table HH-7 (HL-07): households by main source of lighting, India and States/UTs",
+      "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI)",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/8543",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-01-19"
+    },
+    {
+      "id": "src_orgi_2011_census_c14_age_sex",
+      "title": "Census of India 2011, table C-14: population in five year age group by residence and sex, India and States/UTs",
+      "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI)",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/1541",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2021-01-19"
+    },
+    {
+      "id": "src_dahd_2023_bahs2023_table55",
+      "title": "Basic Animal Husbandry Statistics 2023, Table 55 (20th Livestock Census 2019: fowls and ducks, state-wise)",
+      "publisher": "Department of Animal Husbandry & Dairying, Government of India",
+      "url": "https://megahvt.gov.in/notification/BASIC%20ANIMAL%20HUSBANDRY%20STATISTICS-2023.pdf",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-11-28"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_in_dl_animal_buffalo_2019_dahd_2023_bahs2023_table47",
+      "region_id": "iso:IN-DL",
+      "entity_id": "animal.buffalo",
+      "breakdown": {},
+      "value": 162142,
+      "uncertainty": {
+        "low": 162142,
+        "high": 162142,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-10-15",
+        "counted_at_end": "2019-10-15",
+        "reported_at": "2023-11-28",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "20th Livestock Census (reference date 15 Oct 2019), complete enumeration of livestock by households, enterprises and institutions, conducted by DAHD with the States/UTs.",
+        "coverage_notes": "20th Livestock Census 2019, state-wise table as reproduced in Basic Animal Husbandry Statistics 2023 (Table 47). Fills Delhi, which the ledger lacked for this source."
+      },
+      "citation": {
+        "source_id": "src_dahd_2023_bahs2023_table47",
+        "locator": "Table 47, row \"Delhi\", column Buffaloes",
+        "verbatim_excerpt": "10 Delhi 86433 162142 932 30470 76346 2694 136 1087 157 0 0 360397 43831"
+      }
+    }
+  ]
+}

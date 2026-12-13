@@ -1,0 +1,1456 @@
+{
+  "changeset_id": "cs_2026_12_11_22900_ru_ua_ca_provinces_animal_camel",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "ru-ua-ca-provinces"
+  },
+  "summary": "Kazakhstan and Uzbekistan official regional statistics (livestock, population, housing, health, education, enterprises) (animal.camel, 47 observations)",
+  "sources": [
+    {
+      "id": "src_stat_kz_2026_livestock_regions",
+      "title": "The main indicators of the development of livestock in the Republic of Kazakhstan (monthly spreadsheets by region)",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/business-statistics/stat-forrest-village-hunt-fish/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-11"
+    },
+    {
+      "id": "src_stat_kz_2026_population_regions",
+      "title": "The population of the Republic of Kazakhstan (as of November 1, 2026), by region",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/social-statistics/demography/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-12-01"
+    },
+    {
+      "id": "src_stat_kz_2026_vehicles_regions",
+      "title": "On the number of vehicles in the Republic of Kazakhstan (registered vehicles by region)",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/business-statistics/stat-transport/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-16"
+    },
+    {
+      "id": "src_stat_kz_2026_culture_regions",
+      "title": "Activities of libraries and museums, theaters and circuses, and cinematographic organizations in the Republic of Kazakhstan (2025), by region",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/social-statistics/stat-culture/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-04-20"
+    },
+    {
+      "id": "src_stat_kz_2026_higher_education_regions",
+      "title": "Higher education in the Republic of Kazakhstan (beginning of the 2025/2026 academic year), by region",
+      "publisher": "Bureau of National Statistics of the Agency for Strategic Planning and Reforms of the Republic of Kazakhstan",
+      "url": "https://stat.gov.kz/en/industries/social-statistics/stat-edu-science-inno/spreadsheets/",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-12-25"
+    },
+    {
+      "id": "src_stat_uz_2026_population_regions",
+      "title": "stat.uz open data (SDMX): Permanent population of the Republic of Uzbekistan by region (beginning of year)",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/demography",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-12"
+    },
+    {
+      "id": "src_stat_uz_2026_housing_stock_regions",
+      "title": "stat.uz open data (SDMX): Housing stock: residential apartments (houses) by region",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/environment",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-13"
+    },
+    {
+      "id": "src_stat_uz_2026_education_regions",
+      "title": "stat.uz open data (SDMX): Education statistics by region: schools, preschool, higher education",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/social-protection",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-17"
+    },
+    {
+      "id": "src_stat_uz_2026_health_regions",
+      "title": "stat.uz open data (SDMX): Health statistics by region: doctors, dentists, hospitals, hospital beds",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/social-protection",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-10-21"
+    },
+    {
+      "id": "src_stat_uz_2026_enterprise_register_regions",
+      "title": "stat.uz open data (SDMX): Number of operating enterprises and organizations by region (Unified State Register)",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/usreo",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-01-09"
+    },
+    {
+      "id": "src_stat_uz_2026_telecom_regions",
+      "title": "stat.uz open data (SDMX): Communications statistics by region: mobile subscribers, telephones",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/services",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "src_stat_uz_2026_culture_regions",
+      "title": "stat.uz open data (SDMX): Culture statistics: libraries and museums",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/social-protection",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-07-04"
+    },
+    {
+      "id": "src_stat_uz_2026_labour_market_regions",
+      "title": "stat.uz open data (SDMX): Labour market by region: employed, unemployed, labour force, inactive",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/labor-market",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-04-20"
+    },
+    {
+      "id": "src_stat_uz_2026_tourism_regions",
+      "title": "stat.uz open data (SDMX): Tourism: collective accommodation facilities",
+      "publisher": "Statistics Agency under the President of the Republic of Uzbekistan (National Statistics Committee)",
+      "url": "https://stat.uz/en/official-statistics/social-protection",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-08-19"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_kz_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 280522,
+      "uncertainty": {
+        "low": 280522,
+        "high": 280522,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Republic of Kazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Republic of Kazakhstan\t166080\t159094\t104.39111468691465\t18170\t17263\t105.2540114696171\t147910\t141831\t104.28608696265273\t127904\t121428\t105.33320156800738\t293984\t280522\t104.798910602377"
+      }
+    },
+    {
+      "id": "obs_iso_kz_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 300128,
+      "uncertainty": {
+        "low": 300128,
+        "high": 300128,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Republic of Kazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Republic of Kazakhstan\t176612\t171795\t102.8\t18408\t18928\t97.3\t158204\t152867\t103.5\t130398\t128333\t101.6\t307010\t300128\t102.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 293984,
+      "uncertainty": {
+        "low": 293984,
+        "high": 293984,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Republic of Kazakhstan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Republic of Kazakhstan\t166080\t159094\t104.39111468691465\t18170\t17263\t105.2540114696171\t147910\t141831\t104.28608696265273\t127904\t121428\t105.33320156800738\t293984\t280522\t104.798910602377"
+      }
+    },
+    {
+      "id": "obs_iso_kz_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 307010,
+      "uncertainty": {
+        "low": 307010,
+        "high": 307010,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Republic of Kazakhstan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Republic of Kazakhstan\t176612\t171795\t102.8\t18408\t18928\t97.3\t158204\t152867\t103.5\t130398\t128333\t101.6\t307010\t300128\t102.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akm_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-AKM",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 225,
+      "uncertainty": {
+        "low": 225,
+        "high": 225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Akmola\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Akmola\t112\t106\t105.66037735849056\t112\t106\t105.66037735849056\t-\t-\t-\t118\t119\t99.15966386554622\t230\t225\t102.22222222222223"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akm_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-AKM",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 230,
+      "uncertainty": {
+        "low": 230,
+        "high": 230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Akmola\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Akmola\t127\t112\t113.4\t125\t112\t111.6\t2\t-\t-\t132\t118\t111.9\t259\t230\t112.6"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akm_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-AKM",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 230,
+      "uncertainty": {
+        "low": 230,
+        "high": 230,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Akmola\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Akmola\t112\t106\t105.66037735849056\t112\t106\t105.66037735849056\t-\t-\t-\t118\t119\t99.15966386554622\t230\t225\t102.22222222222223"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akm_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-AKM",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 259,
+      "uncertainty": {
+        "low": 259,
+        "high": 259,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Akmola\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Akmola\t127\t112\t113.4\t125\t112\t111.6\t2\t-\t-\t132\t118\t111.9\t259\t230\t112.6"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akt_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-AKT",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 24368,
+      "uncertainty": {
+        "low": 24368,
+        "high": 24368,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Аktobе\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Аktobе\t15278\t16354\t93.42056989115814\t174\t464\t37.5\t15104\t15890\t95.05349276274386\t8798\t8014\t109.78287996006988\t24076\t24368\t98.80170715692711"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akt_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-AKT",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 25238,
+      "uncertainty": {
+        "low": 25238,
+        "high": 25238,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Аktobе\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Аktobе\t16673\t17087\t97.6\t173\t482\t35.9\t16500\t16605\t99.4\t9101\t8151\t111.7\t25774\t25238\t102.1"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akt_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-AKT",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 24076,
+      "uncertainty": {
+        "low": 24076,
+        "high": 24076,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Аktobе\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Аktobе\t15278\t16354\t93.42056989115814\t174\t464\t37.5\t15104\t15890\t95.05349276274386\t8798\t8014\t109.78287996006988\t24076\t24368\t98.80170715692711"
+      }
+    },
+    {
+      "id": "obs_iso_kz_akt_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-AKT",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 25774,
+      "uncertainty": {
+        "low": 25774,
+        "high": 25774,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Аktobе\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Аktobе\t16673\t17087\t97.6\t173\t482\t35.9\t16500\t16605\t99.4\t9101\t8151\t111.7\t25774\t25238\t102.1"
+      }
+    },
+    {
+      "id": "obs_iso_kz_aty_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ATY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 41739,
+      "uncertainty": {
+        "low": 41739,
+        "high": 41739,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Аtyrau\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Аtyrau\t23200\t22275\t104.15263748597081\t1182\t1411\t83.77037562012757\t22018\t20864\t105.53105828220859\t20537\t19464\t105.51274147143445\t43737\t41739\t104.78688995903113"
+      }
+    },
+    {
+      "id": "obs_iso_kz_aty_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ATY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 43504,
+      "uncertainty": {
+        "low": 43504,
+        "high": 43504,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Аtyrau\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Аtyrau\t22814\t23031\t99.1\t1107\t1235\t89.6\t21707\t21796\t99.6\t20346\t20473\t99.4\t43160\t43504\t99.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_aty_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ATY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 43737,
+      "uncertainty": {
+        "low": 43737,
+        "high": 43737,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Аtyrau\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Аtyrau\t23200\t22275\t104.15263748597081\t1182\t1411\t83.77037562012757\t22018\t20864\t105.53105828220859\t20537\t19464\t105.51274147143445\t43737\t41739\t104.78688995903113"
+      }
+    },
+    {
+      "id": "obs_iso_kz_aty_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ATY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 43160,
+      "uncertainty": {
+        "low": 43160,
+        "high": 43160,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Аtyrau\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Аtyrau\t22814\t23031\t99.1\t1107\t1235\t89.6\t21707\t21796\t99.6\t20346\t20473\t99.4\t43160\t43504\t99.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kus_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-KUS",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 232,
+      "uncertainty": {
+        "low": 232,
+        "high": 232,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Коstanay\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Коstanay\t167\t180\t92.77777777777777\tx\t9\tх\t156\t171\t91.2280701754386\t55\t52\t105.76923076923076\t222\t232\t95.6896551724138"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kus_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-KUS",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 242,
+      "uncertainty": {
+        "low": 242,
+        "high": 242,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Коstanay\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Коstanay\t190\t177\t107.3\tx\t11\t100\t179\t166\t107.8\t64\t65\t98.5\t254\t242\t105"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kus_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-KUS",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 222,
+      "uncertainty": {
+        "low": 222,
+        "high": 222,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Коstanay\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Коstanay\t167\t180\t92.77777777777777\tx\t9\tх\t156\t171\t91.2280701754386\t55\t52\t105.76923076923076\t222\t232\t95.6896551724138"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kus_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-KUS",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 254,
+      "uncertainty": {
+        "low": 254,
+        "high": 254,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Коstanay\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Коstanay\t190\t177\t107.3\tx\t11\t100\t179\t166\t107.8\t64\t65\t98.5\t254\t242\t105"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kzy_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-KZY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 60698,
+      "uncertainty": {
+        "low": 60698,
+        "high": 60698,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Кyzylorda\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Кyzylorda\t28471\t27202\t104.66509815454747\t1660\t1599\t103.81488430268918\t26811\t25603\t104.71819708627896\t35218\t33496\t105.14091234774303\t63689\t60698\t104.92767471745361"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kzy_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-KZY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 65538,
+      "uncertainty": {
+        "low": 65538,
+        "high": 65538,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Кyzylorda\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Кyzylorda\t29972\t29689\t101\t1511\t1659\t91.1\t28461\t28030\t101.5\t38404\t35849\t107.1\t68376\t65538\t104.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kzy_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-KZY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 63689,
+      "uncertainty": {
+        "low": 63689,
+        "high": 63689,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Кyzylorda\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Кyzylorda\t28471\t27202\t104.66509815454747\t1660\t1599\t103.81488430268918\t26811\t25603\t104.71819708627896\t35218\t33496\t105.14091234774303\t63689\t60698\t104.92767471745361"
+      }
+    },
+    {
+      "id": "obs_iso_kz_kzy_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-KZY",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 68376,
+      "uncertainty": {
+        "low": 68376,
+        "high": 68376,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Кyzylorda\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Кyzylorda\t29972\t29689\t101\t1511\t1659\t91.1\t28461\t28030\t101.5\t38404\t35849\t107.1\t68376\t65538\t104.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_man_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-MAN",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 90992,
+      "uncertainty": {
+        "low": 90992,
+        "high": 90992,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Мangystau\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Мangystau\t50419\t45980\t109.65419747716398\t1217\t817\t148.9596083231334\t49202\t45163\t108.94316143745986\t46227\t45012\t102.69928019194882\t96646\t90992\t106.21373307543521"
+      }
+    },
+    {
+      "id": "obs_iso_kz_man_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-MAN",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 96690,
+      "uncertainty": {
+        "low": 96690,
+        "high": 96690,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Мangystau\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Мangystau\t54364\t50449\t107.8\t1428\t1230\t116.1\t52936\t49219\t107.6\t45567\t46241\t98.5\t99931\t96690\t103.4"
+      }
+    },
+    {
+      "id": "obs_iso_kz_man_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-MAN",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 96646,
+      "uncertainty": {
+        "low": 96646,
+        "high": 96646,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Мangystau\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Мangystau\t50419\t45980\t109.65419747716398\t1217\t817\t148.9596083231334\t49202\t45163\t108.94316143745986\t46227\t45012\t102.69928019194882\t96646\t90992\t106.21373307543521"
+      }
+    },
+    {
+      "id": "obs_iso_kz_man_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-MAN",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 99931,
+      "uncertainty": {
+        "low": 99931,
+        "high": 99931,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Мangystau\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Мangystau\t54364\t50449\t107.8\t1428\t1230\t116.1\t52936\t49219\t107.6\t45567\t46241\t98.5\t99931\t96690\t103.4"
+      }
+    },
+    {
+      "id": "obs_iso_kz_pav_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-PAV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 150,
+      "uncertainty": {
+        "low": 150,
+        "high": 150,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Pavlodar\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Pavlodar\t161\t144\t111.80555555555556\t160\t127\t125.98425196850394\t1\t17\t5.88235294117647\t11\t6\t183.33333333333334\t172\t150\t114.66666666666667"
+      }
+    },
+    {
+      "id": "obs_iso_kz_pav_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-PAV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 190,
+      "uncertainty": {
+        "low": 190,
+        "high": 190,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Pavlodar\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Pavlodar\t153\t177\t86.4\t152\t160\t95\t1\t17\t5.9\t5\t13\t38.5\t158\t190\t83.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_pav_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-PAV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 172,
+      "uncertainty": {
+        "low": 172,
+        "high": 172,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Pavlodar\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Pavlodar\t161\t144\t111.80555555555556\t160\t127\t125.98425196850394\t1\t17\t5.88235294117647\t11\t6\t183.33333333333334\t172\t150\t114.66666666666667"
+      }
+    },
+    {
+      "id": "obs_iso_kz_pav_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-PAV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 158,
+      "uncertainty": {
+        "low": 158,
+        "high": 158,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Pavlodar\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Pavlodar\t153\t177\t86.4\t152\t160\t95\t1\t17\t5.9\t5\t13\t38.5\t158\t190\t83.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_sev_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-SEV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 11,
+      "uncertainty": {
+        "low": 11,
+        "high": 11,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Soltustik Кazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Soltustik Кazakhstan\t-\t11\t-\t-\t-\t-\t-\t11\t-\t-\t-\t-\t-\t11\t-"
+      }
+    },
+    {
+      "id": "obs_iso_kz_sev_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-SEV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 9,
+      "uncertainty": {
+        "low": 9,
+        "high": 9,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Soltustik Кazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Soltustik Кazakhstan\t-\t9\t-\t-\t-\t-\t-\t9\t-\t3\t-\t-\t3\t9\t33.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_sev_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-SEV",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 3,
+      "uncertainty": {
+        "low": 3,
+        "high": 3,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Soltustik Кazakhstan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Soltustik Кazakhstan\t-\t9\t-\t-\t-\t-\t-\t9\t-\t3\t-\t-\t3\t9\t33.3"
+      }
+    },
+    {
+      "id": "obs_iso_kz_yuz_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-YUZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 39538,
+      "uncertainty": {
+        "low": 39538,
+        "high": 39538,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Turkistan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Turkistan\t29284\t29251\t100.11281665584083\t6581\t6435\t102.26884226884228\t22703\t22816\t99.5047335203366\t11636\t10287\t113.11363857295615\t40920\t39538\t103.49537154130203"
+      }
+    },
+    {
+      "id": "obs_iso_kz_yuz_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-YUZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 42503,
+      "uncertainty": {
+        "low": 42503,
+        "high": 42503,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Turkistan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Turkistan\t33007\t30572\t108\t6593\t6925\t95.2\t26414\t23647\t111.7\t11720\t11931\t98.2\t44727\t42503\t105.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_yuz_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-YUZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 40920,
+      "uncertainty": {
+        "low": 40920,
+        "high": 40920,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Turkistan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Turkistan\t29284\t29251\t100.11281665584083\t6581\t6435\t102.26884226884228\t22703\t22816\t99.5047335203366\t11636\t10287\t113.11363857295615\t40920\t39538\t103.49537154130203"
+      }
+    },
+    {
+      "id": "obs_iso_kz_yuz_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-YUZ",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 44727,
+      "uncertainty": {
+        "low": 44727,
+        "high": 44727,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Turkistan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Turkistan\t33007\t30572\t108\t6593\t6925\t95.2\t26414\t23647\t111.7\t11720\t11931\t98.2\t44727\t42503\t105.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zap_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ZAP",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2636,
+      "uncertainty": {
+        "low": 2636,
+        "high": 2636,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Batys Kazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Batys Kazakhstan\t2101\t2131\t98.592210229939\t61\t26\t234.6153846153846\t2040\t2105\t96.91211401425178\t496\t505\t98.21782178217822\t2597\t2636\t98.52048558421852"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zap_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ZAP",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2678,
+      "uncertainty": {
+        "low": 2678,
+        "high": 2678,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Batys Kazakhstan\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Batys Kazakhstan\t1957\t2178\t89.9\t88\t55\t160\t1869\t2123\t88\t463\t500\t92.6\t2420\t2678\t90.4"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zap_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ZAP",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2597,
+      "uncertainty": {
+        "low": 2597,
+        "high": 2597,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Batys Kazakhstan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Batys Kazakhstan\t2101\t2131\t98.592210229939\t61\t26\t234.6153846153846\t2040\t2105\t96.91211401425178\t496\t505\t98.21782178217822\t2597\t2636\t98.52048558421852"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zap_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ZAP",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 2420,
+      "uncertainty": {
+        "low": 2420,
+        "high": 2420,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Batys Kazakhstan\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Batys Kazakhstan\t1957\t2178\t89.9\t88\t55\t160\t1869\t2123\t88\t463\t500\t92.6\t2420\t2678\t90.4"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zha_animal_camel_2025_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ZHA",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 7849,
+      "uncertainty": {
+        "low": 7849,
+        "high": 7849,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Zhambyl\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Zhambyl\t5157\t4956\t104.05569007263922\t251\t180\t139.44444444444443\t4906\t4776\t102.72194304857622\t3274\t2893\t113.16972001382648\t8431\t7849\t107.41495731940375"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zha_animal_camel_2025_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ZHA",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 8228,
+      "uncertainty": {
+        "low": 8228,
+        "high": 8228,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-01",
+        "counted_at_end": "2025-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2025-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Zhambyl\", column \"All categories of households\" (2025)",
+        "verbatim_excerpt": "Zhambyl\t5491\t5144\t106.7\t269\t251\t107.2\t5222\t4893\t106.7\t3079\t3084\t99.8\t8570\t8228\t104.2"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zha_animal_camel_2026_stat_kz_2026_livestock_regio_2",
+      "region_id": "iso:KZ-ZHA",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 8431,
+      "uncertainty": {
+        "low": 8431,
+        "high": 8431,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-01-01",
+        "counted_at_end": "2026-01-01",
+        "reported_at": "2026-01-13",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-01-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-December 2025), table 8 (as of January 1); section \"8.8 Camels\", row \"Zhambyl\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Zhambyl\t5157\t4956\t104.05569007263922\t251\t180\t139.44444444444443\t4906\t4776\t102.72194304857622\t3274\t2893\t113.16972001382648\t8431\t7849\t107.41495731940375"
+      }
+    },
+    {
+      "id": "obs_iso_kz_zha_animal_camel_2026_stat_kz_2026_livestock_regio",
+      "region_id": "iso:KZ-ZHA",
+      "entity_id": "animal.camel",
+      "breakdown": {},
+      "value": 8570,
+      "uncertainty": {
+        "low": 8570,
+        "high": 8570,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-01",
+        "counted_at_end": "2026-12-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "Bureau of National Statistics (Kazakhstan) publishes livestock numbers on the reference date from the administrative livestock status report of all categories of farms (form 24-a / households).",
+        "coverage_notes": "All categories of households (agricultural enterprises + peasant/farm enterprises + households of the population). Reference date 2026-12-01. Region boundaries as of the post-2022 reform; only regions whose territory is unchanged are recorded (Almaty, Karaganda, East Kazakhstan, Abay, Zhetisu, Ulytau, Almaty city and Shymkent city are skipped). Excerpt is a line of the TSV that scripts/kz_convert.py wrote from the published workbook."
+      },
+      "citation": {
+        "source_id": "src_stat_kz_2026_livestock_regions",
+        "locator": "The main indicators of the development of livestock in the Republic of Kazakhstan (January-November 2026), table 7 (as of December 1); section \"7.8 Camels\", row \"Zhambyl\", column \"All categories of households\" (2026)",
+        "verbatim_excerpt": "Zhambyl\t5491\t5144\t106.7\t269\t251\t107.2\t5222\t4893\t106.7\t3079\t3084\t99.8\t8570\t8228\t104.2"
+      }
+    }
+  ]
+}

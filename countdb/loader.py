@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 
 def load_structured_file(path: Path) -> Any:
@@ -148,10 +148,20 @@ def _share_strings(d: dict[str, Any], table: dict[str, str]) -> None:
             d[k] = [table.setdefault(x, x) if type(x) is str else x for x in v]
 
 
-def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> RepositoryState:
-    """keep_raw=True keeps every file's raw payload so `validate` can schema-check it. The build
-    commands pass False: observations are then enriched in place (no second copy) and identical
-    small nested records are shared, which the build never edits in place."""
+def load_repository(
+    root: Path | str | None = None,
+    keep_raw: bool = True,
+    check_file: Callable[[str, Path, Any], None] | None = None,
+    keep_observations: Callable[[str], bool] | None = None,
+) -> RepositoryState:
+    """keep_raw=True keeps every file's raw payload so validate_repository can schema-check it
+    afterwards. With keep_raw=False observations are enriched in place (no second copy) and
+    identical small nested records are shared, which nothing edits in place. check_file, if given,
+    is called as check_file(kind, path, payload) for every data file right after it is read and
+    before anything is changed, so `validate` can schema-check the ledger without keeping it.
+    keep_observations(relative ledger path), if given, picks the changesets whose observations
+    are loaded; the regions, entities and sources of every changeset are registered either way
+    (the tests use this to run on a few seed changesets with today's registries)."""
     repo_root = Path(root) if root is not None else Path.cwd()
     policy = load_structured_file(repo_root / "policy" / "scoring_policy.json")
 
@@ -165,6 +175,8 @@ def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> Re
 
     for fp in iter_data_files(repo_root / "data" / "regions"):
         items = load_structured_file(fp)
+        if check_file:
+            check_file("region_list", fp, items)
         state.raw_files.append(("region_list", fp, items))
         for item in items:
             rid = item["id"]
@@ -174,6 +186,8 @@ def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> Re
 
     for fp in iter_data_files(repo_root / "data" / "entities"):
         items = load_structured_file(fp)
+        if check_file:
+            check_file("entity_list", fp, items)
         state.raw_files.append(("entity_list", fp, items))
         for item in items:
             eid = item["id"]
@@ -183,6 +197,8 @@ def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> Re
 
     for fp in iter_data_files(repo_root / "data" / "sources"):
         items = load_structured_file(fp)
+        if check_file:
+            check_file("source_list", fp, items)
         state.raw_files.append(("source_list", fp, items))
         for item in items:
             sid = item["id"]
@@ -193,16 +209,20 @@ def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> Re
     seen_cs: set[str] = set()
     for fp in iter_data_files(repo_root / "ledger"):
         cs = load_structured_file(fp)
+        if check_file:
+            check_file("changeset", fp, cs)
         rel_file = strings.setdefault(str(fp.relative_to(repo_root)), str(fp.relative_to(repo_root)))
-        if keep_raw:
+        wanted = keep_observations is None or keep_observations(rel_file)
+        if keep_raw and wanted:
             state.raw_files.append(("changeset", fp, cs))
         cs_id = cs["changeset_id"]
         if cs_id in seen_cs:
             state.duplicate_ids.append(f"changeset:{cs_id} in {fp}")
         seen_cs.add(cs_id)
-        cs_copy = {k: v for k, v in cs.items() if k != "observations"}
-        cs_copy["_file"] = rel_file
-        state.changesets.append(cs_copy)
+        if wanted:
+            cs_copy = {k: v for k, v in cs.items() if k != "observations"}
+            cs_copy["_file"] = rel_file
+            state.changesets.append(cs_copy)
 
         for r in cs.get("regions", []):
             if r["id"] in state.regions:
@@ -220,7 +240,7 @@ def load_repository(root: Path | str | None = None, keep_raw: bool = True) -> Re
             state.sources[s["id"]] = s
 
         contributor = cs.get("contributor", {})
-        for obs in cs.get("observations", []):
+        for obs in (cs.get("observations", []) if wanted else ()):
             oid = obs["id"]
             if oid in state.observations:
                 state.duplicate_ids.append(f"observation:{oid} in {fp}")

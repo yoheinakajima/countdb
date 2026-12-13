@@ -1,0 +1,3428 @@
+{
+  "changeset_id": "cs_2026_12_11_9304_census_households_household_with_internet",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "census-households"
+  },
+  "summary": "Census household amenities and population characteristics by first-level region (household.with_internet, 122 observations)",
+  "observations": [
+    {
+      "id": "obs_iso_br_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 17596804,
+      "uncertainty": {
+        "low": 17596804,
+        "high": 17596804,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Brasil, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"1\",\"nivel\":{\"id\":\"N1\",\"nome\":\"Brasil\"},\"nome\":\"Brasil\"},\"serie\":{\"2010\":\"17596804\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 62571741,
+      "uncertainty": {
+        "low": 62571741,
+        "high": 62571741,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Brasil, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"1\",\"nivel\":{\"id\":\"N1\",\"nome\":\"Brasil\"},\"nome\":\"Brasil\"},\"serie\":{\"2022\":\"62571741\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ac_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-AC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 36496,
+      "uncertainty": {
+        "low": 36496,
+        "high": 36496,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Acre, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"12\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Acre\"},\"serie\":{\"2010\":\"36496\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ac_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-AC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 195092,
+      "uncertainty": {
+        "low": 195092,
+        "high": 195092,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Acre, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"12\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Acre\"},\"serie\":{\"2022\":\"195092\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_al_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-AL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 132740,
+      "uncertainty": {
+        "low": 132740,
+        "high": 132740,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Alagoas, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"27\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Alagoas\"},\"serie\":{\"2010\":\"132740\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_al_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-AL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 848564,
+      "uncertainty": {
+        "low": 848564,
+        "high": 848564,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Alagoas, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"27\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Alagoas\"},\"serie\":{\"2022\":\"848564\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_am_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-AM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 132536,
+      "uncertainty": {
+        "low": 132536,
+        "high": 132536,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Amazonas, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"13\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Amazonas\"},\"serie\":{\"2010\":\"132536\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_am_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-AM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 841834,
+      "uncertainty": {
+        "low": 841834,
+        "high": 841834,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Amazonas, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"13\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Amazonas\"},\"serie\":{\"2022\":\"841834\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ap_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-AP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 25970,
+      "uncertainty": {
+        "low": 25970,
+        "high": 25970,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Amapá, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"16\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Amapá\"},\"serie\":{\"2010\":\"25970\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ap_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-AP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 171303,
+      "uncertainty": {
+        "low": 171303,
+        "high": 171303,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Amapá, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"16\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Amapá\"},\"serie\":{\"2022\":\"171303\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ba_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-BA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 799620,
+      "uncertainty": {
+        "low": 799620,
+        "high": 799620,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Bahia, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"29\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Bahia\"},\"serie\":{\"2010\":\"799620\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ba_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-BA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 4118729,
+      "uncertainty": {
+        "low": 4118729,
+        "high": 4118729,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Bahia, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"29\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Bahia\"},\"serie\":{\"2022\":\"4118729\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ce_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-CE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 348128,
+      "uncertainty": {
+        "low": 348128,
+        "high": 348128,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Ceará, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"23\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Ceará\"},\"serie\":{\"2010\":\"348128\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ce_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-CE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2497270,
+      "uncertainty": {
+        "low": 2497270,
+        "high": 2497270,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Ceará, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"23\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Ceará\"},\"serie\":{\"2022\":\"2497270\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_df_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-DF",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 425321,
+      "uncertainty": {
+        "low": 425321,
+        "high": 425321,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Distrito Federal, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"53\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Distrito Federal\"},\"serie\":{\"2010\":\"425321\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_df_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-DF",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 936051,
+      "uncertainty": {
+        "low": 936051,
+        "high": 936051,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Distrito Federal, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"53\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Distrito Federal\"},\"serie\":{\"2022\":\"936051\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_es_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-ES",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 370328,
+      "uncertainty": {
+        "low": 370328,
+        "high": 370328,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Espírito Santo, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"32\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Espírito Santo\"},\"serie\":{\"2010\":\"370328\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_es_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-ES",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1241752,
+      "uncertainty": {
+        "low": 1241752,
+        "high": 1241752,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Espírito Santo, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"32\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Espírito Santo\"},\"serie\":{\"2022\":\"1241752\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_go_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-GO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 484382,
+      "uncertainty": {
+        "low": 484382,
+        "high": 484382,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Goiás, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"52\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Goiás\"},\"serie\":{\"2010\":\"484382\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_go_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-GO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2284623,
+      "uncertainty": {
+        "low": 2284623,
+        "high": 2284623,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Goiás, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"52\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Goiás\"},\"serie\":{\"2022\":\"2284623\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ma_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-MA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 159724,
+      "uncertainty": {
+        "low": 159724,
+        "high": 159724,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Maranhão, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"21\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Maranhão\"},\"serie\":{\"2010\":\"159724\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ma_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-MA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1612010,
+      "uncertainty": {
+        "low": 1612010,
+        "high": 1612010,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Maranhão, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"21\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Maranhão\"},\"serie\":{\"2022\":\"1612010\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_mg_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-MG",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1775428,
+      "uncertainty": {
+        "low": 1775428,
+        "high": 1775428,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Minas Gerais, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"31\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Minas Gerais\"},\"serie\":{\"2010\":\"1775428\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_mg_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-MG",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 6448781,
+      "uncertainty": {
+        "low": 6448781,
+        "high": 6448781,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Minas Gerais, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"31\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Minas Gerais\"},\"serie\":{\"2022\":\"6448781\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ms_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-MS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 210890,
+      "uncertainty": {
+        "low": 210890,
+        "high": 210890,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Mato Grosso do Sul, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"50\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Mato Grosso do Sul\"},\"serie\":{\"2010\":\"210890\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ms_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-MS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 865449,
+      "uncertainty": {
+        "low": 865449,
+        "high": 865449,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Mato Grosso do Sul, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"50\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Mato Grosso do Sul\"},\"serie\":{\"2022\":\"865449\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_mt_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-MT",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 240124,
+      "uncertainty": {
+        "low": 240124,
+        "high": 240124,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Mato Grosso, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"51\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Mato Grosso\"},\"serie\":{\"2010\":\"240124\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_mt_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-MT",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1129902,
+      "uncertainty": {
+        "low": 1129902,
+        "high": 1129902,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Mato Grosso, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"51\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Mato Grosso\"},\"serie\":{\"2022\":\"1129902\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pa_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-PA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 231089,
+      "uncertainty": {
+        "low": 231089,
+        "high": 231089,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Pará, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"15\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Pará\"},\"serie\":{\"2010\":\"231089\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pa_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-PA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1897361,
+      "uncertainty": {
+        "low": 1897361,
+        "high": 1897361,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Pará, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"15\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Pará\"},\"serie\":{\"2022\":\"1897361\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pb_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-PB",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 186556,
+      "uncertainty": {
+        "low": 186556,
+        "high": 186556,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Paraíba, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"25\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Paraíba\"},\"serie\":{\"2010\":\"186556\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pb_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-PB",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1130991,
+      "uncertainty": {
+        "low": 1130991,
+        "high": 1130991,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Paraíba, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"25\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Paraíba\"},\"serie\":{\"2022\":\"1130991\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pe_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-PE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 487583,
+      "uncertainty": {
+        "low": 487583,
+        "high": 487583,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Pernambuco, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"26\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Pernambuco\"},\"serie\":{\"2010\":\"487583\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pe_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-PE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2632797,
+      "uncertainty": {
+        "low": 2632797,
+        "high": 2632797,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Pernambuco, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"26\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Pernambuco\"},\"serie\":{\"2022\":\"2632797\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pi_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-PI",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 94544,
+      "uncertainty": {
+        "low": 94544,
+        "high": 94544,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Piauí, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"22\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Piauí\"},\"serie\":{\"2010\":\"94544\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pi_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-PI",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 838312,
+      "uncertainty": {
+        "low": 838312,
+        "high": 838312,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Piauí, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"22\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Piauí\"},\"serie\":{\"2022\":\"838312\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pr_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-PR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1169100,
+      "uncertainty": {
+        "low": 1169100,
+        "high": 1169100,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Paraná, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"41\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Paraná\"},\"serie\":{\"2010\":\"1169100\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_pr_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-PR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 3758304,
+      "uncertainty": {
+        "low": 3758304,
+        "high": 3758304,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Paraná, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"41\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Paraná\"},\"serie\":{\"2022\":\"3758304\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rj_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-RJ",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2109463,
+      "uncertainty": {
+        "low": 2109463,
+        "high": 2109463,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Rio de Janeiro, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"33\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio de Janeiro\"},\"serie\":{\"2010\":\"2109463\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rj_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-RJ",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 5398402,
+      "uncertainty": {
+        "low": 5398402,
+        "high": 5398402,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Rio de Janeiro, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"33\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio de Janeiro\"},\"serie\":{\"2022\":\"5398402\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rn_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-RN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 178508,
+      "uncertainty": {
+        "low": 178508,
+        "high": 178508,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Rio Grande do Norte, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"24\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio Grande do Norte\"},\"serie\":{\"2010\":\"178508\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rn_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-RN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 964356,
+      "uncertainty": {
+        "low": 964356,
+        "high": 964356,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Rio Grande do Norte, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"24\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio Grande do Norte\"},\"serie\":{\"2022\":\"964356\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ro_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-RO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 103120,
+      "uncertainty": {
+        "low": 103120,
+        "high": 103120,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Rondônia, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"11\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rondônia\"},\"serie\":{\"2010\":\"103120\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_ro_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-RO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 493972,
+      "uncertainty": {
+        "low": 493972,
+        "high": 493972,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Rondônia, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"11\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rondônia\"},\"serie\":{\"2022\":\"493972\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rr_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-RR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 20205,
+      "uncertainty": {
+        "low": 20205,
+        "high": 20205,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Roraima, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"14\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Roraima\"},\"serie\":{\"2010\":\"20205\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rr_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-RR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 144156,
+      "uncertainty": {
+        "low": 144156,
+        "high": 144156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Roraima, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"14\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Roraima\"},\"serie\":{\"2022\":\"144156\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rs_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-RS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1218605,
+      "uncertainty": {
+        "low": 1218605,
+        "high": 1218605,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Rio Grande do Sul, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"43\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio Grande do Sul\"},\"serie\":{\"2010\":\"1218605\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_rs_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-RS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 3738175,
+      "uncertainty": {
+        "low": 3738175,
+        "high": 3738175,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Rio Grande do Sul, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"43\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Rio Grande do Sul\"},\"serie\":{\"2022\":\"3738175\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_sc_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-SC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 768646,
+      "uncertainty": {
+        "low": 768646,
+        "high": 768646,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Santa Catarina, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"42\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Santa Catarina\"},\"serie\":{\"2010\":\"768646\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_sc_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-SC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2599083,
+      "uncertainty": {
+        "low": 2599083,
+        "high": 2599083,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Santa Catarina, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"42\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Santa Catarina\"},\"serie\":{\"2022\":\"2599083\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_se_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-SE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 111432,
+      "uncertainty": {
+        "low": 111432,
+        "high": 111432,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Sergipe, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"28\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Sergipe\"},\"serie\":{\"2010\":\"111432\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_se_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-SE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 636713,
+      "uncertainty": {
+        "low": 636713,
+        "high": 636713,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Sergipe, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"28\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Sergipe\"},\"serie\":{\"2022\":\"636713\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_sp_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-SP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 5713256,
+      "uncertainty": {
+        "low": 5713256,
+        "high": 5713256,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, São Paulo, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"35\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"São Paulo\"},\"serie\":{\"2010\":\"5713256\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_sp_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-SP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 14718091,
+      "uncertainty": {
+        "low": 14718091,
+        "high": 14718091,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, São Paulo, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"35\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"São Paulo\"},\"serie\":{\"2022\":\"14718091\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_to_household_with_internet_2010_ibge_2012_censo_2010_sidra",
+      "region_id": "iso:BR-TO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 63010,
+      "uncertainty": {
+        "low": 63010,
+        "high": 63010,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-08-01",
+        "counted_at_end": "2010-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "statistical_sample",
+        "how_summary": "IBGE 2010 Census sample questionnaire (long form, expanded to all private households), as published in SIDRA.",
+        "coverage_notes": "Domicílios particulares permanentes (permanent private dwellings = households) with \"Microcomputador com acesso à internet\", 2010 Census sample results. Internet = households with a computer that has internet access."
+      },
+      "citation": {
+        "source_id": "src_ibge_2012_censo_2010_sidra",
+        "locator": "SIDRA table 3392, Tocantins, Alguns bens duráveis existentes no domicílio=Microcomputador - com acesso à internet, 2010",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"17\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Tocantins\"},\"serie\":{\"2010\":\"63010\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_br_to_household_with_internet_2022_ibge_2024_censo_2022_sidra",
+      "region_id": "iso:BR-TO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 429667,
+      "uncertainty": {
+        "low": 429667,
+        "high": 429667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-08-01",
+        "counted_at_end": "2022-08-01",
+        "reported_at": "2026-12-11",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "IBGE 2022 Census complete-count (universe) tabulation of occupied permanent private households, published in SIDRA; complete count.",
+        "coverage_notes": "Domicílios particulares permanentes ocupados com conexão domiciliar à Internet (all tenure and dwelling types)."
+      },
+      "citation": {
+        "source_id": "src_ibge_2024_censo_2022_sidra",
+        "locator": "SIDRA table 9936, Tocantins, Existência de conexão domiciliar à Internet=Sim; Condição de ocupação do domicílio=Total; Tipo de domicílio=Total, 2022",
+        "verbatim_excerpt": "{\"localidade\":{\"id\":\"17\",\"nivel\":{\"id\":\"N3\",\"nome\":\"Unidade da Federação\"},\"nome\":\"Tocantins\"},\"serie\":{\"2022\":\"429667\"}}"
+      }
+    },
+    {
+      "id": "obs_iso_mx_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 6004315,
+      "uncertainty": {
+        "low": 6004315,
+        "high": 6004315,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Total nacional."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=00 Total nacional, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "8279619,12161965,18318374,6004315,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 18307193,
+      "uncertainty": {
+        "low": 18307193,
+        "high": 18307193,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Total nacional."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=00 Total nacional, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "13204680,13184550,30775898,18307193,15211306"
+      }
+    },
+    {
+      "id": "obs_iso_mx_agu_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 66075,
+      "uncertainty": {
+        "low": 66075,
+        "high": 66075,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Aguascalientes."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=01 Aguascalientes, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "99579,137911,208209,66075,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_agu_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-AGU",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 236003,
+      "uncertainty": {
+        "low": 236003,
+        "high": 236003,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Aguascalientes."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=01 Aguascalientes, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "177149,147818,359895,236003,174089"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 301817,
+      "uncertainty": {
+        "low": 301817,
+        "high": 301817,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Baja California."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=02 Baja California, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "374234,411979,716485,301817,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcn_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-BCN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 800189,
+      "uncertainty": {
+        "low": 800189,
+        "high": 800189,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Baja California."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=02 Baja California, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "576454,576806,1080169,800189,618175"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 57887,
+      "uncertainty": {
+        "low": 57887,
+        "high": 57887,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Baja California Sur."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=03 Baja California Sur, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "72319,71030,150812,57887,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_bcs_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-BCS",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 148723,
+      "uncertainty": {
+        "low": 148723,
+        "high": 148723,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Baja California Sur."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=03 Baja California Sur, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "108948,91750,226517,148723,136538"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 39359,
+      "uncertainty": {
+        "low": 39359,
+        "high": 39359,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Campeche."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=04 Campeche, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "55160,57151,136109,39359,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cam_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CAM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 114020,
+      "uncertainty": {
+        "low": 114020,
+        "high": 114020,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Campeche."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=04 Campeche, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "87769,68843,218322,114020,151613"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 223631,
+      "uncertainty": {
+        "low": 223631,
+        "high": 223631,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Chihuahua."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=08 Chihuahua, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "312615,419340,681678,223631,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chh_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CHH",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 650546,
+      "uncertainty": {
+        "low": 650546,
+        "high": 650546,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Chihuahua."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=08 Chihuahua, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "488724,460540,1051045,650546,481871"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 76943,
+      "uncertainty": {
+        "low": 76943,
+        "high": 76943,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Chiapas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=07 Chiapas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "135322,175273,461973,76943,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_chp_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CHP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 292189,
+      "uncertainty": {
+        "low": 292189,
+        "high": 292189,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Chiapas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=07 Chiapas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "212970,159652,944695,292189,433400"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 936648,
+      "uncertainty": {
+        "low": 936648,
+        "high": 936648,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Distrito Federal."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=09 Distrito Federal, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "1171631,1715772,1817230,936648,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_cmx_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-CMX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2084156,
+      "uncertainty": {
+        "low": 2084156,
+        "high": 2084156,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Ciudad de México."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=09 Ciudad de México, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "1649403,1898265,2536523,2084156,1290811"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-COA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 165490,
+      "uncertainty": {
+        "low": 165490,
+        "high": 165490,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Coahuila de Zaragoza."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=05 Coahuila de Zaragoza, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "230582,333112,517174,165490,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_coa_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-COA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 519599,
+      "uncertainty": {
+        "low": 519599,
+        "high": 519599,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Coahuila de Zaragoza."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=05 Coahuila de Zaragoza, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "367970,372132,824291,519599,443659"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-COL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 43506,
+      "uncertainty": {
+        "low": 43506,
+        "high": 43506,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Colima."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=06 Colima, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "58737,83848,132629,43506,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_col_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-COL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 132395,
+      "uncertainty": {
+        "low": 132395,
+        "high": 132395,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Colima."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=06 Colima, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "90200,80251,206736,132395,114164"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 68168,
+      "uncertainty": {
+        "low": 68168,
+        "high": 68168,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Durango."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=10 Durango, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "105076,176471,248418,68168,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_dur_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-DUR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 215108,
+      "uncertainty": {
+        "low": 215108,
+        "high": 215108,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Durango."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=10 Durango, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "169760,137873,434450,215108,222785"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 86942,
+      "uncertainty": {
+        "low": 86942,
+        "high": 86942,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Guerrero."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=12 Guerrero, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "129170,261141,351186,86942,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gro_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-GRO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 298180,
+      "uncertainty": {
+        "low": 298180,
+        "high": 298180,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Guerrero."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=12 Guerrero, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "191317,252529,715753,298180,343146"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 201720,
+      "uncertainty": {
+        "low": 201720,
+        "high": 201720,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Guanajuato."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=11 Guanajuato, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "301818,535635,775245,201720,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_gua_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-GUA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 764350,
+      "uncertainty": {
+        "low": 764350,
+        "high": 764350,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Guanajuato."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=11 Guanajuato, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "550020,529217,1381668,764350,681879"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-HID",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 75999,
+      "uncertainty": {
+        "low": 75999,
+        "high": 75999,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Hidalgo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=13 Hidalgo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "134561,182143,351070,75999,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_hid_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-HID",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 332320,
+      "uncertainty": {
+        "low": 332320,
+        "high": 332320,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Hidalgo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=13 Hidalgo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "261093,210637,727888,332320,378326"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 487015,
+      "uncertainty": {
+        "low": 487015,
+        "high": 487015,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Jalisco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=14 Jalisco, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "652230,995756,1358593,487015,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_jal_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-JAL",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1437473,
+      "uncertainty": {
+        "low": 1437473,
+        "high": 1437473,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Jalisco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=14 Jalisco, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "1034977,1009963,2134429,1437473,1199700"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 811030,
+      "uncertainty": {
+        "low": 811030,
+        "high": 811030,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for México."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=15 México, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "1162156,1852506,2467712,811030,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mex_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MEX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 2561525,
+      "uncertainty": {
+        "low": 2561525,
+        "high": 2561525,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for México."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=15 México, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "1851854,2123211,4049493,2561525,1559564"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 141075,
+      "uncertainty": {
+        "low": 141075,
+        "high": 141075,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Michoacán de Ocampo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=16 Michoacán de Ocampo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "221817,387881,632042,141075,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mic_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MIC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 561753,
+      "uncertainty": {
+        "low": 561753,
+        "high": 561753,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Michoacán de Ocampo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=16 Michoacán de Ocampo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "374189,333332,1123169,561753,684146"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 107165,
+      "uncertainty": {
+        "low": 107165,
+        "high": 107165,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Morelos."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=17 Morelos, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "137530,245657,294116,107165,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_mor_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-MOR",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 307830,
+      "uncertainty": {
+        "low": 307830,
+        "high": 307830,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Morelos."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=17 Morelos, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "204850,236487,499787,307830,222853"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 55325,
+      "uncertainty": {
+        "low": 55325,
+        "high": 55325,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Nayarit."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=18 Nayarit, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "78882,120644,191449,55325,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nay_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-NAY",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 169289,
+      "uncertainty": {
+        "low": 169289,
+        "high": 169289,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Nayarit."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=18 Nayarit, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "125693,108011,318700,169289,178574"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 378148,
+      "uncertainty": {
+        "low": 378148,
+        "high": 378148,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Nuevo León."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=19 Nuevo León, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "468025,692529,909843,378148,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_nle_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-NLE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 1150914,
+      "uncertainty": {
+        "low": 1150914,
+        "high": 1150914,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Nuevo León."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=19 Nuevo León, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "791493,922162,1537687,1150914,806584"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 73003,
+      "uncertainty": {
+        "low": 73003,
+        "high": 73003,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Oaxaca."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=20 Oaxaca, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "134557,193547,369741,73003,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_oax_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-OAX",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 329811,
+      "uncertainty": {
+        "low": 329811,
+        "high": 329811,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Oaxaca."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=20 Oaxaca, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "228976,223680,812319,329811,321144"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 200289,
+      "uncertainty": {
+        "low": 200289,
+        "high": 200289,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Puebla."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=21 Puebla, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "287815,502450,676496,200289,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_pue_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-PUE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 691363,
+      "uncertainty": {
+        "low": 691363,
+        "high": 691363,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Puebla."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=21 Puebla, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "505613,490546,1444126,691363,539920"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 110225,
+      "uncertainty": {
+        "low": 110225,
+        "high": 110225,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Querétaro."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=22 Querétaro, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "153832,185897,318068,110225,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_que_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-QUE",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 430045,
+      "uncertainty": {
+        "low": 430045,
+        "high": 430045,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Querétaro."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=22 Querétaro, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "320239,289497,606978,430045,382086"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 87222,
+      "uncertainty": {
+        "low": 87222,
+        "high": 87222,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Quintana Roo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=23 Quintana Roo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "115058,105567,290088,87222,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_roo_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-ROO",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 319194,
+      "uncertainty": {
+        "low": 319194,
+        "high": 319194,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Quintana Roo."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=23 Quintana Roo, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "213846,158739,526202,319194,267556"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 167826,
+      "uncertainty": {
+        "low": 167826,
+        "high": 167826,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Sinaloa."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=25 Sinaloa, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "220665,302635,529567,167826,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_sin_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SIN",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 441062,
+      "uncertainty": {
+        "low": 441062,
+        "high": 441062,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Sinaloa."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=25 Sinaloa, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "326641,210473,787350,441062,457908"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 103485,
+      "uncertainty": {
+        "low": 103485,
+        "high": 103485,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for San Luis Potosí."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=24 San Luis Potosí, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "151052,235351,352662,103485,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_slp_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SLP",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 344443,
+      "uncertainty": {
+        "low": 344443,
+        "high": 344443,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for San Luis Potosí."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=24 San Luis Potosí, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "263244,267599,653195,344443,347311"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-SON",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 204458,
+      "uncertainty": {
+        "low": 204458,
+        "high": 204458,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Sonora."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=26 Sonora, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "267201,300854,566141,204458,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_son_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-SON",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 530511,
+      "uncertainty": {
+        "low": 530511,
+        "high": 530511,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Sonora."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=26 Sonora, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "380911,244972,811378,530511,501521"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 68714,
+      "uncertainty": {
+        "low": 68714,
+        "high": 68714,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tabasco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=27 Tabasco, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "117126,122211,355430,68714,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tab_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TAB",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 228487,
+      "uncertainty": {
+        "low": 228487,
+        "high": 228487,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tabasco."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=27 Tabasco, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "169377,118527,563390,228487,276817"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 203581,
+      "uncertainty": {
+        "low": 203581,
+        "high": 203581,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tamaulipas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=28 Tamaulipas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "256467,359113,639893,203581,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tam_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TAM",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 580241,
+      "uncertainty": {
+        "low": 580241,
+        "high": 580241,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tamaulipas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=28 Tamaulipas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "380911,413157,985027,580241,434549"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 32667,
+      "uncertainty": {
+        "low": 32667,
+        "high": 32667,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tlaxcala."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=29 Tlaxcala, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "53921,86305,148455,32667,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_tla_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-TLA",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 131845,
+      "uncertainty": {
+        "low": 131845,
+        "high": 131845,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Tlaxcala."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=29 Tlaxcala, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "96501,97434,289686,131845,124796"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-VER",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 287904,
+      "uncertainty": {
+        "low": 287904,
+        "high": 287904,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Veracruz de Ignacio de la Llave."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=30 Veracruz de Ignacio de la Llave, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "405608,608420,1133550,287904,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_ver_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-VER",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 959542,
+      "uncertainty": {
+        "low": 959542,
+        "high": 959542,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Veracruz de Ignacio de la Llave."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=30 Veracruz de Ignacio de la Llave, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "617769,635994,1971776,959542,914961"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 91839,
+      "uncertainty": {
+        "low": 91839,
+        "high": 91839,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Yucatán."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=31 Yucatán, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "129964,155513,335973,91839,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_yuc_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-YUC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 339142,
+      "uncertainty": {
+        "low": 339142,
+        "high": 339142,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Yucatán."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=31 Yucatán, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "246448,176401,580440,339142,306523"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_household_with_internet_2010_inegi_2013_censo_2010_iter",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 49159,
+      "uncertainty": {
+        "low": 49159,
+        "high": 49159,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Zacatecas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "Censo de Población y Vivienda 2010, ITER, row ENTIDAD=32 Zacatecas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "84909,148323,200337,49159,"
+      }
+    },
+    {
+      "id": "obs_iso_mx_zac_household_with_internet_2020_inegi_2021_censo_2020_iter",
+      "region_id": "iso:MX-ZAC",
+      "entity_id": "household.with_internet",
+      "breakdown": {},
+      "value": 204945,
+      "uncertainty": {
+        "low": 204945,
+        "high": 204945,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "Complete-count national census (INEGI) tabulated by the state-total row of the ITER dataset.",
+        "coverage_notes": "ITER column VPH_INTER: viviendas particulares habitadas con Internet; INEGI treats each occupied private dwelling as one census household. Total row for Zacatecas."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "Censo de Población y Vivienda 2020, ITER, row ENTIDAD=32 Zacatecas, MUN=000, LOC=0000 (total), column VPH_INTER",
+        "verbatim_excerpt": "139371,138052,372814,204945,214337"
+      }
+    }
+  ]
+}

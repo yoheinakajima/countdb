@@ -1,0 +1,300 @@
+{
+  "changeset_id": "cs_2026_12_11_28002_mx_co_cities_housing_unit_2",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "mx-co-cities"
+  },
+  "summary": "Mexico and Colombia registered cities matched to INEGI ITER (2010, 2020) and DANE CNPV 2018 units: population, households, dwellings (housing_unit, 10 observations)",
+  "observations": [
+    {
+      "id": "obs_city_mx_4018390_housing_unit_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 143226,
+      "uncertainty": {
+        "low": 143226,
+        "high": 143226,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2010_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable TVIVPAR",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tTVIVPAR\t143226"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018390_housing_unit_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018390",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 166066,
+      "uncertainty": {
+        "low": 166066,
+        "high": 166066,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Ciudad Apodaca' (entity 19, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2020_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 19 MUN 006 LOC 0001 (Ciudad Apodaca), variable TVIVPAR",
+        "verbatim_excerpt": "19\t006\t0001\tNuevo León\tApodaca\tCiudad Apodaca\tTVIVPAR\t166066"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_housing_unit_occupied_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 24048,
+      "uncertainty": {
+        "low": 24048,
+        "high": 24048,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable inhabited private dwellings, excluding those without occupant information (VIVPAR_HAB). Values transcribed by script from the ITER CSV into mx_iter2010_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable VIVPAR_HAB",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tVIVPAR_HAB\t24048"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_housing_unit_occupied_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 25991,
+      "uncertainty": {
+        "low": 25991,
+        "high": 25991,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable inhabited private dwellings, excluding those without occupant information (VIVPAR_HAB). Values transcribed by script from the ITER CSV into mx_iter2020_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable VIVPAR_HAB",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tVIVPAR_HAB\t25991"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_housing_unit_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 28423,
+      "uncertainty": {
+        "low": 28423,
+        "high": 28423,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2010_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable TVIVPAR",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tTVIVPAR\t28423"
+      }
+    },
+    {
+      "id": "obs_city_mx_4018400_housing_unit_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4018400",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 32664,
+      "uncertainty": {
+        "low": 32664,
+        "high": 32664,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Apatzingán de la Constitución' (entity 16, municipio 006, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2020_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 16 MUN 006 LOC 0001 (Apatzingán de la Constitución), variable TVIVPAR",
+        "verbatim_excerpt": "16\t006\t0001\tMichoacán de Ocampo\tApatzingán\tApatzingán de la Constitución\tTVIVPAR\t32664"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_housing_unit_occupied_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 184123,
+      "uncertainty": {
+        "low": 184123,
+        "high": 184123,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable inhabited private dwellings, excluding those without occupant information (VIVPAR_HAB). Values transcribed by script from the ITER CSV into mx_iter2010_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable VIVPAR_HAB",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tVIVPAR_HAB\t184123"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_housing_unit_occupied_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "housing_unit",
+      "breakdown": {
+        "occupancy_status": "occupied"
+      },
+      "value": 237622,
+      "uncertainty": {
+        "low": 237622,
+        "high": 237622,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable inhabited private dwellings, excluding those without occupant information (VIVPAR_HAB). Values transcribed by script from the ITER CSV into mx_iter2020_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable VIVPAR_HAB",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tVIVPAR_HAB\t237622"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_housing_unit_2010_inegi_2013_censo_2010_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 224331,
+      "uncertainty": {
+        "low": 224331,
+        "high": 224331,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-06-12",
+        "counted_at_end": "2010-06-12",
+        "reported_at": "2013-06-26",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2010 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2010 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2010_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2013_censo_2010_iter",
+        "locator": "ITER 2010, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable TVIVPAR",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tTVIVPAR\t224331"
+      }
+    },
+    {
+      "id": "obs_city_mx_4019233_housing_unit_2020_inegi_2021_censo_2020_iter",
+      "region_id": "city:mx-4019233",
+      "entity_id": "housing_unit",
+      "breakdown": {},
+      "value": 278009,
+      "uncertainty": {
+        "low": 278009,
+        "high": 278009,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-03-15",
+        "counted_at_end": "2020-03-15",
+        "reported_at": "2022-05-19",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "census_complete",
+        "how_summary": "INEGI's Censo de Población y Vivienda 2020 enumerated all residents and dwellings; the ITER file reports results for each locality and municipality.",
+        "coverage_notes": "INEGI ITER 2020 locality unit 'Aguascalientes' (entity 01, municipio 001, localidad 0001) matched to this city by name and the 5% population test in raw/mx_city_match.tsv; CountDB's city is the localidad (urban locality). Variable total private dwellings: inhabited, uninhabited and temporary-use, excluding collective dwellings and dwellings without occupant information (TVIVPAR). Values transcribed by script from the ITER CSV into mx_iter2020_units.tsv; suppressed cells omitted."
+      },
+      "citation": {
+        "source_id": "src_inegi_2021_censo_2020_iter",
+        "locator": "ITER 2020, ENTIDAD 01 MUN 001 LOC 0001 (Aguascalientes), variable TVIVPAR",
+        "verbatim_excerpt": "01\t001\t0001\tAguascalientes\tAguascalientes\tAguascalientes\tTVIVPAR\t278009"
+      }
+    }
+  ]
+}
