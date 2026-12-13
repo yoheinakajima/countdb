@@ -1,0 +1,1436 @@
+{
+  "changeset_id": "cs_2026_12_11_17500_raw_materials_resource_reserve_antimony",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "raw-materials"
+  },
+  "summary": "USGS Mineral Commodity Summaries reserves (MCS 2023-2026 data releases) and EIA coal reserves by country (resource.reserve.antimony, 49 observations)",
+  "sources": [
+    {
+      "id": "src_usgs_2026_mcs_data_release",
+      "title": "Mineral Commodity Summaries 2026 Data Release (Commodities data)",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-02-06",
+      "license": "Public domain (US Government work)"
+    },
+    {
+      "id": "src_usgs_2025_mcs_data_release",
+      "title": "Mineral Commodity Summaries 2025 Data Release (World data)",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.sciencebase.gov/catalog/item/677eaf95d34e760b392c4970",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2025-01-31",
+      "license": "Public domain (US Government work)"
+    },
+    {
+      "id": "src_usgs_2024_mcs_data_release",
+      "title": "Mineral Commodity Summaries 2024 Data Release (world tables)",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.sciencebase.gov/catalog/item/65a6e45fd34e5af967a46749",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2024-01-30",
+      "license": "Public domain (US Government work)"
+    },
+    {
+      "id": "src_usgs_2023_mcs_data_release",
+      "title": "Mineral Commodity Summaries 2023 Data Release (world tables)",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.sciencebase.gov/catalog/item/63b5f411d34e92aad3caa57f",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2023-01-31",
+      "license": "Public domain (US Government work)"
+    },
+    {
+      "id": "src_eia_2026_international_energy_statistics",
+      "title": "International Energy Statistics bulk file (INTL), series 7-6 Coal reserves",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://api.eia.gov/bulk/INTL.zip",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "published_at": "2026-11-19",
+      "license": "Public domain (US Government work)"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_iso_au_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:AU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 120000,
+      "uncertainty": {
+        "low": 120000,
+        "high": 120000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Australia, reserves",
+        "verbatim_excerpt": "Australia,\"Mine production, contained antimony\",4000,4000,,120000"
+      }
+    },
+    {
+      "id": "obs_iso_au_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:AU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Australia, reserves",
+        "verbatim_excerpt": "Australia,\"Mine production, contained antimony\",2290,2300,,140000"
+      }
+    },
+    {
+      "id": "obs_iso_au_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:AU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Australia, reserves",
+        "verbatim_excerpt": "Australia,\"Mine production, antimony content\",metric tons,1860,2000,,,,,140000"
+      }
+    },
+    {
+      "id": "obs_iso_au_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:AU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 110000,
+      "uncertainty": {
+        "low": 110000,
+        "high": 110000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Australia, reserves",
+        "verbatim_excerpt": "Antimony,Australia,Reserves,Reserves,metric tons,2025,\"110,000\""
+      }
+    },
+    {
+      "id": "obs_iso_bo_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:BO",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 310000,
+      "uncertainty": {
+        "low": 310000,
+        "high": 310000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Bolivia, reserves",
+        "verbatim_excerpt": "Bolivia,\"Mine production, contained antimony\",2600,2500,,310000"
+      }
+    },
+    {
+      "id": "obs_iso_bo_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:BO",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 310000,
+      "uncertainty": {
+        "low": 310000,
+        "high": 310000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Bolivia, reserves",
+        "verbatim_excerpt": "Bolivia,\"Mine production, contained antimony\",3000,3000,,310000"
+      }
+    },
+    {
+      "id": "obs_iso_bo_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:BO",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 310000,
+      "uncertainty": {
+        "low": 310000,
+        "high": 310000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Bolivia, reserves",
+        "verbatim_excerpt": "Bolivia,\"Mine production, antimony content\",metric tons,3700,3700,,,,,310000"
+      }
+    },
+    {
+      "id": "obs_iso_bo_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:BO",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 310000,
+      "uncertainty": {
+        "low": 310000,
+        "high": 310000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Bolivia, reserves",
+        "verbatim_excerpt": "Antimony,Bolivia,Reserves,Reserves,metric tons,2025,\"310,000\""
+      }
+    },
+    {
+      "id": "obs_iso_ca_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:CA",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 78000,
+      "uncertainty": {
+        "low": 78000,
+        "high": 78000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Canada, reserves",
+        "verbatim_excerpt": "Canada,\"Mine production, contained antimony\",2,2,,78000"
+      }
+    },
+    {
+      "id": "obs_iso_ca_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:CA",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 78000,
+      "uncertainty": {
+        "low": 78000,
+        "high": 78000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Canada, reserves",
+        "verbatim_excerpt": "Canada,\"Mine production, contained antimony\",2,2,Also estimated in 2022,78000"
+      }
+    },
+    {
+      "id": "obs_iso_ca_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:CA",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 78000,
+      "uncertainty": {
+        "low": 78000,
+        "high": 78000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Canada, reserves",
+        "verbatim_excerpt": "Canada ,\"Mine production, antimony content\",metric tons,,,,,,,78000"
+      }
+    },
+    {
+      "id": "obs_iso_ca_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:CA",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 78000,
+      "uncertainty": {
+        "low": 78000,
+        "high": 78000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Canada, reserves",
+        "verbatim_excerpt": "Antimony,Canada,Reserves,Reserves,metric tons,2025,\"78,000\""
+      }
+    },
+    {
+      "id": "obs_iso_cn_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:CN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 350000,
+      "uncertainty": {
+        "low": 350000,
+        "high": 350000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row China, reserves",
+        "verbatim_excerpt": "China,\"Mine production, contained antimony\",61000,60000,,350000"
+      }
+    },
+    {
+      "id": "obs_iso_cn_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:CN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 640000,
+      "uncertainty": {
+        "low": 640000,
+        "high": 640000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row China, reserves",
+        "verbatim_excerpt": "China,\"Mine production, contained antimony\",40000,40000,Also estimated in 2022,640000"
+      }
+    },
+    {
+      "id": "obs_iso_cn_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:CN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 670000,
+      "uncertainty": {
+        "low": 670000,
+        "high": 670000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row China, reserves",
+        "verbatim_excerpt": "China,\"Mine production, antimony content\",metric tons,62300,60000,estimated 2023,,,,670000"
+      }
+    },
+    {
+      "id": "obs_iso_cn_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:CN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 830000,
+      "uncertainty": {
+        "low": 830000,
+        "high": 830000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row China, reserves",
+        "verbatim_excerpt": "Antimony,China,Reserves,Reserves,metric tons,2025,\"830,000\""
+      }
+    },
+    {
+      "id": "obs_iso_kg_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:KG",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 260000,
+      "uncertainty": {
+        "low": 260000,
+        "high": 260000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Kyrgyzstan, reserves",
+        "verbatim_excerpt": "Kyrgyzstan,\"Mine production, contained antimony\",0,0,,260000"
+      }
+    },
+    {
+      "id": "obs_iso_kg_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:KG",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 260000,
+      "uncertainty": {
+        "low": 260000,
+        "high": 260000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Kyrgyzstan, reserves",
+        "verbatim_excerpt": "Kyrgyzstan,\"Mine production, contained antimony\",40,40,,260000"
+      }
+    },
+    {
+      "id": "obs_iso_kg_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:KG",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 260000,
+      "uncertainty": {
+        "low": 260000,
+        "high": 260000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Kyrgyzstan, reserves",
+        "verbatim_excerpt": "Kyrgyzstan,\"Mine production, antimony content\",metric tons,20,20,,,,,260000"
+      }
+    },
+    {
+      "id": "obs_iso_kg_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:KG",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 260000,
+      "uncertainty": {
+        "low": 260000,
+        "high": 260000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Kyrgyzstan, reserves",
+        "verbatim_excerpt": "Antimony,Kyrgyzstan,Reserves,Reserves,metric tons,2025,\"260,000\""
+      }
+    },
+    {
+      "id": "obs_iso_mm_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:MM",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Burma, reserves",
+        "verbatim_excerpt": "Burma,\"Mine production, contained antimony\",4600,4000,,140000"
+      }
+    },
+    {
+      "id": "obs_iso_mm_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:MM",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Burma, reserves",
+        "verbatim_excerpt": "Burma,\"Mine production, contained antimony\",4600,4600,Also estimated in 2022,140000"
+      }
+    },
+    {
+      "id": "obs_iso_mm_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:MM",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Burma, reserves",
+        "verbatim_excerpt": "Burma,\"Mine production, antimony content\",metric tons,4500,4500,,,,,140000"
+      }
+    },
+    {
+      "id": "obs_iso_mm_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:MM",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 140000,
+      "uncertainty": {
+        "low": 140000,
+        "high": 140000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Burma, reserves",
+        "verbatim_excerpt": "Antimony,Burma,Reserves,Reserves,metric tons,2025,\"140,000\""
+      }
+    },
+    {
+      "id": "obs_iso_mx_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:MX",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 18000,
+      "uncertainty": {
+        "low": 18000,
+        "high": 18000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Mexico, reserves",
+        "verbatim_excerpt": "Mexico,\"Mine production, contained antimony\",750,800,,18000"
+      }
+    },
+    {
+      "id": "obs_iso_mx_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:MX",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 18000,
+      "uncertainty": {
+        "low": 18000,
+        "high": 18000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Mexico, reserves",
+        "verbatim_excerpt": "Mexico,\"Mine production, contained antimony\",700,700,Also estimated in 2022,18000"
+      }
+    },
+    {
+      "id": "obs_iso_mx_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:MX",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 18000,
+      "uncertainty": {
+        "low": 18000,
+        "high": 18000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Mexico, reserves",
+        "verbatim_excerpt": "Mexico,\"Mine production, antimony content\",metric tons,800,800,,,,,18000"
+      }
+    },
+    {
+      "id": "obs_iso_mx_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:MX",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 18000,
+      "uncertainty": {
+        "low": 18000,
+        "high": 18000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Mexico, reserves",
+        "verbatim_excerpt": "Antimony,Mexico,Reserves,Reserves,metric tons,2025,\"18,000\""
+      }
+    },
+    {
+      "id": "obs_iso_pk_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:PK",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 26000,
+      "uncertainty": {
+        "low": 26000,
+        "high": 26000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Pakistan, reserves",
+        "verbatim_excerpt": "Pakistan,\"Mine production, contained antimony\",66,70,,26000"
+      }
+    },
+    {
+      "id": "obs_iso_pk_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:PK",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 26000,
+      "uncertainty": {
+        "low": 26000,
+        "high": 26000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Pakistan, reserves",
+        "verbatim_excerpt": "Pakistan,\"Mine production, contained antimony\",79,80,Also estimated in 2022,26000"
+      }
+    },
+    {
+      "id": "obs_iso_pk_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:PK",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 26000,
+      "uncertainty": {
+        "low": 26000,
+        "high": 26000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Pakistan, reserves",
+        "verbatim_excerpt": "Pakistan,\"Mine production, antimony content\",metric tons,250,250,,,,,26000"
+      }
+    },
+    {
+      "id": "obs_iso_pk_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:PK",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 26000,
+      "uncertainty": {
+        "low": 26000,
+        "high": 26000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Pakistan, reserves",
+        "verbatim_excerpt": "Antimony,Pakistan,Reserves,Reserves,metric tons,2025,\"26,000\""
+      }
+    },
+    {
+      "id": "obs_iso_ru_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:RU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 350000,
+      "uncertainty": {
+        "low": 350000,
+        "high": 350000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Russia, reserves",
+        "verbatim_excerpt": "Russia,\"Mine production, contained antimony\",4300,4300,,350000"
+      }
+    },
+    {
+      "id": "obs_iso_ru_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:RU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 350000,
+      "uncertainty": {
+        "low": 350000,
+        "high": 350000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Russia, reserves",
+        "verbatim_excerpt": "Russia ,\"Mine production, antimony content\",metric tons,13000,13000,,,,,350000"
+      }
+    },
+    {
+      "id": "obs_iso_ru_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:RU",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 350000,
+      "uncertainty": {
+        "low": 350000,
+        "high": 350000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Russia, reserves",
+        "verbatim_excerpt": "Antimony,Russia,Reserves,Reserves,metric tons,2025,\"350,000\""
+      }
+    },
+    {
+      "id": "obs_iso_tj_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:TJ",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 50000,
+      "uncertainty": {
+        "low": 50000,
+        "high": 50000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Tajikistan, reserves",
+        "verbatim_excerpt": "Tajikistan,\"Mine production, contained antimony\",16800,17000,,50000"
+      }
+    },
+    {
+      "id": "obs_iso_tj_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:TJ",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 50000,
+      "uncertainty": {
+        "low": 50000,
+        "high": 50000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Tajikistan, reserves",
+        "verbatim_excerpt": "Tajikistan,\"Mine production, contained antimony\",21000,21000,,50000"
+      }
+    },
+    {
+      "id": "obs_iso_tj_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:TJ",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 50000,
+      "uncertainty": {
+        "low": 50000,
+        "high": 50000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Tajikistan, reserves",
+        "verbatim_excerpt": "Tajikistan,\"Mine production, antimony content\",metric tons,17000,17000,,,,,50000"
+      }
+    },
+    {
+      "id": "obs_iso_tj_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:TJ",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 60000,
+      "uncertainty": {
+        "low": 60000,
+        "high": 60000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Tajikistan, reserves",
+        "verbatim_excerpt": "Antimony,Tajikistan,Reserves,Reserves,metric tons,2025,\"60,000\""
+      }
+    },
+    {
+      "id": "obs_iso_tr_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:TR",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 100000,
+      "uncertainty": {
+        "low": 100000,
+        "high": 100000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row Turkey, reserves",
+        "verbatim_excerpt": "Turkey,\"Mine production, contained antimony\",1300,1300,,100000"
+      }
+    },
+    {
+      "id": "obs_iso_tr_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:TR",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 99000,
+      "uncertainty": {
+        "low": 99000,
+        "high": 99000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row Turkey, reserves",
+        "verbatim_excerpt": "Turkey,\"Mine production, contained antimony\",5800,6000,Also estimated in 2022,99000"
+      }
+    },
+    {
+      "id": "obs_iso_tr_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:TR",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 99000,
+      "uncertainty": {
+        "low": 99000,
+        "high": 99000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Turkey, reserves",
+        "verbatim_excerpt": "Turkey,\"Mine production, antimony content\",metric tons,1600,1600,estimated 2023,,,,99000"
+      }
+    },
+    {
+      "id": "obs_iso_tr_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:TR",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 99000,
+      "uncertainty": {
+        "low": 99000,
+        "high": 99000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Turkey, reserves",
+        "verbatim_excerpt": "Antimony,Turkey,Reserves,Reserves,metric tons,2025,\"99,000\""
+      }
+    },
+    {
+      "id": "obs_iso_us_resource_reserve_antimony_2022_usgs_2023_mcs_data_release",
+      "region_id": "iso:US",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 60000,
+      "uncertainty": {
+        "low": 60000,
+        "high": 60000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-12-31",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2023 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2023_mcs_data_release",
+        "locator": "MCS 2023 world data, antim, row United States, reserves",
+        "verbatim_excerpt": "United States,\"Mine production, contained antimony\",0,0,,60000"
+      }
+    },
+    {
+      "id": "obs_iso_us_resource_reserve_antimony_2023_usgs_2024_mcs_data_release",
+      "region_id": "iso:US",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 60000,
+      "uncertainty": {
+        "low": 60000,
+        "high": 60000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-12-31",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2024-01-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2024 data release, world table; unit as printed: Reserves_t; converted to the kind's unit by a plain scale factor. Reserves year taken as the release year minus one (the MCS 2025 and 2026 releases label their reserves with that year; this older table has no year label). "
+      },
+      "citation": {
+        "source_id": "src_usgs_2024_mcs_data_release",
+        "locator": "MCS 2024 world data, antim, row United States, reserves",
+        "verbatim_excerpt": "United States,\"Mine production, contained antimony\",0,0,,60000"
+      }
+    },
+    {
+      "id": "obs_iso_us_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:US",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 60000,
+      "uncertainty": {
+        "low": 60000,
+        "high": 60000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row United States, reserves",
+        "verbatim_excerpt": "United States,\"Mine production, antimony content\",metric tons,,,,,,,60000"
+      }
+    },
+    {
+      "id": "obs_iso_us_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:US",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 60000,
+      "uncertainty": {
+        "low": 60000,
+        "high": 60000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row United States, reserves",
+        "verbatim_excerpt": "Antimony,United States,Reserves,Reserves,metric tons,2025,\"60,000\""
+      }
+    },
+    {
+      "id": "obs_iso_vn_resource_reserve_antimony_2024_usgs_2025_mcs_data_release",
+      "region_id": "iso:VN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 54000,
+      "uncertainty": {
+        "low": 54000,
+        "high": 54000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-12-31",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2025-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2025 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2025_mcs_data_release",
+        "locator": "MCS 2025 world data, Antimony, row Vietnam, reserves",
+        "verbatim_excerpt": "Vietnam,\"Mine production, antimony content\",metric tons,300,300,,,,,54000"
+      }
+    },
+    {
+      "id": "obs_iso_vn_resource_reserve_antimony_2025_usgs_2026_mcs_data_release",
+      "region_id": "iso:VN",
+      "entity_id": "resource.reserve.antimony",
+      "breakdown": {},
+      "value": 54000,
+      "uncertainty": {
+        "low": 54000,
+        "high": 54000,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-12-31",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-02-06",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "hybrid_synthesis",
+        "how_summary": "USGS Mineral Commodity Summaries world table: reserves estimated by USGS from government and industry sources.",
+        "coverage_notes": "MCS 2026 data release, world table; unit as printed: metric tons; converted to the kind's unit by a plain scale factor. "
+      },
+      "citation": {
+        "source_id": "src_usgs_2026_mcs_data_release",
+        "locator": "MCS 2026 world data, ANTIMONY, row Vietnam, reserves",
+        "verbatim_excerpt": "Antimony,Vietnam,Reserves,Reserves,metric tons,2025,\"54,000\""
+      }
+    }
+  ]
+}
