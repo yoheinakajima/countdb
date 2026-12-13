@@ -1,0 +1,153 @@
+[
+  {
+    "id": "tech.internet_exchange",
+    "name": "Internet exchange points",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "exchanges",
+    "description": "Internet exchange points (IXPs), where networks connect to swap traffic, as listed in PeeringDB, the open interconnection registry.",
+    "aliases": [
+      "IXPs",
+      "internet exchanges",
+      "peering points"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.7,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "tech.data_center",
+    "name": "Colocation data centres",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "facilities",
+    "description": "Colocation and interconnection facilities (data centres) listed in PeeringDB by their operators; not every data centre is listed.",
+    "aliases": [
+      "data centers",
+      "data centres",
+      "server farms",
+      "colocation facilities"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.8,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "tech.asn",
+    "name": "Internet networks (ASNs)",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "networks",
+    "description": "Autonomous system numbers: independently routed internet networks assigned to organizations in the country, from the five regional internet registries' delegation files.",
+    "aliases": [
+      "autonomous systems",
+      "internet networks",
+      "ISPs"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "sport.football_club",
+    "name": "Football clubs",
+    "category": "culture_tourism",
+    "parent_entity_id": null,
+    "unit": "clubs",
+    "description": "Association football (soccer) clubs. Counted from Wikidata items with a country; coverage depends on what volunteers have recorded there.",
+    "aliases": [
+      "soccer clubs",
+      "football teams"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "transport.airline",
+    "name": "Airlines",
+    "category": "transport_infrastructure",
+    "parent_entity_id": null,
+    "unit": "airlines",
+    "description": "Airlines based in the country, excluding those recorded as dissolved. Counted from Wikidata items with a country; coverage depends on what volunteers have recorded there.",
+    "aliases": [
+      "airlines",
+      "carriers"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "politics.political_party",
+    "name": "Political parties",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "parties",
+    "description": "Political parties of the country, excluding those recorded as dissolved. Counted from Wikidata items with a country; coverage depends on what volunteers have recorded there.",
+    "aliases": [
+      "parties"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "media.tv_station",
+    "name": "Television stations",
+    "category": "technology_communications",
+    "parent_entity_id": null,
+    "unit": "stations",
+    "description": "Television stations and channels in the country. Counted from Wikidata items with a country; coverage depends on what volunteers have recorded there.",
+    "aliases": [
+      "TV stations",
+      "TV channels"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  }
+]
