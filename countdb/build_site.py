@@ -9,10 +9,13 @@ what a view needs (formats in docs/SITE_DESIGN.md; site/app.js is the only reade
     site/data/parts/<entity>.json
                                  breakdown rows (sex, age, sector ...) of those regions for one
                                  thing; fetched when the thing is selected
-    site/data/series/<entity>.json, series/<entity>~<dims>.json
-                                 yearly values for those regions: totals, and one file per
+    site/data/series/p-<n>.json, series/<entity>[~<dims>][.n].json
+                                 yearly values for those regions: totals, and one series per
                                  breakdown dimension; fetched when a line, sparkline or the year
-                                 scrubber needs them. Each run of years names its source.
+                                 scrubber needs them. Each run of years names its source. Small
+                                 series share files of about SERIES_FILE_BYTES (p-<n>, keyed
+                                 "entity|dims"); a large one keeps its own file(s). The core's
+                                 series index gives the shared file's name or the own files' count.
     site/data/cells/<cc>-<n>.json
                                  everything about a country's second-level places and their
                                  towns (counties, districts, cities): region rows, cell rows,
@@ -53,7 +56,7 @@ from countdb.loader import RepositoryState, canonical_breakdown_key, dump_json_c
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
 
-FORMAT_VERSION = 4
+FORMAT_VERSION = 5
 # Target sizes. No data file may exceed 2 MB (scripts/check_site_budget.py); the targets leave room for a
 # last group. Detail files are larger than the rest because there are many of them and the atlas holds at
 # most 512 files.
@@ -587,15 +590,35 @@ def compile_site(
                                                  for eid, by_bk in sorted(sub_rows[cont].items())}})
         sub_index[cont] = name
     del sub_rows
-    series_index: dict[str, dict[str, int]] = {}
-    for eid, by_dims in core_series.items():
+    # Series smaller than half a file share files (series/p-<n>.json, filled to about the series target), so the
+    # site stays within the artifact's file limit; a larger one keeps its own file(s), split as before. The index
+    # holds the shared file's name ("p-<n>") or the number of own files.
+    series_index: dict[str, dict[str, int | str]] = {}
+    shared: dict[str, Any] = {}
+    shared_size, shared_no = 0, 0
+    for eid in sorted(core_series):
         srcs = series_sources[eid][1]
-        for dims, rows in by_dims.items():
-            name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "")
-            chunks = _chunked(name, {"entity_id": eid, "dims": dims, "sources": srcs, "rows": rows}, "rows", lim["series"])
-            for file_name, payload in chunks:
-                sink(file_name, payload)
-            series_index.setdefault(eid, {})[dims] = len(chunks)
+        for dims, rows in sorted(core_series[eid].items()):
+            payload = {"entity_id": eid, "dims": dims, "sources": srcs, "rows": rows}
+            n = len(_dumps(payload))
+            if n > lim["series"] // 2:
+                name = f"series/{eid}" + (f"~{dims.replace('&', '~')}" if dims else "")
+                chunks = _chunked(name, payload, "rows", lim["series"])
+                for file_name, part in chunks:
+                    sink(file_name, part)
+                series_index.setdefault(eid, {})[dims] = len(chunks)
+                continue
+            if shared and shared_size + n > lim["series"]:
+                sink(f"series/p-{shared_no}.json", {"series": shared})
+                shared, shared_size = {}, 0
+            if not shared:
+                shared_no += 1
+            shared[f"{eid}|{dims}"] = payload
+            shared_size += n
+            series_index.setdefault(eid, {})[dims] = f"p-{shared_no}"
+    if shared:
+        sink(f"series/p-{shared_no}.json", {"series": shared})
+    del shared
 
     # ---- Country packs: second-level places, towns, their cells and series ----
     packs_index: dict[str, Any] = {}

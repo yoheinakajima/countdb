@@ -354,10 +354,14 @@ function start(B, G, GEO2) {
   const ensureParts = eid => !B.parts?.[eid] || once(`parts/${eid}`, () => lazy(`data/parts/${eid}.json`).promise.then(d => { if (d?.cells) addCells({ [eid]: d.cells }, i => B.regions[i].id); }));
   // A thing's yearly values for countries and regions: the totals (dims '') or one breakdown dimension.
   function ensureSeries(eid, dims = '') {
-    const n = B.series?.[eid]?.[dims];
-    if (!n) return true;
+    const where = B.series?.[eid]?.[dims];
+    if (!where) return true;
+    // A small series shares a file with others (the index names it; entries are keyed "thing|dims"); a larger one
+    // has its own file or files (the index gives how many).
+    if (typeof where === 'string') return once(`series/${eid}~${dims}`, () => lazy(`data/series/${where}.json`).promise
+      .then(f => { const s = f?.series?.[`${eid}|${dims}`]; if (s?.rows) addSeries({ [eid]: s.rows }, i => B.regions[i].id, s.sources || []); }));
     const base = `data/series/${eid}${dims ? '~' + dims.replace(/&/g, '~') : ''}`;
-    return once(`series/${eid}~${dims}`, () => Promise.all(Array.from({ length: n }, (_, i) => lazy(`${base}${i ? `.${i + 1}` : ''}.json`).promise))
+    return once(`series/${eid}~${dims}`, () => Promise.all(Array.from({ length: where }, (_, i) => lazy(`${base}${i ? `.${i + 1}` : ''}.json`).promise))
       .then(files => { for (const f of files) if (f?.rows) addSeries({ [eid]: f.rows }, i => B.regions[i].id, f.sources || []); }));
   }
   const seriesReady = (eid, dims = '') => !B.series?.[eid]?.[dims] || fetched.get(`series/${eid}~${dims}`) === 'ready';
