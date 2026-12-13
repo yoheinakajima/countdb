@@ -1,0 +1,257 @@
+[
+  {
+    "id": "economy.credit_card",
+    "name": "Credit Cards",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "cards",
+    "description": "Credit cards in circulation (IMF Financial Access Survey): cards that let the holder borrow up to a limit. Debit and prepaid cards are not counted.",
+    "aliases": [
+      "credit cards",
+      "charge cards"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "economy.debit_card",
+    "name": "Debit Cards",
+    "category": "economy_institutions",
+    "parent_entity_id": null,
+    "unit": "cards",
+    "description": "Debit cards in circulation (IMF Financial Access Survey): cards that draw on the holder's own account. Credit and prepaid cards are not counted.",
+    "aliases": [
+      "debit cards",
+      "bank cards",
+      "ATM cards"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.tobacco_user",
+    "name": "Tobacco Users",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People aged 15 and over who currently use any tobacco product, smoked or smokeless (WHO estimates).",
+    "aliases": [
+      "smokers",
+      "tobacco users",
+      "current tobacco use"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ],
+    "breakdown_dimensions": {
+      "sex": {
+        "label": "Sex",
+        "mutually_exclusive": true,
+        "exhaustive": true,
+        "buckets": [
+          "female",
+          "male"
+        ]
+      }
+    }
+  },
+  {
+    "id": "human.hepatitis_b_chronic",
+    "name": "People Living with Chronic Hepatitis B",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People living with chronic hepatitis B virus infection (WHO estimates). New infections and deaths are flows and are not counted.",
+    "aliases": [
+      "hepatitis B",
+      "HBV infections",
+      "chronic HBV"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.hepatitis_c_chronic",
+    "name": "People Living with Chronic Hepatitis C",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People living with chronic hepatitis C virus infection (WHO estimates). New infections and deaths are flows and are not counted.",
+    "aliases": [
+      "hepatitis C",
+      "HCV infections",
+      "chronic HCV"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.laboratory_scientist",
+    "name": "Medical Laboratory Scientists",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "Medical and pathology laboratory scientists (headcount) as reported to WHO's National Health Workforce Accounts.",
+    "aliases": [
+      "lab scientists",
+      "medical laboratory technologists",
+      "pathology lab scientists"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.4,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "global",
+      "continent",
+      "country",
+      "admin1"
+    ]
+  },
+  {
+    "id": "animal.bird.pet",
+    "name": "Pet Birds",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Ornamental (cage and aviary) birds kept as pets in private households. Poultry is not counted.",
+    "aliases": [
+      "pet birds",
+      "cage birds",
+      "budgies",
+      "canaries",
+      "parrots"
+    ],
+    "proxy_entity_id": "household",
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "animal.small_mammal.pet",
+    "name": "Pet Small Mammals",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "animals",
+    "description": "Small mammals kept as pets in private households, such as rabbits, guinea pigs, hamsters and ferrets. Cats and dogs are not counted.",
+    "aliases": [
+      "pet rabbits",
+      "guinea pigs",
+      "hamsters",
+      "small pets"
+    ],
+    "proxy_entity_id": "household",
+    "fill_phase": 2,
+    "priority_weight": 0.6,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "household.aquarium",
+    "name": "Home Aquariums",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "aquariums",
+    "description": "Aquariums kept in private homes (the tanks, not the fish).",
+    "aliases": [
+      "aquaria",
+      "fish tanks",
+      "home aquariums"
+    ],
+    "proxy_entity_id": "household",
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "household.terrarium",
+    "name": "Home Terrariums",
+    "category": "animals_biosphere",
+    "parent_entity_id": null,
+    "unit": "terrariums",
+    "description": "Terrariums kept in private homes, typically housing reptiles, amphibians or insects (the enclosures, not the animals).",
+    "aliases": [
+      "terraria",
+      "vivariums",
+      "reptile tanks"
+    ],
+    "proxy_entity_id": "household",
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 730,
+    "target_levels": [
+      "global",
+      "continent",
+      "country"
+    ]
+  },
+  {
+    "id": "human.at_risk_of_poverty_or_social_exclusion",
+    "name": "People at Risk of Poverty or Social Exclusion",
+    "category": "demographics",
+    "parent_entity_id": "human",
+    "unit": "persons",
+    "description": "People who are at risk of poverty, severely materially and socially deprived, or living in a household with very low work intensity (Eurostat AROPE, EU-SILC).",
+    "aliases": [
+      "AROPE",
+      "people at risk of poverty",
+      "social exclusion"
+    ],
+    "proxy_entity_id": null,
+    "fill_phase": 2,
+    "priority_weight": 0.5,
+    "refresh_cadence_days": 365,
+    "target_levels": [
+      "continent",
+      "country"
+    ]
+  }
+]
