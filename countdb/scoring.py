@@ -47,13 +47,17 @@ def compute_verifiability_points(
         pts += 1.5
 
     cit = obs.get("citation", {})
-    excerpt = cit.get("verbatim_excerpt", "")
-    if len(excerpt) >= 20:
+    # A loader that left the texts in the ledger (lazy_texts) keeps the quote's length, capped at 20,
+    # and whether there is a locator.
+    quote_len = cit.get("_quote_len")
+    if quote_len is None:
+        quote_len = len(cit.get("verbatim_excerpt", ""))
+    if quote_len >= 20:
         pts += 4.0
-    elif len(excerpt) >= 10:
+    elif quote_len >= 10:
         pts += 2.5
 
-    if cit.get("locator"):
+    if cit["_has_locator"] if "_has_locator" in cit else cit.get("locator"):
         pts += 2.0
 
     if source.get("archive_url") or source.get("doi"):

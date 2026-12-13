@@ -13,7 +13,7 @@ from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.query import query_cells
 from countdb.reconcile import reconcile_repository
-from countdb.validate import SchemaChecker, validate_repository
+from countdb.validate import ObservationChecker, SchemaChecker, validate_repository
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,12 +65,17 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    # Every command loads lean (see load_repository); validate schema-checks each file as it is read.
+    # Every command loads lean (see load_repository). validate checks each file and each observation
+    # as it is read and keeps none of them; a site build that writes no derived/ files leaves the
+    # quotes in the ledger and reads back only those the site shows.
     checker = SchemaChecker(Path(args.root)) if args.cmd == "validate" else None
-    state = load_repository(Path(args.root), keep_raw=False, check_file=checker)
+    obs_checker = ObservationChecker() if args.cmd == "validate" else None
+    lazy = args.cmd == "build-site" and args.no_derived
+    state = load_repository(Path(args.root), keep_raw=False, check_file=checker, lazy_texts=lazy,
+                            on_observation=obs_checker)
 
     if args.cmd == "validate":
-        report = validate_repository(state, schema_checker=checker)
+        report = validate_repository(state, schema_checker=checker, observation_checker=obs_checker)
         for w in report.warnings:
             print(f"[WARN] {w}")
         for e in report.errors:
@@ -78,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Validation {'PASSED' if report.ok else 'FAILED'}: "
             f"{len(state.regions)} regions, {len(state.entities)} entities, "
-            f"{len(state.sources)} sources, {len(state.observations)} observations, "
+            f"{len(state.sources)} sources, {len(state.streamed_ids)} observations, "
             f"{len(report.errors)} errors, {len(report.warnings)} warnings."
         )
         return 0 if report.ok else 1

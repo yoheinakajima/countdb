@@ -74,6 +74,12 @@ class RepositoryState:
     raw_files: list[tuple[str, Path, Any]] = field(default_factory=list)
     duplicate_ids: list[str] = field(default_factory=list)
     raw_changesets_kept: bool = True
+    # True when the quote, locator, link and coverage notes of each observation were left in the
+    # ledger files (load_repository(lazy_texts=True)); load_texts reads them back.
+    lazy_texts: bool = False
+    # Observations passed to load_repository's on_observation instead of being kept: their ids
+    # (for supersedes checks) and how many there were.
+    streamed_ids: set[str] = field(default_factory=set)
 
     def children_of(self, region_id: str) -> list[str]:
         return sorted(
@@ -134,6 +140,47 @@ _UNIQUE_KEYS = frozenset({"id", "verbatim_excerpt"})
 _SHARED_RECORDS = ("clocks", "uncertainty", "breakdown", "methodology")
 
 
+def _leave_texts(obs: dict[str, Any]) -> None:
+    """Drops the texts an observation carries only to be quoted (the citation's quote, locator and
+    link, the method's coverage notes), keeping what scoring asks of them. Validation never reads
+    them and the site shows them for the headline figure of each cell only; kept on four million
+    observations they were about 40% of the memory a build needs."""
+    cit = obs.get("citation")
+    if type(cit) is dict:
+        quote = cit.get("verbatim_excerpt", "")
+        if type(quote) is str:
+            # compute_verifiability_points only asks whether the quote has 10 or 20 characters.
+            cit["_quote_len"] = min(len(quote), 20)
+            cit.pop("verbatim_excerpt", None)
+        cit["_has_locator"] = bool(cit.get("locator"))
+        cit.pop("locator", None)
+        cit.pop("direct_url", None)
+    meth = obs.get("methodology")
+    if type(meth) is dict:
+        meth.pop("coverage_notes", None)
+
+
+def load_texts(root: Path | str, wanted: dict[str, set[str]]) -> dict[str, tuple[Any, Any, Any, Any]]:
+    """Reads back the texts load_repository(lazy_texts=True) left in the ledger. wanted maps a
+    ledger file (an observation's _ledger_file) to the ids wanted from it; returns {id: (quote,
+    locator, link, coverage notes)}, each None when the observation has none. As in
+    load_repository, a later copy of an id in the same file wins."""
+    root = Path(root)
+    table: dict[str, str] = {}
+    out: dict[str, tuple[Any, Any, Any, Any]] = {}
+    for rel in sorted(wanted):
+        ids = wanted[rel]
+        for obs in load_structured_file(root / rel).get("observations", []):
+            oid = obs.get("id")
+            if oid not in ids:
+                continue
+            cit = obs.get("citation") or {}
+            meth = obs.get("methodology") or {}
+            texts = (cit.get("verbatim_excerpt"), cit.get("locator"), cit.get("direct_url"), meth.get("coverage_notes"))
+            out[oid] = tuple(table.setdefault(t, t) if type(t) is str else t for t in texts)  # type: ignore[assignment]
+    return out
+
+
 def _share_strings(d: dict[str, Any], table: dict[str, str]) -> None:
     """Replaces repeated string values with one shared object. At a million observations the
     same dates, source ids and method notes otherwise cost gigabytes as separate copies."""
@@ -153,6 +200,8 @@ def load_repository(
     keep_raw: bool = True,
     check_file: Callable[[str, Path, Any], None] | None = None,
     keep_observations: Callable[[str], bool] | None = None,
+    lazy_texts: bool = False,
+    on_observation: Callable[[RepositoryState, dict[str, Any]], None] | None = None,
 ) -> RepositoryState:
     """keep_raw=True keeps every file's raw payload so validate_repository can schema-check it
     afterwards. With keep_raw=False observations are enriched in place (no second copy) and
@@ -161,7 +210,14 @@ def load_repository(
     before anything is changed, so `validate` can schema-check the ledger without keeping it.
     keep_observations(relative ledger path), if given, picks the changesets whose observations
     are loaded; the regions, entities and sources of every changeset are registered either way
-    (the tests use this to run on a few seed changesets with today's registries)."""
+    (the tests use this to run on a few seed changesets with today's registries).
+    lazy_texts=True (only with keep_raw=False) leaves each observation's quote, locator, link and
+    coverage notes in the ledger files (see _leave_texts); load_texts reads them back.
+    on_observation(state, obs), if given, is called for each observation instead of keeping it, so
+    `validate` can check a ledger of any size: only the ids are kept (state.streamed_ids), and the
+    registries an observation refers to may still be completed by a later changeset."""
+    if lazy_texts and keep_raw:
+        raise ValueError("lazy_texts needs keep_raw=False: the raw changesets would keep every text anyway")
     repo_root = Path(root) if root is not None else Path.cwd()
     policy = load_structured_file(repo_root / "policy" / "scoring_policy.json")
 
@@ -169,9 +225,13 @@ def load_repository(
     for sp in iter_data_files(repo_root / "schemas"):
         schemas[sp.name.split(".")[0]] = load_structured_file(sp)
 
-    state = RepositoryState(root=repo_root, policy=policy, schemas=schemas, raw_changesets_kept=keep_raw)
+    state = RepositoryState(root=repo_root, policy=policy, schemas=schemas, raw_changesets_kept=keep_raw,
+                            lazy_texts=lazy_texts)
     strings: dict[str, str] = {}
     records: dict[tuple, dict[str, Any]] = {}
+    # Without its texts a citation is the source plus two small facts, which most observations of
+    # one source share.
+    shared_records = _SHARED_RECORDS + ("citation",) if lazy_texts else _SHARED_RECORDS
 
     for fp in iter_data_files(repo_root / "data" / "regions"):
         items = load_structured_file(fp)
@@ -242,12 +302,20 @@ def load_repository(
         contributor = cs.get("contributor", {})
         for obs in (cs.get("observations", []) if wanted else ()):
             oid = obs["id"]
+            if on_observation is not None:
+                if oid in state.streamed_ids:
+                    state.duplicate_ids.append(f"observation:{oid} in {fp}")
+                state.streamed_ids.add(oid)
+                on_observation(state, obs)
+                continue
             if oid in state.observations:
                 state.duplicate_ids.append(f"observation:{oid} in {fp}")
             enriched = dict(obs) if keep_raw else obs
+            if lazy_texts:
+                _leave_texts(enriched)
             _share_strings(enriched, strings)
             if not keep_raw:
-                for key in _SHARED_RECORDS:
+                for key in shared_records:
                     sub = enriched.get(key)
                     if type(sub) is dict:
                         try:

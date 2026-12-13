@@ -48,6 +48,8 @@ def reconcile_repository(
     as_of: str | None = None,
     write_disk: bool = True,
 ) -> dict[str, Any]:
+    if write_disk and state.lazy_texts:
+        raise ValueError("derived/ needs every observation's texts: load the repository without lazy_texts")
     policy = state.policy
     as_of_date = as_of or policy.get("as_of_default", "2026-12-11")
     tol = float(policy["reconciliation"]["conflict_relative_tolerance"])
@@ -202,7 +204,9 @@ def reconcile_repository(
                 },
             )
 
-    scored_raw_by_id: dict[str, dict[str, Any]] = {}
+    # Every scored observation in scoring order (a list: an index by id cost a few hundred MB at
+    # four million observations, and records are scored in place, so nothing needs looking up).
+    scored_raw: list[dict[str, Any]] = []
     # Score records are never edited in place (re-scoring assigns a new one), so identical ones
     # are shared: most observations of one source and year score the same.
     score_table: dict[tuple, dict[str, Any]] = {}
@@ -210,10 +214,12 @@ def reconcile_repository(
     def shared_score(sc: dict[str, Any]) -> dict[str, Any]:
         return score_table.setdefault(tuple((k, v.__class__, v) for k, v in sc.items()), sc)
     best_cells: dict[tuple[str, str, str], dict[str, Any]] = {}
-    cell_history: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    # Each cell's own list of observations, sorted in place (newest first), is its history: a second
+    # list per cell cost a few hundred megabytes at a million cells. cell_raw is not read again.
+    cell_history: dict[tuple[str, str, str], list[dict[str, Any]]] = cell_raw
 
     for cell, items in cell_raw.items():
-        enriched_list: list[dict[str, Any]] = []
+        enriched_list = items
         for obs in items:
             c_state = obs_corr_status.get(obs["id"], "neutral")
             sc = shared_score(score_observation(state, obs, as_of=as_of_date, corroboration_state=c_state))
@@ -222,15 +228,12 @@ def reconcile_repository(
             obs["origin"] = "direct_observation"
             obs["lineage"] = None
             obs["score"] = sc
-            rec = obs
-            scored_raw_by_id[obs["id"]] = rec
-            enriched_list.append(rec)
+            scored_raw.append(obs)
 
         enriched_list.sort(
             key=lambda r: (r["clocks"]["counted_at_end"], r["score"]["effective_score"]),
             reverse=True,
         )
-        cell_history[cell] = enriched_list
 
         newest_date = enriched_list[0]["clocks"]["counted_at_end"]
         candidates = [
@@ -257,9 +260,8 @@ def reconcile_repository(
                     "_inherited_authority_pts": rec["score"]["authority_pts"],
                     "_inherited_verifiability_pts": rec["score"]["verifiability_pts"],
                 }
+            # A direct record is the observation itself (scored in place), so this rescores it too.
             rec["score"] = shared_score(score_observation(state, to_score, as_of=as_of_date, corroboration_state="corroborated"))
-            if not rec["is_inferred"] and rec["id"] in scored_raw_by_id:
-                scored_raw_by_id[rec["id"]]["score"] = rec["score"]
 
     def make_inferred_record(
         inf_id: str,
@@ -808,7 +810,8 @@ def reconcile_repository(
     for cell_key in sorted(best_cells):
         rid, eid, bkey = cell_key
         best = best_cells[cell_key]
-        hist = [scored_raw_by_id[r["id"]] for r in cell_history.get(cell_key, [])]
+        # Observations are scored in place, so the history holds the scored records themselves.
+        hist = cell_history.get(cell_key) or []
         reconciled_cells.append({
             "cell_id": f"{rid}::{eid}::{bkey or 'total'}",
             "region_id": rid,
@@ -841,13 +844,13 @@ def reconcile_repository(
                     "inferred_proxy_disaggregation",
                 )
             },
-            "raw_observations_scored": len(scored_raw_by_id),
+            "raw_observations_scored": len(scored_raw),
             "conflicts_detected": len(conflicts),
         },
         "cells": reconciled_cells,
         "inferred": inferred_records,
         "conflicts": conflicts,
-        "scored_observations": list(scored_raw_by_id.values()),
+        "scored_observations": scored_raw,
     }
 
     if write_disk:
@@ -858,7 +861,7 @@ def reconcile_repository(
             dump_json_compact({"as_of": as_of_date, "summary": result["summary"], "cells": reconciled_cells}, f, depth=2)
             f.write("\n")
         for name, rows in (("inferred.jsonl", inferred_records), ("conflicts.jsonl", conflicts),
-                           ("observations_scored.jsonl", scored_raw_by_id.values())):
+                           ("observations_scored.jsonl", scored_raw)):
             with (derived_dir / name).open("w", encoding="utf-8") as f:
                 f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
