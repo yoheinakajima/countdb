@@ -1,0 +1,708 @@
+{
+  "changeset_id": "cs_2026_12_11_34810_brazil_cities_2_human_student_pre_primary_11",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "brazil-cities-2"
+  },
+  "summary": "Brazil's registered cities: INEP Censo Escolar municipal series (schools, enrolment, teachers by etapa) and CNES hospital tallies, 2010-2025 (human.student.pre_primary, 24 observations)",
+  "observations": [
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2018_inep_2018_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3598,
+      "uncertainty": {
+        "low": 3598,
+        "high": 3598,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2018: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2018 table 1.1, column 'Pré-Escola'; school-year 2018. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2018_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2018, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t36130\t5045\t1447\t3598",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2018.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2019_inep_2019_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3606,
+      "uncertainty": {
+        "low": 3606,
+        "high": 3606,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-12-31",
+        "reported_at": "2020-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2019: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2019 table 1.1, column 'Pré-Escola'; school-year 2019. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2019_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2019, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t35807\t5388\t1782\t3606",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_educacao_basica_2019.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2020_inep_2020_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3642,
+      "uncertainty": {
+        "low": 3642,
+        "high": 3642,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2021-04-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2020: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2020 table 1.1, column 'Pré-Escola'; school-year 2020. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2020_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2020, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t35248\t5136\t1494\t3642",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2020.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2021_inep_2021_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3028,
+      "uncertainty": {
+        "low": 3028,
+        "high": 3028,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2022-01-05",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2021: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2021 table 1.1, column 'Pré-Escola'; school-year 2021. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2021_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2021, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t33318\t4379\t1351\t3028",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2021.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2022_inep_2022_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3271,
+      "uncertainty": {
+        "low": 3271,
+        "high": 3271,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-02-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2022: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2022 table 1.1, column 'Pré-Escola'; school-year 2022. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2022_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2022, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t32579\t4930\t1659\t3271",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2022.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2023_inep_2023_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3640,
+      "uncertainty": {
+        "low": 3640,
+        "high": 3640,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2023: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2023 table 1.1, column 'Pré-Escola'; school-year 2023. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2023_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2023, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t33809\t5476\t1836\t3640",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2023.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2024_inep_2024_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3665,
+      "uncertainty": {
+        "low": 3665,
+        "high": 3665,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2024: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2024 table 1.1, column 'Pré-Escola'; school-year 2024. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2024_censo_escolar_sinopse",
+        "locator": "Sinopse 2024, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t34021\t5593\t1928\t3665",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2024.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_student_pre_primary_2025_inep_2025_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3532,
+      "uncertainty": {
+        "low": 3532,
+        "high": 3532,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-07-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2025: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2025 table 1.1, column 'Pré-Escola'; school-year 2025. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2025_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2025, sheet 'Educação Básica 1.1', municipality code 2931350 Teixeira de Freitas, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t32972\t5408\t1876\t3532",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2010_inep_2010_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3206,
+      "uncertainty": {
+        "low": 3206,
+        "high": 3206,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-01-01",
+        "counted_at_end": "2010-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2010: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2010 table 1.1, column 'Pré-Escola'; school-year 2010. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2010_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2010, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t34185\t4568\t1362\t3206",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2010.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2011_inep_2011_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3827,
+      "uncertainty": {
+        "low": 3827,
+        "high": 3827,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-01-01",
+        "counted_at_end": "2011-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2011: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2011 table 1.1, column 'Pré-Escola'; school-year 2011. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2011_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2011, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t36642\t5340\t1513\t3827",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2011.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2012_inep_2012_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 3788,
+      "uncertainty": {
+        "low": 3788,
+        "high": 3788,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2012: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2012 table 1.1, column 'Pré-Escola'; school-year 2012. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2012_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2012, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t35927\t5407\t1619\t3788",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2012.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2013_inep_2013_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4233,
+      "uncertainty": {
+        "low": 4233,
+        "high": 4233,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2013-01-01",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2013: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2013 table 1.1, column 'Pré-Escola'; school-year 2013. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2013_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2013, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t37576\t6238\t2005\t4233",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2013.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2014_inep_2014_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4020,
+      "uncertainty": {
+        "low": 4020,
+        "high": 4020,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-01-01",
+        "counted_at_end": "2014-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2014: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2014 table 1.1, column 'Pré-Escola'; school-year 2014. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2014_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2014, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t36278\t6092\t2072\t4020",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2014.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2015_inep_2015_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4025,
+      "uncertainty": {
+        "low": 4025,
+        "high": 4025,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2015: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2015 table 1.1, column 'Pré-Escola'; school-year 2015. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2015_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2015, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t37333\t5922\t1897\t4025",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2015.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2016_inep_2016_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4430,
+      "uncertainty": {
+        "low": 4430,
+        "high": 4430,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2016: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2016 table 1.1, column 'Pré-Escola'; school-year 2016. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2016_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2016, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t38997\t6114\t1684\t4430",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2016.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2017_inep_2017_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4452,
+      "uncertainty": {
+        "low": 4452,
+        "high": 4452,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2017: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2017 table 1.1, column 'Pré-Escola'; school-year 2017. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2017_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2017, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t37310\t6293\t1841\t4452",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2017.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2018_inep_2018_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4760,
+      "uncertainty": {
+        "low": 4760,
+        "high": 4760,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2018: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2018 table 1.1, column 'Pré-Escola'; school-year 2018. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2018_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2018, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t40063\t6503\t1743\t4760",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2018.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2019_inep_2019_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4911,
+      "uncertainty": {
+        "low": 4911,
+        "high": 4911,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-12-31",
+        "reported_at": "2020-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2019: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2019 table 1.1, column 'Pré-Escola'; school-year 2019. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2019_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2019, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t40492\t6551\t1640\t4911",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_educacao_basica_2019.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2020_inep_2020_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4800,
+      "uncertainty": {
+        "low": 4800,
+        "high": 4800,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2021-04-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2020: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2020 table 1.1, column 'Pré-Escola'; school-year 2020. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2020_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2020, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t40186\t6354\t1554\t4800",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2020.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2021_inep_2021_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4506,
+      "uncertainty": {
+        "low": 4506,
+        "high": 4506,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2022-01-05",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2021: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2021 table 1.1, column 'Pré-Escola'; school-year 2021. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2021_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2021, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t39284\t6217\t1711\t4506",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2021.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2022_inep_2022_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 4855,
+      "uncertainty": {
+        "low": 4855,
+        "high": 4855,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-02-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2022: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2022 table 1.1, column 'Pré-Escola'; school-year 2022. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2022_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2022, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t40167\t6706\t1851\t4855",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2022.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2023_inep_2023_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 5452,
+      "uncertainty": {
+        "low": 5452,
+        "high": 5452,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2023: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2023 table 1.1, column 'Pré-Escola'; school-year 2023. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2023_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2023, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t42269\t7822\t2370\t5452",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2023.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2024_inep_2024_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 5457,
+      "uncertainty": {
+        "low": 5457,
+        "high": 5457,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2024: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2024 table 1.1, column 'Pré-Escola'; school-year 2024. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2024_censo_escolar_sinopse",
+        "locator": "Sinopse 2024, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t43924\t7895\t2438\t5457",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2024.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_student_pre_primary_2025_inep_2025_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.student.pre_primary",
+      "breakdown": {},
+      "value": 5235,
+      "uncertainty": {
+        "low": 5235,
+        "high": 5235,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-07-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2025: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2025 table 1.1, column 'Pré-Escola'; school-year 2025. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2025_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2025, sheet 'Educação Básica 1.1', municipality code 5221858 Valparaíso de Goiás, column Número de Matrículas da Educação Básica > Etapa de Ensino > Educação Infantil > Pré-Escola",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t42522\t7499\t2264\t5235",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"
+      }
+    }
+  ]
+}

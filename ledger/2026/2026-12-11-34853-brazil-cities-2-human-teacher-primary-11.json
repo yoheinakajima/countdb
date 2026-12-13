@@ -1,0 +1,708 @@
+{
+  "changeset_id": "cs_2026_12_11_34853_brazil_cities_2_human_teacher_primary_11",
+  "created_at": "2026-12-11",
+  "contributor": {
+    "actor_id": "agent:claude-sonnet",
+    "actor_type": "agent",
+    "task_id": "brazil-cities-2"
+  },
+  "summary": "Brazil's registered cities: INEP Censo Escolar municipal series (schools, enrolment, teachers by etapa) and CNES hospital tallies, 2010-2025 (human.teacher.primary, 24 observations)",
+  "observations": [
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2018_inep_2018_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 494,
+      "uncertainty": {
+        "low": 494,
+        "high": 494,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2018: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2018 table 2.1, column 'Anos Iniciais'; school-year 2018. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2018_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2018, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1499\t381\t159\t244\t892\t494",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2018.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2019_inep_2019_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 521,
+      "uncertainty": {
+        "low": 521,
+        "high": 521,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-12-31",
+        "reported_at": "2020-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2019: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2019 table 2.1, column 'Anos Iniciais'; school-year 2019. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2019_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2019, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1497\t362\t177\t213\t913\t521",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_educacao_basica_2019.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2020_inep_2020_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 537,
+      "uncertainty": {
+        "low": 537,
+        "high": 537,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2021-04-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2020: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2020 table 2.1, column 'Anos Iniciais'; school-year 2020. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2020_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2020, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1498\t379\t181\t229\t945\t537",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2020.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2021_inep_2021_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 504,
+      "uncertainty": {
+        "low": 504,
+        "high": 504,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2022-01-05",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2021: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2021 table 2.1, column 'Anos Iniciais'; school-year 2021. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2021_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2021, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1404\t312\t155\t184\t908\t504",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2021.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2022_inep_2022_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 523,
+      "uncertainty": {
+        "low": 523,
+        "high": 523,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-02-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2022: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2022 table 2.1, column 'Anos Iniciais'; school-year 2022. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2022_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2022, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1478\t371\t197\t208\t945\t523",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2022.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2023_inep_2023_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 517,
+      "uncertainty": {
+        "low": 517,
+        "high": 517,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2023: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2023 table 2.1, column 'Anos Iniciais'; school-year 2023. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2023_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2023, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1612\t412\t217\t241\t955\t517",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2023.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2024_inep_2024_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 537,
+      "uncertainty": {
+        "low": 537,
+        "high": 537,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2024: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2024 table 2.1, column 'Anos Iniciais'; school-year 2024. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2024_censo_escolar_sinopse",
+        "locator": "Sinopse 2024, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1629\t426\t234\t237\t953\t537",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2024.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318755_human_teacher_primary_2025_inep_2025_censo_escolar_sino",
+      "region_id": "city:br-6318755",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 512,
+      "uncertainty": {
+        "low": 512,
+        "high": 512,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-07-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2025: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2025 table 2.1, column 'Anos Iniciais'; school-year 2025. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Teixeira de Freitas (BA), IBGE 2931350, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2025_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2025, sheet 'Educação Básica 2.1', municipality code 2931350 Teixeira de Freitas, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Nordeste\tBahia\tTeixeira de Freitas\t2931350\t1572\t409\t236\t206\t928\t512",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2010_inep_2010_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 496,
+      "uncertainty": {
+        "low": 496,
+        "high": 496,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2010-01-01",
+        "counted_at_end": "2010-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2010: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2010 table 2.1, column 'Anos Iniciais'; school-year 2010. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2010_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2010, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1217\t210\t73\t151\t868\t496",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2010.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2011_inep_2011_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 496,
+      "uncertainty": {
+        "low": 496,
+        "high": 496,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2011-01-01",
+        "counted_at_end": "2011-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2011: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2011 table 2.1, column 'Anos Iniciais'; school-year 2011. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2011_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2011, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1306\t274\t83\t194\t877\t496",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2011.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2012_inep_2012_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 502,
+      "uncertainty": {
+        "low": 502,
+        "high": 502,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2012-01-01",
+        "counted_at_end": "2012-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2012: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2012 table 2.1, column 'Anos Iniciais'; school-year 2012. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2012_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2012, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1322\t281\t92\t194\t889\t502",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2012.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2013_inep_2013_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 539,
+      "uncertainty": {
+        "low": 539,
+        "high": 539,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2013-01-01",
+        "counted_at_end": "2013-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2013: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2013 table 2.1, column 'Anos Iniciais'; school-year 2013. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2013_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2013, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1473\t342\t117\t227\t958\t539",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2013.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2014_inep_2014_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 535,
+      "uncertainty": {
+        "low": 535,
+        "high": 535,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2014-01-01",
+        "counted_at_end": "2014-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2014: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2014 table 2.1, column 'Anos Iniciais'; school-year 2014. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2014_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2014, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1413\t327\t118\t214\t947\t535",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2014.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2015_inep_2015_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 542,
+      "uncertainty": {
+        "low": 542,
+        "high": 542,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2015-01-01",
+        "counted_at_end": "2015-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2015: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2015 table 2.1, column 'Anos Iniciais'; school-year 2015. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2015_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2015, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1448\t310\t103\t211\t984\t542",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2015.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2016_inep_2016_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 576,
+      "uncertainty": {
+        "low": 576,
+        "high": 576,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2016-01-01",
+        "counted_at_end": "2016-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2016: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2016 table 2.1, column 'Anos Iniciais'; school-year 2016. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2016_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2016, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1524\t329\t104\t233\t1035\t576",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2016.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2017_inep_2017_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 560,
+      "uncertainty": {
+        "low": 560,
+        "high": 560,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2017-01-01",
+        "counted_at_end": "2017-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2017: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2017 table 2.1, column 'Anos Iniciais'; school-year 2017. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2017_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2017, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1557\t342\t112\t236\t1029\t560",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2017.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2018_inep_2018_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 568,
+      "uncertainty": {
+        "low": 568,
+        "high": 568,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2018-01-01",
+        "counted_at_end": "2018-12-31",
+        "reported_at": "2019-10-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2018: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2018 table 2.1, column 'Anos Iniciais'; school-year 2018. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2018_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2018, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1654\t344\t102\t245\t1060\t568",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_da_educacao_basica_2018.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2019_inep_2019_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 591,
+      "uncertainty": {
+        "low": 591,
+        "high": 591,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2019-01-01",
+        "counted_at_end": "2019-12-31",
+        "reported_at": "2020-01-31",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2019: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2019 table 2.1, column 'Anos Iniciais'; school-year 2019. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2019_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2019, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1695\t345\t96\t256\t1113\t591",
+        "direct_url": "https://download.inep.gov.br/informacoes_estatisticas/sinopses_estatisticas/sinopses_educacao_basica/sinopse_estatistica_educacao_basica_2019.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2020_inep_2020_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 620,
+      "uncertainty": {
+        "low": 620,
+        "high": 620,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2020-01-01",
+        "counted_at_end": "2020-12-31",
+        "reported_at": "2021-04-27",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2020: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2020 table 2.1, column 'Anos Iniciais'; school-year 2020. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2020_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2020, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1701\t366\t108\t269\t1140\t620",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2020.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2021_inep_2021_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 627,
+      "uncertainty": {
+        "low": 627,
+        "high": 627,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2021-01-01",
+        "counted_at_end": "2021-12-31",
+        "reported_at": "2022-01-05",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2021: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2021 table 2.1, column 'Anos Iniciais'; school-year 2021. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2021_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2021, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1683\t366\t117\t267\t1141\t627",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2021.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2022_inep_2022_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 659,
+      "uncertainty": {
+        "low": 659,
+        "high": 659,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2022-01-01",
+        "counted_at_end": "2022-12-31",
+        "reported_at": "2023-02-25",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2022: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2022 table 2.1, column 'Anos Iniciais'; school-year 2022. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2022_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2022, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1755\t369\t126\t270\t1178\t659",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopses_estatisticas_censo_escolar_2022.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2023_inep_2023_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 675,
+      "uncertainty": {
+        "low": 675,
+        "high": 675,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2023-01-01",
+        "counted_at_end": "2023-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2023: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2023 table 2.1, column 'Anos Iniciais'; school-year 2023. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2023_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2023, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1863\t443\t164\t303\t1207\t675",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2023.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2024_inep_2024_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 663,
+      "uncertainty": {
+        "low": 663,
+        "high": 663,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2024-01-01",
+        "counted_at_end": "2024-12-31",
+        "reported_at": "2026-07-14",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2024: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2024 table 2.1, column 'Anos Iniciais'; school-year 2024. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2024_censo_escolar_sinopse",
+        "locator": "Sinopse 2024, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1889\t449\t161\t314\t1199\t663",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2024.zip"
+      }
+    },
+    {
+      "id": "obs_city_br_6318856_human_teacher_primary_2025_inep_2025_censo_escolar_sino",
+      "region_id": "city:br-6318856",
+      "entity_id": "human.teacher.primary",
+      "breakdown": {},
+      "value": 624,
+      "uncertainty": {
+        "low": 624,
+        "high": 624,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2025-01-01",
+        "counted_at_end": "2025-12-31",
+        "reported_at": "2026-07-30",
+        "discovered_at": "2026-12-11"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "INEP Censo Escolar 2025: annual census of all basic-education schools, published as municipal totals in the Sinopse Estatística da Educação Básica.",
+        "coverage_notes": "Sinopse 2025 table 2.1, column 'Anos Iniciais'; school-year 2025. Etapa mapping (regular education; EJA, stand-alone vocational and special education excluded): Pré-Escola = pre_primary; Fundamental Anos Iniciais = primary; Anos Finais = lower_secondary; Ensino Médio total = upper_secondary. Teachers counted per etapa (one teacher may appear in several). Municipality Valparaíso de Goiás (GO), IBGE 5221858, matched via raw/city_match.tsv. Published value, not summed."
+      },
+      "citation": {
+        "source_id": "src_inep_2025_censo_escolar_sinopse_mun",
+        "locator": "Sinopse 2025, sheet 'Educação Básica 2.1', municipality code 5221858 Valparaíso de Goiás, column Número de Docentes da Educação Básica > Etapa de Ensino > Ensino Fundamental > Anos Iniciais",
+        "verbatim_excerpt": "Centro-Oeste\tGoiás\tValparaíso de Goiás\t5221858\t1861\t435\t144\t304\t1160\t624",
+        "direct_url": "https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"
+      }
+    }
+  ]
+}
