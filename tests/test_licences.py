@@ -61,7 +61,10 @@ class TestReuseTags(unittest.TestCase):
             "Copyright Health Forum LLC": ["restricted"], "All rights reserved": ["restricted"],
             "AAMC terms of use": ["unclear"], "Other": ["unclear"], "": ["unclear"], None: ["unclear"], "license": ["unclear"],
             "Open data, stat.gov.kz": ["unclear"], "OECD Terms and Conditions (https://www.oecd.org/termsandconditions/)": ["unclear"],
-            "NASA open data": ["unclear"], "Public press release": ["unclear"], "LicenseRef-Custom": ["unclear"],
+            "NASA open data": ["unclear"], "Data licence Germany - attribution - version 2.0": ["open"],
+            "Statistics Canada Open Licence": ["open"], "Statistics Denmark open data, free use with source": ["open"],
+            "INE reuse conditions (free reuse with attribution)": ["open"], "INEGI Términos de libre uso de la información": ["open"],
+            "GUS Local Data Bank (open data, source to be cited)": ["open"], "Public press release": ["unclear"], "LicenseRef-Custom": ["unclear"],
         }
         for text, tags in cases.items():
             self.assertEqual(reuse_from_license(text), tags, text)

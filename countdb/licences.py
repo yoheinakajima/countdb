@@ -50,7 +50,10 @@ _ND = _RE(r"\bnd\b|no[- ]?derivs|no[- ]derivatives")
 _SA = _RE(r"\bsa\b|share-?alike|\bodbl\b|open database licen[cs]e")
 _OPEN = _RE(r"\bcc0\b|\bcc[- ]by\b|creative commons attribution|\bpddl\b|\bodc-by\b|public domain|"
             r"open government licen[cs]e|\bogl\b|licence ouverte|\betalab\b|datenlizenz deutschland|"
-            r"\bmit\b|apache-2\.0|compatible with cc by|eurostat reuse policy|us government work")
+            r"\bmit\b|apache-2\.0|compatible with cc by|eurostat reuse policy|us government work|"
+            # attribution-only terms in words
+            r"data licen[cs]e germany|statistics canada open licen[cs]e|free (re)?use|reuse with attribution|libre uso|"
+            r"source (citation required|to be cited)")
 _RESTRICTED = _RE(r"^copyright\b|all rights reserved|no redistribution|permission (is )?required|not be redistributed")
 
 
