@@ -158,10 +158,11 @@ class TestKitFiles(unittest.TestCase):
     def test_tables(self) -> None:
         f = self.files
         latest = read_csv(f["tables/latest-test_things.csv"])
-        self.assertEqual(list(latest[0]), ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people"])
+        self.assertEqual(list(latest[0]), ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people", "commercial_use"])
         (row,) = [r for r in latest if r["place_id"] == "iso:XX"]
         self.assertEqual((row["place"], row["year"], row["value"], row["method"], row["quality"], row["source_id"]),
                          ("Testland", "2025", "234251041", "registry", "Reported", "*"))
+        self.assertEqual(row["commercial_use"], "u")  # its usual source (IBGE) records no licence
         self.assertEqual(row["per_1000_people"], "1171")  # 234,251,041 per 200,000,000 people, four digits
         things = {r["id"]: r for r in read_csv(f["tables/things.csv"])}
         self.assertEqual((things[WIDGET]["usual_source_id"], things[WIDGET]["ratio"], things[WIDGET]["page"]),
@@ -173,6 +174,9 @@ class TestKitFiles(unittest.TestCase):
                          ("country", "cont:test", "#iso-xx"))
         sources = {r["id"]: r for r in read_csv(f["tables/sources.csv"])}
         self.assertEqual(sources["src_fao"]["license"], "CC BY 4.0")
+        self.assertEqual((sources["src_fao"]["commercial_use"], sources["src_fao"]["license_url"]),
+                         ("yes", "https://creativecommons.org/licenses/by/4.0/"))
+        self.assertEqual((sources["src_ibge"]["license"], sources["src_ibge"]["commercial_use"]), ("", "unclear"))
         # Every latest row's thing, place and source resolve in the other tables.
         for r in latest + read_csv(f["tables/latest-demographics.csv"]):
             self.assertIn(r["thing_id"], things)
@@ -182,8 +186,14 @@ class TestKitFiles(unittest.TestCase):
     def test_manifest(self) -> None:
         m = self.manifest
         self.assertEqual(m["built"], self.rec["as_of"])
-        self.assertFalse(m["licence"]["chosen"])
+        self.assertEqual((m["licence"]["data"], m["licence"]["code"]), ("CC BY 4.0", "MIT"))
+        self.assertIn("CountWiki contributors, https://countwiki.com", m["licence"]["attribution"])
         self.assertIn("sources.csv", m["licence"]["statement"])
+        self.assertIn("commercial_use", m["licence"]["filter_non_commercial"])
+        self.assertEqual((m["name"], m["submissions"]["url"], m["submissions"]["needs"]),
+                         ("CountWiki", "https://api.countwiki.com/v1/submissions", "nothing"))
+        self.assertIn("submit_without_account", {a["id"]: a for a in m["actions"]})
+        self.assertEqual({a["id"]: a for a in m["actions"]}["submit_without_account"]["needs"], "nothing")
         self.assertEqual(m["counts"]["kinds"], 2)
         self.assertEqual({a["needs"] for a in m["actions"]}, set(NEEDS))
         report = next(a for a in m["actions"] if a["id"] == "report_wrong_figure")
@@ -197,18 +207,19 @@ class TestKitFiles(unittest.TestCase):
             if name.startswith("tables/"):
                 self.assertIn(f"data/{name}", paths)
         self.assertIn("{site address}", m["cite"]["figure"])
-        self.assertIn("CountDB contributors", m["cite"]["dataset"])
+        self.assertIn("CountWiki contributors", m["cite"]["dataset"])
 
     def test_llms_txt_is_a_menu_by_task(self) -> None:
         text = self.llms
-        self.assertTrue(text.startswith("# CountDB\n\n> A sourced, append-only ledger"))
-        for heading in ("## Get one figure", "## Get a table", "## Make a chart or map", "## Cite a figure",
+        self.assertTrue(text.startswith("# CountWiki\n\n> A sourced, append-only ledger"))
+        for heading in ("## Licence", "## Get one figure", "## Get a table", "## Make a chart or map", "## Cite a figure",
                         "## Report a wrong figure", "## Contribute", "## Find ideas", "## Addresses", "## Files"):
             self.assertIn(f"\n{heading}\n", text)
-        for need in ("Needs nothing", "GitHub account with access", "the owner"):
+        for need in ("Needs nothing", "free GitHub account", "https://api.countwiki.com/v1/submissions", "agent-submission"):
             self.assertIn(need, text)
         self.assertIn(f"Build {self.rec['as_of']}", text)
-        self.assertIn("No licence has been chosen", text)
+        self.assertIn("CC BY 4.0", text)
+        self.assertNotIn("No licence has been chosen", text)
         # Every relative link names a file the build writes, a committed one, or the page.
         written = {n.removeprefix("../") if n.startswith("../") else f"data/{n}" for n in self.files}
         for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
@@ -313,7 +324,7 @@ class TestReportLink(unittest.TestCase):
 
     def test_no_personal_names_in_the_citation(self) -> None:
         cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn("name: CountDB contributors", cff)
+        self.assertIn("name: CountWiki contributors", cff)
         self.assertIn(REPOSITORY, cff)
         self.assertNotIn("@", cff)
         self.assertNotRegex(cff, r"(?m)^\s*-?\s*(family-names|given-names|email):")
@@ -326,12 +337,20 @@ class TestPageAndRecipes(unittest.TestCase):
         self.assertIn('<link rel="alternate" type="text/plain" href="llms.txt"', head)
         self.assertIn('<link rel="describedby" type="application/json" href="agent.json">', head)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1))
-        self.assertEqual((ld["@type"], ld["name"], ld["creator"]["name"]), ("Dataset", "CountDB", "CountDB contributors"))
+        self.assertEqual((ld["@type"], ld["name"], ld["creator"]["name"]), ("Dataset", "CountWiki", "CountWiki contributors"))
+        self.assertEqual((ld["url"], ld["license"]), ("https://countwiki.com/", "https://creativecommons.org/licenses/by/4.0/"))
         menu = html[html.index('<details id="agents" open>'):html.index("</details>")]
         self.assertLess(html.index('<details id="agents"'), html.index('<script src="app.js"'))
         for href in ("llms.txt", "agent.json", "recipes.md", "ideas.json", "data/tables/things.csv", "data/tables/sources.csv",
                      f"{REPOSITORY}/issues/new?template=wrong_figure.yml"):
             self.assertIn(f'href="{href}"', menu)
+        # Licence: in the menu (no JavaScript) and in the footer.
+        footer = html[html.index('<footer id="licence">'):html.index("</footer>")]
+        for part in (menu, footer):
+            self.assertIn("CC BY 4.0", part)
+            self.assertIn("its source's terms", part)
+            self.assertIn("MIT", part)
+        self.assertIn("https://api.countwiki.com/v1/submissions", menu)
 
     def test_recipes(self) -> None:
         md = (SITE / "recipes.md").read_text(encoding="utf-8")

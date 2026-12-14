@@ -1,4 +1,4 @@
-# CountDB recipes
+# CountWiki recipes
 
 Seven common jobs, step by step. Paths are relative to the folder that holds `index.html` (the site
 address). The menu is [llms.txt](llms.txt); the full manifest, with every file, column and address
@@ -14,8 +14,14 @@ get = lambda p: urllib.request.urlopen(BASE + p).read().decode("utf-8")
 table = lambda p: list(csv.DictReader(io.StringIO(get(p))))
 ```
 
-What each job needs: reading needs nothing (static files). Reporting and contributing need a GitHub
-account with access to the repository, which is private today. Merging and publishing need the owner.
+What each job needs: reading needs nothing (static files). Reporting and contributing need a free
+GitHub account, or nothing at all through the submissions API (recipe 6). Checks and merging of data
+are automatic; only changes to code wait for a maintainer.
+
+Licence: CountWiki's own data is CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com");
+each figure keeps its source's terms. `sources.csv` has `license`, `license_url` and `commercial_use`
+(yes, no, unclear) for every source, and the latest tables carry `commercial_use` (`y`, `n`, `u`) per
+figure (recipe 2 filters them). The code is MIT.
 
 <a id="one-figure"></a>
 ## 1. One figure and its source (cattle in Brazil)
@@ -23,8 +29,8 @@ account with access to the repository, which is private today. Merging and publi
 1. `data/tables/things.csv`: the thing's id (search `name` and `aliases`), its `category`, and its
    `usual_source_id`. `data/tables/places.csv`: the place's id.
 2. `data/tables/latest-<category>.csv`: the row (`thing_id`, `place_id`). `source_id` `*` means the
-   thing's usual source; empty means CountDB calculated the figure (method `sum`, `residual`, `share`).
-3. `data/tables/sources.csv`: the source's title, publisher, link and licence.
+   thing's usual source; empty means CountWiki calculated the figure (method `sum`, `residual`, `share`).
+3. `data/tables/sources.csv`: the source's title, publisher, link, licence and `commercial_use`.
 
 ```python
 things = {r["id"]: r for r in table("data/tables/things.csv")}
@@ -80,6 +86,17 @@ w.writerow(["place_id", "place", "continent", "year", "value"])
 for r in rows: w.writerow([r["place_id"], r["place"], places[r["place_id"]]["continent"], r["year"], r["value"]])
 ```
 
+Only figures you may reuse commercially: keep `commercial_use` `y`, and look up the `u` ones (terms
+unclear) in `sources.csv` (`source_id` `*` is the kind's usual source, `usual_source_id` in `things.csv`).
+
+```python
+usual = {r["id"]: r["usual_source_id"] for r in table("data/tables/things.csv")}
+src = {r["id"]: r for r in table("data/tables/sources.csv")}
+for r in rows:
+    sid = usual[r["thing_id"]] if r["source_id"] == "*" else r["source_id"]
+    if r["commercial_use"] == "u": print(r["place"], src[sid]["license"] or "no licence recorded", src[sid]["url"])
+```
+
 Yearly values (every country's population, 2000 to 2024): `data/core.json` `series[thing][dims]`
 (dims `""` for totals) is the name of a shared file, `"p-<n>"` (key `thing|dims` inside), or the
 number of the thing's own files (`series/<thing>.json`, `.2.json` ...). `rows[breakdown key]` (`""`
@@ -129,19 +146,20 @@ jq -r '.objects.countries.geometries[] | select(.properties.cont == "cont:europe
 <a id="cite"></a>
 ## 4. Cite a figure
 
-Cite the original source of each figure; CountDB is the finding aid. The build date pins the figures
-(no DOI or stable public address yet). Fields come from recipe 1.
+Cite the original source of each figure; CountWiki is the finding aid. The build date pins the figures
+(no DOI yet). Fields come from recipe 1.
 
 ```python
 build = json.loads(get("agent.json"))["built"]
 page = "index.html#iso-br--animal-cattle"   # the slug rule: agent.json addresses.slug_rule
 print(f'{t["name"]} in Brazil, {row["year"]}: {int(float(row["value"])):,} {t["unit"]}. '
       f'Source: {src["title"]}, {src["publisher"]} ({src["url"]}). '
-      f'Via CountDB, build {build}, {BASE}{page}.')
+      f'Via CountWiki (https://countwiki.com), build {build}, {BASE}{page}.')
 ```
 
-The dataset itself: `CITATION.cff` in the repository (authors: CountDB contributors). No licence has
-been chosen for CountDB yet: each source's own terms apply (`license` in `sources.csv`).
+The dataset itself: `CITATION.cff` in the repository (authors: CountWiki contributors; data CC BY 4.0,
+credit "CountWiki contributors, https://countwiki.com"). Each figure keeps its source's own terms
+(`license` in `sources.csv`).
 
 <a id="report"></a>
 ## 5. Report a wrong figure
@@ -159,9 +177,8 @@ fields = {"template": "wrong_figure.yml", "title": "Wrong figure: Cattle in Braz
 print("https://github.com/yoheinakajima/countdb/issues/new?" + urlencode(fields, quote_via=quote))
 ```
 
-Opening it needs a GitHub account with access to the repository (private today). Without one, give
-the same fields and your evidence (a link and the exact words that hold the number) to the person
-you are working for. Agents: say in the issue that you are one.
+Opening it needs a free GitHub account. Without one, `POST` a `correction` to the submissions API
+(recipe 6). Agents: say in the issue that you are one.
 
 <a id="contribute"></a>
 ## 6. Add a kind of thing, a source or counts
@@ -176,11 +193,23 @@ print([(r["id"], r["name"]) for r in table("data/tables/things.csv")
 ```
 
 2. Propose: issue forms `new_thing.yml` (a kind) and `new_source.yml` (a source) at
-   `https://github.com/yoheinakajima/countdb/issues/new/choose`. Needs a GitHub account with access.
+   `https://github.com/yoheinakajima/countdb/issues/new/choose`. Needs a free GitHub account.
 3. Counts: a pull request adding one ledger changeset under `ledger/`, following `AGENTS.md` in the
    repository: one observation per figure with its verbatim quote and locator, the three clocks
    (counted, reported, discovered), then `python3 -m countdb validate` and
-   `python3 -m countdb sense --changeset <file>`. The owner merges and rebuilds the site.
+   `python3 -m countdb sense --changeset <file>`. Checks and merging are automatic (`docs/MODERATION.md`).
+4. No account at all: `POST https://api.countwiki.com/v1/submissions` with one JSON object (`kind`
+   `count`, `correction`, `source`, `thing` or `idea`; `place`, `thing`, `value`, `as_of`, `source_url`,
+   `quote`, `agree_to_license: true`; at most 8 KB, no personal data). It opens a GitHub issue; the
+   contract is in `CONTRIBUTING.md`.
+
+```python
+sub = {"kind": "count", "place": "iso:BR", "thing": "economy.atm", "value": 1234, "as_of": "2024",
+       "source_url": "https://example.org/report", "quote": "1,234 ATMs", "agree_to_license": True}
+req = urllib.request.Request("https://api.countwiki.com/v1/submissions", json.dumps(sub).encode(),
+                             {"Content-Type": "application/json"})
+print(urllib.request.urlopen(req).read().decode())   # placeholder values: send your own, with a real source
+```
 
 <a id="ideas"></a>
 ## 7. Find ideas for stories

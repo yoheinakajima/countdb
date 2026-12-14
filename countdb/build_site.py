@@ -58,6 +58,7 @@ from typing import Any
 
 from countdb.agent_kit import ROOT_FILES, TOP_LEVELS, KitInputs, build_kit, slug
 from countdb.embed import build_entity_embeddings
+from countdb.licences import effective
 from countdb.loader import REVIEW_VERDICTS, RepositoryState, canonical_breakdown_key, dump_json_compact, load_texts
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
@@ -901,6 +902,8 @@ def compile_site(
             _prune({
                 "id": s["id"], "title": s.get("title"), "publisher": s.get("publisher"), "url": s.get("url"),
                 "authority_tier": s.get("authority_tier"), "license": s.get("license"), "published_at": s.get("published_at"),
+                # Only the exception is stored (the site's size budget): a source's terms say non-commercial only.
+                "commercial_use": "no" if effective(s)["commercial_use"] == "no" else None,
             })
             for s in state.sources.values()
         ]

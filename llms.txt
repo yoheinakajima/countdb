@@ -1,19 +1,24 @@
-# CountDB
-> Event-sourced, hierarchically reconciled global count database with Three Clocks, methodology taxonomy, source scoring, algebraic/proxy inference, and semantic entity embeddings.
+# CountWiki
+> CountWiki (https://countwiki.com; code name `countdb`) is an open wiki of sourced counts. Event-sourced, hierarchically reconciled global count database with Three Clocks, methodology taxonomy, source scoring, algebraic/proxy inference, and semantic entity embeddings.
 
 ## Read and use the data
 The built site holds everything an agent needs to read the data, without a checkout. Paths are relative to the site's folder (the one with index.html); the page itself draws with JavaScript, so read these instead:
-- site/llms.txt: what you can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact addresses and what each needs (nothing, a GitHub account with access to this private repository, or the owner).
-- site/agent.json: machine-readable manifest: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions, cite strings, licence status.
+- site/llms.txt: what you can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact addresses and what each needs (nothing, a free GitHub account, or a maintainer for code changes only).
+- site/agent.json: machine-readable manifest: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions, cite strings, licence, the submissions API.
 - site/data/tables/: things.csv, places.csv, sources.csv, conflicts.csv and latest-<category>.csv (the latest total of every thing at country level and above).
 - site/recipes.md: seven common jobs with standard-library Python and jq. site/ideas.json: story seeds per kind.
 - Page addresses: #animal-cattle (a thing), #iso-cn (a place), #iso-cn--vehicle-road (a thing in a place).
 - With a checkout and a built site: `python3 -m countdb get <thing> [<place>] [--json]` (one figure and its source in about a second).
 - Report a wrong figure: the wrong_figure issue form (.github/ISSUE_TEMPLATE/wrong_figure.yml); every source card on the site links to it filled in.
-- No licence has been chosen yet; each source's own terms apply (site/data/tables/sources.csv). Cite with CITATION.cff and the source of each figure.
+- Licence: data CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com"), code MIT (DATA-LICENSE.md, LICENSE). Each figure keeps its source's terms: site/data/tables/sources.csv has license, license_url and commercial_use per source, and the latest tables carry commercial_use (y, n, u) per figure; keep y to reuse commercially. Cite with CITATION.cff and the source of each figure.
 - The site's files are build outputs (not committed): build with `python3 -m countdb build-site --no-derived`, or download the `countdb-build-<sha>` CI artifact.
 
+## Contribute without an account (needs nothing)
+- `POST https://api.countwiki.com/v1/submissions` with one JSON object: kind (count, correction, source, thing, idea), place, thing, value, as_of, source_url, quote, agree_to_license: true (CC BY 4.0), optional notes and submitted_by. At most 8 KB, no personal data, unknown fields rejected. It opens a GitHub issue labelled agent-submission; checks and merging are automatic (docs/MODERATION.md). Contract: CONTRIBUTING.md.
+- With GitHub: issue forms (.github/ISSUE_TEMPLATE/) or a pull request adding one changeset file; see CONTRIBUTING.md (no full clone needed: the ledger is 5.6 GB).
+
 ## Entrypoints for Agents (contributing)
+- CONTRIBUTING.md: the three routes (issue forms, one-file pull request, submissions API), licence of contributions.
 - AGENTS.md: Full operating manual, Three-Clock invariants, phased fill order, update vs correction rules.
 - policy/scoring_policy.json: Declarative authority weights, methodology rigor scores, tolerances, and phase weights.
 - schemas/changeset.schema.json: JSON Schema for append-only ledger PRs under `ledger/YYYY/`.

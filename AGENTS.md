@@ -1,21 +1,23 @@
-# AGENTS.md — CountDB Autonomous Contributor Operating Manual
+# AGENTS.md — CountWiki Autonomous Contributor Operating Manual
 
-CountDB is an event-sourced, hierarchically reconciled ledger of anything countable across geographic regions (`earth` -> `continent` -> `country` -> `macro_group` -> `admin1` -> `admin2` -> `locality`) and structured subcategories/breakdowns. Every contribution is an attributed, source-linked observation packet.
+CountWiki (code name `countdb`: the package, the command line and the repository keep it) is an event-sourced, hierarchically reconciled ledger of anything countable across geographic regions (`earth` -> `continent` -> `country` -> `macro_group` -> `admin1` -> `admin2` -> `locality`) and structured subcategories/breakdowns. Every contribution is an attributed, source-linked observation packet.
 
 ## 0. Read and Use the Data
 To read figures rather than add them, start from the built site, not the ledger (5.6 GB). The site's folder holds:
-- `llms.txt`: what you can do, by task, with exact relative addresses and what each needs: nothing (reading), a GitHub account with access to this private repository (reporting, contributing), or the owner (merging, publishing, choosing a licence).
+- `llms.txt`: what you can do, by task, with exact relative addresses and what each needs: nothing (reading, and the submissions API `POST https://api.countwiki.com/v1/submissions` for counts, corrections, sources and ideas), a free GitHub account (issue forms, pull requests), or a maintainer (only changes to code: merging of data is automatic, see `docs/MODERATION.md`).
 - `agent.json`: the manifest: every data file and address pattern, the slug rule (`animal.cattle` -> `#animal-cattle`, `iso:US-CA` -> `#iso-us-ca`), column legends, method and quality labels, flag bits, actions and cite strings.
-- `data/tables/`: `things.csv` (search names and aliases here before proposing a new kind), `places.csv`, `sources.csv` (each source's licence), `conflicts.csv` and `latest-<category>.csv`.
+- `data/tables/`: `things.csv` (search names and aliases here before proposing a new kind), `places.csv`, `sources.csv` (each source's licence, `license_url` and `commercial_use`), `conflicts.csv` and `latest-<category>.csv`.
 - `recipes.md` (seven jobs with code) and `ideas.json` (story seeds).
 
-In a checkout with a built site, `python3 -m countdb get <thing> [<place>] --json` gives one figure with its source, quote and page address in about a second. A figure that looks wrong is reported with the `wrong_figure` issue form (the site's "Report this figure" link fills it in); new kinds, sources and ideas have forms of their own. The generated files are build outputs (rule 2); `site/recipes.md` is written by hand. No licence has been chosen for CountDB yet: each source's own terms apply.
+In a checkout with a built site, `python3 -m countdb get <thing> [<place>] --json` gives one figure with its source, quote and page address in about a second. A figure that looks wrong is reported with the `wrong_figure` issue form (the site's "Report this figure" link fills it in); new kinds, sources and ideas have forms of their own. The generated files are build outputs (rule 2); `site/recipes.md` is written by hand. Licences: data CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com"), code MIT, and each figure keeps its source's terms; `commercial_use` in the tables says which sources are non-commercial. Contributions are accepted under the same terms (`DATA-LICENSE.md`). The three ways to contribute are in `CONTRIBUTING.md`.
 
 ## 1. Golden Rules
 1. **Append-Only Ledger:** Never overwrite or delete prior observations. Submit one new JSON changeset file per PR at `ledger/YYYY/YYYY-MM-DD-<slug>.json`.
 2. **Never Hand-Edit or Commit Build Outputs:** All scores, embeddings, roll-ups, residuals, proxy estimates, conflicts, frontier rankings and site data (`derived/`, `queue/frontier.jsonl`, `queue/summary.json`, `site/data/` except `geo.json`, and the agent kit `site/llms.txt`, `site/agent.json`, `site/ideas.json`) are deterministically compiled by `make all`. They are git-ignored: build them locally with `make all`, or download the site from the `countdb-build-<sha>` artifact that CI keeps for every run. CI fails if any of them is committed.
 3. **Empirical Methods Only:** Raw observations must use an empirical `methodology.type` (`census_complete`, `administrative_registry`, `remote_sensing_cv`, `statistical_sample`, `sensor_telemetry`, `hybrid_synthesis`, `model_projection`, `crowdsourced_audit`, `expert_estimate`). `inferred_*` types are reserved for `countdb reconcile`.
 4. **Deduplicate Entities via Embeddings First:** Before registering a new entity in `data/entities/`, run `python3 -m countdb search "<concept>"` to check whether a canonical entity or `breakdown_dimension` already covers it.
+
+5. **Record Each Source's Licence:** Give every new source in your changeset its `license` as the source states it (the ledger is append-only, so a missing one can only be filled in later through `data/sources/licences.json`, never by editing the changeset). Contributions are made under CC BY 4.0 for data and MIT for code (`DATA-LICENSE.md`); quote sources, never paste whole copyrighted works.
 
 ## 2. Picking What to Work On (Phased Fill Order & Frontier Queue)
 Run `make all` (or `python3 -m countdb plan`) to generate `queue/frontier.jsonl`, then pull the highest-priority unclaimed task from it and append a claim line to `queue/claims.jsonl` before starting research.
@@ -34,7 +36,7 @@ Priority is ranked deterministically across five phases:
 Every observation requires exact separation of:
 * `clocks.counted_at_start` & `clocks.counted_at_end`: Real-world measurement date or window (`YYYY-MM-DD`).
 * `clocks.reported_at`: Official publication date of the cited document (`YYYY-MM-DD`).
-* `clocks.discovered_at`: Today's UTC date when logged into CountDB (`YYYY-MM-DD`).
+* `clocks.discovered_at`: Today's UTC date when logged into CountWiki (`YYYY-MM-DD`).
 * `citation.source_id`, `citation.locator` (table, page, or section), and `citation.verbatim_excerpt` (exact substring from the source containing the number and unit).
 
 ## 4. How to Update vs. Correct Existing Counts

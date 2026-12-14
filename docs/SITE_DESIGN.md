@@ -8,10 +8,10 @@ do or what each thing needed. The build now writes, from rows it already holds (
 
 | File | What it is |
 | --- | --- |
-| `site/llms.txt` | The menu, by task: get one figure, a table, a chart or map, cite, report a wrong figure, contribute, find ideas. Exact relative addresses, the address grammar, and what each task needs: nothing, a GitHub account with access to the (private) repository, or the owner. Live counts and the build date |
-| `site/agent.json` | The same for machines: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions with what they need, recipe ids, cite strings and permalink pattern, licence status (none chosen; each source's terms apply), and the comparison pairs (`comparisons`) |
-| `site/data/tables/things.csv`, `places.csv`, `sources.csv` | Every kind (with its usual source, its ratio, its page, and `compare_with`: the kinds that count the same sort of thing from another source), the core places (with level and continent), every source (with its link and licence) |
-| `site/data/tables/latest-<category>.csv` | The latest total of every thing at country level and above (45,969 rows in 9 files): `thing_id, place_id, place, year, value, method, quality, source_id, per_1000_people` |
+| `site/llms.txt` | The menu, by task: get one figure, a table, a chart or map, cite, report a wrong figure, contribute, find ideas. Exact relative addresses, the address grammar, and what each task needs: nothing (including the submissions API at `https://api.countwiki.com/v1/submissions`), a free GitHub account, or a maintainer. A Licence section: data CC BY 4.0, code MIT, each figure keeps its source's terms and how to filter non-commercial ones. Live counts and the build date |
+| `site/agent.json` | The same for machines: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions with what they need, recipe ids, cite strings and permalink pattern, licence (`licence`: data CC BY 4.0, code MIT, attribution, how to filter non-commercial sources), the `submissions` contract, and the comparison pairs (`comparisons`) |
+| `site/data/tables/things.csv`, `places.csv`, `sources.csv` | Every kind (with its usual source, its ratio, its page, and `compare_with`: the kinds that count the same sort of thing from another source), the core places (with level and continent), every source (with its link, `license`, `license_url` and `commercial_use`) |
+| `site/data/tables/latest-<category>.csv` | The latest total of every thing at country level and above (45,969 rows in 9 files): `thing_id, place_id, place, year, value, method, quality, source_id, per_1000_people, commercial_use` (`y`, `n`, `u` for the figure's source; one letter because 46,000 rows of `yes`/`unclear` did not fit the budget) |
 | `site/data/tables/conflicts.csv` | Every disagreement the build found, with both figures, their years and sources, and whether it is about the latest figure |
 | `site/ideas.json` | Per kind: the three largest and smallest countries, the biggest rises and falls since the first yearly figure, the per-person extremes (countries of a million people or more) and the widest disagreements |
 | `site/recipes.md` | Written by hand and committed (it is code to copy): seven journeys with standard-library Python and `jq`, each checked against a served site |
@@ -25,7 +25,7 @@ see what machines see. The head declares a schema.org `Dataset`, `rel="alternate
 full method code, source id) measured 7.3 MB, which does not fit beside 245 MB of site data. Thing names
 and units live once in `things.csv`, levels and continents in `places.csv`; `method` is a short word
 (`census`, `registry`, `tally`, `sum` ...; the codes are in `agent.json`); `source_id` is `*` for the
-thing's usual source (92% of rows) and empty for figures CountDB calculated. That brings the tables to
+thing's usual source (92% of rows) and empty for figures CountWiki calculated. That brings the tables to
 about 4 MB. Region-level tables (about 190,000 rows, about 13 MB) and yearly tables (about 5 MB) are next,
 when the budget allows; until then `recipes.md` decodes `sub/`, `cells/` and `series/`.
 
@@ -520,3 +520,22 @@ stale-file removal.
   registered name.
 - The frontier file carries the top 1,500 of about 40,000 tasks, so "Wanted next here" is empty for
   places whose tasks rank lower.
+
+## Licences and the CountWiki name (launch)
+
+The user-facing brand is **CountWiki** (https://countwiki.com); the package, command line, repository name and ids stay `countdb`.
+The licence the site and kit state: data CC BY 4.0 ("CountWiki contributors, https://countwiki.com"), each figure keeps its
+source's terms, code MIT.
+
+- **Where it shows.** The site footer (`<footer id="licence">`) and the no-JavaScript "For agents" menu in `index.html` carry the
+  line "Data CC BY 4.0, each figure keeps its source's terms · Code MIT" with links; the head's schema.org `Dataset` has `license`,
+  `url` and `usageInfo`. Every source card ends its second line with "Licence: ..." (or "not recorded, see the source") and
+  "(non-commercial use only)" when the source's `commercial_use` is `no`. `llms.txt` and `agent.json` (`licence`, `submissions`)
+  repeat it and say how to filter non-commercial sources.
+- **Where the terms come from.** A source's own `license` in the ledger, else `data/sources/licences.json` (countdb/licences.py):
+  the loader replaces the source with a copy that carries the overlay's terms, so neither the ledger nor the raw files change.
+  `commercial_use` is the entry's, else worked out by name from the licence text (`classify`): CC BY*, CC0, public domain, ODbL
+  and the open government licences are `yes`; anything with NC is `no`; everything else `unclear`.
+- **Size.** `sources.json` (loaded lazily) only carries `commercial_use` when it is `no`; `sources.csv` has the full words and
+  the licence address; the latest tables have one letter per row (`y`, `n`, `u`), as the words would have passed the 250 MB
+  budget. The first view grew by the footer, the licence line and the meta tags (about 2 KB).

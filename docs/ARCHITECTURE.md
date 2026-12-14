@@ -1,4 +1,4 @@
-# CountDB Architecture & Mathematical Specification
+# CountWiki (countdb) Architecture & Mathematical Specification
 
 ## 1. Geographic DAG & Complete Partitions
 Regions form a rooted directed acyclic graph (`earth` at root). Parent regions declare `complete_partitions` with an `expected_count`. When all `expected_count` children are registered in `partition_memberships`, `reconcile.py` unlocks exact bottom-up summation and $N - 1$ residual subtraction.
