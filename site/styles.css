@@ -160,8 +160,9 @@ body.home{display:block;height:auto}
 html:has(body.home){height:auto}
 .home main{display:block}
 .home #panel{display:none}
-.home #map{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;height:clamp(700px,calc(100svh - 64px),860px);padding-left:var(--pad);background:radial-gradient(circle at 74% 50%,#103a63 0,var(--sea) 60%)}
-.home #stage{height:100%;background:none;touch-action:pan-y}
+.home #map{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;min-height:clamp(700px,calc(100svh - 64px),860px);padding-left:var(--pad);background:radial-gradient(circle at 74% 50%,#103a63 0,var(--sea) 60%)}
+/* The hero grows when its text wraps (narrow windows) instead of spilling over the section below; the globe fills its height. */
+.home #stage{align-self:stretch;background:none;touch-action:pan-y}
 .home .zoom,.home #mapnote{display:none}
 .home #legend{left:auto;right:var(--pad);bottom:10px;width:220px;background:rgba(7,29,51,.6)}
 .home #legend .keys{display:none}
@@ -250,7 +251,7 @@ html:has(body.home){height:auto}
   #browse{padding:0 9px;margin-left:0;order:3}
   #browse::before{content:"";width:16px;height:12px;border-block:2px solid var(--sky);background:linear-gradient(var(--sky),var(--sky)) center/100% 2px no-repeat}
   .search{max-width:none}
-  .home #map{display:block;height:auto;padding:0;background:radial-gradient(circle at 50% 78%,#103a63 0,var(--sea) 55%)}
+  .home #map{display:block;height:auto;min-height:0;padding:0;background:radial-gradient(circle at 50% 78%,#103a63 0,var(--sea) 55%)}
   .home #intro{padding:14px var(--pad) 0}
   .home #stage{height:min(92vw,420px)}
   .home #legend{right:auto;left:var(--pad)}
