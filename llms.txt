@@ -10,7 +10,7 @@ The built site holds everything an agent needs to read the data, without a check
 - Page addresses: #animal-cattle (a thing), #iso-cn (a place), #iso-cn--vehicle-road (a thing in a place).
 - With a checkout and a built site: `python3 -m countdb get <thing> [<place>] [--json]` (one figure and its source in about a second).
 - Report a wrong figure: the wrong_figure issue form (.github/ISSUE_TEMPLATE/wrong_figure.yml); every source card on the site links to it filled in.
-- Licence: data CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com"), code MIT (DATA-LICENSE.md, LICENSE). Each figure keeps its source's terms: site/data/tables/sources.csv has license, license_url and commercial_use per source, and the latest tables carry commercial_use (y, n, u) per figure; keep y to reuse commercially. Cite with CITATION.cff and the source of each figure.
+- Licence: data CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com"), code MIT (DATA-LICENSE.md, LICENSE). Each figure keeps its source's terms: site/data/tables/sources.csv has license, license_url, commercial_use and reuse tags (open, non_commercial, share_alike, no_derivatives, restricted, unclear) per source, and the latest tables carry the tags as letters in a reuse column (o, n, s, d, r, u); drop rows whose reuse contains n, r or u to reuse commercially. Cite with CITATION.cff and the source of each figure.
 - The site's files are build outputs (not committed): build with `python3 -m countdb build-site --no-derived`, or download the `countdb-build-<sha>` CI artifact.
 
 ## Contribute without an account (needs nothing)

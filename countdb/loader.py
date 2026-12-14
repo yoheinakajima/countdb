@@ -10,7 +10,7 @@ from typing import Any, Callable
 from countdb import licences
 
 # The licence overlay lives beside the source lists but is not one (countdb/licences.py).
-LICENCES_FILE = licences.OVERLAY_PATH.name
+LICENCES_FILES = (licences.OVERLAY_PATH.name, licences.PUBLIC_FILTER_PATH.name)
 
 
 def load_structured_file(path: Path) -> Any:
@@ -282,7 +282,7 @@ def load_repository(
             state.entities[eid] = item
 
     for fp in iter_data_files(repo_root / "data" / "sources"):
-        if fp.name == LICENCES_FILE:  # the licence overlay (countdb/licences.py), not a list of sources
+        if fp.name in LICENCES_FILES:  # the licence overlay and public filter (countdb/licences.py), not lists of sources
             continue
         items = load_structured_file(fp)
         if check_file:

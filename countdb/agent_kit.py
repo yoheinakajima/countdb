@@ -13,7 +13,7 @@ Written by the site build (countdb/build_site.py) from data it already holds, in
     site/data/tables/sources.csv    every source, with its link, its licence and whether commercial reuse is allowed
     site/data/tables/latest-<category>.csv
                                     the latest total of every kind at country level and above, with the
-                                    commercial_use of each figure's source
+                                    reuse tags of each figure's source
     site/data/tables/conflicts.csv  every disagreement the build found, with its year and sources
 
 site/recipes.md is written by hand (it is code to copy, so it is reviewed like code) and committed; the
@@ -31,7 +31,7 @@ from collections import Counter
 from decimal import Decimal
 from typing import Any
 
-from countdb.licences import effective
+from countdb.licences import REUSE_CODE, REUSE_TAGS, effective, reuse_code
 
 # The repository the "report" and "contribute" links point at (the code name of CountWiki is countdb).
 REPOSITORY = "https://github.com/yoheinakajima/countdb"
@@ -42,9 +42,14 @@ SUBMISSIONS_API = "https://api.countwiki.com/v1/submissions"
 DATA_LICENSE = "CC BY 4.0"
 DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 CODE_LICENSE = "MIT"
-# One letter in the latest tables (their rows are 46,000: the words would not fit the site's budget); the
-# words in sources.csv.
-COMMERCIAL_CODE = {"yes": "y", "no": "n", "unclear": "u"}
+REUSE_MEANS = {
+    "open": "public domain, CC0, CC BY, open government licences, attribution-only terms",
+    "non_commercial": "any non-commercial (NC) terms: not for commercial reuse",
+    "share_alike": "CC BY-SA, ODbL: reuse must carry the same terms",
+    "no_derivatives": "any ND terms: no adapted versions",
+    "restricted": "no redistribution, permission required or all rights reserved",
+    "unclear": "no terms found, or not recognised: read the source's own terms",
+}
 DATA_ATTRIBUTION = "CountWiki contributors, https://countwiki.com"
 LICENSE_LINE = "Data CC BY 4.0, each figure keeps its source's terms · Code MIT"
 KIT_FORMAT = 1
@@ -246,10 +251,11 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
     terms = {sid: effective(s) for sid, s in state.sources.items()}
     source_rows = [[s["id"], s.get("title") or "", s.get("publisher") or "", s.get("url") or "", s.get("authority_tier") or "",
                     {True: "yes", False: "no"}.get(s.get("is_primary"), ""), s.get("published_at") or "", s.get("license") or "",
-                    s.get("doi") or "", terms[s["id"]].get("license_url", ""), terms[s["id"]]["commercial_use"]]
+                    s.get("doi") or "", terms[s["id"]].get("license_url", ""), terms[s["id"]]["commercial_use"],
+                    ";".join(terms[s["id"]]["reuse"])]
                    for s in sorted(state.sources.values(), key=lambda s: s["id"])]
     sink(f"{TABLES}/sources.csv", _csv(["id", "title", "publisher", "url", "authority_tier", "is_primary", "published_at",
-                                        "license", "doi", "license_url", "commercial_use"], source_rows))
+                                        "license", "doi", "license_url", "commercial_use", "reuse"], source_rows))
     counts_out["sources.csv"] = len(source_rows)
 
     # ---- latest-<category>.csv ----
@@ -258,7 +264,7 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
     # it is the thing's usual source (things.csv usual_source_id); empty when CountWiki calculated the
     # figure (method sum, residual or share), which then has no source of its own.
     latest_header = ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people",
-                     "commercial_use"]
+                     "reuse"]
     by_category: dict[str, list[list[Any]]] = {}
     for eid in sorted(by_thing):
         e = entities.get(eid)
@@ -270,7 +276,7 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
             by_category.setdefault(e["category"], []).append([
                 eid, rid, regions[rid]["name"], year or "", value, METHOD_WORDS.get(code, code), quality(code, flags),
                 ("*" if src == usual.get(eid) else src) if src else "", sig(value / p * 1000) if per and p and isinstance(value, (int, float)) else "",
-                COMMERCIAL_CODE[terms[src]["commercial_use"]] if src in terms else "",
+                reuse_code(terms[src]["reuse"]) if src in terms else "",
             ])
     latest_files = {}
     for cat in sorted(by_category):
@@ -435,14 +441,17 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
             "code": CODE_LICENSE, "terms": f"{REPOSITORY}/blob/main/DATA-LICENSE.md",
             "statement": "CountWiki's own data (the compilation, notes and corrections) is CC BY 4.0, credited to "
                          f"'{DATA_ATTRIBUTION}'. Each figure keeps the terms of its source: data/tables/sources.csv has "
-                         "license, license_url and commercial_use for every source, and the latest tables carry the "
-                         "commercial_use (y, n or u) of each figure's source. The code is MIT. Cite the source of every figure.",
-            "per_figure": "commercial_use is yes (terms allow commercial reuse), no (non-commercial only) or unclear (read "
-                          "the source's terms) in sources.csv; y, n or u in the latest tables, where it is empty if CountWiki "
-                          "calculated the figure.",
-            "filter_non_commercial": "To reuse figures commercially, keep latest-<category>.csv rows whose commercial_use is "
-                                     "y; drop n and check u against sources.csv (license, license_url). "
-                                     "A '*' source_id is the kind's usual source (things.csv usual_source_id).",
+                         "license, license_url, commercial_use and reuse for every source, and the latest tables carry the "
+                         "reuse tags of each figure's source. The code is MIT. Cite the source of every figure.",
+            "reuse_tags": {t: {"code": REUSE_CODE[t], "means": REUSE_MEANS[t]} for t in REUSE_TAGS},
+            "per_figure": "sources.csv: commercial_use is yes (terms allow commercial reuse), no (non-commercial only) or "
+                          "unclear, and reuse lists the tags joined by ';' (a source can carry several, e.g. "
+                          "non_commercial;share_alike; restricted and unclear stand alone). The latest tables' `reuse` column "
+                          "has the same tags as letters (reuse_tags[].code) joined without a separator, e.g. 'ns'; empty "
+                          "where CountWiki calculated the figure.",
+            "filter_non_commercial": "To reuse figures commercially, drop latest-<category>.csv rows whose reuse contains n, "
+                                     "r or u (or look the u ones up in sources.csv: license, license_url). A '*' source_id "
+                                     "is the kind's usual source (things.csv usual_source_id).",
         },
         "repository": {"url": REPOSITORY, "site": SITE_URL,
                        "contributing": f"{REPOSITORY}/blob/main/CONTRIBUTING.md",
@@ -541,7 +550,7 @@ def _files(latest_files: dict[str, Any]) -> list[dict[str, Any]]:
         {"path": "data/tables/places.csv", "about": "Earth, continents, groups, countries and first-level regions: id, "
          "name, level, parent, continent, ISO code, page. Finer places (counties, districts, towns) are in data/places.json"},
         {"path": "data/tables/sources.csv", "about": "every source: title, publisher, link, authority tier, licence, "
-         "licence address, commercial_use (yes, no, unclear)"},
+         "licence address, commercial_use (yes, no, unclear), reuse tags"},
         *[{"path": info["file"], "about": f"latest totals at country level and above for {cat}: {info['kinds']} kinds, "
            f"{info['rows']:,} rows"} for cat, info in sorted(latest_files.items())],
         {"path": "data/tables/conflicts.csv", "about": "every disagreement found: two figures, their years and sources, "
@@ -582,12 +591,13 @@ def _tables() -> dict[str, Any]:
                          "when CountWiki calculated the figure (method sum, residual or share)",
             "per_1000_people": "value per 1,000 people, using the place's latest population figure (thing human), only for "
                                "kinds where that ratio fits (things.csv ratio = per_1000_people)",
-            "commercial_use": "whether the figure's source allows commercial reuse, as one letter to keep the tables small: "
-                              "y (yes), n (no: non-commercial only) or u (unclear: read the terms in sources.csv, which "
-                              "has license, license_url and the word); empty when CountWiki calculated the figure",
+            "reuse": "the reuse tags of the figure's source as letters (to keep the tables small): o open, n non_commercial, "
+                     "s share_alike, d no_derivatives, r restricted, u unclear; several are joined (ns = non-commercial "
+                     "and share-alike); empty when CountWiki calculated the figure. sources.csv has the words and the licence",
         },
         "sources.csv": {"license": "the source's licence or terms as recorded", "license_url": "where the licence text or "
-                        "terms are, when known", "commercial_use": "yes, no (non-commercial only) or unclear: read the terms"},
+                        "terms are, when known", "commercial_use": "yes, no (non-commercial only) or unclear: read the terms",
+                        "reuse": "tags joined by ';': open, non_commercial, share_alike, no_derivatives, restricted, unclear"},
         "things.csv": {"countries": "countries with a figure", "places": "places with a figure at any level",
                        "usual_source_id": "the source most of its latest country-level figures come from",
                        "ratio": "per_1000_people, per_1000_km2 (things bound to land) or empty (kinds that do not add up "
@@ -672,9 +682,12 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         f"- CountWiki's own data (the compilation, notes and corrections): {DATA_LICENSE}, credited to "
         f"\"{DATA_ATTRIBUTION}\". [Terms]({REPOSITORY}/blob/main/DATA-LICENSE.md). Code: {CODE_LICENSE}.",
         "- Each figure keeps the terms of its source. [sources.csv](data/tables/sources.csv) has `license`, `license_url` "
-        "and `commercial_use` (yes, no, unclear) for every source; each row of the latest tables has the "
-        "`commercial_use` of its figure's source (y, n or u; empty where CountWiki calculated the figure).",
-        "- To reuse commercially, keep rows with `commercial_use` = y; drop `n` (non-commercial only, e.g. WHO) and check `u` ones in sources.csv.",
+        "`commercial_use` (yes, no, unclear) and `reuse` tags (open, non_commercial, share_alike, no_derivatives, restricted, "
+        "unclear) for every source; each row of the latest tables has the `reuse` letters of its figure's source (o open, n "
+        "non-commercial, s share-alike, d no-derivatives, r restricted, u unclear; `ns` = both; empty where CountWiki "
+        "calculated the figure).",
+        "- To reuse commercially, drop rows whose `reuse` contains `n` (non-commercial only, e.g. WHO), `r` or `u` (or look the "
+        "`u` ones up in sources.csv).",
         "",
         "## What you can do, and what it needs",
         "",
@@ -699,7 +712,7 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "and towns are in [places.json](data/places.json).",
         f"2. Country level and above: the row (thing_id, place_id) of data/tables/latest-<category>.csv, the category "
         f"being the thing's in things.csv: {cats}. Columns: thing_id, place_id, place, year, value, method, quality, "
-        "source_id, per_1000_people, commercial_use. `source_id` `*` = the thing's `usual_source_id` in things.csv; empty = calculated "
+        "source_id, per_1000_people, reuse. `source_id` `*` = the thing's `usual_source_id` in things.csv; empty = calculated "
         "by CountWiki (method sum, residual or share).",
         "3. The source's title, publisher, link, licence and whether commercial reuse is allowed: "
         "[sources.csv](data/tables/sources.csv).",

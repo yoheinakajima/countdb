@@ -166,6 +166,9 @@ const KIND = { counted: 'Reported', calculated: 'Calculated here', estimated: 'E
 const SOFT = { crowdsourced_audit: 'tally', model_projection: 'model', expert_estimate: 'model' };
 // Words a search for a pair can do without: "how many cars in kenya" is cars + kenya.
 const STOP = new Set(['in', 'of', 'at', 'for', 'per', 'by', 'the', 'a', 'how', 'many', 'much', 'number', 'count', 'are', 'there', 'is']);
+// Reuse tags as letters (sources.json `reuse`; legend in agent.json licence.reuse_tags).
+const REUSE = { o: 'open', n: 'non-commercial', s: 'share-alike', d: 'no derivatives', r: 'restricted', u: 'terms unclear' };
+const reuseWords = (code) => [...(code || 'u')].map(c => REUSE[c]).filter(Boolean).join(', ') || REUSE.u;
 const TIER = {
   tier_1_official: 'Official statistics', tier_2_multilateral_peer_reviewed: 'Multilateral or peer-reviewed',
   tier_3_institutional_research: 'Institutional research', tier_4_industry_news: 'Industry or news',
@@ -1981,7 +1984,7 @@ function start(B, G, GEO2) {
     const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
     setHtml(el, html`<h2>Where ${at ? 'these numbers come' : 'this number comes'} from</h2>
       ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
-      ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier} · Licence: ${src.license || 'not recorded, see the source'}${src.commercial_use === 'no' ? ' (non-commercial use only)' : ''}</span></p>` : ''}
+      ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier} · Licence: ${src.license || 'not recorded, see the source'} · ${reuseWords(src.reuse)}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
       ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${RULE_WHY[checked[1]] ? `: ${RULE_WHY[checked[1]]}` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
       ${disputes.map(x => html`<p class="${x.now ? 'warn' : 'note'}">${conflictText(x)}</p>`)}

@@ -19,9 +19,10 @@ GitHub account, or nothing at all through the submissions API (recipe 6). Checks
 are automatic; only changes to code wait for a maintainer.
 
 Licence: CountWiki's own data is CC BY 4.0 (credit "CountWiki contributors, https://countwiki.com");
-each figure keeps its source's terms. `sources.csv` has `license`, `license_url` and `commercial_use`
-(yes, no, unclear) for every source, and the latest tables carry `commercial_use` (`y`, `n`, `u`) per
-figure (recipe 2 filters them). The code is MIT.
+each figure keeps its source's terms. `sources.csv` has `license`, `license_url`, `commercial_use`
+(yes, no, unclear) and `reuse` tags (open, non_commercial, share_alike, no_derivatives, restricted, unclear)
+for every source, and the latest tables carry the tags as letters (`reuse`: `o n s d r u`, `ns` = both)
+per figure (recipe 2 filters them). The code is MIT.
 
 <a id="one-figure"></a>
 ## 1. One figure and its source (cattle in Brazil)
@@ -30,7 +31,7 @@ figure (recipe 2 filters them). The code is MIT.
    `usual_source_id`. `data/tables/places.csv`: the place's id.
 2. `data/tables/latest-<category>.csv`: the row (`thing_id`, `place_id`). `source_id` `*` means the
    thing's usual source; empty means CountWiki calculated the figure (method `sum`, `residual`, `share`).
-3. `data/tables/sources.csv`: the source's title, publisher, link, licence and `commercial_use`.
+3. `data/tables/sources.csv`: the source's title, publisher, link, licence, `commercial_use` and `reuse`.
 
 ```python
 things = {r["id"]: r for r in table("data/tables/things.csv")}
@@ -86,15 +87,15 @@ w.writerow(["place_id", "place", "continent", "year", "value"])
 for r in rows: w.writerow([r["place_id"], r["place"], places[r["place_id"]]["continent"], r["year"], r["value"]])
 ```
 
-Only figures you may reuse commercially: keep `commercial_use` `y`, and look up the `u` ones (terms
-unclear) in `sources.csv` (`source_id` `*` is the kind's usual source, `usual_source_id` in `things.csv`).
+Only figures you may reuse commercially: drop rows whose `reuse` contains `n` (non-commercial) or
+`r` (restricted), and look up the `u` ones (terms unclear) in `sources.csv` (`source_id` `*` is the kind's usual source, `usual_source_id` in `things.csv`).
 
 ```python
 usual = {r["id"]: r["usual_source_id"] for r in table("data/tables/things.csv")}
 src = {r["id"]: r for r in table("data/tables/sources.csv")}
 for r in rows:
     sid = usual[r["thing_id"]] if r["source_id"] == "*" else r["source_id"]
-    if r["commercial_use"] == "u": print(r["place"], src[sid]["license"] or "no licence recorded", src[sid]["url"])
+    if "u" in r["reuse"]: print(r["place"], src[sid]["license"] or "no licence recorded", src[sid]["url"])
 ```
 
 Yearly values (every country's population, 2000 to 2024): `data/core.json` `series[thing][dims]`

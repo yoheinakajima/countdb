@@ -9,8 +9,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from countdb.licences import (OVERLAY_PATH, apply_overlay, check_licences, classify, effective, load_overlay,
-                              redundant_entries)
+from countdb.licences import (OVERLAY_PATH, PUBLIC_FILTER_PATH, apply_overlay, apply_public_filter, check_licences, classify,
+                              effective, load_overlay, load_public_filter, redundant_entries, reuse_code, reuse_from_license)
 from countdb.loader import load_repository
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +41,87 @@ class TestClassify(unittest.TestCase):
     def test_unknown_or_missing_is_unclear(self) -> None:
         for text in (None, "", "AAMC terms of use", "Other", "Open data, stat.gov.kz"):
             self.assertEqual(classify(text), ("unclear", None), text)
+
+
+class TestReuseTags(unittest.TestCase):
+    def test_mapping(self) -> None:
+        cases = {
+            "CC0 1.0": ["open"], "CC0-1.0": ["open"], "US Public Domain": ["open"], "Public domain (CIA World Factbook)": ["open"],
+            "CC BY 4.0": ["open"], "CC-BY-4.0": ["open"], "CC BY 3.0 IGO": ["open"], "Creative Commons Attribution International (CC BY)": ["open"],
+            "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)": ["open"],
+            "CC BY 4.0 (Eurostat reuse policy)": ["open"], "Open Government Licence v3.0": ["open"], "OGL-UK-3.0": ["open"],
+            "Licence Ouverte / Open Licence (Etalab)": ["open"], "Datenlizenz Deutschland - Namensnennung 2.0": ["open"],
+            "Government of Japan Standard Terms of Use (compatible with CC BY 4.0)": ["open"], "PeeringDB AUP / CC0 public data": ["open"],
+            "OECD Terms and Conditions (CC BY 4.0 for OECD Data Explorer)": ["open"], "ODC-By-1.0": ["open"], "MIT": ["open"],
+            "CC BY-SA 4.0": ["share_alike"], "CC-BY-SA-4.0": ["share_alike"], "ODbL-1.0": ["share_alike"],
+            "Open Database License (ODC-ODbL)": ["share_alike"], "ODbL 1.0 (OpenStreetMap contributors)": ["share_alike"],
+            "CC BY-NC-SA 3.0 IGO": ["non_commercial", "share_alike"], "CC-BY-NC-SA-4.0": ["non_commercial", "share_alike"],
+            "CC BY-NC-ND 4.0": ["non_commercial", "no_derivatives"], "CC BY-NC 4.0": ["non_commercial"],
+            "CC BY-ND 4.0": ["no_derivatives"], "IUCN (non-commercial reproduction permitted)": ["non_commercial"],
+            "Copyright Health Forum LLC": ["restricted"], "All rights reserved": ["restricted"],
+            "AAMC terms of use": ["unclear"], "Other": ["unclear"], "": ["unclear"], None: ["unclear"], "license": ["unclear"],
+            "Open data, stat.gov.kz": ["unclear"], "OECD Terms and Conditions (https://www.oecd.org/termsandconditions/)": ["unclear"],
+            "NASA open data": ["unclear"], "Public press release": ["unclear"], "LicenseRef-Custom": ["unclear"],
+        }
+        for text, tags in cases.items():
+            self.assertEqual(reuse_from_license(text), tags, text)
+
+    def test_every_licence_text_in_the_repository_gets_a_tag(self) -> None:
+        # The sources the repository itself holds (core_sources.json, world_sources.json): none fails to classify.
+        for fp in (REPO_ROOT / "data" / "sources").glob("*_sources.json"):
+            for src in json.loads(fp.read_text(encoding="utf-8")):
+                tags = effective(src)["reuse"]
+                self.assertTrue(tags and all(t for t in tags), src["id"])
+                self.assertTrue(len(tags) == 1 or not ({"restricted", "unclear"} & set(tags)), src["id"])
+
+    def test_codes_and_commercial_follow_the_tags(self) -> None:
+        self.assertEqual(reuse_code(["non_commercial", "share_alike"]), "ns")
+        self.assertEqual(effective({"license": "CC BY-NC-SA 3.0 IGO"})["commercial_use"], "no")
+        self.assertEqual(effective({"license": "ODbL-1.0"})["commercial_use"], "yes")
+        self.assertEqual(effective({"license": "Copyright X"})["commercial_use"], "unclear")
+
+    def test_overlay_reuse_wins_and_is_checked(self) -> None:
+        sources = {"src_a": {"id": "src_a"}}
+        entry = {"license": "Custom terms", "commercial_use": "no", "reuse": ["non_commercial", "no_derivatives"],
+                 "evidence_url": "https://example.org/terms", "confidence": "high", "attribution_required": True}
+        apply_overlay(sources, {"src_a": entry})
+        e = effective(sources["src_a"])
+        self.assertEqual((e["reuse"], e["confidence"], e["evidence_url"], e["attribution_required"]),
+                         (["non_commercial", "no_derivatives"], "high", "https://example.org/terms", True))
+        self.assertEqual(check_licences(sources, {"src_a": entry}), [])
+        for bad, part in (({"reuse": ["restricted", "open"]}, "stand alone"), ({"reuse": ["bogus"]}, "reuse must be"),
+                          ({"reuse": ["open", "open"]}, "reuse must be"), ({"commercial_use": "yes"}, "contradicts"),
+                          ({"reuse": ["open"]}, "commercial_use no needs"), ({"confidence": 3}, "confidence must be text"),
+                          ({"evidence_url": "x"}, "evidence_url must be"), ({"attribution_required": "yes"}, "attribution_required")):
+            self.assertIn(part, "\n".join(check_licences(sources, {"src_a": {**entry, **bad}})), bad)
+        # Entry without reuse: the licence text is classified; a lone commercial_use no still tags non_commercial.
+        s2 = {"src_b": {"id": "src_b"}}
+        apply_overlay(s2, {"src_b": {"license": "Weird", "commercial_use": "no"}})
+        self.assertEqual(effective(s2["src_b"])["reuse"], ["non_commercial"])
+
+
+class TestPublicFilterFile(unittest.TestCase):
+    def test_default_is_empty_and_tags_are_checked(self) -> None:
+        self.assertEqual(load_public_filter(REPO_ROOT), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(load_public_filter(root), [])
+            (root / PUBLIC_FILTER_PATH).parent.mkdir(parents=True)
+            (root / PUBLIC_FILTER_PATH).write_text('{"exclude_reuse": ["restricted", "non_commercial"]}', encoding="utf-8")
+            self.assertEqual(load_public_filter(root), ["restricted", "non_commercial"])
+            (root / PUBLIC_FILTER_PATH).write_text('{"exclude_reuse": ["secret"]}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_public_filter(root)
+
+    def test_apply_removes_sources_and_their_observations_in_memory(self) -> None:
+        class State:
+            sources = {"src_r": {"id": "src_r", "license": "All rights reserved"}, "src_o": {"id": "src_o", "license": "CC0 1.0"}}
+            observations = {"o1": {"citation": {"source_id": "src_r"}}, "o2": {"citation": {"source_id": "src_o"}}}
+
+        self.assertEqual(apply_public_filter(State, []), {"sources": 0, "observations": 0})
+        self.assertEqual(len(State.observations), 2)
+        self.assertEqual(apply_public_filter(State, ["restricted"]), {"sources": 1, "observations": 1})
+        self.assertEqual((sorted(State.sources), sorted(State.observations)), (["src_o"], ["o2"]))
 
 
 class TestOverlay(unittest.TestCase):
@@ -78,7 +159,7 @@ class TestOverlay(unittest.TestCase):
         self.assertEqual((own["license"], own["commercial_use"], own["license_url"]),
                          ("CC BY 4.0", "yes", "https://creativecommons.org/licenses/by/4.0/"))
         self.assertEqual(effective(sources["src_nc"])["commercial_use"], "no")
-        self.assertEqual(effective({"id": "src_x"}), {"commercial_use": "unclear"})
+        self.assertEqual(effective({"id": "src_x"}), {"commercial_use": "unclear", "reuse": ["unclear"]})
         # An overlay's own answer beats the guess from the text.
         self.assertEqual(effective({"license": "Weird terms", "commercial_use": "no"})["commercial_use"], "no")
 
