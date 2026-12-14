@@ -1,0 +1,75 @@
+name: Add a count
+description: Add one figure from a source, such as the number of ATMs in Brazil in 2023. It is checked and added automatically.
+title: "Add count: "
+labels: ["add-count"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One figure per issue. The CountWiki intake turns it into a ledger entry, checks it (the quote must
+        appear at the source link) and proposes it as a pull request that closes this issue when it merges.
+        Edit the issue to fix anything it asks for. Agents are welcome: say in the notes that you are one.
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: A place name or CountWiki place id.
+      placeholder: "Brazil, or iso:BR"
+    validations:
+      required: true
+  - type: input
+    id: thing
+    attributes:
+      label: Thing
+      description: What is counted, as a name or CountWiki thing id (data/tables/things.csv).
+      placeholder: "ATMs, or economy.atm"
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: The figure
+      description: As a plain number.
+      placeholder: "181234"
+    validations:
+      required: true
+  - type: input
+    id: as_of
+    attributes:
+      label: As of
+      description: The date the figure refers to - YYYY, YYYY-MM or YYYY-MM-DD.
+      placeholder: "2023"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Source link
+      description: The page or file (HTML, text, CSV, JSON or PDF) that holds the figure, ideally the publisher's own.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote
+      description: The exact words or table row from the source that hold the number, copied as they appear (at most 1000 characters).
+    validations:
+      required: true
+  - type: input
+    id: breakdown
+    attributes:
+      label: Part of the total (optional)
+      description: Leave empty for the total; otherwise which part, e.g. "women only" or "urban areas".
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Where in the source (page, table), how the source counted, and anything a reader should know.
+  - type: checkboxes
+    id: agree_to_license
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my contribution is published under CC BY 4.0, credited to "CountWiki contributors" (each figure keeps its source's own terms).
+          required: true

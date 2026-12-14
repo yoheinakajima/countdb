@@ -13,6 +13,7 @@ from pathlib import Path
 
 from countdb.build_site import FRONTIER_TASK_LIMIT, compile_site
 from countdb.embed import build_entity_embeddings
+from countdb.licences import OVERLAY_KEYS
 from countdb.loader import load_repository
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
@@ -31,7 +32,10 @@ def make_seed_repo(dest: Path) -> Path:
         shutil.copytree(REPO_ROOT / name, dest / name)
     for kind, items in (("regions", seed.regions), ("entities", seed.entities), ("sources", seed.sources)):
         (dest / "data" / kind).mkdir(parents=True)
-        (dest / "data" / kind / "all.json").write_text(json.dumps(list(items.values())), encoding="utf-8")
+        records = list(items.values())
+        if kind == "sources":  # the loader adds the licence overlay's fields: the files hold the schema's
+            records = [{k: v for k, v in s.items() if k not in OVERLAY_KEYS} for s in records]
+        (dest / "data" / kind / "all.json").write_text(json.dumps(records), encoding="utf-8")
     (dest / "ledger" / "2026").mkdir(parents=True)
     for fp in sorted(REPO_ROOT.glob(SEED_LEDGER_PREFIX + "*")):
         cs = json.loads(fp.read_text(encoding="utf-8"))

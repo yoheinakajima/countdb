@@ -1,0 +1,36 @@
+name = "countwiki-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# A Workers custom domain: Cloudflare creates the DNS record and certificate for api.countwiki.com
+# itself, once the countwiki.com zone is on Cloudflare (docs/LAUNCH.md).
+[[routes]]
+pattern = "api.countwiki.com"
+custom_domain = true
+
+[vars]
+REPO = "yoheinakajima/countdb"
+# Global cap on accepted submissions per UTC day (see docs for the KV free-tier note).
+DAILY_CAP = "450"
+
+# Secret (not stored here): npx wrangler secret put GITHUB_TOKEN
+
+# Replace the id with the output of: npx wrangler kv namespace create STATE
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Per-IP limits, counted per Cloudflare location. period must be 10 or 60.
+[[ratelimits]]
+name = "SUBMIT_LIMITER"
+namespace_id = "7301"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[ratelimits]]
+name = "READ_LIMITER"
+namespace_id = "7302"
+  [ratelimits.simple]
+  limit = 60
+  period = 60

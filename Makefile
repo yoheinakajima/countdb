@@ -1,9 +1,29 @@
 PYTHON ?= python3
 
-.PHONY: validate embed reconcile plan build-site budget test all
+.PHONY: validate fastcheck quotes test-pipeline embed reconcile plan build-site budget test all
 
 validate:
 	$(PYTHON) -m countdb validate
+
+# Contribution checks (docs/MODERATION.md): only the changed ledger files, against the full registries,
+# in seconds. `make fastcheck` checks what this branch adds over origin/main; FILES=... names files instead.
+BASE ?= origin/main
+FILES ?=
+
+fastcheck:
+	$(PYTHON) -m countdb validate --fast $(if $(FILES),$(FILES),--base $(BASE))
+
+# Fetches each cited page once and looks for the verbatim excerpt (network; never works around a block).
+quotes:
+	$(PYTHON) -m countdb quotes $(if $(FILES),$(FILES),`git diff --name-only --diff-filter=AM $(BASE)...HEAD -- 'ledger/*.json'`)
+
+# The pipeline's own tests: a tiny repository and local fixtures, no ledger, no network (a few seconds).
+test-pipeline:
+	$(PYTHON) -m unittest discover -s tests -p 'test_fastcheck.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_quotes.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_intake.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_review_gate.py' -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_workflows.py' -v
 
 embed:
 	$(PYTHON) -m countdb embed

@@ -7,12 +7,18 @@ Budgets (docs/SITE_DESIGN.md, "Atlas v4" and "For agents"): core.json at most 3 
 first view loads at most 4 MB; all of site/data at most 250 MB in at most 480 files; all of site/
 (the page, its libraries and the agent kit beside index.html too) at most 512 files, the artifact's
 limit; no file over 2 MB except the map shape files; the agent kit (data/tables/, llms.txt,
-agent.json, ideas.json, recipes.md) at most 5 MB, ideas.json at most 300 KB. Exits 1 when one is
-exceeded.
+agent.json, ideas.json, recipes.md) at most 5 MB, ideas.json at most 300 KB.
+
+These budgets keep the site fast and let it fit the private claude.ai preview. On the public site,
+which contributions grow without anyone watching, they are warnings: exceeding one must not stop
+the site from deploying. Only GitHub Pages' own limit stops a deploy (all of site/ at most 1 GB,
+kept below that at 950 MB). Exits 1 when that hard limit is exceeded, or, with --strict, when any
+budget is. Under GitHub Actions an exceeded budget is printed as a ::warning:: annotation.
 """
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +31,7 @@ SITE_FILES_MAX = 512  # what a claude.ai artifact holds
 FILE_MAX = 2_000_000
 KIT_MAX = 5 * MB
 IDEAS_MAX = 300_000
+PAGES_MAX = 950 * MB  # GitHub Pages publishes at most 1 GB; the only limit that stops a deploy
 # The agent kit's files beside index.html (countdb/agent_kit.py; recipes.md is written by hand).
 KIT_ROOT = ("llms.txt", "agent.json", "ideas.json", "recipes.md")
 # What the front page fetches without being asked: the page itself, its libraries and font, the
@@ -51,38 +58,47 @@ def measure(data_dir: Path) -> dict:
         "files": len(files),
         "largest": (largest, files[largest]),
         "site_files": len(site_files),
+        "site_bytes": sum(p.stat().st_size for p in site_files),
         "kit": kit,
         "by_folder": {folder: sum(s for n, s in files.items() if n.split("/")[0] == folder) for folder in sorted({n.split("/")[0] for n in files})},
     }
 
 
 def main() -> int:
-    data_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "site" / "data"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    strict = "--strict" in sys.argv[1:]
+    actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    data_dir = Path(args[0]) if args else Path(__file__).resolve().parent.parent / "site" / "data"
     m = measure(data_dir)
     checks = [
-        ("core.json", m["core"], CORE_MAX),
-        ("first view", m["first_view"], FIRST_VIEW_MAX),
-        ("all of site/data", m["total"], TOTAL_MAX),
-        (f"largest file ({m['largest'][0]})", m["largest"][1], FILE_MAX),
-        ("agent kit (tables, llms.txt, agent.json, ideas.json, recipes.md)", sum(m["kit"].values()), KIT_MAX),
-        ("ideas.json", m["kit"].get("ideas.json", 0), IDEAS_MAX),
+        ("core.json", m["core"], CORE_MAX, MB),
+        ("first view", m["first_view"], FIRST_VIEW_MAX, MB),
+        ("all of site/data", m["total"], TOTAL_MAX, MB),
+        (f"largest file ({m['largest'][0]})", m["largest"][1], FILE_MAX, MB),
+        ("agent kit (tables, llms.txt, agent.json, ideas.json, recipes.md)", sum(m["kit"].values()), KIT_MAX, MB),
+        ("ideas.json", m["kit"].get("ideas.json", 0), IDEAS_MAX, MB),
+        ("files in site/data", m["files"], FILES_MAX, 1),
+        ("files in all of site/", m["site_files"], SITE_FILES_MAX, 1),
     ]
-    ok = True
-    for label, value, limit in checks:
+    over = 0
+    for label, value, limit, unit in checks:
         good = value <= limit
-        ok &= good
-        print(f"{'ok  ' if good else 'OVER'} {label}: {value / MB:.2f} MB of {limit / MB:.1f} MB")
-    good = m["files"] <= FILES_MAX
-    ok &= good
-    print(f"{'ok  ' if good else 'OVER'} files: {m['files']} of {FILES_MAX}")
-    good = m["site_files"] <= SITE_FILES_MAX
-    ok &= good
-    print(f"{'ok  ' if good else 'OVER'} files in all of site/: {m['site_files']} of {SITE_FILES_MAX}")
+        over += not good
+        amount = f"{value / MB:.2f} MB of {limit / MB:.1f} MB" if unit == MB else f"{value} of {limit}"
+        print(f"{'ok  ' if good else 'OVER'} {label}: {amount}")
+        if not good and actions:
+            print(f"::warning::Site budget exceeded: {label}: {amount} (docs/SITE_DESIGN.md). The site still deploys.")
+    hard = m["site_bytes"] <= PAGES_MAX
+    print(f"{'ok  ' if hard else 'OVER'} all of site/ for GitHub Pages: {m['site_bytes'] / MB:.2f} MB of {PAGES_MAX / MB:.0f} MB (hard limit)")
     print("     " + ", ".join(f"{k} {v / MB:.1f} MB" for k, v in m["by_folder"].items()))
     missing = [n for n in KIT_ROOT if n not in m["kit"]]
     print("     agent kit: " + ", ".join(f"{k} {v / 1000:.0f} KB" for k, v in sorted(m["kit"].items()))
           + (f"; missing {', '.join(missing)}" if missing else ""))
-    return 0 if ok else 1
+    if not hard:
+        return 1
+    if over and strict:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

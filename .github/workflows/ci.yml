@@ -1,93 +1,110 @@
-name: Validate CountDB PR
+name: CountWiki checks
+
+# Pull requests that only add or change ledger changesets (ledger/YYYY/YYYY-MM-DD-<slug>.json) get the
+# fast check: those files against the full registries, an id-only scan of the whole ledger, the sense
+# check for the new figures, and the quote check (a few minutes). Every other pull request, every push
+# to main and a manual run get the full check (full-check.yml: validate, build, tests; about an hour).
+# The nightly run (nightly.yml) also runs the full check, which covers merges made by the automation:
+# GitHub starts no workflow for a push made with the workflow token.
+#
+# This workflow runs the pull request's code with a read-only token and no secrets (pull_request).
+# Deciding and merging happen in review.yml, which never runs the pull request's code.
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  validate:
+  classify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.classify.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 2          # the merge commit and the base branch tip (HEAD^1)
+          filter: blob:none       # trees only: the file list, not the 6 GB ledger
+          sparse-checkout: countdb
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'pull_request'
+        with:
+          python-version: "3.11"
+      - name: Fast or full check
+        id: classify
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then echo "mode=full" >> "$GITHUB_OUTPUT"; echo "mode=full"; exit 0; fi
+          pip install --quiet jsonschema pyyaml
+          python -m countdb.review classify --base HEAD^1
+        env:
+          EVENT: ${{ github.event_name }}
+
+  fast:
+    needs: classify
+    if: needs.classify.outputs.mode == 'fast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install optional schema validator
-        run: pip install jsonschema pyyaml
-      - name: Refuse committed build outputs
+      - name: Install the schema validator, YAML reader and PDF text tool
         run: |
-          tracked=$(git ls-files derived queue/frontier.jsonl queue/summary.json queue/sense.json site/data site/llms.txt site/agent.json site/ideas.json | grep -vxE 'site/data/geo\.json|site/data/geo/.*' || true)
-          if [ -n "$tracked" ]; then
-            echo "::error::Build outputs are committed. They are built here instead; untrack them with 'git rm -r --cached <path>':"
-            echo "$tracked"
-            exit 1
-          fi
-      # Each heavy step reports its peak memory (GNU time's "Maximum resident set size") so the log
-      # shows how close the build is to the runner's memory as the ledger grows.
-      - name: Show the runner's memory and make room on its disk
-        # derived/ runs to about 10 GB at two million counts. The image's preinstalled toolchains this
-        # job never uses (.NET, Android, Haskell, CodeQL) take about 20 GB more, so remove them first.
+          pip install --quiet jsonschema pyyaml
+          sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null || echo "::warning::pdftotext unavailable; PDF quotes will be unverifiable"
+      - name: Fast check of the changed ledger files (validate --fast)
+        id: fastcheck
         run: |
-          free -m
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
-          df -h /
-      - name: Add swap so the build's peak never runs out of memory
-        # The steps hold as little of the ledger as they can (README, "Memory on a Large Ledger"),
-        # but the build still grows with it. Extra swap turns a peak above the runner's 7.9 GB into
-        # a slower step instead of a killed one.
-        run: |
-          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap
-          sudo mkswap /extra-swap && sudo swapon /extra-swap
-          free -m
-      - name: Validate repository schemas, DAG, and Three Clocks
+          set -o pipefail
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          $T python3 -m countdb validate --fast --base HEAD^1 --github --json fast.json 2> >(tee fast-time.log >&2)
+      - name: Quote check (advisory here; the review gate acts on it)
+        if: ${{ !cancelled() && hashFiles('fast.json') != '' }}
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
-          $T python3 -m countdb validate 2> >(tee validate-time.log >&2)
-      - name: Build the site data and queue summary (derived/ is not written in CI)
-        run: |
-          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
-          $T python3 -m countdb build-site --no-derived 2> >(tee build-time.log >&2)
-      - name: Sense-check the ledger files this pull request adds or changes
-        # The build wrote queue/sense.json for the whole ledger; list the flags that involve this
-        # pull request's files, as warnings (review them in data/reviews/sense.json; README).
-        if: github.event_name == 'pull_request'
-        run: |
-          git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
-          git diff --name-only --diff-filter=AM FETCH_HEAD HEAD -- ledger/ > changed-ledger.txt || true
-          python3 - <<'PY'
-          import json
-          changed = {l.strip() for l in open("changed-ledger.txt") if l.strip()}
-          flags = [f for f in json.load(open("queue/sense.json"))["flags"]
-                   if f["verdict"] is None and changed.intersection(f["ledger_files"])]
-          print(f"{len(changed)} ledger files changed; {len(flags)} open sense-check flags involve them.")
-          for f in flags[:200]:
-              exp = "" if f["expected"] is None else f", expected about {f['expected']:,.0f}"
-              print(f"::warning file={f['ledger_files'][0]}::sense {f['rule']}: {f['region_id']} {f['entity_id']} "
-                    f"[{f['breakdown']}] {f['counted_at_end']} = {f['value']:,.6g}{exp} ({f['observation_id'] or ', '.join(f['observation_ids'])})")
-          PY
-      - name: Run unit and reconciliation test suite
-        env:
-          COUNTDB_LEDGER_VALIDATED: "1"  # the validate step above checked the whole ledger
-        run: |
-          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
-          $T python3 -m unittest discover -s tests -v 2> >(tee test-time.log >&2)
+          $T python3 -m countdb quotes --fastcheck fast.json --json quotes.json --github 2> >(tee quotes-time.log >&2)
       - name: Peak memory and time of each step
         if: always()
         run: |
-          grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" validate-time.log build-time.log test-time.log || true
-          df -h /; du -sh site/data 2>/dev/null || true
-      - name: Keep the explorer site as a downloadable artifact
-        # derived/ and queue/frontier.jsonl (over ten gigabytes) are not built in CI: rebuild them
-        # locally with `make all`. site/ includes the agent kit: data/tables/, llms.txt, agent.json,
-        # ideas.json and the committed recipes.md.
+          grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" fast-time.log quotes-time.log || true
+          python3 - <<'PY' || true
+          import json
+          r = json.load(open("fast.json"))
+          print("Fast check steps (seconds):", r["timings"], "peak MB:", r["peak_memory_mb"])
+          PY
+      - name: Keep the check results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: countdb-build-${{ github.sha }}
+          name: countwiki-fastcheck-${{ github.sha }}
           path: |
-            queue/summary.json
-            queue/sense.json
-            site/
-          retention-days: ${{ github.event_name == 'push' && 14 || 3 }}
-          if-no-files-found: error
+            fast.json
+            quotes.json
+            fast-time.log
+            quotes-time.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  full:
+    needs: classify
+    if: needs.classify.outputs.mode == 'full'
+    uses: ./.github/workflows/full-check.yml
+    with:
+      artifact-name: countdb-build-${{ github.sha }}
+      retention-days: ${{ github.event_name == 'push' && 14 || 3 }}
+      pr-sense: ${{ github.event_name == 'pull_request' }}

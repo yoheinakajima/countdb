@@ -1,0 +1,191 @@
+name: CountWiki review gate
+
+# Decides on every pull request: merge it, ask for changes, close it, or leave it for a maintainer
+# (docs/MODERATION.md). Security model:
+# - pull_request_target runs this file as it is on the default branch, with secrets and a write token,
+#   for pull requests from forks too. It therefore never checks out, installs or runs anything from the
+#   pull request. It reads the file list through the API and the new ledger files as git blobs, which
+#   only the default branch's own code parses as JSON.
+# - The jobs that hold a write token or the API key (plan, decide) fetch nothing from the internet but
+#   GitHub and the Claude API. The jobs that read untrusted content (check, quotes) get a read-only
+#   token and no secrets; quotes fetches the cited pages and runs pdftotext there.
+# - The reviewer model reads the changes and the check results as data and can only answer approve,
+#   request changes or close; approve does not survive a quote that was read and not found.
+# - A `hold` label stops every step; removing it runs the gate again.
+# Bot pull requests from the intake start no pull_request_target run (GitHub starts no workflow for
+# events made with the workflow token), so intake.yml dispatches this workflow with the number.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: review-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+env:
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.action != 'unlabeled' || github.event.label.name == 'hold'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    outputs:
+      proceed: ${{ steps.plan.outputs.proceed }}
+    steps:
+      - name: Check out the default branch's code (never the pull request's)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: countdb
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet jsonschema pyyaml
+      - name: Read the pull request and classify its files
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m countdb.review plan --pr "$PR" --out plan.json
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.proceed == 'true'
+        with:
+          name: gate-plan
+          path: plan.json
+          retention-days: 3
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the default branch (its code and its ledger)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          # Kept so `git fetch` of the pull request's head works while the repository is private; this
+          # job's token is read-only and nothing from the pull request runs here.
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet jsonschema pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-plan
+      - name: Write the pull request's new changesets into the checkout, as data
+        id: extract
+        run: python -m countdb.review extract --plan plan.json
+      - name: Fast check (validate --fast) with the default branch's code
+        if: steps.extract.outputs.files != ''
+        env:
+          FILES: ${{ steps.extract.outputs.files }}
+        run: |
+          T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
+          # FILES holds only paths that matched ledger/YYYY/YYYY-MM-DD-<slug>.json (no spaces).
+          $T python -m countdb validate --fast $FILES --json fast.json 2> >(tee fast-time.log >&2) || true
+          grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" fast-time.log || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-check
+          path: |
+            plan.json
+            fast.json
+            pr-files/
+          retention-days: 3
+          if-no-files-found: warn
+
+  quotes:
+    needs: [plan, check]
+    if: needs.plan.outputs.proceed == 'true' && needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: |
+            countdb
+            data/sources
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the PDF text tool
+        run: sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null || echo "::warning::pdftotext unavailable; PDF quotes will be unverifiable"
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-check
+      - name: Fetch each cited page once and look for the quotes
+        run: |
+          if [ ! -f fast.json ]; then echo "No fast check result; nothing to check."; exit 0; fi
+          mkdir -p ledger && cp -R pr-files/ledger/. ledger/ 2>/dev/null || true
+          python -m countdb.quotes --fastcheck fast.json --json quotes.json --github
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-quotes
+          path: quotes.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+  decide:
+    needs: [plan, check, quotes]
+    if: always() && needs.plan.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: countdb
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet jsonschema pyyaml anthropic
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-plan
+      - uses: actions/download-artifact@v4
+        if: needs.check.result == 'success'
+        with:
+          name: gate-check
+      - uses: actions/download-artifact@v4
+        if: needs.quotes.result == 'success'
+        continue-on-error: true
+        with:
+          name: gate-quotes
+      - name: Decide (with the AI reviewer when the checks leave something open) and act
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COUNTWIKI_MODEL: ${{ vars.COUNTWIKI_MODEL }}
+        run: |
+          mkdir -p ledger && cp -R pr-files/ledger/. ledger/ 2>/dev/null || true
+          python -m countdb.review decide --plan plan.json --fast fast.json --quotes quotes.json

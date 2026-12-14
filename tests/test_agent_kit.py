@@ -20,6 +20,7 @@ from urllib.parse import parse_qs, urlsplit
 from countdb import agent_kit
 from countdb.agent_kit import ISSUE_FORMS, NEEDS, RECIPES, REPORT_FIELDS, REPOSITORY, report_url, slug
 from countdb.build_site import FLAG_CONFLICT, FLAG_ESTIMATE, FLAG_INFERRED, FLAG_STALE, compile_site, unpack_rows, write_site
+from countdb.licences import apply_public_filter
 from countdb.loader import RepositoryState
 from countdb.planner import generate_frontier
 from countdb.reconcile import reconcile_repository
@@ -55,7 +56,7 @@ CATTLE = [obs("o_fao_1975", "src_fao", "1975-12-31", 92_495_360), obs("o_ibge_19
           obs("o_town_fao", "src_fao", "2020-12-31", 1000, region="city:xx-1"), obs("o_town_ibge", "src_ibge", "2020-12-31", 1500, region="city:xx-1")]
 
 
-def build(observations, comparisons=None):
+def build(observations, comparisons=None, exclude_reuse=None, ibge_license=None):
     regions = {
         "earth": {"id": "earth", "name": "World (Earth)", "level": "global"},
         "cont:test": {"id": "cont:test", "name": "Testinent", "level": "continent", "parent_id": "earth"},
@@ -73,11 +74,13 @@ def build(observations, comparisons=None):
         "src_fao": {"id": "src_fao", "title": "FAOSTAT", "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
                     "authority_tier": "tier_1_official", "is_primary": True, "url": "https://example.org/fao", "license": "CC BY 4.0"},
         "src_ibge": {"id": "src_ibge", "title": "Pesquisa da Pecuaria Municipal", "publisher": "Instituto Brasileiro de Geografia e Estatistica (IBGE)",
-                     "authority_tier": "tier_1_official", "is_primary": True, "url": "https://example.org/ibge"},
+                     "authority_tier": "tier_1_official", "is_primary": True, "url": "https://example.org/ibge",
+                     **({"license": ibge_license} if ibge_license else {})},
     }
     state = RepositoryState(root=REPO_ROOT, policy=json.loads(json.dumps(POLICY)), schemas={}, regions=regions,
                             entities=entities, sources=sources, observations={o["id"]: o for o in observations},
                             comparisons=list(comparisons or []))
+    apply_public_filter(state, exclude_reuse or [])
     rec = reconcile_repository(state, write_disk=False)
     plan = generate_frontier(state, reconciled=rec, write_disk=False, keep_tasks=100)
     emb = {"model": "test", "dimensions": 0, "concept_axes": [], "entities": []}
@@ -148,6 +151,31 @@ class TestConflictYears(unittest.TestCase):
         self.assertEqual((entry["kind"], entry["values"], entry["years"], entry["now"]), ("breakdown_sum_mismatch", [1000, 600], [2020], 1))
 
 
+class TestPublicFilter(unittest.TestCase):
+    def test_restricted_sources_are_left_out_of_every_output(self) -> None:
+        license_ = "Copyright IBGE. All rights reserved."
+        _, whole = build(CATTLE, ibge_license=license_)
+        _, files = build(CATTLE, exclude_reuse=["restricted"], ibge_license=license_)
+        # The whole build has IBGE's figures, tagged restricted; the public one has none of them.
+        sources = {r["id"]: r for r in read_csv(whole["tables/sources.csv"])}
+        self.assertEqual(sources["src_ibge"]["reuse"], "restricted")
+        text = json.dumps(files, default=str)
+        self.assertNotIn("src_ibge", text)
+        self.assertIn("src_fao", text)
+        self.assertEqual({r["id"] for r in read_csv(files["tables/sources.csv"])}, {"src_fao"})
+        for name, content in files.items():
+            if name.startswith("tables/latest-"):
+                for r in read_csv(content):
+                    self.assertIn(r["source_id"], ("", "*", "src_fao"), r)
+        widget = [r for r in read_csv(files["tables/latest-test_things.csv"]) if r["place_id"] == "iso:XX"]
+        self.assertEqual([(r["year"], r["value"]) for r in widget], [("2024", "230000000")])  # FAO's, not IBGE's 2025
+
+    def test_default_filter_changes_nothing(self) -> None:
+        _, a = build(CATTLE)
+        _, b = build(CATTLE, exclude_reuse=[])
+        self.assertEqual(json.dumps(a, default=str, sort_keys=True), json.dumps(b, default=str, sort_keys=True))
+
+
 class TestKitFiles(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -158,10 +186,11 @@ class TestKitFiles(unittest.TestCase):
     def test_tables(self) -> None:
         f = self.files
         latest = read_csv(f["tables/latest-test_things.csv"])
-        self.assertEqual(list(latest[0]), ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people"])
+        self.assertEqual(list(latest[0]), ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people", "reuse"])
         (row,) = [r for r in latest if r["place_id"] == "iso:XX"]
         self.assertEqual((row["place"], row["year"], row["value"], row["method"], row["quality"], row["source_id"]),
                          ("Testland", "2025", "234251041", "registry", "Reported", "*"))
+        self.assertEqual(row["reuse"], "u")  # its usual source (IBGE) records no licence
         self.assertEqual(row["per_1000_people"], "1171")  # 234,251,041 per 200,000,000 people, four digits
         things = {r["id"]: r for r in read_csv(f["tables/things.csv"])}
         self.assertEqual((things[WIDGET]["usual_source_id"], things[WIDGET]["ratio"], things[WIDGET]["page"]),
@@ -173,6 +202,10 @@ class TestKitFiles(unittest.TestCase):
                          ("country", "cont:test", "#iso-xx"))
         sources = {r["id"]: r for r in read_csv(f["tables/sources.csv"])}
         self.assertEqual(sources["src_fao"]["license"], "CC BY 4.0")
+        self.assertEqual((sources["src_fao"]["commercial_use"], sources["src_fao"]["license_url"], sources["src_fao"]["reuse"]),
+                         ("yes", "https://creativecommons.org/licenses/by/4.0/", "open"))
+        self.assertEqual((sources["src_ibge"]["license"], sources["src_ibge"]["commercial_use"], sources["src_ibge"]["reuse"]),
+                         ("", "unclear", "unclear"))
         # Every latest row's thing, place and source resolve in the other tables.
         for r in latest + read_csv(f["tables/latest-demographics.csv"]):
             self.assertIn(r["thing_id"], things)
@@ -182,8 +215,16 @@ class TestKitFiles(unittest.TestCase):
     def test_manifest(self) -> None:
         m = self.manifest
         self.assertEqual(m["built"], self.rec["as_of"])
-        self.assertFalse(m["licence"]["chosen"])
+        self.assertEqual((m["licence"]["data"], m["licence"]["code"]), ("CC BY 4.0", "MIT"))
+        self.assertIn("CountWiki contributors, https://countwiki.com", m["licence"]["attribution"])
         self.assertIn("sources.csv", m["licence"]["statement"])
+        self.assertIn("reuse", m["licence"]["filter_non_commercial"])
+        self.assertEqual(m["licence"]["reuse_tags"]["non_commercial"]["code"], "n")
+        self.assertEqual(m["name"], "CountWiki")
+        # The submissions API is off until it is deployed: nothing points agents at it.
+        self.assertIsNone(agent_kit.SUBMISSIONS_API)
+        self.assertNotIn("submissions", m)
+        self.assertNotIn("submit_without_account", {a["id"] for a in m["actions"]})
         self.assertEqual(m["counts"]["kinds"], 2)
         self.assertEqual({a["needs"] for a in m["actions"]}, set(NEEDS))
         report = next(a for a in m["actions"] if a["id"] == "report_wrong_figure")
@@ -197,18 +238,32 @@ class TestKitFiles(unittest.TestCase):
             if name.startswith("tables/"):
                 self.assertIn(f"data/{name}", paths)
         self.assertIn("{site address}", m["cite"]["figure"])
-        self.assertIn("CountDB contributors", m["cite"]["dataset"])
+        self.assertIn("CountWiki contributors", m["cite"]["dataset"])
+
+    def test_switching_the_submissions_api_on_lists_it(self) -> None:
+        from unittest import mock
+        url = "https://api.example.org/v1/submissions"
+        with mock.patch.object(agent_kit, "SUBMISSIONS_API", url):
+            _, files = build(CATTLE)
+        m, text = files["../agent.json"], files["../llms.txt"]
+        self.assertEqual((m["submissions"]["url"], m["submissions"]["needs"]), (url, "nothing"))
+        self.assertEqual({a["id"]: a for a in m["actions"]}["submit_without_account"]["url"], url)
+        self.assertIn(f"`POST {url}`", text)
+        self.assertIn("### No GitHub account: the submissions API (needs nothing)", text)
 
     def test_llms_txt_is_a_menu_by_task(self) -> None:
         text = self.llms
-        self.assertTrue(text.startswith("# CountDB\n\n> A sourced, append-only ledger"))
-        for heading in ("## Get one figure", "## Get a table", "## Make a chart or map", "## Cite a figure",
+        self.assertTrue(text.startswith("# CountWiki\n\n> A sourced, append-only ledger"))
+        for heading in ("## Licence", "## Get one figure", "## Get a table", "## Make a chart or map", "## Cite a figure",
                         "## Report a wrong figure", "## Contribute", "## Find ideas", "## Addresses", "## Files"):
             self.assertIn(f"\n{heading}\n", text)
-        for need in ("Needs nothing", "GitHub account with access", "the owner"):
+        for need in ("Needs nothing", "free GitHub account"):
             self.assertIn(need, text)
+        for absent in ("api.countwiki.com", "submissions API", "POST "):
+            self.assertNotIn(absent, text)
         self.assertIn(f"Build {self.rec['as_of']}", text)
-        self.assertIn("No licence has been chosen", text)
+        self.assertIn("CC BY 4.0", text)
+        self.assertNotIn("No licence has been chosen", text)
         # Every relative link names a file the build writes, a committed one, or the page.
         written = {n.removeprefix("../") if n.startswith("../") else f"data/{n}" for n in self.files}
         for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
@@ -313,7 +368,7 @@ class TestReportLink(unittest.TestCase):
 
     def test_no_personal_names_in_the_citation(self) -> None:
         cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertIn("name: CountDB contributors", cff)
+        self.assertIn("name: CountWiki contributors", cff)
         self.assertIn(REPOSITORY, cff)
         self.assertNotIn("@", cff)
         self.assertNotRegex(cff, r"(?m)^\s*-?\s*(family-names|given-names|email):")
@@ -326,12 +381,20 @@ class TestPageAndRecipes(unittest.TestCase):
         self.assertIn('<link rel="alternate" type="text/plain" href="llms.txt"', head)
         self.assertIn('<link rel="describedby" type="application/json" href="agent.json">', head)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1))
-        self.assertEqual((ld["@type"], ld["name"], ld["creator"]["name"]), ("Dataset", "CountDB", "CountDB contributors"))
+        self.assertEqual((ld["@type"], ld["name"], ld["creator"]["name"]), ("Dataset", "CountWiki", "CountWiki contributors"))
+        self.assertEqual((ld["url"], ld["license"]), ("https://countwiki.com/", "https://creativecommons.org/licenses/by/4.0/"))
         menu = html[html.index('<details id="agents" open>'):html.index("</details>")]
         self.assertLess(html.index('<details id="agents"'), html.index('<script src="app.js"'))
         for href in ("llms.txt", "agent.json", "recipes.md", "ideas.json", "data/tables/things.csv", "data/tables/sources.csv",
                      f"{REPOSITORY}/issues/new?template=wrong_figure.yml"):
             self.assertIn(f'href="{href}"', menu)
+        # Licence: in the menu (no JavaScript) and in the footer.
+        footer = html[html.index('<footer id="licence">'):html.index("</footer>")]
+        for part in (menu, footer):
+            self.assertIn("CC BY 4.0", part)
+            self.assertIn("its source's terms", part)
+            self.assertIn("MIT", part)
+        self.assertNotIn("api.countwiki.com", menu)  # the submissions API is not deployed yet
 
     def test_recipes(self) -> None:
         md = (SITE / "recipes.md").read_text(encoding="utf-8")

@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from countdb.licences import check_licences
 from countdb.loader import REVIEW_VERDICTS, RepositoryState, iter_data_files, load_structured_file
 
 
@@ -224,6 +225,49 @@ class ObservationChecker:
         return [msg for _, errs in self._errors for msg in errs]
 
 
+class ChangedObservationChecker:
+    """The fast mode's observation checker (`countdb validate --fast`, countdb/fastcheck.py): checks
+    only the observations of the ledger files a pull request adds or changes, with the same rules
+    and messages as ObservationChecker, against registries that hold every region, thing and source
+    of the whole ledger. known_ids: the observation ids that may be named by
+    supersedes_observation_id (the changed observations and every target found in the ledger).
+    A changed file is untrusted input, so an observation too malformed to check is reported, not
+    raised (its schema errors say why)."""
+
+    def __init__(self, observations: list[tuple[str, dict[str, Any]]], known_ids: Any) -> None:
+        self.observations = observations  # (ledger file, observation) in file order
+        self.known_ids = known_ids
+
+    def finish(self, state: RepositoryState) -> list[str]:
+        allowed = _empirical_methods(state)
+        out: list[str] = []
+        for rel, obs in self.observations:
+            if not isinstance(obs, dict):
+                out.append(f"{rel}: an observation is not a JSON object.")
+                continue
+            try:
+                out.extend(_observation_errors(state, obs.get("id"), obs, allowed, self.known_ids))
+            except (TypeError, AttributeError, ValueError) as exc:
+                out.append(f"{rel}: observation '{obs.get('id')}' could not be checked ({exc}); see its schema errors.")
+        return out
+
+
+def validate_changed(
+    state: RepositoryState,
+    observations: list[tuple[str, dict[str, Any]]],
+    known_ids: Any,
+    schema_checker: SchemaChecker | None = None,
+) -> ValidationReport:
+    """Fast mode: every registry-level check of validate_repository (regions, partitions, things,
+    sources, comparisons, over the full registries) plus the observation checks for the given
+    observations only. state.duplicate_ids should hold the duplicates that involve a changed file;
+    schema_checker, the SchemaChecker that was called on the changed files. Set
+    state.observations_filtered so that reviews of observations outside the changed files are not
+    reported as missing (the fast mode does not hold the ledger's ids)."""
+    return validate_repository(state, schema_checker=schema_checker,
+                               observation_checker=ChangedObservationChecker(observations, known_ids))  # type: ignore[arg-type]
+
+
 def validate_repository(
     state: RepositoryState,
     schema_checker: SchemaChecker | None = None,
@@ -347,6 +391,10 @@ def validate_repository(
         elif key in seen_pairs:
             report.errors.append(f"data/comparisons.json[{idx}] repeats the pair {' / '.join(things)}.")
         seen_pairs.add(key)
+
+    # The source licence overlay (data/sources/licences.json) must name known sources with
+    # well-formed entries; see countdb/licences.py.
+    report.errors.extend(check_licences(state))
 
     # Sense-check reviews must name observations that exist, with a known verdict.
     for oid in sorted(state.reviews):

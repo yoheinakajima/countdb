@@ -1,4 +1,4 @@
-"""The agent kit: what an agent arriving cold needs to use CountDB without reading the page.
+"""The agent kit: what an agent arriving cold needs to use CountWiki without reading the page.
 
 Written by the site build (countdb/build_site.py) from data it already holds, into site/:
 
@@ -10,9 +10,10 @@ Written by the site build (countdb/build_site.py) from data it already holds, in
     site/data/tables/things.csv     every kind, with its usual source, how many places have a figure and the
                                     kinds it is compared with (data/comparisons.json)
     site/data/tables/places.csv     the places in the core (Earth, continents, groups, countries, regions)
-    site/data/tables/sources.csv    every source, with its link and its own licence
+    site/data/tables/sources.csv    every source, with its link, its licence and whether commercial reuse is allowed
     site/data/tables/latest-<category>.csv
-                                    the latest total of every kind at country level and above
+                                    the latest total of every kind at country level and above, with the
+                                    reuse tags of each figure's source
     site/data/tables/conflicts.csv  every disagreement the build found, with its year and sources
 
 site/recipes.md is written by hand (it is code to copy, so it is reviewed like code) and committed; the
@@ -30,9 +31,29 @@ from collections import Counter
 from decimal import Decimal
 from typing import Any
 
-# The repository the "report" and "contribute" links point at. Private today, so those links need a
-# GitHub account with access; they work unchanged if the repository is made public.
+from countdb.licences import REUSE_CODE, REUSE_TAGS, effective, reuse_code
+
+# The repository the "report" and "contribute" links point at (the code name of CountWiki is countdb).
 REPOSITORY = "https://github.com/yoheinakajima/countdb"
+SITE_URL = "https://countwiki.com"
+# People without GitHub (agents, mostly) file counts, corrections, sources and ideas here; it opens a GitHub
+# issue labelled agent-submission (docs/AGENT_SUBMISSIONS.md). Off until the Worker in worker/ is deployed:
+# set it to the deployed address (for example "https://api.countwiki.com/v1/submissions") and the agent kit
+# lists it again. While it is None, nothing tells agents about it.
+SUBMISSIONS_API: str | None = None
+DATA_LICENSE = "CC BY 4.0"
+DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+CODE_LICENSE = "MIT"
+REUSE_MEANS = {
+    "open": "public domain, CC0, CC BY, open government licences, attribution-only terms",
+    "non_commercial": "any non-commercial (NC) terms: not for commercial reuse",
+    "share_alike": "CC BY-SA, ODbL: reuse must carry the same terms",
+    "no_derivatives": "any ND terms: no adapted versions",
+    "restricted": "no redistribution, permission required or all rights reserved",
+    "unclear": "no terms found, or not recognised: read the source's own terms",
+}
+DATA_ATTRIBUTION = "CountWiki contributors, https://countwiki.com"
+LICENSE_LINE = "Data CC BY 4.0, each figure keeps its source's terms · Code MIT"
 KIT_FORMAT = 1
 TABLES = "tables"
 # Files written next to index.html rather than under site/data (names are relative to site/data).
@@ -62,14 +83,14 @@ QUALITY_MEANS = {
     "Reported": "a source published this figure (census, registry, survey, satellite count ...)",
     "Mapped so far": "a volunteers' tally (OpenStreetMap, GeoNames, Wikidata): a floor, not a total",
     "Estimate": "a source's model or expert estimate, not a count of each one",
-    "Calculated here": "CountDB added up (or subtracted) reported figures; no source states it",
-    "Estimated here": "CountDB took a share of a larger total by a proxy (population, area); the weakest kind",
+    "Calculated here": "CountWiki added up (or subtracted) reported figures; no source states it",
+    "Estimated here": "CountWiki took a share of a larger total by a proxy (population, area); the weakest kind",
 }
 SOFT = {"crowdsourced_audit": "tally", "model_projection": "model", "expert_estimate": "model"}
 # Bits of a row's flags (the same as build_site.FLAG_*; tests/test_agent_kit.py checks).
 FLAG_BITS = {"inferred": 1, "estimate": 2, "conflict": 4, "stale": 8}
 FLAG_MEANS = {
-    "inferred": "calculated by CountDB rather than reported by a source",
+    "inferred": "calculated by CountWiki rather than reported by a source",
     "estimate": "a share of a larger total (inferred_proxy_disaggregation)",
     "conflict": "sources disagree about this very figure (an older disagreement does not set it)",
     "stale": "older than the kind's refresh cadence",
@@ -77,6 +98,7 @@ FLAG_MEANS = {
 ISSUE_FORMS = {
     "wrong_figure": "wrong_figure.yml", "new_thing": "new_thing.yml", "new_source": "new_source.yml",
     "idea": "idea.yml", "count_request": "count_request.yml", "conflict_review": "conflict_review.yml",
+    "add_count": "add_count.yml",
 }
 # Fields of the wrong-figure form a link can fill in (?template=...&title=...&<field>=...).
 REPORT_FIELDS = ("thing", "place", "breakdown", "value", "year", "source", "page", "build")
@@ -91,8 +113,8 @@ RECIPES = (
 )
 NEEDS = {
     "nothing": "nothing: the files are static and public wherever the site is served",
-    "github": "a GitHub account with access to the repository (it is private today)",
-    "owner": "the owner",
+    "github": "a free GitHub account (an issue form or a pull request)",
+    "maintainer": "a maintainer (only changes to code, not data, wait for one: docs/MODERATION.md)",
 }
 
 
@@ -229,19 +251,23 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
     counts_out["places.csv"] = len(place_rows)
 
     # ---- sources.csv ----
+    terms = {sid: effective(s) for sid, s in state.sources.items()}
     source_rows = [[s["id"], s.get("title") or "", s.get("publisher") or "", s.get("url") or "", s.get("authority_tier") or "",
                     {True: "yes", False: "no"}.get(s.get("is_primary"), ""), s.get("published_at") or "", s.get("license") or "",
-                    s.get("doi") or ""] for s in sorted(state.sources.values(), key=lambda s: s["id"])]
+                    s.get("doi") or "", terms[s["id"]].get("license_url", ""), terms[s["id"]]["commercial_use"],
+                    ";".join(terms[s["id"]]["reuse"])]
+                   for s in sorted(state.sources.values(), key=lambda s: s["id"])]
     sink(f"{TABLES}/sources.csv", _csv(["id", "title", "publisher", "url", "authority_tier", "is_primary", "published_at",
-                                        "license", "doi"], source_rows))
+                                        "license", "doi", "license_url", "commercial_use", "reuse"], source_rows))
     counts_out["sources.csv"] = len(source_rows)
 
     # ---- latest-<category>.csv ----
     # Thing names and units are in things.csv, levels and continents in places.csv (one join): with them
     # in every row the tables would not fit the site's budget. For the same reason source_id is "*" when
-    # it is the thing's usual source (things.csv usual_source_id); empty when CountDB calculated the
+    # it is the thing's usual source (things.csv usual_source_id); empty when CountWiki calculated the
     # figure (method sum, residual or share), which then has no source of its own.
-    latest_header = ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people"]
+    latest_header = ["thing_id", "place_id", "place", "year", "value", "method", "quality", "source_id", "per_1000_people",
+                     "reuse"]
     by_category: dict[str, list[list[Any]]] = {}
     for eid in sorted(by_thing):
         e = entities.get(eid)
@@ -253,6 +279,7 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
             by_category.setdefault(e["category"], []).append([
                 eid, rid, regions[rid]["name"], year or "", value, METHOD_WORDS.get(code, code), quality(code, flags),
                 ("*" if src == usual.get(eid) else src) if src else "", sig(value / p * 1000) if per and p and isinstance(value, (int, float)) else "",
+                reuse_code(terms[src]["reuse"]) if src in terms else "",
             ])
     latest_files = {}
     for cat in sorted(by_category):
@@ -397,7 +424,7 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
         f"{f}={{{f}}}" for f in REPORT_FIELDS)
     labels = core.get("method_labels") or {}
     return {
-        "name": "CountDB",
+        "name": "CountWiki",
         "about": "A sourced, append-only ledger of how many of each thing exist in each place. Every figure names "
                  "its source, quotes it and says when and how it was counted. Everything here is a static file; "
                  "paths are relative to the folder that holds index.html.",
@@ -412,13 +439,48 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
             "yearly_points": s.get("series_points"), "places_by_level": core.get("region_levels"),
         },
         "licence": {
-            "chosen": False,
-            "statement": "No licence has been chosen for CountDB itself yet. Each source's own terms apply; they are "
-                         "listed in data/tables/sources.csv (column license). Cite the source of every figure you use.",
+            "chosen": True,
+            "data": DATA_LICENSE, "data_url": DATA_LICENSE_URL, "attribution": DATA_ATTRIBUTION,
+            "code": CODE_LICENSE, "terms": f"{REPOSITORY}/blob/main/DATA-LICENSE.md",
+            "statement": "CountWiki's own data (the compilation, notes and corrections) is CC BY 4.0, credited to "
+                         f"'{DATA_ATTRIBUTION}'. Each figure keeps the terms of its source: data/tables/sources.csv has "
+                         "license, license_url, commercial_use and reuse for every source, and the latest tables carry the "
+                         "reuse tags of each figure's source. The code is MIT. Cite the source of every figure.",
+            "reuse_tags": {t: {"code": REUSE_CODE[t], "means": REUSE_MEANS[t]} for t in REUSE_TAGS},
+            "per_figure": "sources.csv: commercial_use is yes (terms allow commercial reuse), no (non-commercial only) or "
+                          "unclear, and reuse lists the tags joined by ';' (a source can carry several, e.g. "
+                          "non_commercial;share_alike; restricted and unclear stand alone). The latest tables' `reuse` column "
+                          "has the same tags as letters (reuse_tags[].code) joined without a separator, e.g. 'ns'; empty "
+                          "where CountWiki calculated the figure.",
+            "filter_non_commercial": "To reuse figures commercially, drop latest-<category>.csv rows whose reuse contains n, "
+                                     "r or u (or look the u ones up in sources.csv: license, license_url). A '*' source_id "
+                                     "is the kind's usual source (things.csv usual_source_id).",
         },
-        "repository": {"url": REPOSITORY, "access": "private today: reading it, opening issues and pull requests need "
-                       "a GitHub account the owner has given access. Links work unchanged if it is made public.",
-                       "contributing": f"{REPOSITORY}/blob/main/AGENTS.md", "citation": f"{REPOSITORY}/blob/main/CITATION.cff"},
+        "repository": {"url": REPOSITORY, "site": SITE_URL,
+                       "contributing": f"{REPOSITORY}/blob/main/CONTRIBUTING.md",
+                       "moderation": f"{REPOSITORY}/blob/main/docs/MODERATION.md",
+                       "operating_manual": f"{REPOSITORY}/blob/main/AGENTS.md", "citation": f"{REPOSITORY}/blob/main/CITATION.cff",
+                       "code_name": "countdb (the Python package, the command line and the repository keep it)"},
+        **({"submissions": {
+            "needs": "nothing", "method": "POST", "url": SUBMISSIONS_API, "content_type": "application/json",
+            "about": "No account needed. The body is one submission object; it opens a GitHub issue labelled "
+                     "agent-submission, which is checked and merged automatically (docs/MODERATION.md). Unknown fields are "
+                     "rejected; at most 8 KB; no personal data.",
+            "kinds": ["count", "correction", "source", "thing", "idea"],
+            "fields": {
+                "kind": "required: count | correction | source | thing | idea",
+                "place": "place name or id (Brazil, iso:BR); required for count and correction",
+                "thing": "kind name or id (ATMs, economy.atm); required for count and correction",
+                "value": "number >= 0; required for count and correction",
+                "as_of": "YYYY, YYYY-MM or YYYY-MM-DD the count refers to; required for count and correction",
+                "source_url": "http(s) address of the source; required for count, correction and source",
+                "quote": "verbatim text from the source that contains the number; required for count and correction",
+                "correct_observation_id": "obs_... id of the figure being corrected; required for correction",
+                "notes": "optional, up to 2000 characters", "submitted_by": "optional agent or model name, up to 100 characters",
+                "agree_to_license": "required, must be true: you agree to CC BY 4.0 for your contribution",
+            },
+            "contract": f"{REPOSITORY}/blob/main/docs/AGENT_SUBMISSIONS.md",
+        }} if SUBMISSIONS_API else {}),
         "needs": NEEDS,
         "start": {"menu": "llms.txt", "manifest": "agent.json", "recipes": "recipes.md", "ideas": "ideas.json",
                   "page": "index.html", "tables": "data/tables/"},
@@ -439,8 +501,8 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
                          "Earth's things drop the place: #animal-cattle, not #earth--animal-cattle (which redirects).",
             "ids": "place ids start with a scheme (iso:, fips:, nuts:, place:, city:, cont:, group:) or are earth; "
                    "thing ids never do. The first segment of an address is looked up as a place, then as a thing.",
-            "permalink": "<site address>#<address> plus the build date, e.g. ...#iso-br--animal-cattle (CountDB build "
-                         f"{as_of}). There is no stable public address yet; the build date pins the figures.",
+            "permalink": f"{SITE_URL}/#<address> plus the build date, e.g. {SITE_URL}/#iso-br--animal-cattle (CountWiki build "
+                         f"{as_of}); the build date pins the figures.",
         },
         "files": _files(latest_files),
         "tables": _tables(),
@@ -459,14 +521,14 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
         "recipes": [{"id": rid, "title": title, "url": f"recipes.md#{rid}"} for rid, title in RECIPES],
         "cite": {
             "figure": "{thing name} in {place name}, {year}: {value} {unit}. Source: {source title}, {source publisher} "
-                      "({source url}). Via CountDB, build {built}, {site address}#{address}.",
+                      "({source url}). Via CountWiki (CC BY 4.0 for CountWiki's own "
+                      "data; the source's terms apply to the figure), build {built}, {site address}#{address}.",
             "example_fields": "thing name and unit: data/tables/things.csv; place name: places.csv; value, year, "
                               "source_id: latest-<category>.csv; title, publisher, url: sources.csv",
-            "dataset": f"CountDB contributors. CountDB: a sourced ledger of how many of each thing exist in each place. "
-                       f"Build {as_of}. {REPOSITORY}",
+            "dataset": f"CountWiki contributors. CountWiki: a sourced ledger of how many of each thing exist in each place. "
+                       f"Build {as_of}. {SITE_URL} (CC BY 4.0)",
             "citation_file": f"{REPOSITORY}/blob/main/CITATION.cff",
-            "note": "Cite the original source of each figure; CountDB is the finding aid. No DOI or stable public "
-                    "address exists yet.",
+            "note": "Cite the original source of each figure; CountWiki is the finding aid. No DOI yet.",
         },
         "ideas": {"file": "ideas.json", "rules": "ideas.json rules"},
         "not_yet": [
@@ -474,7 +536,7 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
             "do not fit the site's 250 MB budget yet; read them from data/sub/, data/cells/ and data/series/ (legends below).",
             "Observation ids are not in the site files; a report names the thing, place, breakdown, value, year and "
             "source, which identify the figure for a maintainer.",
-            "No licence, DOI or stable public address yet.",
+            "No DOI yet.",
         ],
     }
 
@@ -490,7 +552,8 @@ def _files(latest_files: dict[str, Any]) -> list[dict[str, Any]]:
          "kinds it is compared with"},
         {"path": "data/tables/places.csv", "about": "Earth, continents, groups, countries and first-level regions: id, "
          "name, level, parent, continent, ISO code, page. Finer places (counties, districts, towns) are in data/places.json"},
-        {"path": "data/tables/sources.csv", "about": "every source: title, publisher, link, authority tier, licence"},
+        {"path": "data/tables/sources.csv", "about": "every source: title, publisher, link, authority tier, licence, "
+         "licence address, commercial_use (yes, no, unclear), reuse tags"},
         *[{"path": info["file"], "about": f"latest totals at country level and above for {cat}: {info['kinds']} kinds, "
            f"{info['rows']:,} rows"} for cat, info in sorted(latest_files.items())],
         {"path": "data/tables/conflicts.csv", "about": "every disagreement found: two figures, their years and sources, "
@@ -528,10 +591,16 @@ def _tables() -> dict[str, Any]:
             "method": "short word for how it was arrived at (methods[].word)",
             "quality": "the label the site shows (quality)",
             "source_id": "the source (sources.csv); '*' means the kind's usual source (things.csv usual_source_id); empty "
-                         "when CountDB calculated the figure (method sum, residual or share)",
+                         "when CountWiki calculated the figure (method sum, residual or share)",
             "per_1000_people": "value per 1,000 people, using the place's latest population figure (thing human), only for "
                                "kinds where that ratio fits (things.csv ratio = per_1000_people)",
+            "reuse": "the reuse tags of the figure's source as letters (to keep the tables small): o open, n non_commercial, "
+                     "s share_alike, d no_derivatives, r restricted, u unclear; several are joined (ns = non-commercial "
+                     "and share-alike); empty when CountWiki calculated the figure. sources.csv has the words and the licence",
         },
+        "sources.csv": {"license": "the source's licence or terms as recorded", "license_url": "where the licence text or "
+                        "terms are, when known", "commercial_use": "yes, no (non-commercial only) or unclear: read the terms",
+                        "reuse": "tags joined by ';': open, non_commercial, share_alike, no_derivatives, restricted, unclear"},
         "things.csv": {"countries": "countries with a figure", "places": "places with a figure at any level",
                        "usual_source_id": "the source most of its latest country-level figures come from",
                        "ratio": "per_1000_people, per_1000_km2 (things bound to land) or empty (kinds that do not add up "
@@ -581,13 +650,19 @@ def _actions(report_template: str) -> list[dict[str, Any]]:
         {"id": "report_wrong_figure", "needs": "github", "url_template": report_template,
          "how": "every source card on the site has a 'Report this figure' link that fills this in; percent-encode values",
          "recipe": "recipes.md#report"},
+        {"id": "add_count", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['add_count']}",
+         "how": "one figure with its source address and a verbatim quote; it becomes a checked pull request by itself"},
         {"id": "propose_new_thing", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['new_thing']}"},
         {"id": "propose_new_source", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['new_source']}"},
         {"id": "share_idea", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['idea']}"},
-        {"id": "contribute_counts", "needs": "github", "how": "a pull request adding one ledger changeset; follow AGENTS.md",
-         "url": f"{REPOSITORY}/blob/main/AGENTS.md", "recipe": "recipes.md#contribute"},
-        {"id": "merge_or_publish", "needs": "owner", "how": "merging pull requests, rebuilding and republishing the site, "
-         "choosing a licence, making the repository public"},
+        {"id": "contribute_counts", "needs": "github", "how": "a pull request adding one ledger changeset; follow "
+         "CONTRIBUTING.md (route 2) and AGENTS.md", "url": f"{REPOSITORY}/blob/main/CONTRIBUTING.md", "recipe": "recipes.md#contribute"},
+        *([{"id": "submit_without_account", "needs": "nothing", "method": "POST", "url": SUBMISSIONS_API,
+            "how": "send one submission object (a count, a correction, a source, a kind of thing or an idea) as JSON; see "
+                   "submissions in this file; it opens a GitHub issue labelled agent-submission",
+            "recipe": "recipes.md#contribute"}] if SUBMISSIONS_API else []),
+        {"id": "merge_or_publish", "needs": "maintainer", "how": "checks and merging of data are automatic (docs/MODERATION.md); "
+         "changes to code wait for a maintainer"},
         {"id": "find_ideas", "needs": "nothing", "how": "ideas.json", "recipe": "recipes.md#ideas"},
     ]
 
@@ -598,15 +673,26 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
     n = lambda v: f"{v:,}" if isinstance(v, int) else str(v)  # noqa: E731
     cats = ", ".join(f"`latest-{cat}.csv` ({info['kinds']} kinds)" for cat, info in sorted(latest_files.items()))
     lines = [
-        "# CountDB",
+        "# CountWiki",
         "",
         f"> A sourced, append-only ledger of how many of each thing exist in each place: {n(s['figures'])} figures, "
         f"{n(s['kinds'])} kinds of things, {n(s['places_with_figures'])} places with figures, {n(s['sources'])} sources. "
         f"Build {as_of}. Every figure names its source, quotes it, and says when and how it was counted.",
         "",
         "Everything below is a static file; links are relative to this file. The page (index.html) draws with "
-        "JavaScript, so read these files instead of the page. No licence has been chosen for CountDB yet: each "
-        "source's own terms apply (`license` in data/tables/sources.csv).",
+        "JavaScript, so read these files instead of the page.",
+        "",
+        "## Licence",
+        "",
+        f"- CountWiki's own data (the compilation, notes and corrections): {DATA_LICENSE}, credited to "
+        f"\"{DATA_ATTRIBUTION}\". [Terms]({REPOSITORY}/blob/main/DATA-LICENSE.md). Code: {CODE_LICENSE}.",
+        "- Each figure keeps the terms of its source. [sources.csv](data/tables/sources.csv) has `license`, `license_url` "
+        "`commercial_use` (yes, no, unclear) and `reuse` tags (open, non_commercial, share_alike, no_derivatives, restricted, "
+        "unclear) for every source; each row of the latest tables has the `reuse` letters of its figure's source (o open, n "
+        "non-commercial, s share-alike, d no-derivatives, r restricted, u unclear; `ns` = both; empty where CountWiki "
+        "calculated the figure).",
+        "- To reuse commercially, drop rows whose `reuse` contains `n` (non-commercial only, e.g. WHO), `r` or `u` (or look the "
+        "`u` ones up in sources.csv).",
         "",
         "## What you can do, and what it needs",
         "",
@@ -616,10 +702,13 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "[sources.csv](data/tables/sources.csv), the latest tables and [conflicts.csv](data/tables/conflicts.csv). Needs nothing.",
         "- Make a chart or map: the latest tables' `per_1000_people` plus [geo.json](data/geo.json). Needs nothing.",
         "- Cite a figure: cite strings below and in [agent.json](agent.json). Needs nothing.",
-        f"- Report a wrong figure: [issue form]({REPOSITORY}/issues/new?template=wrong_figure.yml). Needs a GitHub "
-        "account with access to the repository (private today).",
-        f"- Contribute kinds, sources or counts: [AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md). Needs a GitHub account "
-        "with access; merging needs the owner.",
+        f"- Report a wrong figure: [issue form]({REPOSITORY}/issues/new?template=wrong_figure.yml). Needs a free GitHub "
+        "account." + (f" With no account: `POST {SUBMISSIONS_API}` with kind \"correction\" (below). Needs nothing."
+                      if SUBMISSIONS_API else ""),
+        "- Contribute counts, sources or kinds:" + (f" with no account, `POST {SUBMISSIONS_API}` (below). Needs nothing. With"
+                                                     if SUBMISSIONS_API else " needs a free GitHub account. With") +
+        f" GitHub: the [Add a count form]({REPOSITORY}/issues/new?template=add_count.yml) and the other issue forms, or a pull request ([CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md), "
+        f"[AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md)). Checks and merging are automatic.",
         "- Find ideas: [ideas.json](ideas.json). Needs nothing.",
         "- Step-by-step code for all of these: [recipes.md](recipes.md). Machine-readable: [agent.json](agent.json).",
         "",
@@ -630,9 +719,10 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "and towns are in [places.json](data/places.json).",
         f"2. Country level and above: the row (thing_id, place_id) of data/tables/latest-<category>.csv, the category "
         f"being the thing's in things.csv: {cats}. Columns: thing_id, place_id, place, year, value, method, quality, "
-        "source_id, per_1000_people. `source_id` `*` = the thing's `usual_source_id` in things.csv; empty = calculated "
-        "by CountDB (method sum, residual or share).",
-        "3. The source's title, publisher, link and licence: [sources.csv](data/tables/sources.csv).",
+        "source_id, per_1000_people, reuse. `source_id` `*` = the thing's `usual_source_id` in things.csv; empty = calculated "
+        "by CountWiki (method sum, residual or share).",
+        "3. The source's title, publisher, link, licence and whether commercial reuse is allowed: "
+        "[sources.csv](data/tables/sources.csv).",
         "4. The verbatim quote, locator and exact link: [detail/index.json](data/detail/index.json) "
         "`groups[thing][slug of the parent place]` = n, then data/detail/<n>.json `cells[thing][place][breakdown]` "
         "(decoding: agent.json legends.detail; code: recipes.md#one-figure).",
@@ -668,10 +758,10 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "## Cite a figure",
         "",
         "- Figure: `{thing} in {place}, {year}: {value} {unit}. Source: {source title}, {publisher} ({source url}). Via "
-        f"CountDB, build {as_of}, {{site address}}#{{address}}.`",
-        f"- Dataset: `CountDB contributors. CountDB: a sourced ledger of how many of each thing exist in each place. Build "
-        f"{as_of}. {REPOSITORY}` ([CITATION.cff]({REPOSITORY}/blob/main/CITATION.cff)).",
-        "- Permalink: the site address plus the page address and the build date. No DOI or stable public address yet. "
+        f"CountWiki ({SITE_URL}), build {as_of}, {{site address}}#{{address}}.`",
+        f"- Dataset: `CountWiki contributors. CountWiki: a sourced ledger of how many of each thing exist in each place. Build "
+        f"{as_of}. {SITE_URL} (CC BY 4.0)` ([CITATION.cff]({REPOSITORY}/blob/main/CITATION.cff)).",
+        "- Permalink: the site address plus the page address and the build date. No DOI yet. "
         "Cite the original source of every figure.",
         "",
         "## Report a wrong figure",
@@ -679,8 +769,8 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "- On the site, every source card has a \"Report this figure\" link that opens this form filled in.",
         f"- By hand: `{REPOSITORY}/issues/new?template=wrong_figure.yml&title=...&thing=animal.cattle&place=iso:BR&breakdown="
         "&value=234251041&year=2025&source=src_...&page=%23iso-br--animal-cattle&build=" + as_of + "` (percent-encode values).",
-        "- Needs a GitHub account with access to the repository (private today). Without one, give the same fields to "
-        "the person who asked you.",
+        "- Needs a free GitHub account." + (f" Without one, `POST {SUBMISSIONS_API}` with kind \"correction\" (see Contribute)."
+                                            if SUBMISSIONS_API else ""),
         "",
         "## Contribute",
         "",
@@ -688,9 +778,31 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "aliases first.",
         f"- A new source: [form]({REPOSITORY}/issues/new?template=new_source.yml). An idea: "
         f"[form]({REPOSITORY}/issues/new?template=idea.yml).",
-        f"- Counts: a pull request with one ledger changeset, per [AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md) (verbatim "
-        "quotes, the three clocks, validate and sense-check). Needs a GitHub account with access; the owner merges.",
+        f"- Counts: a pull request with one ledger changeset, per [CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md) "
+        f"and [AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md) (verbatim quotes, the three clocks, validate and sense-check). "
+        "Needs a free GitHub account. Checks and merging are automatic "
+        f"([MODERATION.md]({REPOSITORY}/blob/main/docs/MODERATION.md)); only changes to code wait for a maintainer.",
         "",
+        *([
+            "### No GitHub account: the submissions API (needs nothing)",
+            "",
+            f"`POST {SUBMISSIONS_API}` with `Content-Type: application/json` and one submission object. It opens a GitHub issue "
+            "labelled `agent-submission`; checks and merging are automatic. Unknown fields are rejected; at most 8 KB; send no "
+            "personal data. Fields (`agent.json` `submissions` has the same):",
+            "",
+            "- `kind` (required): `count`, `correction`, `source`, `thing` or `idea`.",
+            "- `place`, `thing` (text up to 200 characters: a name or an id such as `iso:BR`, `economy.atm`), `value` (number >= 0), "
+            "`as_of` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `quote` (verbatim text from the source containing the number, up to 1,000 "
+            "characters): all required for `count` and `correction`.",
+            "- `source_url` (http or https, up to 2,000 characters): required for `count`, `correction` and `source`.",
+            "- `correct_observation_id` (`obs_...`): required for `correction`.",
+            "- `notes` (up to 2,000 characters), `submitted_by` (up to 100, e.g. your model name): optional.",
+            "- `agree_to_license` (required, must be `true`): you agree to CC BY 4.0 for your contribution.",
+            "",
+            "Example: `{\"kind\": \"count\", \"place\": \"Brazil\", \"thing\": \"ATMs\", \"value\": 1234, \"as_of\": \"2024\", "
+            "\"source_url\": \"https://example.org/report\", \"quote\": \"1,234 ATMs (placeholder example)\", \"agree_to_license\": true}`",
+            "",
+        ] if SUBMISSIONS_API else []),
         "## Find ideas",
         "",
         "- [ideas.json](ideas.json): per kind, the top and bottom countries, the biggest movers since their first yearly "
