@@ -7,7 +7,8 @@ Written by the site build (countdb/build_site.py) from data it already holds, in
                                     column legends, method and quality labels, flag bits, actions and
                                     what each needs, recipe ids, cite strings, licence status
     site/ideas.json                 story seeds per kind: leaders, movers, per-person extremes, disagreements
-    site/data/tables/things.csv     every kind, with its usual source and how many places have a figure
+    site/data/tables/things.csv     every kind, with its usual source, how many places have a figure and the
+                                    kinds it is compared with (data/comparisons.json)
     site/data/tables/places.csv     the places in the core (Earth, continents, groups, countries, regions)
     site/data/tables/sources.csv    every source, with its link and its own licence
     site/data/tables/latest-<category>.csv
@@ -199,6 +200,11 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
 
     # ---- things.csv ----
     span = core.get("series_span") or {}
+    # Kinds that count the same sort of thing from another source (data/comparisons.json).
+    partners: dict[str, list[str]] = {}
+    for a, b, _note in core.get("compare") or []:
+        partners.setdefault(a, []).append(b)
+        partners.setdefault(b, []).append(a)
     thing_rows = []
     for e in sorted(entities.values(), key=lambda e: (e["category"], e["id"])):
         eid = e["id"]
@@ -209,11 +215,11 @@ def build_kit(state: Any, kit: KitInputs, core: dict[str, Any], as_of: str, sink
             eid, e["name"], e["category"], e["unit"], levels.get("country", 0), sum(levels.values()),
             first, last, usual.get(eid, ""), per_person_basis(e) or "",
             "no" if e.get("additive") is False else "yes", address("earth", eid),
-            e.get("description") or "", "; ".join(e.get("aliases") or []),
+            e.get("description") or "", "; ".join(e.get("aliases") or []), "; ".join(partners.get(eid, [])),
         ])
     sink(f"{TABLES}/things.csv", _csv(
         ["id", "name", "category", "unit", "countries", "places", "first_year", "last_year", "usual_source_id",
-         "ratio", "additive", "page", "description", "aliases"], thing_rows))
+         "ratio", "additive", "page", "description", "aliases", "compare_with"], thing_rows))
     counts_out["things.csv"] = len(thing_rows)
 
     # ---- places.csv (the core: everything above second-level places) ----
@@ -438,6 +444,9 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
         },
         "files": _files(latest_files),
         "tables": _tables(),
+        # Kinds that count the same sort of thing from different sources, e.g. a gazetteer's tally and a general
+        # count: a tally is a floor, not a total. things.csv compare_with lists each kind's partners.
+        "comparisons": [{"things": [a, b], "note": note} for a, b, note in core.get("compare") or []],
         "legends": _legends(core),
         "methods": [
             {"code": code, "word": METHOD_WORDS[code], "label": labels.get(code, code.replace("_", " ")),
@@ -477,7 +486,8 @@ def _files(latest_files: dict[str, Any]) -> list[dict[str, Any]]:
         {"path": "recipes.md", "about": "seven common jobs, step by step, with Python (standard library) and jq"},
         {"path": "ideas.json", "about": "story seeds per kind (rules inside)"},
         {"path": "data/tables/things.csv", "about": "every kind: id, name, category, unit, how many countries and places "
-         "have a figure, first and last year, usual source, the ratio that fits, page, description, aliases"},
+         "have a figure, first and last year, usual source, the ratio that fits, page, description, aliases, the "
+         "kinds it is compared with"},
         {"path": "data/tables/places.csv", "about": "Earth, continents, groups, countries and first-level regions: id, "
          "name, level, parent, continent, ISO code, page. Finer places (counties, districts, towns) are in data/places.json"},
         {"path": "data/tables/sources.csv", "about": "every source: title, publisher, link, authority tier, licence"},
@@ -525,7 +535,9 @@ def _tables() -> dict[str, Any]:
         "things.csv": {"countries": "countries with a figure", "places": "places with a figure at any level",
                        "usual_source_id": "the source most of its latest country-level figures come from",
                        "ratio": "per_1000_people, per_1000_km2 (things bound to land) or empty (kinds that do not add up "
-                                "across places)", "page": "its address on the site"},
+                                "across places)", "page": "its address on the site",
+                       "compare_with": "ids of kinds that count the same sort of thing from another source, joined by "
+                                       "'; ' (agent.json comparisons says how they differ)"},
         "places.csv": {"level": "global, continent, macro_group, country or admin1", "continent": "continent id"},
         "conflicts.csv": {"divergence": "|a - b| / the smaller", "years": "years in which the two disagree",
                           "about_latest": "yes when the disagreement involves the figure the site shows today",
@@ -649,6 +661,9 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "place ids (iso:BR), countries carry `cont`.",
         "- Say how each figure was counted: `quality` Mapped so far is a volunteers' tally (a floor); Estimated here is a "
         "share of a larger total. Years differ between countries: show them.",
+        "- Tallies have comparison partners: things.csv `compare_with` names a kind that counts the same sort of thing "
+        "from another source (GeoNames' named airports beside the CIA's airports and airfields), and agent.json "
+        "`comparisons` says how the two differ. Check it before reading a tally as a total.",
         "",
         "## Cite a figure",
         "",

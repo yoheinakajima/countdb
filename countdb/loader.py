@@ -86,6 +86,9 @@ class RepositoryState:
     # True when load_repository(keep_observations=...) read only some changesets' observations, so
     # a review of an observation that was not read is not an error.
     observations_filtered: bool = False
+    # Pairs of kinds that count the same sort of thing from different sources (data/comparisons.json):
+    # each {"things": [a, b], "note": how they differ}. Each kind's page names the other.
+    comparisons: list[dict[str, Any]] = field(default_factory=list)
 
     def children_of(self, region_id: str) -> list[str]:
         return sorted(
@@ -296,6 +299,14 @@ def load_repository(
                 state.reviews[oid] = item
                 if REVIEW_VERDICTS.get(item.get("verdict"), False):
                     state.withdrawn.add(oid)
+
+    comparisons_fp = repo_root / "data" / "comparisons.json"
+    if comparisons_fp.exists():
+        items = load_structured_file(comparisons_fp)
+        if check_file:
+            check_file("comparison_list", comparisons_fp, items)
+        state.raw_files.append(("comparison_list", comparisons_fp, items))
+        state.comparisons = list(items)
 
     seen_cs: set[str] = set()
     for fp in iter_data_files(repo_root / "ledger"):

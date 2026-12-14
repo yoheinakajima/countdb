@@ -66,7 +66,7 @@ class SchemaChecker:
         if not validators:
             return
         rel = fp.relative_to(self.root)
-        if kind in ("region_list", "entity_list", "source_list", "review_list"):
+        if kind in ("region_list", "entity_list", "source_list", "review_list", "comparison_list"):
             v = validators.get(kind.split("_")[0])
             if v:
                 for idx, item in enumerate(payload):
@@ -333,6 +333,20 @@ def validate_repository(
         allowed = _empirical_methods(state)
         for oid, obs in state.observations.items():
             report.errors.extend(_observation_errors(state, oid, obs, allowed, state.observations))
+
+    # Comparison pairs (data/comparisons.json) must name two different known kinds, each pair once.
+    seen_pairs: set[frozenset[str]] = set()
+    for idx, pair in enumerate(state.comparisons):
+        things = list(pair.get("things") or [])
+        for eid in things:
+            if eid not in state.entities:
+                report.errors.append(f"data/comparisons.json[{idx}] names unknown entity '{eid}'.")
+        key = frozenset(things)
+        if len(things) != 2 or len(key) != 2:
+            report.errors.append(f"data/comparisons.json[{idx}] must name two different kinds.")
+        elif key in seen_pairs:
+            report.errors.append(f"data/comparisons.json[{idx}] repeats the pair {' / '.join(things)}.")
+        seen_pairs.add(key)
 
     # Sense-check reviews must name observations that exist, with a known verdict.
     for oid in sorted(state.reviews):

@@ -54,6 +54,13 @@ class TestBuildSite(unittest.TestCase):
         cls.files = compile_site(cls.state, cls.rec, cls.plan, cls.emb, cls.rec["as_of"], limits=SMALL)
         cls.core = cls.files["core.json"]
 
+    def test_comparison_pairs_ride_in_the_core(self) -> None:
+        compare = self.core["compare"]
+        ids = {e["id"] for e in self.core["entities"]}
+        self.assertIn("gn.airfield", [a for a, _b, _note in compare])
+        self.assertTrue(all(a in ids and b in ids and len(note) >= 20 for a, b, note in compare), compare)
+        self.assertLess(size_of(compare), 6_000)  # the first view loads the core
+
     def all_rows(self) -> dict[tuple[str, str, str], list]:
         """Every cell row of every file, keyed by (region id, entity id, breakdown key)."""
         core = self.core

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countdb.org/schemas/comparison.schema.json",
+  "title": "CountDB Comparison Pair",
+  "description": "Two kinds that count the same sort of thing from different sources (data/comparisons.json), such as a gazetteer tally and a general count. Each kind's page names the other, so a tally is not mistaken for a total. validate checks that both ids are known kinds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["things", "note"],
+  "properties": {
+    "things": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"}
+    },
+    "note": {
+      "description": "One or two plain-English clauses on how the two counts differ, shown on both kinds' pages.",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 240
+    }
+  }
+}
