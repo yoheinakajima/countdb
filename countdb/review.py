@@ -582,8 +582,8 @@ def main(args: argparse.Namespace, root: Path | str = ".") -> int:
         _output("class", cls["class"])
         return 0
     from countdb.ghops import GitHub
-    gh = GitHub()
     if args.review_cmd == "plan":
+        gh = GitHub()
         plan = make_plan(gh, args.pr)
         if plan.get("stop"):
             print(f"Gate stops: {plan['stop']}.")
@@ -603,6 +603,7 @@ def main(args: argparse.Namespace, root: Path | str = ".") -> int:
         return 0
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     if args.review_cmd == "extract":
+        # The check job has no GitHub token (it handles the pull request's files): git only, no API.
         problems = extract_files(plan, root)
         Path(args.plan).write_text(json.dumps(plan, indent=1), encoding="utf-8")
         for pr in problems:
@@ -610,6 +611,7 @@ def main(args: argparse.Namespace, root: Path | str = ".") -> int:
         _output("files", " ".join(plan["extracted"]))
         return 0
     if args.review_cmd == "decide":
+        gh = GitHub()
         fast = _read_json(args.fast)
         quotes = _read_json(args.quotes)
         print(f"Gate: {decide_and_act(gh, plan, fast, quotes, root)}.")
