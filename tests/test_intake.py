@@ -360,6 +360,21 @@ class GitHubFlowTest(unittest.TestCase):
         self.assertTrue(gh.first_comment_line().startswith("In review: the automated intake could not run"))
         self.assertIn("review-error", {x["name"] for x in gh.issues[42]["labels"]})
 
+    def test_a_failed_run_is_retried_for_the_same_version_of_the_issue(self) -> None:
+        gh = FakeGitHub(issue(agent_body(COUNT), ["agent-submission", "add-count"]))
+        plan = intake.convert(gh, 42, self.root, self.root / "plan.json", ai_call=FakeAI(error=AIError("rate limited")),
+                              workers=1, today=TODAY)
+        self.assertEqual(intake.finish(gh, plan, None, None, self.root, "main"), "error")
+        # The retry (an edit, or the nightly sweep): the triage job clears review-error, then the
+        # convert job runs triage again. The earlier error must not count as handling this version.
+        self.assertEqual(intake.act_on_triage(gh, intake.triage(gh, 42, self.root), self.root), "convert")
+        self.assertNotIn("review-error", {x["name"] for x in gh.issues[42]["labels"]})
+        plan = intake.convert(gh, 42, self.root, self.root / "plan.json", ai_call=FakeAI(GOOD_MAPPING), workers=1, today=TODAY)
+        self.assertTrue(plan.get("path"), plan)
+        self.assertEqual(intake.finish(gh, plan, run_fastcheck(self.root, [("A", plan["path"])], log=lambda m: None, workers=1),
+                                       {"summary": {"verified": 1, "not_found": 0, "unverifiable": 0}, "results": [{"status": "verified"}]},
+                                       self.root, "main").split()[0], "proposed")
+
     def test_things_and_ideas_get_a_reply_and_a_label(self) -> None:
         sub = {"kind": "thing", "thing": "Wind turbines", "notes": "Grid-connected wind turbines.", "agree_to_license": True}
         gh = FakeGitHub(issue(agent_body(sub), ["agent-submission", "new-thing"]))
