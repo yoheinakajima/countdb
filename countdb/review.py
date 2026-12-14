@@ -411,8 +411,14 @@ def act(gh: Any, plan: dict[str, Any], decision: Decision, fast: dict[str, Any] 
         elif decision.action == "close":
             gh.close_issue(issue_n, "not_planned")
     if decision.action == "merge":
-        # A merge made with GITHUB_TOKEN starts no push workflows: deploy the site explicitly.
-        gh.dispatch("pages.yml", plan.get("base_ref") or "main")
+        # A merge made with GITHUB_TOKEN starts no push workflows: deploy the site explicitly. The merge
+        # has already happened, so a deploy that cannot start (the workflow is switched off before launch,
+        # or GitHub refuses) is a warning on this run, not a failed review.
+        from countdb.ghops import GitHubError
+        try:
+            gh.dispatch("pages.yml", plan.get("base_ref") or "main")
+        except GitHubError as exc:
+            print(f"::warning::Merged, but the site deploy did not start: {exc}")
     return decision.action
 
 
