@@ -59,7 +59,7 @@ class TestAirfieldCorrection(unittest.TestCase):
         entity = next(e for e in json.loads((REPO_ROOT / "data" / "entities" / "wave7.json").read_text(encoding="utf-8"))
                       if e["id"] == "gn.airfield")
         self.assertEqual(entity["name"], "Named airports and airfields")
-        source = next(s for fp in (REPO_ROOT / "data" / "sources").glob("*.json")
+        source = next(s for fp in (REPO_ROOT / "data" / "sources").glob("*.json") if fp.name not in ("licences.json", "public_filter.json")
                       for s in json.loads(fp.read_text(encoding="utf-8")) if s["id"] == "src_geonames_2026_allcountries")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

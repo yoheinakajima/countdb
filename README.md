@@ -1,6 +1,10 @@
-# CountDB
+# CountWiki
 
-An event-sourced, agent-native ledger of **anything countable** across geographic regions (`earth` -> `continent` -> `country` -> `macro_group` -> `admin1` -> `admin2` -> `locality`) and structured subcategories/breakdowns.
+**CountWiki** (https://countwiki.com) is an open wiki of how many of each thing exist in each place: every figure is sourced, quoted from the source and dated, and anyone can add or correct one. The code name is `countdb`: the Python package, the command line (`python -m countdb`), the repository and every id keep it.
+
+Data: **CC BY 4.0** (credit "CountWiki contributors, https://countwiki.com"); each figure keeps its source's own terms ([DATA-LICENSE.md](DATA-LICENSE.md)). Code: **MIT** ([LICENSE](LICENSE)). To add a count or fix one, see [CONTRIBUTING.md](CONTRIBUTING.md); to cite it, [CITATION.cff](CITATION.cff). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md); report vulnerabilities as in [SECURITY.md](SECURITY.md).
+
+CountWiki is an event-sourced, agent-native ledger of **anything countable** across geographic regions (`earth` -> `continent` -> `country` -> `macro_group` -> `admin1` -> `admin2` -> `locality`) and structured subcategories/breakdowns.
 
 ## Key Features
 * **Append-Only Changeset Ledger (`ledger/YYYY/`):** Each PR adds one isolated JSON changeset—eliminating merge conflicts across parallel human and AI contributors.
@@ -32,16 +36,16 @@ The explorer (`site/`, a static page) has three kinds of page, each with its own
 
 ## For Agents
 The site carries a menu for agents and plain tables beside the page, all written by the build (`countdb/agent_kit.py`) except the hand-written `site/recipes.md`:
-- `site/llms.txt`: what an agent can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact relative addresses and what each needs: nothing, a GitHub account with access to this (private) repository, or the owner.
-- `site/agent.json`: the same as a manifest: build date, counts, every file and address pattern, column legends, method and quality labels, flag bits, actions, cite strings, licence status (none chosen yet; each source's own terms apply), and the comparison pairs (`comparisons`).
-- `site/data/tables/`: `things.csv`, `places.csv`, `sources.csv`, `conflicts.csv` and the latest total of every thing at country level and above, one `latest-<category>.csv` per category (about 4 MB in all). `things.csv` `compare_with` names each kind's comparison partners.
+- `site/llms.txt`: what an agent can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact relative addresses and what each needs: nothing (reading, and the submissions API), a free GitHub account, or a maintainer (code changes only).
+- `site/agent.json`: the same as a manifest: build date, counts, every file and address pattern, column legends, method and quality labels, flag bits, actions, cite strings, licence (data CC BY 4.0, code MIT, each figure's source terms), the submissions API, and the comparison pairs (`comparisons`).
+- `site/data/tables/`: `things.csv`, `places.csv`, `sources.csv` (with each source's `license`, `license_url`, `commercial_use` and `reuse`), `conflicts.csv` and the latest total of every thing at country level and above, one `latest-<category>.csv` per category (about 4 MB in all). `things.csv` `compare_with` names each kind's comparison partners.
 - `site/recipes.md`: seven common jobs with standard-library Python and `jq`. `site/ideas.json`: story seeds per kind.
 - `index.html` lists the same as plain links, readable without JavaScript, and declares a schema.org `Dataset`. Every source card has a "Report this figure" link to a filled-in `wrong_figure.yml` issue form.
 - `python3 -m countdb get animal.cattle iso:BR [--json]` answers from the built `site/` files in well under a second, without loading the ledger. Names work too: `countdb get cattle brazil`.
 
 **Comparison pairs.** A tally (GeoNames' named airports, OpenStreetMap's mapped ATMs) is a floor, not a total. `data/comparisons.json` (schema `schemas/comparison.schema.json`, checked by `validate`) pairs such a kind with one that counts the same sort of thing from another source, with a sentence on how they differ; each kind's thing and pair pages show the other's figure in one line ("For comparison: ..."), and the agent kit carries the pairs.
 
-Region-level and yearly tables do not fit the site's budget yet; the same figures are in `site/data/sub/`, `cells/` and `series/` (decoded in `site/recipes.md`). `CITATION.cff` says how to cite the dataset (authors: CountDB contributors).
+Region-level and yearly tables do not fit the site's budget yet; the same figures are in `site/data/sub/`, `cells/` and `series/` (decoded in `site/recipes.md`). `CITATION.cff` says how to cite the dataset (authors: CountWiki contributors).
 
 CI (`.github/workflows/ci.yml`) rebuilds them on every pull request and push to `main`, fails if any is committed, and keeps the explorer site from them as the workflow artifact `countdb-build-<sha>` (3 days for pull requests, 14 for `main`). `derived/` and `queue/frontier.jsonl` are not built in CI (`countdb build-site --no-derived`; they run to over ten gigabytes); rebuild them locally with `make all`. To fetch the latest one from `main` into `build/` (git-ignored):
 ```bash
@@ -66,7 +70,16 @@ At 3.83 million observations this took validation from about 6 GB to 1.6 GB, and
 
 Each flag is reviewed in `data/reviews/sense.json`: `real` or `definition` keeps the figure; `source_error` or `ingestion_error` withdraws it from reconciliation (never shown or summed; the append-only ledger keeps it). Every build writes the report to `queue/sense.json` (open flags first), which CI keeps with the site; on a pull request CI also prints the flags for the ledger files it adds. Check a new batch before it lands with `python3 -m countdb sense --changeset ledger/2026/<file>.json --fail-on-open`.
 
-## GitHub Setup
-The repository is private and the site is viewed as a private claude.ai artifact, built from the CI artifact above. Issue forms in `.github/ISSUE_TEMPLATE/` (wrong figure, new kind of thing, new source, idea, count request, conflict review) need a GitHub account with access; every link to them keeps working if the repository is made public.
+## Licences
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **CountWiki's own data** (the compilation, notes, corrections): CC BY 4.0, credited to "CountWiki contributors, https://countwiki.com" ([DATA-LICENSE.md](DATA-LICENSE.md)). Contributions are accepted under the same terms.
+- **Each figure keeps its source's terms.** `site/data/tables/sources.csv` has `license`, `license_url`, `commercial_use` (`yes`, `no`, `unclear`) and `reuse` tags (`open`, `non_commercial`, `share_alike`, `no_derivatives`, `restricted`, `unclear`; a source can carry several, e.g. CC BY-NC-SA is `non_commercial;share_alike`; `restricted` and `unclear` stand alone) for every source, and the latest-figure tables carry the tags as letters in a `reuse` column (`o` open, `n` non-commercial, `s` share-alike, `d` no-derivatives, `r` restricted, `u` unclear; `ns` = both), so reusers can filter. Six sources are non-commercial (CC BY-NC*, for example WHO). The public build can leave sources out by tag: `data/sources/public_filter.json` (`{"exclude_reuse": []}`, empty by default) makes `build-site` drop every figure whose source carries an excluded tag from all site outputs and tables (the ledger and `reconcile` are untouched).
+- Most sources are defined inside append-only ledger changesets, many without a `license`. `data/sources/licences.json` (schema `schemas/licences.schema.json`, code `countdb/licences.py`) holds the terms found since, by source id; the loader applies it over a source's own `license` only where the source has none, or where the entry says `override: true`. The ledger is not edited. `countdb.licences.check_licences(state)` lists problems (an unknown source id is an error).
 
-GitHub Pages is not turned on. If it ever is (**Settings -> Pages -> Source: GitHub Actions**), `.github/workflows/pages.yml` builds the site the way CI does (`build-site --no-derived`, never the ten-gigabyte full build) and publishes `site/` on every merge to `main`. That makes the data public: choose a licence first (none is chosen yet; `site/data/tables/sources.csv` lists each source's own terms).
+## Contributing and Moderation
+People contribute through GitHub (issue forms, or a pull request with one changeset file); agents without GitHub `POST` to `https://api.countwiki.com/v1/submissions`. [CONTRIBUTING.md](CONTRIBUTING.md) has the three routes. Checks and merging are automatic: clean contributions merge by themselves, flagged ones go to an AI reviewer that merges, asks for a fix or closes with a reason, and only changes outside the data paths wait for a maintainer ([docs/MODERATION.md](docs/MODERATION.md)).
+
+## GitHub Setup
+Issue forms in `.github/ISSUE_TEMPLATE/` (wrong figure, new kind of thing, new source, idea, count request, conflict review) feed the same intake as the submissions API.
+
+The site is published with GitHub Pages at https://countwiki.com. `.github/workflows/pages.yml` builds it the way CI does (`build-site --no-derived`, never the ten-gigabyte full build) and publishes `site/` on every merge to `main`. Turning that on, the custom domain, making the repository public, repository secrets and branch rules are steps for the repository owner (`docs/MODERATION.md` says what is automatic).

@@ -1,6 +1,6 @@
 {
 'use strict';
-// CountDB atlas.
+// CountWiki atlas (code name countdb).
 // Front page: every thing counted, with its figure for Earth, over a globe that maps one of them.
 // Everything else is one of three pages on two axes, what and where (see docs/SITE_DESIGN.md, "Atlas v5"):
 //   a thing page   #<thing>            the thing across the world
@@ -166,6 +166,9 @@ const KIND = { counted: 'Reported', calculated: 'Calculated here', estimated: 'E
 const SOFT = { crowdsourced_audit: 'tally', model_projection: 'model', expert_estimate: 'model' };
 // Words a search for a pair can do without: "how many cars in kenya" is cars + kenya.
 const STOP = new Set(['in', 'of', 'at', 'for', 'per', 'by', 'the', 'a', 'how', 'many', 'much', 'number', 'count', 'are', 'there', 'is']);
+// Reuse tags as letters (sources.json `reuse`; legend in agent.json licence.reuse_tags).
+const REUSE = { o: 'open', n: 'non-commercial', s: 'share-alike', d: 'no derivatives', r: 'restricted', u: 'terms unclear' };
+const reuseWords = (code) => [...(code || 'u')].map(c => REUSE[c]).filter(Boolean).join(', ') || REUSE.u;
 const TIER = {
   tier_1_official: 'Official statistics', tier_2_multilateral_peer_reviewed: 'Multilateral or peer-reviewed',
   tier_3_institutional_research: 'Institutional research', tier_4_industry_news: 'Industry or news',
@@ -419,7 +422,7 @@ function start(B, G, GEO2) {
   const borders = topojson.mesh(G, G.objects.countries, (a, b) => a !== b);
   const graticule = d3.geoGraticule10();
 
-  // Countries CountDB doesn't list yet become places with nothing counted, so the gaps show on the map.
+  // Countries CountWiki doesn't list yet become places with nothing counted, so the gaps show on the map.
   // Smaller shapes are only used when the region table lists them: it alone says what a place's parent is.
   for (const [id, f] of shapes) {
     if (R.has(id)) continue;
@@ -1241,7 +1244,7 @@ function start(B, G, GEO2) {
       const h = r.level === 'locality' && cell(id, 'human');
       return html`<b>${r.name}</b>${h ? html`<span>${nf.format(h.value)} people${h.year ? ` · ${h.year}` : ''}</span>` : ''}<span class="k">Click to go there</span>`;
     }
-    if (!m) return html`<b>${r.name}</b><span class="k">${r.virtual ? 'Not in CountDB yet' : 'No figure yet'}</span>`;
+    if (!m) return html`<b>${r.name}</b><span class="k">${r.virtual ? 'Not in CountWiki yet' : 'No figure yet'}</span>`;
     const unit = state.entity === COVERAGE ? ` of ${things.length} things counted` : state.mode === 'total' ? ` ${unitName(E.get(state.entity))}` : state.mode === 'share' ? ` of ${lower(thingName(state.entity))} are ${bkLabel(state.bk).toLowerCase()}` : modeSuffix();
     return html`<b>${r.name}</b><span>${fmtRow(m)}${unit}</span>${m.at ? html`<span class="k">${m.at.year}${m.at.year !== state.year ? ` (latest by ${state.year})` : ''} · from the yearly series</span>` : m.c ? html`<span class="k">${KIND[qual(m.c)]} · ${methodName(m.c)}${m.c.year ? ` · ${m.c.year}` : ''}</span>` : ''}${m.part ? html`<span class="k">Partial sum of ${m.part.n} of ${m.part.total} ${plural(m.part.total, m.part.noun)}</span>` : ''}`;
   }
@@ -1486,7 +1489,7 @@ function start(B, G, GEO2) {
     const kindLine = r.id === 'earth' ? 'The whole planet' : `${levelNoun(r)} in ${R.get(r.parent_id)?.name || ''}`;
     $('#meta').textContent = view === 'thing' ? e.description || `Counted in ${unitName(e)}.`
       : view === 'pair' ? `${kindLine} · ${FAMILIES[famIndex[famOf(e)]][1]}`
-      : `${kindLine}${r.virtual ? ' · not in CountDB yet' : ` · ${k.direct + k.est} things counted${partText}`}`;
+      : `${kindLine}${r.virtual ? ' · not in CountWiki yet' : ` · ${k.direct + k.est} things counted${partText}`}`;
     for (const id of SECTIONS) $('#' + id).hidden = !ORDER[view].includes(id);
     const foot = panelEl.querySelector('.foot');
     for (const id of ORDER[view]) panelEl.insertBefore($('#' + id), foot);
@@ -1567,7 +1570,7 @@ function start(B, G, GEO2) {
     let up = null;
     for (let p = R.get(r.parent_id); p && !up; p = R.get(p.parent_id)) { const k = coverage(p.id); if (k.direct + k.est) up = { p, n: k.direct + k.est }; }
     const parent = R.get(r.parent_id);
-    return html`<p class="what">${r.virtual ? 'Not in CountDB yet' : 'An open spot in the ledger'}</p>
+    return html`<p class="what">${r.virtual ? 'Not in CountWiki yet' : 'An open spot in the ledger'}</p>
       <p class="big none">Nothing counted here yet</p>
       <p class="sub">${r.name} is ${sibs.length > 1 && parent ? `one of ${nf.format(sibs.length)} ${noun[1]} in ${parent.name}` : `a ${noun[0]}${parent ? ` in ${parent.name}` : ''}`}. No count of any kind has been recorded for it so far${known.length ? `; ${nf.format(known.length)} of its neighbours ${known.length === 1 ? 'has' : 'have'} figures` : ''}.</p>
       ${up ? html`<p class="cta"><button type="button" class="primary small" data-place="${up.p.id}">See ${up.p.id === 'earth' ? 'Earth' : up.p.name} · ${up.n} things counted</button></p>` : ''}
@@ -1831,7 +1834,7 @@ function start(B, G, GEO2) {
     const el = $('#here');
     const title = r.id === 'earth' ? 'Everything counted for Earth' : `Everything counted in ${r.name}`;
     if (r.virtual) {
-      setHtml(el, html`<p class="muted">${r.name} isn't in CountDB's list of places yet, so no count can be recorded for it. Adding the place is the first step.</p>`);
+      setHtml(el, html`<p class="muted">${r.name} isn't in CountWiki's list of places yet, so no count can be recorded for it. Adding the place is the first step.</p>`);
       return;
     }
     if (isBare(r)) { setHtml(el, html``); return; }
@@ -1981,7 +1984,7 @@ function start(B, G, GEO2) {
     const at = state.year ? atYear(r.id, state.entity, state.bk, state.year) : null, asrc = at && sourceOf(at.src), alink = safeUrl(asrc?.url);
     setHtml(el, html`<h2>Where ${at ? 'these numbers come' : 'this number comes'} from</h2>
       ${at ? html`<p class="note">The ${at.year} figure, ${nf.format(at.v)}, is from ${alink ? html`<a href="${alink}" target="_blank" rel="noopener noreferrer">${asrc.title}</a>` : asrc?.title || 'the yearly series'}${asrc ? ` (${asrc.publisher})` : ''}. Earlier years keep their value, date and source here; their excerpts stay in the ledger. The record below is for the latest figure${c.year ? `, ${c.year}` : ''}.</p>` : ''}
-      ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier}${src.license ? ` · ${src.license}` : ''}</span></p>` : ''}
+      ${src ? html`<p class="src">${link ? html`<a href="${link}" target="_blank" rel="noopener noreferrer">${src.title}</a>` : src.title}<br><span class="muted">${src.publisher} · ${TIER[src.authority_tier] || src.authority_tier} · Licence: ${src.license || 'not recorded, see the source'} · ${reuseWords(src.reuse)}</span></p>` : ''}
       ${b.quote ? html`<blockquote>“${b.quote}”</blockquote>` : ''}
       ${checked ? html`<p class="note">An automatic check flagged this figure as unusual${RULE_WHY[checked[1]] ? `: ${RULE_WHY[checked[1]]}` : ''}. A reviewer looked at it and kept it${checked[0] === 'definition' ? ': it is counted to a different definition' : ' as real'}.${checked[2] ? ` ${checked[2]}` : ''}</p>` : ''}
       ${disputes.map(x => html`<p class="${x.now ? 'warn' : 'note'}">${conflictText(x)}</p>`)}

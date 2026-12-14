@@ -1,4 +1,4 @@
-"""Repository loader for CountDB registries, policies, schemas, and append-only ledger."""
+"""Repository loader for the countdb (CountWiki) registries, policies, schemas, and append-only ledger."""
 
 from __future__ import annotations
 
@@ -6,6 +6,11 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
+
+from countdb import licences
+
+# The licence overlay lives beside the source lists but is not one (countdb/licences.py).
+LICENCES_FILES = (licences.OVERLAY_PATH.name, licences.PUBLIC_FILTER_PATH.name)
 
 
 def load_structured_file(path: Path) -> Any:
@@ -277,6 +282,8 @@ def load_repository(
             state.entities[eid] = item
 
     for fp in iter_data_files(repo_root / "data" / "sources"):
+        if fp.name in LICENCES_FILES:  # the licence overlay and public filter (countdb/licences.py), not lists of sources
+            continue
         items = load_structured_file(fp)
         if check_file:
             check_file("source_list", fp, items)
@@ -373,5 +380,10 @@ def load_repository(
             sup = obs.get("supersedes_observation_id")
             if sup:
                 state.superseded_by[sup] = oid
+
+    # Terms of sources whose ledger record has none (countdb/licences.py); the ledger is not touched.
+    overlay_path = repo_root / licences.OVERLAY_PATH
+    if overlay_path.exists():
+        licences.apply_overlay(state.sources, load_structured_file(overlay_path))
 
     return state

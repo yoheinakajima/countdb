@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countwiki.com/schemas/licences.schema.json",
+  "title": "CountWiki source licences",
+  "description": "data/sources/licences.json: source id -> the terms of that source, for sources whose ledger record has none. An entry fills in a source with no `license`; it replaces a source's own `license` only with `override: true`. countdb/licences.py loads and checks it.",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^src_[a-z0-9_]+$"
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/entry"
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "commercial_use"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 2,
+          "description": "The licence or terms, as the source states them (CC BY 4.0, US Public Domain, ...)."
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https?://\\S+$",
+          "description": "Where the licence text or the source's terms of use are."
+        },
+        "commercial_use": {
+          "enum": [
+            "yes",
+            "no",
+            "unclear"
+          ],
+          "description": "yes: the terms allow commercial reuse; no: non-commercial only; unclear: not certain, read the terms."
+        },
+        "attribution": {
+          "type": "string",
+          "description": "The credit line the terms ask for, when they name one."
+        },
+        "note": {
+          "type": "string",
+          "description": "Anything a reuser should know: where the terms were read, limits."
+        },
+        "override": {
+          "type": "boolean",
+          "description": "true replaces a licence the source's own record already carries."
+        },
+        "reuse": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "open",
+              "non_commercial",
+              "share_alike",
+              "no_derivatives",
+              "restricted",
+              "unclear"
+            ]
+          },
+          "description": "Normalised reuse tags: open (public domain, CC0, CC BY, OGL, attribution-only), share_alike (CC BY-SA, ODbL), non_commercial (any NC terms), no_derivatives (any ND), restricted (no redistribution, permission needed, all rights reserved), unclear (no terms found). Combinations are allowed; restricted and unclear stand alone. Left out, it is worked out from `license`."
+        },
+        "attribution_required": {
+          "type": "boolean",
+          "description": "true when the terms require crediting the source."
+        },
+        "evidence_url": {
+          "type": "string",
+          "pattern": "^https?://\\S+$",
+          "description": "The page where the terms were read."
+        },
+        "confidence": {
+          "type": "string",
+          "description": "How sure the entry is (for example high, medium, low)."
+        }
+      }
+    }
+  }
+}
