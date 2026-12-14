@@ -35,7 +35,8 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Iterable
 
-from countdb.loader import REVIEW_VERDICTS, RepositoryState, iter_data_files, load_structured_file
+from countdb import licences
+from countdb.loader import LICENCES_FILES, REVIEW_VERDICTS, RepositoryState, iter_data_files, load_structured_file
 from countdb.sense import check_sense, settings as sense_settings
 from countdb.validate import SchemaChecker, validate_changed
 
@@ -252,8 +253,13 @@ def load_registries(root: Path) -> RepositoryState:
     for kind, sub in (("regions", "regions"), ("entities", "entities"), ("sources", "sources")):
         store = getattr(state, kind)
         for fp in iter_data_files(root / "data" / sub):
+            if kind == "sources" and fp.name in LICENCES_FILES:  # the licence overlay and public filter, not source lists
+                continue
             for item in load_structured_file(fp):
                 store[item["id"]] = item
+    overlay_path = root / licences.OVERLAY_PATH
+    if overlay_path.exists():
+        licences.apply_overlay(state.sources, load_structured_file(overlay_path))
     for fp in iter_data_files(root / "data" / "reviews"):
         for item in load_structured_file(fp):
             for oid in item.get("observation_ids") or []:

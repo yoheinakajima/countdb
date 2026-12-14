@@ -58,6 +58,23 @@ class FastCheckTest(unittest.TestCase):
             self.assertIn(step, r["timings"])
         self.assertIn("self", r["peak_memory_mb"])
 
+    def test_the_licence_files_beside_the_source_lists_are_not_read_as_sources(self) -> None:
+        # data/sources/ also holds the licence overlay and the public filter (countdb/licences.py),
+        # which are objects, not lists of sources; the intake crashed on them (issue #17).
+        from countdb.fastcheck import load_registries
+        from countdb.quotes import load_sources_for
+        write(self.root, "data/sources/licences.json", {"src_test_stats_2024": {
+            "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercial_use": "yes", "confidence": "high"}})
+        write(self.root, "data/sources/public_filter.json", {"exclude_reuse": []})
+        write(self.root, NEW, changeset("cs_2026_12_14_new_atm", [obs("obs_br_atm_2023", entity="economy.atm", value=181_000)]))
+        r = self.fast()
+        self.assertTrue(r["ok"], r["errors"])
+        state = load_registries(self.root)
+        self.assertEqual(sorted(state.sources), ["src_test_stats_2024"])
+        self.assertEqual(state.sources["src_test_stats_2024"].get("license"), "CC BY 4.0")  # the overlay applies
+        self.assertEqual(sorted(load_sources_for(self.root, [])), ["src_test_stats_2024"])
+
     def test_problems_get_the_messages_validate_gives(self) -> None:
         write(self.root, NEW, changeset("cs_2026_12_13_new_atms", [
             obs("obs_br_human_2022", value=5),                         # an id already in the ledger

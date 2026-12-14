@@ -546,9 +546,11 @@ def check_observations(
 def load_sources_for(root: Path, payloads: Iterable[Any]) -> dict[str, dict[str, Any]]:
     """data/sources plus the sources the given changesets register (without --fastcheck, sources
     registered only by other changesets are unknown and their observations unverifiable)."""
-    from countdb.loader import iter_data_files, load_structured_file
+    from countdb.loader import LICENCES_FILES, iter_data_files, load_structured_file
     out: dict[str, dict[str, Any]] = {}
     for fp in iter_data_files(root / "data" / "sources"):
+        if fp.name in LICENCES_FILES:  # the licence overlay and public filter, not source lists
+            continue
         for s in load_structured_file(fp):
             out[s["id"]] = s
     for p in payloads:
