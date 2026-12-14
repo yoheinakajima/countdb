@@ -717,7 +717,10 @@ def triage(gh: Any, n: int, root: Path, enforce_limits: bool = True) -> dict[str
         plan["why"] = "not a submission"
         return plan
     runs = prior_runs(gh, n)
-    if any(f"body={h} " in b for b in runs) and "review-error" not in labels:
+    # A run that ended in an error (an API outage) did not handle this version: the retry, from an
+    # edit or the nightly sweep, must go through even after the triage job clears review-error.
+    handled = [b for b in runs if f"body={h} " in b and f"body={h} action=error " not in b]
+    if handled and "review-error" not in labels:
         plan["why"] = "already handled this version of the issue"
         return plan
     if len(runs) >= MAX_RUNS_PER_ISSUE:
