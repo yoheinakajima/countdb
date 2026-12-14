@@ -28,6 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 POLICY = json.loads((REPO_ROOT / "policy" / "scoring_policy.json").read_text(encoding="utf-8"))
 SITE = REPO_ROOT / "site"
 WIDGET = "test.widget"
+TALLY = "test.widget_mapped"
 
 
 def obs(oid, source, end, value, entity=WIDGET, region="iso:XX", breakdown=None):
@@ -54,7 +55,7 @@ CATTLE = [obs("o_fao_1975", "src_fao", "1975-12-31", 92_495_360), obs("o_ibge_19
           obs("o_town_fao", "src_fao", "2020-12-31", 1000, region="city:xx-1"), obs("o_town_ibge", "src_ibge", "2020-12-31", 1500, region="city:xx-1")]
 
 
-def build(observations):
+def build(observations, comparisons=None):
     regions = {
         "earth": {"id": "earth", "name": "World (Earth)", "level": "global"},
         "cont:test": {"id": "cont:test", "name": "Testinent", "level": "continent", "parent_id": "earth"},
@@ -66,6 +67,8 @@ def build(observations):
                        breakdown_dimensions={"colour": {"buckets": ["red", "blue"], "mutually_exclusive": True, "exhaustive": True}}),
         "human": entity("human", "People", "persons", "demographics"),
     }
+    if comparisons:  # a second count of widgets, from volunteers' maps
+        entities[TALLY] = entity(TALLY, "Widgets mapped in OpenStreetMap", "widgets", "test_things")
     sources = {
         "src_fao": {"id": "src_fao", "title": "FAOSTAT", "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
                     "authority_tier": "tier_1_official", "is_primary": True, "url": "https://example.org/fao", "license": "CC BY 4.0"},
@@ -73,7 +76,8 @@ def build(observations):
                      "authority_tier": "tier_1_official", "is_primary": True, "url": "https://example.org/ibge"},
     }
     state = RepositoryState(root=REPO_ROOT, policy=json.loads(json.dumps(POLICY)), schemas={}, regions=regions,
-                            entities=entities, sources=sources, observations={o["id"]: o for o in observations})
+                            entities=entities, sources=sources, observations={o["id"]: o for o in observations},
+                            comparisons=list(comparisons or []))
     rec = reconcile_repository(state, write_disk=False)
     plan = generate_frontier(state, reconciled=rec, write_disk=False, keep_tasks=100)
     emb = {"model": "test", "dimensions": 0, "concept_axes": [], "entities": []}
@@ -232,6 +236,38 @@ class TestKitFiles(unittest.TestCase):
             self.assertEqual(sizes["../llms.txt"], len(self.llms.encode("utf-8")))
             with self.assertRaises(ValueError):
                 write_site({"../../escape.txt": "x"}, data)
+
+
+class TestComparisons(unittest.TestCase):
+    NOTE = "The census counts every widget; volunteers have mapped some of them."
+
+    def test_pairs_reach_the_core_things_csv_agent_json_and_llms_txt(self) -> None:
+        _, files = build(CATTLE + [obs("o_tally", "src_fao", "2025-12-31", 1000, entity=TALLY)],
+                         comparisons=[{"things": [TALLY, WIDGET], "note": self.NOTE}])
+        self.assertEqual(files["core.json"]["compare"], [[TALLY, WIDGET, self.NOTE]])
+        things = {r["id"]: r for r in read_csv(files["tables/things.csv"])}
+        self.assertEqual((things[WIDGET]["compare_with"], things[TALLY]["compare_with"], things["human"]["compare_with"]),
+                         (TALLY, WIDGET, ""))
+        manifest = files["../agent.json"]
+        self.assertEqual(manifest["comparisons"], [{"things": [TALLY, WIDGET], "note": self.NOTE}])
+        self.assertIn("compare_with", manifest["tables"]["things.csv"])
+        self.assertIn("Tallies have comparison partners", files["../llms.txt"])
+
+    def test_a_pair_with_an_unknown_kind_is_left_out(self) -> None:
+        _, files = build(CATTLE, comparisons=[{"things": [WIDGET, "test.unknown"], "note": self.NOTE}])
+        self.assertNotIn("compare", files["core.json"])
+        self.assertEqual(files["../agent.json"]["comparisons"], [])
+        self.assertEqual({r["compare_with"] for r in read_csv(files["tables/things.csv"])}, {""})
+
+    def test_the_page_draws_the_line_through_html_with_a_slug_link(self) -> None:
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        start = app.index("function compareHtml(")
+        fn = app[start:app.index("\n  }\n", start)]
+        self.assertIn("B.compare", app[app.index("const COMPARE"):start])
+        self.assertIn('html`<p class="cnote">For comparison: <a href="${hashFor(r.id, o)}">${thingName(o)}</a>', fn)
+        self.assertIn('there is no figure for <a href="${hashFor(\'earth\', o)}">${lower(thingName(o))}</a> in ${r.name} yet.', fn)
+        self.assertNotIn("innerHTML", fn)
+        self.assertGreaterEqual(app.count("${compareHtml(r, e)}"), 4)  # each way the hero can show a figure, or none
 
 
 class TestIdeasRounding(unittest.TestCase):

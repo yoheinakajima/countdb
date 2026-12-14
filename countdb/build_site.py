@@ -5,7 +5,8 @@ what a view needs (formats in docs/SITE_DESIGN.md; site/app.js is the only reade
 
     site/data/core.json          loaded at start: entities, the regions down to first-level
                                  (countries, states, provinces), and one short row per total
-                                 (no breakdown) for those regions, plus the indexes below
+                                 (no breakdown) for those regions, plus the indexes below and
+                                 the comparison pairs of data/comparisons.json
     site/data/parts/<entity>.json
                                  breakdown rows (sex, age, sector ...) of those regions for one
                                  thing; fetched when the thing is selected
@@ -509,6 +510,16 @@ def _chunked(name: str, payload: dict[str, Any], rows_key: str, limit: int) -> l
     return [(f"{name}.json" if i == 0 else f"{name}.{i + 1}.json", {**payload, rows_key: part}) for i, part in enumerate(parts)]
 
 
+def comparison_rows(state: RepositoryState) -> list[list[str]]:
+    """The comparison pairs whose two kinds are both known, as [thing, other thing, note]."""
+    rows = []
+    for pair in state.comparisons:
+        things = list(pair.get("things") or [])
+        if len(things) == 2 and things[0] != things[1] and all(t in state.entities for t in things):
+            rows.append([things[0], things[1], str(pair.get("note") or "")])
+    return rows
+
+
 def compile_site(
     state: RepositoryState,
     rec: dict[str, Any],
@@ -873,6 +884,9 @@ def compile_site(
         "deep": "deep.json",
         # Figures the sense check flagged and a reviewer kept: "entity|region|breakdown" -> [verdict, rule, note].
         **({"checked": checked} if checked else {}),
+        # Kinds that count the same sort of thing from different sources (data/comparisons.json):
+        # [thing, other thing, how they differ]. Each one's page names the other.
+        **({"compare": compare} if (compare := comparison_rows(state)) else {}),
     }
     sink("core.json", core)
     sink("deep.json", {

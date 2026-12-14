@@ -1608,6 +1608,21 @@ function start(B, G, GEO2) {
   const qualHtml = c => html`<span class="kind"><i class="dot ${qual(c)}"></i>${KIND[qual(c)]}</span> · ${methodName(c)}${c.year ? ` · ${c.year}` : ''} · score ${c.score}${c.flags & FLAG.stale ? ' · due a refresh' : ''}`;
   const softNote = c => (isTally(c) ? html`<p class="cnote">A tally of what volunteers have mapped so far. It is a floor: the true number is higher, most of all where few people map.</p>`
     : qual(c) === 'model' ? html`<p class="cnote">An estimate from a model or an expert, not a count of each one.</p>` : '');
+  // Kinds that count the same sort of thing from another source (data/comparisons.json): one quiet line with the
+  // other one's figure for this place, or the world, from rows already here, so a tally is not read as a total.
+  const COMPARE = new Map();
+  for (const [a, b, note] of B.compare || []) if (E.has(a) && E.has(b)) { push(COMPARE, a, [b, note]); push(COMPARE, b, [a, note]); }
+  function compareHtml(r, e) {
+    if (state.bk || state.year || !COMPARE.has(e.id)) return '';
+    return html`${COMPARE.get(e.id).filter(([o]) => nCells(o)).map(([o, note]) => {
+      const w = r.id === 'earth' ? worldFigure(o) : null, c = w ? null : cell(r.id, o), p = w || c ? null : sumParts(r.id, o);
+      const f = w ? { v: w.v, min: w.type === 'partial', where: ` ${w.where}`, year: w.year, c: w.c }
+        : c ? { v: c.value, where: '', year: c.year, c }
+        : p ? { v: p.sum, min: p.n < p.total, where: `, added up from ${p.n} of ${p.total} ${plural(p.total, p.noun)}`, year: p.y1 } : null;
+      if (!f) return html`<p class="cnote">For comparison: there is no figure for <a href="${hashFor('earth', o)}">${lower(thingName(o))}</a> in ${r.name} yet. ${note}</p>`;
+      return html`<p class="cnote">For comparison: <a href="${hashFor(r.id, o)}">${thingName(o)}</a>, ${f.min ? 'at least ' : ''}${nf.format(Math.round(f.v))} ${unitName(E.get(o))}${f.where}${f.c && isTally(f.c) ? ', mapped so far' : ''}${f.year ? ` (${f.year})` : ''}. ${note}</p>`;
+    })}`;
+  }
   const tile = (big, text, attrs, cls = '') => (attrs ? html`<button type="button" class="tile${cls}"${attrs}><b>${big}</b><span>${text}</span></button>` : html`<div class="tile${cls}"><b>${big}</b><span>${text}</span></div>`);
   // A ratio in the unit that keeps it readable: 0.000199 per km² is 199 per million km².
   const scaled = (v, steps) => { const [k, u] = steps.find(s => v * s[0] >= 0.1) || steps[steps.length - 1]; return [sf.format(v * k), u]; };
@@ -1678,7 +1693,7 @@ function start(B, G, GEO2) {
         setHtml(el, html`<p class="big"><small>${all ? '' : 'at least '}</small>${nf.format(Math.round(p.sum))}<span> ${unitName(e)}</span></p>
           <p class="sub"><span class="kind"><i class="dot partial"></i>${all ? 'Sum of its parts' : 'Partial sum'}</span> · added up here from ${p.n} of ${p.total} ${plural(p.total, p.noun)}${yearsText(p) ? ` · figures from ${yearsText(p)}` : ''}</p>
           <p class="note">${r.name} has no figure of its own for this yet. ${all ? `Every ${p.noun[0]} has one, so this is their sum` : html`${p.missing.length} ${plural(p.missing.length, p.noun)} ${p.missing.length === 1 ? 'has' : 'have'} none, so the true total is higher: ${placeList(p.missing)}`}.${p.est ? ` ${p.est} of the figures are estimates.` : ''}</p>
-          ${world ? thingTiles(e, w) : ''}${toggles()}`);
+          ${compareHtml(r, e)}${world ? thingTiles(e, w) : ''}${toggles()}`);
         return;
       }
       if (w) {
@@ -1686,10 +1701,10 @@ function start(B, G, GEO2) {
         setHtml(el, html`<p class="big">${nf.format(Math.round(w.v))}<span> ${unitName(e)} ${w.where}</span></p>
           <p class="sub">${qualHtml(w.c)}</p>
           <p class="note">There is no figure for the whole world${additive(e.id) ? ' yet, and too few countries have one to add them up' : ': the same one can be counted in several places, so places are never added up'}. This is the largest so far, <button type="button" class="link" data-place="${w.place}">${R.get(w.place).name}'s</button>.</p>
-          ${thingTiles(e, w)}`);
+          ${compareHtml(r, e)}${thingTiles(e, w)}`);
         return;
       }
-      setHtml(el, html`<p class="big none">Not counted here yet</p>${emptyHints(r, e)}${state.bk ? toggles() : ''}`);
+      setHtml(el, html`<p class="big none">Not counted here yet</p>${compareHtml(r, e)}${emptyHints(r, e)}${state.bk ? toggles() : ''}`);
       return;
     }
     const at = state.year ? atYear(r.id, e.id, state.bk, state.year) : null;
@@ -1712,7 +1727,7 @@ function start(B, G, GEO2) {
     setHtml(el, html`${at ? html`<p class="what">In <b class="yr">${at.year}</b></p>` : ''}
       <p class="big">${nf.format(Math.round(v))}<span> ${unitName(e)}${!at && isTally(c) ? ', mapped so far' : ''}</span></p>
       ${at ? html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}<span class="kind"><i class="dot counted"></i>From the yearly series</span>${sourceOf(at.src) ? ` · ${sourceOf(at.src).publisher}` : ''}${at.year !== state.year ? ` · the latest figure by ${state.year}` : ''} · <button type="button" class="link" data-year="">Back to the latest</button></p>`
-        : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}${qualHtml(c)}</p>${softNote(c)}`}
+        : html`<p class="sub">${v >= 1e4 ? `${lf.format(v)} · ` : ''}${qualHtml(c)}</p>${softNote(c)}${compareHtml(r, e)}`}
       ${one ? html`<p class="ratios">${one}</p>` : ''}
       ${at ? '' : world ? thingTiles(e, worldFigure(e.id)) : pairTiles(r, e, c)}
       ${!at && c.flags & FLAG.conflict ? html`<p class="warn">Sources disagree on this number. The details are under “Where this number comes from”.</p>` : ''}

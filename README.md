@@ -26,18 +26,20 @@ python3 -m countdb query --region iso:US --descendants --min-score 60
 These files are git-ignored: every data change rewrites them, and `derived/reconciled.json` alone would soon pass GitHub's 100 MB file limit.
 Only the map shapes, `site/data/geo.json` and `site/data/geo/` (built by `scripts/build_geo.sh`), are committed.
 
-`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 250 MB in 480 files, all of `site/` 512 files (what a claude.ai artifact holds), 2 MB a file apart from map shapes, and the agent kit 5 MB (`ideas.json` 300 KB). At 3.83 million observations (build of 11 December) it measured 1.61 MB, 3.95 MB, 249.4 MB in 239 files, 251 files and 4.2 MB. The file layout is in `docs/SITE_DESIGN.md`.
+`make build-site` ends with `python3 scripts/check_site_budget.py` (also `make budget`), which prints the size of the explorer's data and fails when it passes its budgets: `core.json` 3 MB, the first view 4 MB, `site/data` 250 MB in 480 files, all of `site/` 512 files (what a claude.ai artifact holds), 2 MB a file apart from map shapes, and the agent kit 5 MB (`ideas.json` 300 KB). At 3.83 million observations (build of 13 December) it measured 1.62 MB, 3.96 MB, 249.9 MB in 239 files, 251 files and 4.2 MB. The file layout is in `docs/SITE_DESIGN.md`.
 
 The explorer (`site/`, a static page) has three kinds of page, each with its own address: a thing across the world (`#animal-cattle`), a place and everything counted there (`#iso-cn`), and a thing in a place (`#iso-cn--vehicle-road`) with its rank, shares, ratios, history, parts and source. A bar under the header shows both axes, what and where, and changes one while holding the other. The model and the address scheme are in the "Atlas v5" section of `docs/SITE_DESIGN.md`.
 
 ## For Agents
 The site carries a menu for agents and plain tables beside the page, all written by the build (`countdb/agent_kit.py`) except the hand-written `site/recipes.md`:
 - `site/llms.txt`: what an agent can do, by task (one figure, a table, a chart or map, cite, report a wrong figure, contribute, ideas), with exact relative addresses and what each needs: nothing, a GitHub account with access to this (private) repository, or the owner.
-- `site/agent.json`: the same as a manifest: build date, counts, every file and address pattern, column legends, method and quality labels, flag bits, actions, cite strings, licence status (none chosen yet; each source's own terms apply).
-- `site/data/tables/`: `things.csv`, `places.csv`, `sources.csv`, `conflicts.csv` and the latest total of every thing at country level and above, one `latest-<category>.csv` per category (about 4 MB in all).
+- `site/agent.json`: the same as a manifest: build date, counts, every file and address pattern, column legends, method and quality labels, flag bits, actions, cite strings, licence status (none chosen yet; each source's own terms apply), and the comparison pairs (`comparisons`).
+- `site/data/tables/`: `things.csv`, `places.csv`, `sources.csv`, `conflicts.csv` and the latest total of every thing at country level and above, one `latest-<category>.csv` per category (about 4 MB in all). `things.csv` `compare_with` names each kind's comparison partners.
 - `site/recipes.md`: seven common jobs with standard-library Python and `jq`. `site/ideas.json`: story seeds per kind.
 - `index.html` lists the same as plain links, readable without JavaScript, and declares a schema.org `Dataset`. Every source card has a "Report this figure" link to a filled-in `wrong_figure.yml` issue form.
 - `python3 -m countdb get animal.cattle iso:BR [--json]` answers from the built `site/` files in well under a second, without loading the ledger. Names work too: `countdb get cattle brazil`.
+
+**Comparison pairs.** A tally (GeoNames' named airports, OpenStreetMap's mapped ATMs) is a floor, not a total. `data/comparisons.json` (schema `schemas/comparison.schema.json`, checked by `validate`) pairs such a kind with one that counts the same sort of thing from another source, with a sentence on how they differ; each kind's thing and pair pages show the other's figure in one line ("For comparison: ..."), and the agent kit carries the pairs.
 
 Region-level and yearly tables do not fit the site's budget yet; the same figures are in `site/data/sub/`, `cells/` and `series/` (decoded in `site/recipes.md`). `CITATION.cff` says how to cite the dataset (authors: CountDB contributors).
 

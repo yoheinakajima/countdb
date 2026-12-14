@@ -968,12 +968,16 @@
   },
   {
     "id": "gn.airfield",
-    "name": "Named airfields",
+    "name": "Named airports and airfields",
     "category": "transport_infrastructure",
     "parent_entity_id": null,
-    "unit": "airfields",
-    "description": "Airfields (AIRF). Counted from GeoNames, a gazetteer of named places: features with a name recorded there, not every such feature on the ground. GeoNames merges national gazetteers, so coverage differs between countries.",
+    "unit": "airports and airfields",
+    "description": "Airports, airfields and air bases (AIRP, AIRF and AIRB), counted together because GeoNames codes them inconsistently: some airports with passenger flights are coded as airfields. Heliports (AIRH) are left out because they serve only helicopters, and abandoned airfields (AIRQ) because they are no longer in use. Counted from GeoNames, a gazetteer of named places: features with a name recorded there, not every such feature on the ground. GeoNames merges national gazetteers, so coverage differs between countries.",
     "aliases": [
+      "airports",
+      "airfields",
+      "aerodromes",
+      "air bases",
       "airstrips",
       "landing strips"
     ],

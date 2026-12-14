@@ -9,8 +9,8 @@ do or what each thing needed. The build now writes, from rows it already holds (
 | File | What it is |
 | --- | --- |
 | `site/llms.txt` | The menu, by task: get one figure, a table, a chart or map, cite, report a wrong figure, contribute, find ideas. Exact relative addresses, the address grammar, and what each task needs: nothing, a GitHub account with access to the (private) repository, or the owner. Live counts and the build date |
-| `site/agent.json` | The same for machines: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions with what they need, recipe ids, cite strings and permalink pattern, licence status (none chosen; each source's terms apply) |
-| `site/data/tables/things.csv`, `places.csv`, `sources.csv` | Every kind (with its usual source, its ratio, its page), the core places (with level and continent), every source (with its link and licence) |
+| `site/agent.json` | The same for machines: build date, counts, every data file and address pattern, the slug rule, column legends, method and quality labels, flag bits, actions with what they need, recipe ids, cite strings and permalink pattern, licence status (none chosen; each source's terms apply), and the comparison pairs (`comparisons`) |
+| `site/data/tables/things.csv`, `places.csv`, `sources.csv` | Every kind (with its usual source, its ratio, its page, and `compare_with`: the kinds that count the same sort of thing from another source), the core places (with level and continent), every source (with its link and licence) |
 | `site/data/tables/latest-<category>.csv` | The latest total of every thing at country level and above (45,969 rows in 9 files): `thing_id, place_id, place, year, value, method, quality, source_id, per_1000_people` |
 | `site/data/tables/conflicts.csv` | Every disagreement the build found, with both figures, their years and sources, and whether it is about the latest figure |
 | `site/ideas.json` | Per kind: the three largest and smallest countries, the biggest rises and falls since the first yearly figure, the per-person extremes (countries of a million people or more) and the widest disagreements |
@@ -42,6 +42,16 @@ year are among those that disagree); an older disagreement no longer puts "Sourc
 number" on today's figure. The source card lists at most two entries per cell, each with its years: the
 one about the figure shown (`now: 1`) and the widest ("In 1975 FAO and IBGE disagreed by 11% (92.5 million
 vs 102.5 million)."). On the year scrubber the headline warns when a disagreement covers the year shown.
+
+**Comparison pairs.** `data/comparisons.json` (schema `schemas/comparison.schema.json`; `validate` checks
+both ids are kinds) pairs kinds that count the same sort of thing from different sources: GeoNames' named
+airports and airfields with the CIA's airports and airfields, OpenStreetMap's ATMs with the IMF's, 21 pairs
+in all, each with one sentence on how the two differ. `llms.txt` says tallies have comparison partners;
+`things.csv` and `agent.json` carry them. On the site, see "Tallies name their counterpart" below.
+Measured with them and the `gn.airfield` correction (3,833,539 observations, 13 December 2026): build 349 s,
+peak memory footprint 5.90 GB (unchanged); `core.json` 1.62 MB (+5 KB, of which the pairs are 4.2 KB),
+first view 3.96 MB (+6.6 KB with `app.js`), `site/data` 249.86 MB (+0.42 MB, mostly the provenance of the
+976 new airfield cells), leaving 0.14 MB under the 250 MB budget.
 
 **`countdb get THING [PLACE]`** reads `core.json`, then `parts/`, `sub/` or one `cells/w-<n>.json`, one
 provenance file and `sources.json`, and prints the figure, its year, method, quality, source, quote and
@@ -88,6 +98,13 @@ Three kinds of page, told apart by what is held:
   Estimate (a model or an expert), Calculated here (added up from parts) or Estimated here (a share of a
   larger total). The lists use the same five dots. A ranking made mostly of tallies says that it ranks
   how much has been mapped.
+- **Tallies name their counterpart.** Where another kind counts the same sort of thing from another source
+  (`data/comparisons.json`), the thing page and the pair page add one quiet line under the figure: on
+  `#gn-airfield`, "For comparison: Airports, 47,242 airports on Earth (2025). The CIA World Factbook ...". The
+  other kind's name links to the same view of it (this place, or the world when it has no figure here, in
+  which case the line says so). The figure comes from rows already loaded (core, `sub/`, `cells/`): a
+  partial sum is said to be one, a tally is "mapped so far", and nothing new is fetched. Not shown for a
+  breakdown or a past year. The pairs ride in `core.json` as `compare` (about 4 KB).
 - **A pair with no figure is still a page.** It says so, shows the nearest things that are counted there
   (a kind of the same thing first: cars in China leads with electric cars and road vehicles), then
   where the thing is counted, and what the place's parts have.
@@ -171,6 +188,7 @@ Options considered and rejected:
 | File | Change |
 | --- | --- |
 | `data/core.json` | `summary` gains `pairs` (cells without a breakdown: a thing counted once per place), `pairs_official` (headline figure from `census_complete` or `administrative_registry`), `pairs_tally` (`crowdsourced_audit`) and `pairs_decade` (ten or more yearly figures). `deep` names the file below. `checked` (only when a review exists) maps `"thing|place|breakdown"` to `[verdict, rule, note]` for sense-check flags a reviewer kept |
+| `data/core.json` `compare` (added later) | `[thing, other thing, how they differ]` for each pair in `data/comparisons.json` whose two kinds exist; read by the hero's comparison line |
 | `data/deep.json` (new, fetched with the first thing page) | `things[thing]` is a list of `[index into core regions, first-level regions with a figure, finer places with a figure]`, one per country where the thing is counted below country level |
 | `data/frontier.json` | removed: the site no longer lists open tasks (`queue/summary.json` still has the counts, and `summary.open_tasks` stays in the core) |
 
