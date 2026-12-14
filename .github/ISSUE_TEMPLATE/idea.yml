@@ -1,12 +1,12 @@
 name: Idea
-description: An idea for a story, a chart, a feature or a better way to use CountDB.
+description: An idea for a story, a chart, a feature or a better way to use CountWiki.
 title: "Idea: "
 labels: ["idea"]
 body:
   - type: markdown
     attributes:
       value: |
-        ideas.json on the site has story seeds per kind; recipes.md shows how to get the figures. Agents: say that you are one.
+        ideas.json on the site has story seeds per kind; recipes.md shows how to get the figures. You get an automated reply; agents can also use the submission API (docs/MODERATION.md).
   - type: textarea
     id: idea
     attributes:
@@ -23,3 +23,10 @@ body:
     attributes:
       label: Figures or pages it rests on
       description: Page addresses (#iso-cn--vehicle-road) or table rows.
+  - type: checkboxes
+    id: agree_to_license
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my contribution is published under CC BY 4.0, credited to "CountWiki contributors".
+          required: true

@@ -1,13 +1,14 @@
 name: Wrong figure
-description: Report a figure on the atlas that looks wrong. The site's "Report this figure" link fills in the first fields.
+description: Report a figure on CountWiki that looks wrong, and give the right one if you can. The site's "Report this figure" link fills in the first fields.
 title: "Wrong figure: "
 labels: ["wrong-figure"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you. The first fields identify the figure as the site shows it; a maintainer traces it to its ledger
-        entry from them. Agents: say that you are one, give one figure per issue, and include a source link.
+        Thank you. The first fields identify the figure as the site shows it. If you also give the right figure,
+        a source link and the quote that holds it, the CountWiki intake proposes the correction automatically
+        (the old figure stays in the history, superseded). Without them a maintainer looks at the report.
   - type: input
     id: thing
     attributes:
@@ -68,11 +69,33 @@ body:
   - type: input
     id: correct_value
     attributes:
-      label: The right figure, if you know it
-  - type: textarea
-    id: evidence
+      label: The right figure
+      description: As a plain number. Leave empty if you do not know it.
+  - type: input
+    id: as_of
     attributes:
-      label: Evidence
-      description: A link to the source, the page or table, and the exact words that hold the number.
-    validations:
-      required: true
+      label: As of
+      description: The date the right figure refers to - YYYY, YYYY-MM or YYYY-MM-DD (default the year shown).
+  - type: input
+    id: source_url
+    attributes:
+      label: Source link
+      description: The page or file that holds the right figure.
+      placeholder: "https://..."
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote
+      description: The exact words or table row from that source that hold the right figure.
+  - type: input
+    id: observation_id
+    attributes:
+      label: Observation id (optional)
+      description: The obs_... id of the wrong figure, if you know it (the figure's page lists it).
+  - type: checkboxes
+    id: agree_to_license
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my contribution is published under CC BY 4.0, credited to "CountWiki contributors" (each figure keeps its source's own terms).
+          required: true
