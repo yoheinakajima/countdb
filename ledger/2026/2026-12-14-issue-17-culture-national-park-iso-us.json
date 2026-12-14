@@ -1,0 +1,52 @@
+{
+  "changeset_id": "cs_2026_12_14_issue_17",
+  "created_at": "2026-12-14",
+  "contributor": {
+    "actor_id": "github:yoheinakajima",
+    "actor_type": "human",
+    "task_id": "issue-17"
+  },
+  "summary": "Count from issue #17: National Parks in United States, 2026-12-14.",
+  "observations": [
+    {
+      "id": "obs_issue_17_culture_national_park_iso_us_2026",
+      "region_id": "iso:US",
+      "entity_id": "culture.national_park",
+      "breakdown": {},
+      "value": 64,
+      "uncertainty": {
+        "low": 64,
+        "high": 64,
+        "precision": "exact"
+      },
+      "clocks": {
+        "counted_at_start": "2026-12-14",
+        "counted_at_end": "2026-12-14",
+        "reported_at": "2026-12-14",
+        "discovered_at": "2026-12-14"
+      },
+      "methodology": {
+        "type": "administrative_registry",
+        "how_summary": "The National Park Service lists every unit of the National Park System by designation and counts 64 units designated National Park."
+      },
+      "citation": {
+        "source_id": "src_u_s_national_park_service_2026_national_park_system",
+        "locator": "web page, heading \"National Parks (64)\"",
+        "verbatim_excerpt": "National Parks (64)",
+        "direct_url": "https://www.nps.gov/aboutus/national-park-system.htm"
+      },
+      "notes": "Counts only units designated National Park. Other National Park System units, such as national monuments and historic sites, are not included. The page is undated, so the date is when it was read."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_u_s_national_park_service_2026_national_park_system",
+      "title": "National Park System",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/aboutus/national-park-system.htm",
+      "authority_tier": "tier_1_official",
+      "is_primary": true,
+      "license": "public domain"
+    }
+  ]
+}
