@@ -1,12 +1,14 @@
 name: New source
-description: Suggest a source of counts CountDB should cite (data/tables/sources.csv lists those already cited).
+description: Suggest a source of counts CountWiki should cite (data/tables/sources.csv lists those already cited). Add one of its figures to have it added automatically.
 title: "New source: "
 labels: ["new-source"]
 body:
   - type: markdown
     attributes:
       value: |
-        Check data/tables/sources.csv first. Agents: say that you are one.
+        Check data/tables/sources.csv first. A source enters CountWiki with its first figure: fill in the optional
+        figure fields below (place, thing, figure, as of, quote) and the CountWiki intake proposes it
+        automatically. Without a figure the suggestion is answered and kept open for contributors.
   - type: input
     id: source_title
     attributes:
@@ -20,9 +22,11 @@ body:
     validations:
       required: true
   - type: input
-    id: url
+    id: source_url
     attributes:
-      label: Link
+      label: Source link
+      description: The page or file that holds the figures.
+      placeholder: "https://..."
     validations:
       required: true
   - type: input
@@ -55,7 +59,39 @@ body:
     id: license
     attributes:
       label: Licence or terms of use
+  - type: input
+    id: place
+    attributes:
+      label: "Figure: place (optional)"
+      placeholder: "Brazil, or iso:BR"
+  - type: input
+    id: thing
+    attributes:
+      label: "Figure: thing (optional)"
+      placeholder: "ATMs, or economy.atm"
+  - type: input
+    id: value
+    attributes:
+      label: "Figure: the number (optional)"
+      placeholder: "181234"
+  - type: input
+    id: as_of
+    attributes:
+      label: "Figure: as of (optional)"
+      description: YYYY, YYYY-MM or YYYY-MM-DD.
+  - type: textarea
+    id: quote
+    attributes:
+      label: "Figure: quote (optional)"
+      description: The exact words or table row at the source link that hold the number.
   - type: textarea
     id: notes
     attributes:
       label: Notes
+  - type: checkboxes
+    id: agree_to_license
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my contribution is published under CC BY 4.0, credited to "CountWiki contributors" (each figure keeps its source's own terms).
+          required: true

@@ -1,11 +1,24 @@
-name: Build & Deploy CountDB Explorer
+name: Build & Deploy CountWiki
 
-# GitHub Pages is not turned on for this repository (the site is viewed as a private claude.ai
-# artifact, and the CI artifact of ci.yml holds the same site/). If Pages is ever turned on
-# (Settings > Pages > Source: GitHub Actions), this builds the site the way CI does: only site/
-# (--no-derived), not derived/ and queue/ (over ten gigabytes), with the same disk and swap
+# Publishes the explorer at https://countwiki.com with GitHub Pages. It builds the site the way CI does:
+# only site/ (--no-derived), not derived/ and queue/ (over ten gigabytes), with the same disk and swap
 # headroom. The upload includes the agent kit (llms.txt, agent.json, ideas.json, recipes.md and
-# data/tables/). Publishing the site this way makes it public: decide on a licence first (README).
+# data/tables/).
+#
+# Runs on every push to main and on workflow_dispatch. Merges made by the review gate use the workflow
+# token, whose pushes start no workflow, so review.yml dispatches this workflow after each merge.
+# Deploys queue (they are never cancelled midway); a burst of merges collapses into one waiting run.
+#
+# Owner steps, once (docs/MODERATION.md, "Hosting"):
+#  1. Settings > Pages > Build and deployment > Source: "GitHub Actions".
+#  2. Settings > Pages > Custom domain: countwiki.com, then Save. (A CNAME file is not used by
+#     deployments from Actions; the domain is set here.) Tick "Enforce HTTPS" once the certificate is
+#     issued (it can take up to an hour after DNS resolves).
+#  3. DNS at the registrar: apex countwiki.com A records 185.199.108.153, 185.199.109.153,
+#     185.199.110.153, 185.199.111.153 (and AAAA 2606:50c0:8000::153, 2606:50c0:8001::153,
+#     2606:50c0:8002::153, 2606:50c0:8003::153); www CNAME <owner>.github.io. Optionally verify the
+#     domain for the account (Settings > Pages > Verified domains) so no one else can claim it.
+#  4. Run this workflow once (Actions > Build & Deploy CountWiki > Run workflow).
 
 on:
   push:
@@ -19,24 +32,29 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Make room on the runner's disk (as in ci.yml)
+      - name: Install the schema validator and YAML reader (as in CI)
+        run: pip install jsonschema pyyaml
+      - name: Make room on the runner's disk (as in CI)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
-      - name: Add swap so the build's peak never runs out of memory (as in ci.yml)
+      - name: Add swap so the build's peak never runs out of memory (as in CI)
         run: |
           sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap
           sudo mkswap /extra-swap && sudo swapon /extra-swap
@@ -44,8 +62,9 @@ jobs:
       - name: Build the site (site/ only, as CI does)
         run: |
           T=""; if [ -x /usr/bin/time ]; then T="/usr/bin/time -v"; fi
-          $T python3 -m countdb build-site --no-derived
+          $T python3 -m countdb build-site --no-derived 2> >(tee build-time.log >&2)
           python3 scripts/check_site_budget.py
+          grep -H -E "Maximum resident set size|Elapsed \(wall clock\)" build-time.log || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

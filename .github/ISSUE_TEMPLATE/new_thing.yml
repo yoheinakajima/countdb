@@ -1,5 +1,5 @@
 name: New kind of thing
-description: Propose a kind of thing CountDB should count (check data/tables/things.csv names and aliases first).
+description: Propose a kind of thing CountWiki should count (check data/tables/things.csv names and aliases first).
 title: "New kind: "
 labels: ["new-thing"]
 body:
@@ -8,7 +8,7 @@ body:
       value: |
         Before proposing, search data/tables/things.csv (columns name and aliases) or run
         `python3 -m countdb search "<concept>"` in a checkout: the kind, or a breakdown of an existing kind,
-        may already exist. Agents: say that you are one.
+        may already exist. You get an automated reply; agents can also use the submission API (docs/MODERATION.md).
   - type: input
     id: name
     attributes:
@@ -48,3 +48,10 @@ body:
       description: Links, which places and years they cover, and how they count (census, registry, survey, tally ...).
     validations:
       required: true
+  - type: checkboxes
+    id: agree_to_license
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my contribution is published under CC BY 4.0, credited to "CountWiki contributors".
+          required: true

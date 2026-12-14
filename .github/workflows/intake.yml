@@ -1,0 +1,185 @@
+name: CountWiki issue intake
+
+# Turns a submission issue (an issue form, or an issue the submission API filed with the label
+# agent-submission) into a proposed ledger changeset, or answers it (docs/MODERATION.md).
+# - triage: reads the issue through the API; answers invalid submissions, reports without a figure,
+#   and thing / idea / source suggestions (with a short AI reply). Needs no ledger.
+# - convert: with the full ledger, Claude maps the submission onto region, thing, clocks, method and
+#   source; the changeset is built and checked by the default branch's code (the fast check).
+# - quotes: fetches the source link and looks for the quote (read-only token, no secrets).
+# - finish: commits the changeset on intake/issue-N, opens a pull request that closes the issue, and
+#   dispatches review.yml (a pull request made with the workflow token starts no workflow by itself).
+# Issue text is data: it is read through the API and never put into a shell command.
+# Editing the issue runs the intake again; a `hold` label stops it; removing `hold` resumes it.
+
+on:
+  issues:
+    types: [opened, edited, reopened, unlabeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: intake-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: true
+
+env:
+  ISSUE: ${{ github.event.issue.number || inputs.issue }}
+
+jobs:
+  triage:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.issue.pull_request &&
+       (github.event.action != 'unlabeled' || github.event.label.name == 'hold'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      convert: ${{ steps.triage.outputs.convert }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: |
+            countdb
+            schemas
+            policy
+            data
+            .github
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet jsonschema pyyaml anthropic
+      - name: Make sure the pipeline's labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m countdb.ghops labels || echo "::warning::could not create labels"
+      - name: Read and route the submission
+        id: triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COUNTWIKI_MODEL: ${{ vars.COUNTWIKI_MODEL }}
+        run: python -m countdb.intake triage --issue "$ISSUE"
+
+  convert:
+    needs: triage
+    if: needs.triage.outputs.convert == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet jsonschema pyyaml anthropic
+      - name: Map the submission and write the changeset
+        id: convert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COUNTWIKI_MODEL: ${{ vars.COUNTWIKI_MODEL }}
+        run: python -m countdb.intake convert --issue "$ISSUE" --out plan.json
+      - name: Fast check of the changeset
+        if: steps.convert.outputs.path != ''
+        env:
+          CHANGESET: ${{ steps.convert.outputs.path }}
+        run: |
+          python -m countdb validate --fast "$CHANGESET" --json fast.json || true
+          mkdir -p pr-files && cp --parents "$CHANGESET" pr-files/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intake-convert
+          path: |
+            plan.json
+            fast.json
+            pr-files/
+          retention-days: 3
+          if-no-files-found: warn
+
+  quotes:
+    needs: convert
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: |
+            countdb
+            data/sources
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the PDF text tool
+        run: sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null || echo "::warning::pdftotext unavailable"
+      - uses: actions/download-artifact@v4
+        with:
+          name: intake-convert
+      - name: Look for the quote at the source link
+        run: |
+          if [ ! -f fast.json ]; then echo "No changeset; nothing to check."; exit 0; fi
+          mkdir -p ledger && cp -R pr-files/ledger/. ledger/ 2>/dev/null || true
+          python -m countdb.quotes --fastcheck fast.json --json quotes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intake-quotes
+          path: quotes.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+  finish:
+    needs: [triage, convert, quotes]
+    if: always() && needs.triage.outputs.convert == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          filter: blob:none
+          sparse-checkout: countdb
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        if: needs.convert.result == 'success'
+        with:
+          name: intake-convert
+      - uses: actions/download-artifact@v4
+        if: needs.quotes.result == 'success'
+        continue-on-error: true
+        with:
+          name: intake-quotes
+      - name: Comment, or commit the changeset and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.event.repository.default_branch }}
+        run: |
+          mkdir -p ledger && cp -R pr-files/ledger/. ledger/ 2>/dev/null || true
+          python -m countdb.intake finish --issue "$ISSUE" --plan plan.json --fast fast.json --quotes quotes.json --base-ref "$BASE_REF"
