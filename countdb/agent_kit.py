@@ -96,6 +96,7 @@ FLAG_MEANS = {
 ISSUE_FORMS = {
     "wrong_figure": "wrong_figure.yml", "new_thing": "new_thing.yml", "new_source": "new_source.yml",
     "idea": "idea.yml", "count_request": "count_request.yml", "conflict_review": "conflict_review.yml",
+    "add_count": "add_count.yml",
 }
 # Fields of the wrong-figure form a link can fill in (?template=...&title=...&<field>=...).
 REPORT_FIELDS = ("thing", "place", "breakdown", "value", "year", "source", "page", "build")
@@ -647,6 +648,8 @@ def _actions(report_template: str) -> list[dict[str, Any]]:
         {"id": "report_wrong_figure", "needs": "github", "url_template": report_template,
          "how": "every source card on the site has a 'Report this figure' link that fills this in; percent-encode values",
          "recipe": "recipes.md#report"},
+        {"id": "add_count", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['add_count']}",
+         "how": "one figure with its source address and a verbatim quote; it becomes a checked pull request by itself"},
         {"id": "propose_new_thing", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['new_thing']}"},
         {"id": "propose_new_source", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['new_source']}"},
         {"id": "share_idea", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['idea']}"},
@@ -700,7 +703,7 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         f"- Report a wrong figure: [issue form]({REPOSITORY}/issues/new?template=wrong_figure.yml). Needs a free GitHub "
         f"account. With no account: `POST {SUBMISSIONS_API}` with kind \"correction\" (below). Needs nothing.",
         f"- Contribute counts, sources or kinds: with no account, `POST {SUBMISSIONS_API}` (below). Needs nothing. With "
-        f"GitHub: the issue forms, or a pull request ([CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md), "
+        f"GitHub: the [Add a count form]({REPOSITORY}/issues/new?template=add_count.yml) and the other issue forms, or a pull request ([CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md), "
         f"[AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md)). Checks and merging are automatic.",
         "- Find ideas: [ideas.json](ideas.json). Needs nothing.",
         "- Step-by-step code for all of these: [recipes.md](recipes.md). Machine-readable: [agent.json](agent.json).",

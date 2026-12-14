@@ -82,4 +82,4 @@ People contribute through GitHub (issue forms, or a pull request with one change
 ## GitHub Setup
 Issue forms in `.github/ISSUE_TEMPLATE/` (wrong figure, new kind of thing, new source, idea, count request, conflict review) feed the same intake as the submissions API.
 
-The site is published with GitHub Pages at https://countwiki.com. `.github/workflows/pages.yml` builds it the way CI does (`build-site --no-derived`, never the ten-gigabyte full build) and publishes `site/` on every merge to `main`. Turning that on, the custom domain, making the repository public, repository secrets and branch rules are steps for the repository owner (`docs/MODERATION.md` says what is automatic).
+The site is published with GitHub Pages at https://countwiki.com. `.github/workflows/pages.yml` builds it the way CI does (`build-site --no-derived`, never the ten-gigabyte full build) and publishes `site/` on every merge to `main`. Turning that on, the custom domain, making the repository public, repository secrets and branch rules are steps for the repository owner: [docs/LAUNCH.md](docs/LAUNCH.md) lists them in order, and `docs/MODERATION.md` says what is automatic.

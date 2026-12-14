@@ -2,13 +2,11 @@ name = "countwiki-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# Requires a proxied DNS record for api.countwiki.com in the countwiki.com zone
-# (see docs/AGENT_SUBMISSIONS.md). Alternative: replace this block with
-#   routes = [{ pattern = "api.countwiki.com", custom_domain = true }]
-# which makes Cloudflare create the DNS record itself.
+# A Workers custom domain: Cloudflare creates the DNS record and certificate for api.countwiki.com
+# itself, once the countwiki.com zone is on Cloudflare (docs/LAUNCH.md).
 [[routes]]
-pattern = "api.countwiki.com/*"
-zone_name = "countwiki.com"
+pattern = "api.countwiki.com"
+custom_domain = true
 
 [vars]
 REPO = "yoheinakajima/countdb"

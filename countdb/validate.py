@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from countdb.licences import check_licences
 from countdb.loader import REVIEW_VERDICTS, RepositoryState, iter_data_files, load_structured_file
 
 
@@ -390,6 +391,10 @@ def validate_repository(
         elif key in seen_pairs:
             report.errors.append(f"data/comparisons.json[{idx}] repeats the pair {' / '.join(things)}.")
         seen_pairs.add(key)
+
+    # The source licence overlay (data/sources/licences.json) must name known sources with
+    # well-formed entries; see countdb/licences.py.
+    report.errors.extend(check_licences(state))
 
     # Sense-check reviews must name observations that exist, with a known verdict.
     for oid in sorted(state.reviews):

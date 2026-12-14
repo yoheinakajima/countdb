@@ -45,7 +45,7 @@ Every observation requires exact separation of:
 * **A Figure the Sense Check Flags:** `python3 -m countdb sense` lists figures far from what population, their own series or a same-year figure from the same source lead one to expect. Review each in `data/reviews/sense.json` (schema `schemas/review.schema.json`): `real` or `definition` keeps it; `source_error` (the publisher's figure is wrong) or `ingestion_error` (we read the wrong cell) withdraws it from reconciliation, so it is never shown or summed, while the ledger keeps it. Say why in `note`. When the right figure is known, also append a correcting observation as above.
 
 ## 5. Pre-PR Verification Checklist
-Run locally before opening a pull request:
+Run locally before opening a pull request. For a pull request that only adds ledger changesets, the fast check is enough and is what CI runs on it (`docs/MODERATION.md`): `python3 -m countdb validate --fast ledger/2026/<your file>.json` (a few seconds), then step 6. For anything else:
 1. `python3 -m countdb validate`
 2. `python3 -m countdb embed`
 3. `python3 -m countdb reconcile`

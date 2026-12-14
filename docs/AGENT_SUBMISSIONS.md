@@ -47,12 +47,10 @@ Prerequisites: a Cloudflare account, and `countwiki.com` added to Cloudflare wit
 3. **Create the KV namespace:** `npx wrangler kv namespace create STATE`. Paste the printed `id`
    into `worker/wrangler.toml` (`REPLACE_WITH_KV_NAMESPACE_ID`) and commit it (ids are not secret).
 4. **Set the secret:** `npx wrangler secret put GITHUB_TOKEN` and paste the token.
-5. **Create the DNS record the route needs.** In the Cloudflare dashboard, DNS for countwiki.com, add
-   a proxied (orange cloud) record: `AAAA api  100::` (or `A api 192.0.2.1`). It is a placeholder;
-   the Worker answers before any origin is contacted. Skip this if you switch `wrangler.toml` to
-   `routes = [{ pattern = "api.countwiki.com", custom_domain = true }]`, which creates the record itself.
-6. **Test, then deploy:** `npm test && npm run deploy` (runs `wrangler deploy`, which also registers the route
-   `api.countwiki.com/*` and the rate-limit bindings).
+5. **DNS:** nothing to add. `wrangler.toml` routes `api.countwiki.com` as a Workers custom domain, so
+   deploying creates its DNS record and certificate (the countwiki.com zone must be on Cloudflare).
+6. **Test, then deploy:** `npm test && npm run deploy` (runs `wrangler deploy`, which also registers the custom
+   domain `api.countwiki.com` and the rate-limit bindings).
 7. **Smoke test** with the curl examples below. Then close the test issue.
 
 ## Creating the fine-grained token
