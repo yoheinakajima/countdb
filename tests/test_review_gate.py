@@ -333,6 +333,27 @@ class ActTest(unittest.TestCase):
         self.assertEqual(result, "maintainer")
         self.assertEqual(ai.calls, [])
 
+class ExtractNeedsNoTokenTest(unittest.TestCase):
+    """The check job runs with a read-only checkout and no GitHub token, because it handles the
+    pull request's files; `extract` must not build the API client (it crashed issue #17's review)."""
+
+    def test_extract_runs_without_a_github_token(self) -> None:
+        from unittest import mock
+
+        def fake_extract(plan: dict, root: Path) -> list[str]:
+            plan["extracted"] = ["ledger/2026/2026-12-14-x.json"]
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            plan_path = Path(tmp) / "plan.json"
+            plan_path.write_text('{"number": 21}', encoding="utf-8")
+            with mock.patch("countdb.ghops.GitHub", side_effect=AssertionError("extract built a GitHub client")), \
+                    mock.patch.object(review, "extract_files", side_effect=fake_extract):
+                rc = review.main(SimpleNamespace(review_cmd="extract", plan=str(plan_path)), root=tmp)
+            self.assertEqual(rc, 0)
+            self.assertIn("2026-12-14-x.json", plan_path.read_text(encoding="utf-8"))
+
+
 
 if __name__ == "__main__":
     unittest.main()
