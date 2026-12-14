@@ -60,6 +60,13 @@ page address (`--json` for all of it) in about 0.1 to 0.2 s, without loading the
 **Budgets.** `scripts/check_site_budget.py` now also counts every file under `site/` against the
 artifact's 512 and checks the kit (5 MB, `ideas.json` 300 KB).
 
+**Budgets on the public site (launch, 13 December 2026).** The budgets above keep the site fast and
+let it fit the private claude.ai preview. On the public site, which contributions grow without anyone
+watching, they are warnings: `pages.yml` prints an exceeded one as a `::warning::` and still deploys.
+Only GitHub Pages' own limit stops a deploy (all of `site/` at most 950 MB, under Pages' 1 GB).
+`--strict` makes every budget fail, for a preview that must fit. At launch `site/data` is 250.03 MB,
+just over its 250 MB budget, after the source licence columns.
+
 **Measured** (full `build-site --no-derived` at 3.83 million observations, 13 December 2026, under
 `/usr/bin/time -l`): 275 s, peak memory footprint 5.89 GB (maximum resident 5.33 GB), the same as before the
 kit, which reuses rows the build already holds and frees them before `search.json`. `core.json` 1.61 MB,

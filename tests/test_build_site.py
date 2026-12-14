@@ -388,6 +388,32 @@ class TestBuildSite(unittest.TestCase):
             self.assertLess(m["largest"][1], budget.FILE_MAX)
             self.assertLess(m["core"], budget.CORE_MAX)
 
+    def test_budgets_warn_and_only_the_pages_limit_fails(self) -> None:
+        """An exceeded budget must not stop the public site deploying (contributions grow it unattended);
+        only GitHub Pages' own limit does, and --strict makes every budget fail."""
+        import contextlib
+        import importlib.util
+        import io
+        import sys
+        from unittest import mock
+
+        spec = importlib.util.spec_from_file_location("check_site_budget", REPO_ROOT / "scripts" / "check_site_budget.py")
+        budget = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(budget)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site" / "data"
+            write_site(self.files, out)
+
+            def run(*flags: str, **limits: int) -> int:
+                with mock.patch.multiple(budget, **limits), mock.patch.object(sys, "argv", ["x", str(out), *flags]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    return budget.main()
+
+            self.assertEqual(run(TOTAL_MAX=1), 0)
+            self.assertEqual(run("--strict", TOTAL_MAX=1), 1)
+            self.assertEqual(run(PAGES_MAX=1), 1)
+            self.assertEqual(run(CORE_MAX=budget.CORE_MAX), 0)  # the real limits, on a small site
+
     def test_write_site_replaces_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "site" / "data"  # the agent kit writes llms.txt, agent.json and ideas.json beside it
