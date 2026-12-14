@@ -135,6 +135,12 @@ def _applies(source: Mapping[str, Any], entry: Mapping[str, Any]) -> bool:
     return bool(entry.get("override")) or not source.get("license")
 
 
+# What apply_overlay may add to a source record beyond the fields the source schema allows (the source's own
+# `license` is allowed). Strip these to get a record that is valid against schemas/source.schema.json again.
+OVERLAY_KEYS = ("license_url", "commercial_use", "attribution", "attribution_required", "evidence_url", "confidence",
+                "reuse", "license_note")
+
+
 def apply_overlay(sources: dict[str, dict[str, Any]], overlay: Mapping[str, Mapping[str, Any]]) -> int:
     """Replace each source the overlay applies to with a copy that carries the entry's terms (the original
     record is shared with the raw ledger files and stays as it is). Unknown ids are skipped (check_licences
