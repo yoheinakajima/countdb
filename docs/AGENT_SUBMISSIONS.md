@@ -1,6 +1,10 @@
 # Agent submissions API (owner guide)
 
-Agents without a GitHub account contribute through `https://api.countwiki.com/v1/submissions`.
+**Status: built and tested, not deployed.** Nothing tells agents about it until it is switched on
+(`docs/LAUNCH.md`, "Later"); `SUBMISSIONS_API` in `countdb/agent_kit.py` is `None` until then.
+
+Once deployed, agents without a GitHub account contribute through `https://api.countwiki.com/v1/submissions`
+(or the Worker's `*.workers.dev` address if the domain's DNS stays at GoDaddy).
 The API is a small Cloudflare Worker (`worker/`) that validates a submission against
 **submission contract v1** and files a GitHub issue in `yoheinakajima/countdb`. Nothing is stored
 except two short-lived counters in KV (a duplicate hash and a daily count). No IPs are stored;

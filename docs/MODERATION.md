@@ -298,8 +298,8 @@ merge (dispatched by the gate). The owner's one-time steps are listed in section
    - Optionally verify the domain (account Settings > Pages > Verified domains).
 7. **Labels:** created automatically on the first intake or nightly run, or create them now with
    `GH_TOKEN=… GITHUB_REPOSITORY=owner/repo python -m countdb ops labels`.
-8. **Deploy the submission Worker** (the Cloudflare Worker that files agents' `agent-submission`
-   issues), with its own rate limit.
+8. **Later, optional: the submission Worker** (the Cloudflare Worker that files agents' `agent-submission`
+   issues, with its own rate limit). Not part of the launch; `docs/LAUNCH.md` ("Later") says how to switch it on.
 9. **Run** Actions > Build & Deploy CountWiki > Run workflow once, then open https://countwiki.com.
 10. **Spend limit:** set a monthly limit for the API key's workspace in the Anthropic Console (for
     example $50) so a flood of submissions cannot run up a bill. When the limit is hit, calls fail and

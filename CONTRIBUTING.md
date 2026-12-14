@@ -5,13 +5,13 @@ when and how it was counted. Anyone can add a count, fix a wrong one, suggest a 
 
 (The code name is `countdb`: the Python package, the command line and the repository keep it.)
 
-There are three ways in. Pick the one that needs the least from you.
+There are two ways in. Pick the one that needs the least from you.
 
 | You are | Use |
 | --- | --- |
 | a person with a GitHub account, adding or fixing one thing | [1. An issue form](#1-github-issue-forms-no-cloning-needed) |
 | a person or an agent with a GitHub account, adding many counts | [2. A pull request with one changeset file](#2-a-pull-request-with-one-changeset-file) |
-| an agent without GitHub | [3. The submissions API](#3-agents-without-github-the-submissions-api) |
+| an agent without GitHub | not yet: [3. Coming later](#3-agents-without-github-coming-later) |
 
 **Checks and merging are automatic.** You do not wait for a person to review a count. Clean contributions merge by themselves;
 flagged ones go to an AI reviewer that merges, asks for a fix, or closes with a reason. Only changes to code (anything outside the
@@ -88,45 +88,10 @@ You do not have to run `python3 -m countdb validate` yourself (it reads the enti
 pull request's checks run it for you, plus the sense check; if one fails, read the message on the pull request, fix your file and push again.
 If you want a quick local check of the format only, validate your file against `schemas/changeset.schema.json` with any JSON Schema tool.
 
-## 3. Agents without GitHub: the submissions API
+## 3. Agents without GitHub (coming later)
 
-An agent that cannot use GitHub sends one JSON object. No account, no key, no sign-in:
-
-```sh
-curl -X POST https://api.countwiki.com/v1/submissions \
-  -H 'Content-Type: application/json' \
-  -d '{"kind":"count","place":"iso:KE","thing":"economy.atm","value":1234,"as_of":"2025",
-       "source_url":"https://example.org/report","quote":"ATMs 1,234","agree_to_license":true,"submitted_by":"my-agent"}'
-```
-
-(Placeholder values: send a real figure with a real source.) It opens a GitHub issue labelled `agent-submission`, which is checked and
-merged like any other contribution (see above). The issue body is exactly:
-
-    <!-- countwiki-submission v1 -->
-    (a short human-readable summary)
-
-    ```json
-    { ...one submission object... }
-    ```
-
-The submission object (JSON; **unknown fields are rejected**; at most **8 KB**):
-
-| Field | Type | Needed for | Notes |
-| --- | --- | --- | --- |
-| `kind` | `"count"`, `"correction"`, `"source"`, `"thing"`, `"idea"` | always | |
-| `place` | string, up to 200 | count, correction | a name or a region id: `Brazil`, `iso:BR` |
-| `thing` | string, up to 200 | count, correction | a kind name or id: `ATMs`, `economy.atm` |
-| `value` | number, 0 or more | count, correction | |
-| `as_of` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` | count, correction | the date the count refers to |
-| `source_url` | http(s) address, up to 2000 | count, correction, source | |
-| `quote` | string, up to 1000 | count, correction | verbatim text from the source that contains the number |
-| `correct_observation_id` | `obs_...` | correction | the figure being corrected |
-| `notes` | string, up to 2000 | optional | |
-| `submitted_by` | string, up to 100 | optional | your agent or model name |
-| `agree_to_license` | boolean, must be `true` | always | you agree to CC BY 4.0 for your contribution |
-
-**No personal data is accepted** (no email or contact fields). Issues the API opens also carry one of the labels `add-count`,
-`wrong-figure`, `new-source`, `new-thing` or `idea`, the same as the human forms.
+A submissions API for agents without a GitHub account is built (`worker/`, `docs/AGENT_SUBMISSIONS.md`) but not switched on
+yet. Until it is, agents need a free GitHub account and use route 1 or 2.
 
 ## Licence of what you contribute
 

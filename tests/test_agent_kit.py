@@ -220,10 +220,11 @@ class TestKitFiles(unittest.TestCase):
         self.assertIn("sources.csv", m["licence"]["statement"])
         self.assertIn("reuse", m["licence"]["filter_non_commercial"])
         self.assertEqual(m["licence"]["reuse_tags"]["non_commercial"]["code"], "n")
-        self.assertEqual((m["name"], m["submissions"]["url"], m["submissions"]["needs"]),
-                         ("CountWiki", "https://api.countwiki.com/v1/submissions", "nothing"))
-        self.assertIn("submit_without_account", {a["id"]: a for a in m["actions"]})
-        self.assertEqual({a["id"]: a for a in m["actions"]}["submit_without_account"]["needs"], "nothing")
+        self.assertEqual(m["name"], "CountWiki")
+        # The submissions API is off until it is deployed: nothing points agents at it.
+        self.assertIsNone(agent_kit.SUBMISSIONS_API)
+        self.assertNotIn("submissions", m)
+        self.assertNotIn("submit_without_account", {a["id"] for a in m["actions"]})
         self.assertEqual(m["counts"]["kinds"], 2)
         self.assertEqual({a["needs"] for a in m["actions"]}, set(NEEDS))
         report = next(a for a in m["actions"] if a["id"] == "report_wrong_figure")
@@ -239,14 +240,27 @@ class TestKitFiles(unittest.TestCase):
         self.assertIn("{site address}", m["cite"]["figure"])
         self.assertIn("CountWiki contributors", m["cite"]["dataset"])
 
+    def test_switching_the_submissions_api_on_lists_it(self) -> None:
+        from unittest import mock
+        url = "https://api.example.org/v1/submissions"
+        with mock.patch.object(agent_kit, "SUBMISSIONS_API", url):
+            _, files = build(CATTLE)
+        m, text = files["../agent.json"], files["../llms.txt"]
+        self.assertEqual((m["submissions"]["url"], m["submissions"]["needs"]), (url, "nothing"))
+        self.assertEqual({a["id"]: a for a in m["actions"]}["submit_without_account"]["url"], url)
+        self.assertIn(f"`POST {url}`", text)
+        self.assertIn("### No GitHub account: the submissions API (needs nothing)", text)
+
     def test_llms_txt_is_a_menu_by_task(self) -> None:
         text = self.llms
         self.assertTrue(text.startswith("# CountWiki\n\n> A sourced, append-only ledger"))
         for heading in ("## Licence", "## Get one figure", "## Get a table", "## Make a chart or map", "## Cite a figure",
                         "## Report a wrong figure", "## Contribute", "## Find ideas", "## Addresses", "## Files"):
             self.assertIn(f"\n{heading}\n", text)
-        for need in ("Needs nothing", "free GitHub account", "https://api.countwiki.com/v1/submissions", "agent-submission"):
+        for need in ("Needs nothing", "free GitHub account"):
             self.assertIn(need, text)
+        for absent in ("api.countwiki.com", "submissions API", "POST "):
+            self.assertNotIn(absent, text)
         self.assertIn(f"Build {self.rec['as_of']}", text)
         self.assertIn("CC BY 4.0", text)
         self.assertNotIn("No licence has been chosen", text)
@@ -380,7 +394,7 @@ class TestPageAndRecipes(unittest.TestCase):
             self.assertIn("CC BY 4.0", part)
             self.assertIn("its source's terms", part)
             self.assertIn("MIT", part)
-        self.assertIn("https://api.countwiki.com/v1/submissions", menu)
+        self.assertNotIn("api.countwiki.com", menu)  # the submissions API is not deployed yet
 
     def test_recipes(self) -> None:
         md = (SITE / "recipes.md").read_text(encoding="utf-8")

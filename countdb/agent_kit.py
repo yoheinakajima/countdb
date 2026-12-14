@@ -37,8 +37,10 @@ from countdb.licences import REUSE_CODE, REUSE_TAGS, effective, reuse_code
 REPOSITORY = "https://github.com/yoheinakajima/countdb"
 SITE_URL = "https://countwiki.com"
 # People without GitHub (agents, mostly) file counts, corrections, sources and ideas here; it opens a GitHub
-# issue labelled agent-submission (CONTRIBUTING.md has the contract).
-SUBMISSIONS_API = "https://api.countwiki.com/v1/submissions"
+# issue labelled agent-submission (docs/AGENT_SUBMISSIONS.md). Off until the Worker in worker/ is deployed:
+# set it to the deployed address (for example "https://api.countwiki.com/v1/submissions") and the agent kit
+# lists it again. While it is None, nothing tells agents about it.
+SUBMISSIONS_API: str | None = None
 DATA_LICENSE = "CC BY 4.0"
 DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 CODE_LICENSE = "MIT"
@@ -459,7 +461,7 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
                        "moderation": f"{REPOSITORY}/blob/main/docs/MODERATION.md",
                        "operating_manual": f"{REPOSITORY}/blob/main/AGENTS.md", "citation": f"{REPOSITORY}/blob/main/CITATION.cff",
                        "code_name": "countdb (the Python package, the command line and the repository keep it)"},
-        "submissions": {
+        **({"submissions": {
             "needs": "nothing", "method": "POST", "url": SUBMISSIONS_API, "content_type": "application/json",
             "about": "No account needed. The body is one submission object; it opens a GitHub issue labelled "
                      "agent-submission, which is checked and merged automatically (docs/MODERATION.md). Unknown fields are "
@@ -477,8 +479,8 @@ def _manifest(state: Any, core: dict[str, Any], as_of: str, latest_files: dict[s
                 "notes": "optional, up to 2000 characters", "submitted_by": "optional agent or model name, up to 100 characters",
                 "agree_to_license": "required, must be true: you agree to CC BY 4.0 for your contribution",
             },
-            "contract": f"{REPOSITORY}/blob/main/CONTRIBUTING.md#3-agents-without-github-the-submissions-api",
-        },
+            "contract": f"{REPOSITORY}/blob/main/docs/AGENT_SUBMISSIONS.md",
+        }} if SUBMISSIONS_API else {}),
         "needs": NEEDS,
         "start": {"menu": "llms.txt", "manifest": "agent.json", "recipes": "recipes.md", "ideas": "ideas.json",
                   "page": "index.html", "tables": "data/tables/"},
@@ -655,10 +657,10 @@ def _actions(report_template: str) -> list[dict[str, Any]]:
         {"id": "share_idea", "needs": "github", "url": f"{REPOSITORY}/issues/new?template={ISSUE_FORMS['idea']}"},
         {"id": "contribute_counts", "needs": "github", "how": "a pull request adding one ledger changeset; follow "
          "CONTRIBUTING.md (route 2) and AGENTS.md", "url": f"{REPOSITORY}/blob/main/CONTRIBUTING.md", "recipe": "recipes.md#contribute"},
-        {"id": "submit_without_account", "needs": "nothing", "method": "POST", "url": SUBMISSIONS_API,
-         "how": "send one submission object (a count, a correction, a source, a kind of thing or an idea) as JSON; see "
-                "submissions in this file; it opens a GitHub issue labelled agent-submission",
-         "recipe": "recipes.md#contribute"},
+        *([{"id": "submit_without_account", "needs": "nothing", "method": "POST", "url": SUBMISSIONS_API,
+            "how": "send one submission object (a count, a correction, a source, a kind of thing or an idea) as JSON; see "
+                   "submissions in this file; it opens a GitHub issue labelled agent-submission",
+            "recipe": "recipes.md#contribute"}] if SUBMISSIONS_API else []),
         {"id": "merge_or_publish", "needs": "maintainer", "how": "checks and merging of data are automatic (docs/MODERATION.md); "
          "changes to code wait for a maintainer"},
         {"id": "find_ideas", "needs": "nothing", "how": "ideas.json", "recipe": "recipes.md#ideas"},
@@ -701,9 +703,11 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "- Make a chart or map: the latest tables' `per_1000_people` plus [geo.json](data/geo.json). Needs nothing.",
         "- Cite a figure: cite strings below and in [agent.json](agent.json). Needs nothing.",
         f"- Report a wrong figure: [issue form]({REPOSITORY}/issues/new?template=wrong_figure.yml). Needs a free GitHub "
-        f"account. With no account: `POST {SUBMISSIONS_API}` with kind \"correction\" (below). Needs nothing.",
-        f"- Contribute counts, sources or kinds: with no account, `POST {SUBMISSIONS_API}` (below). Needs nothing. With "
-        f"GitHub: the [Add a count form]({REPOSITORY}/issues/new?template=add_count.yml) and the other issue forms, or a pull request ([CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md), "
+        "account." + (f" With no account: `POST {SUBMISSIONS_API}` with kind \"correction\" (below). Needs nothing."
+                      if SUBMISSIONS_API else ""),
+        "- Contribute counts, sources or kinds:" + (f" with no account, `POST {SUBMISSIONS_API}` (below). Needs nothing. With"
+                                                     if SUBMISSIONS_API else " needs a free GitHub account. With") +
+        f" GitHub: the [Add a count form]({REPOSITORY}/issues/new?template=add_count.yml) and the other issue forms, or a pull request ([CONTRIBUTING.md]({REPOSITORY}/blob/main/CONTRIBUTING.md), "
         f"[AGENTS.md]({REPOSITORY}/blob/main/AGENTS.md)). Checks and merging are automatic.",
         "- Find ideas: [ideas.json](ideas.json). Needs nothing.",
         "- Step-by-step code for all of these: [recipes.md](recipes.md). Machine-readable: [agent.json](agent.json).",
@@ -765,7 +769,8 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "- On the site, every source card has a \"Report this figure\" link that opens this form filled in.",
         f"- By hand: `{REPOSITORY}/issues/new?template=wrong_figure.yml&title=...&thing=animal.cattle&place=iso:BR&breakdown="
         "&value=234251041&year=2025&source=src_...&page=%23iso-br--animal-cattle&build=" + as_of + "` (percent-encode values).",
-        f"- Needs a free GitHub account. Without one, `POST {SUBMISSIONS_API}` with kind \"correction\" (see Contribute).",
+        "- Needs a free GitHub account." + (f" Without one, `POST {SUBMISSIONS_API}` with kind \"correction\" (see Contribute)."
+                                            if SUBMISSIONS_API else ""),
         "",
         "## Contribute",
         "",
@@ -778,24 +783,26 @@ def _llms(core: dict[str, Any], as_of: str, latest_files: dict[str, Any], counts
         "Needs a free GitHub account. Checks and merging are automatic "
         f"([MODERATION.md]({REPOSITORY}/blob/main/docs/MODERATION.md)); only changes to code wait for a maintainer.",
         "",
-        "### No GitHub account: the submissions API (needs nothing)",
-        "",
-        f"`POST {SUBMISSIONS_API}` with `Content-Type: application/json` and one submission object. It opens a GitHub issue "
-        "labelled `agent-submission`; checks and merging are automatic. Unknown fields are rejected; at most 8 KB; send no "
-        "personal data. Fields (`agent.json` `submissions` has the same):",
-        "",
-        "- `kind` (required): `count`, `correction`, `source`, `thing` or `idea`.",
-        "- `place`, `thing` (text up to 200 characters: a name or an id such as `iso:BR`, `economy.atm`), `value` (number >= 0), "
-        "`as_of` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `quote` (verbatim text from the source containing the number, up to 1,000 "
-        "characters): all required for `count` and `correction`.",
-        "- `source_url` (http or https, up to 2,000 characters): required for `count`, `correction` and `source`.",
-        "- `correct_observation_id` (`obs_...`): required for `correction`.",
-        "- `notes` (up to 2,000 characters), `submitted_by` (up to 100, e.g. your model name): optional.",
-        "- `agree_to_license` (required, must be `true`): you agree to CC BY 4.0 for your contribution.",
-        "",
-        "Example: `{\"kind\": \"count\", \"place\": \"Brazil\", \"thing\": \"ATMs\", \"value\": 1234, \"as_of\": \"2024\", "
-        "\"source_url\": \"https://example.org/report\", \"quote\": \"1,234 ATMs (placeholder example)\", \"agree_to_license\": true}`",
-        "",
+        *([
+            "### No GitHub account: the submissions API (needs nothing)",
+            "",
+            f"`POST {SUBMISSIONS_API}` with `Content-Type: application/json` and one submission object. It opens a GitHub issue "
+            "labelled `agent-submission`; checks and merging are automatic. Unknown fields are rejected; at most 8 KB; send no "
+            "personal data. Fields (`agent.json` `submissions` has the same):",
+            "",
+            "- `kind` (required): `count`, `correction`, `source`, `thing` or `idea`.",
+            "- `place`, `thing` (text up to 200 characters: a name or an id such as `iso:BR`, `economy.atm`), `value` (number >= 0), "
+            "`as_of` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `quote` (verbatim text from the source containing the number, up to 1,000 "
+            "characters): all required for `count` and `correction`.",
+            "- `source_url` (http or https, up to 2,000 characters): required for `count`, `correction` and `source`.",
+            "- `correct_observation_id` (`obs_...`): required for `correction`.",
+            "- `notes` (up to 2,000 characters), `submitted_by` (up to 100, e.g. your model name): optional.",
+            "- `agree_to_license` (required, must be `true`): you agree to CC BY 4.0 for your contribution.",
+            "",
+            "Example: `{\"kind\": \"count\", \"place\": \"Brazil\", \"thing\": \"ATMs\", \"value\": 1234, \"as_of\": \"2024\", "
+            "\"source_url\": \"https://example.org/report\", \"quote\": \"1,234 ATMs (placeholder example)\", \"agree_to_license\": true}`",
+            "",
+        ] if SUBMISSIONS_API else []),
         "## Find ideas",
         "",
         "- [ideas.json](ideas.json): per kind, the top and bottom countries, the biggest movers since their first yearly "

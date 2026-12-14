@@ -11,9 +11,9 @@ reply through the advisory thread.
 
 ## What counts
 
-- The code in this repository (`countdb/`, `scripts/`, `site/`, the workflows in `.github/`) and the submissions API at
-  `https://api.countwiki.com/v1/submissions`: injection, script injection through data shown on the site, bypassing the checks that
-  guard automatic merging, leaked secrets, abuse of the API.
+- The code in this repository (`countdb/`, `scripts/`, `site/`, `worker/`, the workflows in `.github/`): injection, script
+  injection through data shown on the site, bypassing the checks that guard automatic merging, leaked secrets, and, once it is
+  switched on, abuse of the submissions API.
 - Data accuracy problems are not security problems: use the "wrong figure" issue form instead.
 
 ## What we do
