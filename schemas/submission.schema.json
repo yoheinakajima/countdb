@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countwiki.com/schemas/submission.schema.json",
+  "title": "CountWiki submission (contract v1)",
+  "description": "One contribution, as filed by the submission API (an issue labelled agent-submission whose body holds this object in a fenced json block after the marker <!-- countwiki-submission v1 -->) or as read from a GitHub issue form. The issue intake (countdb/intake.py) turns count, correction and source submissions into a proposed ledger changeset; thing and idea submissions get a reply. No personal data is accepted. Total size at most 8 KB.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "agree_to_license"],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["count", "correction", "source", "thing", "idea"],
+      "description": "count: a new figure. correction: a figure that replaces a wrong one. source: a source worth citing. thing: a new kind of thing to count. idea: anything else."
+    },
+    "place": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Place name or region id, e.g. \"Brazil\" or \"iso:BR\"."
+    },
+    "thing": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Kind name or entity id, e.g. \"ATMs\" or \"economy.atm\"."
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The figure, as a plain number (1234567, not \"1.2 million\")."
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "description": "The date the count refers to: YYYY, YYYY-MM or YYYY-MM-DD."
+    },
+    "source_url": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^https?://[^\\s]+$",
+      "description": "The page or file that holds the figure."
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Verbatim text from the source that contains the number."
+    },
+    "correct_observation_id": {
+      "type": "string",
+      "pattern": "^obs_[a-z0-9_-]+$",
+      "maxLength": 300,
+      "description": "The ledger observation a correction replaces."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "submitted_by": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "An agent or model name, e.g. \"claude-opus-5-5 via my-research-agent\". Not a person's contact details."
+    },
+    "agree_to_license": {
+      "const": true,
+      "description": "The submitter agrees to publish the contribution under CC BY 4.0, credited to CountWiki contributors."
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"enum": ["count", "correction"]}}},
+      "then": {"required": ["place", "thing", "value", "as_of", "source_url", "quote"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "correction"}}},
+      "then": {"required": ["correct_observation_id"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "source"}}},
+      "then": {"required": ["source_url"]}
+    },
+    {
+      "if": {"properties": {"kind": {"enum": ["thing", "idea"]}}},
+      "then": {"anyOf": [{"required": ["notes"]}, {"required": ["thing"]}]}
+    }
+  ]
+}

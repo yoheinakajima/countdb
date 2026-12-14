@@ -23,7 +23,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--as-of", default=None, help="Reference ISO date (YYYY-MM-DD) for staleness scoring")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("validate", help="Validate schemas, region DAG, breakdowns, and Three Clocks")
+    sp_val = sub.add_parser("validate", help="Validate schemas, region DAG, breakdowns, and Three Clocks")
+    sp_val.add_argument("--fast", action="store_true",
+                        help="Check only the given (or changed) ledger files against the full registries "
+                             "and an id-only scan of the ledger (the contribution pull request check)")
+    sp_val.add_argument("files", nargs="*", help="With --fast: the ledger files to check")
+    sp_val.add_argument("--base", default=None, help="With --fast: check the ledger files changed since this git ref")
+    sp_val.add_argument("--json", dest="json_out", default=None, help="With --fast: write the result to this file")
+    sp_val.add_argument("--github", action="store_true", help="With --fast: GitHub annotations and job summary")
+    sp_val.add_argument("--no-sense", action="store_true", help="With --fast: skip the sense check")
+    sp_val.add_argument("--workers", type=int, default=None, help="With --fast: ledger scan processes")
+
+    # The contribution pipeline (docs/MODERATION.md). None of these loads the whole ledger.
+    from countdb import fastcheck, ghops, intake, quotes, review
+    fastcheck.build_parser(sub.add_parser("fastcheck", help="Fast check of changed ledger files (validate --fast)"))
+    quotes.build_parser(sub.add_parser("quotes", help="Check that each new observation's quote appears at its source"))
+    intake.build_parser(sub.add_parser("intake", help="Turn a submission issue into a proposed changeset"))
+    review.build_parser(sub.add_parser("review", help="The pull request gate: classify, plan, extract, decide"))
+    ghops.build_parser(sub.add_parser("ops", help="Labels, nightly failure issue, weekly summary, review retries"))
     sub.add_parser("embed", help="Build 128-dim entity embedding index in derived/embeddings/entities.json")
     sub.add_parser("reconcile", help="Run scoring, rollups, residuals, proxy inference, and conflict checks")
     sub.add_parser("plan", help="Generate ranked agent fill queue in queue/frontier.jsonl")
@@ -86,6 +103,13 @@ def main(argv: list[str] | None = None) -> int:
         # Reads the built site files only, never the ledger (countdb/lookup.py).
         from countdb.lookup import main as get_main
         return get_main(args)
+    if args.cmd == "fastcheck" or (args.cmd == "validate" and args.fast):
+        from countdb import fastcheck
+        return fastcheck.main(args, root=args.root)
+    if args.cmd in ("quotes", "intake", "review", "ops"):
+        from countdb import ghops, intake, quotes, review
+        mod = {"quotes": quotes, "intake": intake, "review": review, "ops": ghops}[args.cmd]
+        return mod.main(args) if mod is ghops else mod.main(args, root=args.root)
     # Every command loads lean (see load_repository). validate checks each file and each observation
     # as it is read and keeps none of them; a site build that writes no derived/ files leaves the
     # quotes in the ledger and reads back only those the site shows.
