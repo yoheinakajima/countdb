@@ -269,11 +269,15 @@ Rules:
 - Open sense-check flags: the figure is far from what population, its own series or a same-year figure suggests. Approve only when the quote and source make the figure credible (e.g. a definition that differs); otherwise ask the contributor to check it.
 - New sources (under "registers"): the authority_tier must fit the publisher (tier_1_official only for governments and their statistics offices; tier_2 for UN agencies, World Bank, OECD and peer-reviewed work; tier_3 for universities, institutes and NGOs; tier_4 for companies, trade bodies and news; tier_5 otherwise), is_primary must be true only if the publisher counted it itself, and the url must be the publisher's. An inflated tier is request_changes.
 {{strict}}
+{{origin}}
 - public_reason is shown publicly after "Changes requested:" or "Closed:" (or ignored on approve): one plain sentence, no markdown, no links, no names.
 - comment goes to the contributor: short, concrete, polite. Never promise a merge.
 """
 
 STRICT_RULES = """- This change supersedes existing figures or registers new regions, so review it more strictly. A correction must name the error it fixes (correction_reason), cite a source at least as authoritative as the superseded figure's, refer to the same kind, place, breakdown and period (compare it with the superseded observation shown), and its evidence should be verified at the source; an unexplained or unsupported replacement, or many replacements by a weaker source, is request_changes, and replacing official figures with unsourced ones is close. A new region must not duplicate an existing one and must have the right parent and level."""
+
+# A pull request the intake opened from an issue: the contributor wrote the issue, not the changeset.
+ISSUE_RULES = """- This contribution came from an issue (a form or a submission block): the automation built the changeset from it, and the contributor can only edit their issue, which builds the changeset again. In comment and public_reason, ask for every change as an edit to the issue, in plain words: which field of the form to change (such as The figure, As of, Source link, Quote or Notes) or what to say in Notes. Example: "Edit your issue and say in Notes that the publisher is an association, not a government body." Never ask them to edit JSON, a file or a field such as authority_tier, is_primary or counted_at, and do not name ids they did not write."""
 
 
 def review_rows(payloads: dict[str, Any], fast: dict[str, Any], quotes: dict[str, Any]) -> dict[str, Any]:
@@ -327,8 +331,9 @@ def review_rows(payloads: dict[str, Any], fast: dict[str, Any], quotes: dict[str
 
 
 def ai_review(payloads: dict[str, Any], fast: dict[str, Any], quotes: dict[str, Any], gate: Decision,
-              ai_call: Callable[..., Any] = call_json) -> dict[str, Any]:
-    system = REVIEW_SYSTEM.replace("{strict}", STRICT_RULES if gate.strict else "")
+              ai_call: Callable[..., Any] = call_json, from_issue: bool = False) -> dict[str, Any]:
+    system = (REVIEW_SYSTEM.replace("{strict}", STRICT_RULES if gate.strict else "")
+              .replace("{origin}", ISSUE_RULES if from_issue else ""))
     user = "\n\n".join([
         as_data("checks", {"concerns": gate.concerns, "quote_summary": quotes.get("summary"),
                            "sense_summary": (fast.get("sense") or {}).get("summary"),
@@ -342,7 +347,8 @@ def ai_review(payloads: dict[str, Any], fast: dict[str, Any], quotes: dict[str, 
 # ---------------------------------------------------------------------------------------------
 # Acting on GitHub
 
-def verdict_comment(decision: Decision, head_sha: str, pr_url: str | None = None, ai_used: bool = False) -> str:
+def verdict_comment(decision: Decision, head_sha: str, pr_url: str | None = None, ai_used: bool = False,
+                    fix_hint: str | None = None) -> str:
     lines = [decision.public, ""]
     if pr_url:
         lines += [f"Pull request: {pr_url}", ""]
@@ -350,6 +356,8 @@ def verdict_comment(decision: Decision, head_sha: str, pr_url: str | None = None
         lines.append(d if d.startswith(("-", "|", "#")) or "\n" in d else f"- {d}")
     if decision.concerns and decision.action not in ("merge",):
         lines += ["", "Checked: " + "; ".join(decision.concerns) + "."]
+    if fix_hint and decision.action == "request_changes":
+        lines += ["", fix_hint]
     lines += ["", "<sub>CountWiki automation: docs/MODERATION.md. A maintainer can stop it with the `hold` label.</sub>",
               f"{MARKER} sha={head_sha} action={decision.action} ai={int(ai_used)} -->"]
     return "\n".join(lines)
@@ -396,13 +404,18 @@ def act(gh: Any, plan: dict[str, Any], decision: Decision, fast: dict[str, Any] 
                 decision = Decision("maintainer", "Waiting for a maintainer: the checks passed but GitHub could not merge "
                                     f"this pull request ({str(exc)[:200]}).")
                 add, remove = ["needs-maintainer"], ["in-review"]
-    gh.comment(n, verdict_comment(decision, head, ai_used=decision.ai is not None))
+    pr_hint = (f"This pull request was built from issue #{issue_n}: to fix it, edit the issue. Saving the issue "
+               "builds the pull request again and runs the checks.") if issue_n else None
+    gh.comment(n, verdict_comment(decision, head, ai_used=decision.ai is not None, fix_hint=pr_hint))
     gh.set_status_labels(n, add=add, remove=remove)
     if decision.action == "close":
         gh.close_pull(n)
     if issue_n:
         pr_url = plan.get("url")
-        gh.comment(issue_n, verdict_comment(decision, head, pr_url=pr_url, ai_used=decision.ai is not None))
+        issue_hint = ("**To fix this, edit this issue** (the ··· menu at the top right of your post, then Edit) and save it: the pull request "
+                      "is built again from your issue and checked again. There is no file for you to edit.")
+        gh.comment(issue_n, verdict_comment(decision, head, pr_url=pr_url, ai_used=decision.ai is not None,
+                                            fix_hint=issue_hint))
         gh.set_status_labels(issue_n, add=[a for a in add if a != "code-change"], remove=remove)
         if decision.action == "merge":
             issue = gh.issue(issue_n)
@@ -534,7 +547,8 @@ def decide_and_act(gh: Any, plan: dict[str, Any], fast: dict[str, Any] | None, q
                 except (OSError, ValueError):
                     pass
             try:
-                ai = ai_review(payloads, fast or {}, quotes or {}, gate, ai_call=ai_call)
+                ai = ai_review(payloads, fast or {}, quotes or {}, gate, ai_call=ai_call,
+                               from_issue=bool(plan.get("linked_issue")))
             except AIError as exc:
                 return act(gh, plan, Decision("review_error", "In review: the automated reviewer could not run and will "
                                               f"retry ({exc})."), fast)

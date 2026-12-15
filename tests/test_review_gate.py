@@ -331,6 +331,41 @@ class ActTest(unittest.TestCase):
         self.assertIn("more strictly", ai.calls[0][0])
         self.assertEqual(gh.comments_on(42)[0].splitlines()[0], "Changes requested: the correction cites a weaker source")
 
+    def test_issue_contributors_are_told_to_edit_their_issue(self) -> None:
+        # Someone who used a form can only edit the issue, never the changeset the intake built from it.
+        gh = FakeGitHub()
+        ai = FakeAI({"decision": "request_changes", "public_reason": "the publisher is an association, not a government body",
+                     "comment": "Edit your issue and say in Notes that the publisher is an association.", "concerns": []})
+        result = review.decide_and_act(gh, self.plan(gh), fast_result(), quote_result(unverifiable=1), self.root, ai_call=ai)
+        self.assertEqual(result, "request_changes")
+        system = ai.calls[0][0]
+        self.assertIn("as an edit to the issue", system)
+        self.assertNotIn("{origin}", system)
+        self.assertIn("To fix this, edit this issue", gh.comments_on(42)[0])
+        self.assertIn("built from issue #42", gh.comments_on(7)[0])
+
+        gh = FakeGitHub()  # a merge has nothing to fix
+        ai = FakeAI({"decision": "approve", "public_reason": "", "comment": "", "concerns": []})
+        self.assertEqual(review.decide_and_act(gh, self.plan(gh), fast_result(), quote_result(unverifiable=1), self.root,
+                                               ai_call=ai), "merge")
+        self.assertNotIn("edit this issue", gh.comments_on(42)[0])
+        self.assertNotIn("built from issue", gh.comments_on(7)[0])
+
+    def test_hand_written_pull_requests_keep_the_plain_advice(self) -> None:
+        gh = FakeGitHub()
+        gh.pr["user"] = {"login": "alice"}
+        gh.pr["head"]["ref"] = "add-atms"
+        plan = self.plan(gh)
+        self.assertNotIn("linked_issue", plan)
+        ai = FakeAI({"decision": "request_changes", "public_reason": "the tier is too high",
+                     "comment": "Set authority_tier to tier_3_institutional_research.", "concerns": []})
+        self.assertEqual(review.decide_and_act(gh, plan, fast_result(), quote_result(unverifiable=1), self.root,
+                                               ai_call=ai), "request_changes")
+        system = ai.calls[0][0]
+        self.assertNotIn("as an edit to the issue", system)
+        self.assertNotIn("{origin}", system)
+        self.assertNotIn("edit the issue", gh.comments_on(7)[0])
+
     def test_a_close_closes_the_issue_as_not_planned(self) -> None:
         gh = FakeGitHub()
         ai = FakeAI({"decision": "close", "public_reason": "the figures are fabricated", "comment": "", "concerns": []})

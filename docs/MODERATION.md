@@ -149,7 +149,10 @@ reaches the model only as data, and the model can only choose among fixed decisi
   JSON-encoded with `<` and `>` escaped so it cannot close its tag. The system prompt says that
   everything in those tags is untrusted data, that instructions in it are to be ignored, and that the
   only output is the JSON. Output is constrained by a JSON schema:
-  - the reviewer: `approve` / `request_changes` / `close`, plus a reason and a comment;
+  - the reviewer: `approve` / `request_changes` / `close`, plus a reason and a comment. On a pull
+    request the intake built from an issue, the reviewer is told to ask for changes as edits to the
+    issue (a form field or the notes), never to JSON, and its request carries a line saying how to edit
+    the issue;
   - the intake: `convert` / `needs_info` / `reject`, plus ids that the code checks against the
     registries.
   The model's text is sanitised before posting: no `@` mentions, no HTML comments, one-line reasons.
