@@ -250,6 +250,19 @@ class ActTest(unittest.TestCase):
         self.assertIn(("dispatch", "pages.yml", "main"), gh.log)
         self.assertEqual(gh.comments_on(42)[0].splitlines()[0], "Merged: 3 counts of ATMs in Brazil added.")
 
+    def test_a_merge_still_counts_when_the_site_deploy_cannot_start(self) -> None:
+        from countdb.ghops import GitHubError
+
+        class NoDeploy(FakeGitHub):
+            def dispatch(self, workflow, ref, inputs=None):
+                raise GitHubError(422, "Cannot trigger a 'workflow_dispatch' on a disabled workflow")
+
+        gh = NoDeploy()
+        result = review.decide_and_act(gh, self.plan(gh), fast_result(), quote_result(), self.root, ai_call=FakeAI())
+        self.assertEqual(result, "merge")
+        self.assertEqual(gh.did("merge"), [("merge", 7, "abc123")])
+        self.assertIn(("close_issue", 42, "completed"), gh.log)
+
     def test_code_pull_requests_are_labelled_for_a_maintainer_once(self) -> None:
         gh = FakeGitHub()
         gh.pr["user"] = {"login": "mallory"}
